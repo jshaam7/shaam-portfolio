@@ -25,3 +25,7 @@ To deploy, use `npx vercel login`, link the existing project with `npx vercel li
 Use Follow car to zoom in. The city fills the viewport and longer panels scroll internally. Add verified LinkedIn links and licensed local photos to posts in src/data/portfolio.ts.
 
 The gallery uses the public Cyclistic Tableau and R exports, deepfake notebook evaluation plots, and a cropped application frame and UML diagram from the hotel management repository. Edit exhibits in src/data/portfolio.ts to update captions and source links. Keep guest information, desktop content and raw training images out of the gallery.
+
+Street view starts on Sunset Drive. Drive forward or reverse with Up and Down. Steer into a doorway with Left or Right, drag to look around or select a sign. City map restores overhead navigation. Choose any of the three exhibits per room or use the case study button.
+
+Public activity credits are in the Community panel. The research reflection quotes a post by Lilit Vanyan (event display photo), and the final presentation collage is from the UBC Data Science Institute reshare. The screening poster links to the DSSG midterm on YouTube. Keep signed media URLs and browser exports out of version control.

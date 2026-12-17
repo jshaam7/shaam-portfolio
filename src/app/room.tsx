@@ -1,0 +1,267 @@
+"use client";
+import { useState } from "react";
+import { posts, profile, beyond } from "../data/portfolio";
+type Piece = {
+  name: string;
+  image?: string;
+  caption: string;
+  href?: string;
+  action?: number;
+  symbol?: string;
+};
+const video = "https://www.youtube.com/watch?v=o6oWk0pg4yk";
+const screening: Piece = {
+  name: "DSSG screening",
+  image: "midterm",
+  caption:
+    "Sustainable Consumption Research · Data Validation and Analysis. Watch my DSSG midterm presentation for the UBC Sustainable Materials Lab.",
+  href: video,
+};
+const journal: Piece = {
+  name: "Research journal",
+  image: "dssg",
+  caption:
+    "How do we know whether synthetic data preserves the relationships that matter? My reflection on building a Shiny validation tool with the fusionACS team. Photo from Lilit Vanyan’s post.",
+  href: posts[0].url,
+};
+const rooms: Piece[][] = [
+  [
+    {
+      name: "Application review",
+      symbol: "▤",
+      caption:
+        "I built a pipeline to help teams assess applications and decide what to modernize, combine or retire.",
+    },
+    {
+      name: "Entity matching",
+      symbol: "◎",
+      caption:
+        "I fine-tuned language models to recognize when records refer to the same entity.",
+    },
+    {
+      name: "Synthetic data",
+      symbol: "⠿",
+      caption:
+        "I built a pipeline to generate training examples and check their quality.",
+    },
+  ],
+  [
+    journal,
+    screening,
+    {
+      name: "Final presentations",
+      image: "fellows",
+      caption:
+        "UBC Data Science Institute’s recap of the fellows’ presentations, which I reshared on LinkedIn. Photos by UBC Data Science Institute.",
+      href: posts[1].url,
+    },
+  ],
+  [
+    {
+      name: "Document reader",
+      symbol: "▥",
+      caption:
+        "I used retrieval-augmented generation to locate information in mortgage applications over 200 pages long.",
+      href: profile.github + "/pdf-layout-aware-extraction",
+    },
+    {
+      name: "OCR comparison",
+      symbol: "Aa",
+      caption:
+        "I compared PaddleOCR, EasyOCR and Tesseract. PaddleOCR gave the most complete extraction in this comparison.",
+      href: profile.github + "/ocr-engine-comparison",
+    },
+    {
+      name: "Field extraction",
+      symbol: "⌗",
+      caption:
+        "Explore how page coordinates and text patterns help identify structured fields.",
+      href: profile.github + "/mortgage-pdf-field-extraction",
+    },
+  ],
+  [
+    {
+      name: "Trip volume",
+      image: "rides",
+      caption: "The busiest member days fall midweek.",
+      action: 13,
+    },
+    {
+      name: "Tableau dashboard",
+      image: "tableau",
+      caption:
+        "Explore casual and member travel across more than 800,000 trips.",
+      action: 13,
+    },
+    {
+      name: "Ride duration",
+      image: "duration",
+      caption:
+        "Longer casual rides informed my recommendation for flexible weekend plans.",
+      action: 13,
+    },
+  ],
+  [
+    {
+      name: "Training run",
+      image: "training",
+      caption: "Compare training and validation accuracy across epochs.",
+      action: 14,
+    },
+    {
+      name: "Test results",
+      image: "matrix",
+      caption: "Inspect where the CNN confused real and altered images.",
+      action: 14,
+    },
+    {
+      name: "Model notebook",
+      symbol: "⟨/⟩",
+      caption:
+        "Open the Python notebook to inspect preprocessing, training and evaluation.",
+      href: profile.github + "/deepfake-detection-cnn-model",
+    },
+  ],
+  [
+    {
+      name: "Customer analysis",
+      symbol: "16K+",
+      caption:
+        "I compared sales, profit and units across five age bands and 15 categories.",
+    },
+    {
+      name: "Target segment",
+      symbol: "20–35",
+      caption:
+        "I proposed focusing digital outreach on customers aged 20 to 35.",
+    },
+    {
+      name: "Campaign forecast",
+      symbol: "2×",
+      caption:
+        "Influencer outreach and Instagram Shopping were projected to increase impressions from 60K to 120K. This was a forecast.",
+    },
+  ],
+  [
+    {
+      name: "Residence life",
+      image: "campus",
+      caption: beyond[0][2] + " Campus photo by PerryPlanet.",
+      action: 10,
+    },
+    {
+      name: "Data Science Club",
+      symbol: "DSCI",
+      caption: beyond[1][2],
+      href: "https://www.ubcdsci.com/",
+    },
+    screening,
+  ],
+  [
+    {
+      name: "Player profile",
+      symbol: "🏏",
+      caption:
+        "Explore my competitive cricket record in the BC Mainland Cricket League.",
+      href: profile.cricket,
+    },
+    {
+      name: "Match day",
+      image: "cricket",
+      caption:
+        beyond[2][2] + " Photo by Matthew Bowden · www.digitallyrefreshing.com",
+      action: 10,
+    },
+    {
+      name: "Campus cricket",
+      symbol: "UBC",
+      caption: "Explore the AMS Cricket Club’s drop-ins and podcast.",
+      href: "https://linktr.ee/Ubccricketclub",
+    },
+  ],
+];
+export default function Room({
+  id,
+  name,
+  color,
+  open,
+  read,
+}: {
+  id: number;
+  name: string;
+  color: string;
+  open: (i: number) => void;
+  read: () => void;
+}) {
+  const [focus, set] = useState<number | null>(null);
+  const pieces = rooms[id],
+    item = focus === null ? null : pieces[focus];
+  return (
+    <div
+      className="interior"
+      style={{ "--tone": color } as React.CSSProperties}
+    >
+      <div className="roomTitle">
+        <small>Suite 0{id + 1} · Explore the exhibits</small>
+        <h1>{name}</h1>
+      </div>
+      <div className="floor" />
+      <div className="ceiling" />
+      <div className="collection">
+        {pieces.map((p, i) => (
+          <button key={p.name} onClick={() => set(i)} className="display">
+            <div className="frame">
+              {p.image ? (
+                <img src={"/" + p.image + ".webp"} alt="" />
+              ) : (
+                <strong>{p.symbol}</strong>
+              )}
+            </div>
+            <span>{p.name} ↗</span>
+          </button>
+        ))}
+      </div>
+      <div className="roomNav">
+        <button onClick={() => open((id + 7) % 8)}>← Previous</button>
+        <button className="btn" onClick={read}>
+          {id < 6 ? "Case study" : "My story"}
+        </button>
+        <button onClick={() => open((id + 1) % 8)}>Next →</button>
+      </div>
+      {item && (
+        <div className="inspect">
+          <div>
+            <button
+              className="close"
+              aria-label="Close exhibit"
+              onClick={() => set(null)}
+            >
+              ×
+            </button>
+            <small>{name}</small>
+            <h3>{item.name}</h3>
+            {item.image && (
+              <img src={"/" + item.image + ".webp"} alt={item.name} />
+            )}
+            <p>{item.caption}</p>
+            {item.href && (
+              <a href={item.href} target="_blank" rel="noreferrer">
+                {item.href === video
+                  ? "▶ Watch on YouTube"
+                  : item.href.includes("linkedin.com")
+                    ? "Read on LinkedIn ↗"
+                    : "Visit page ↗"}
+              </a>
+            )}
+            {item.action !== undefined && (
+              <button onClick={() => open(item.action!)}>Explore more →</button>
+            )}
+            <button className="link" onClick={() => set(null)}>
+              Back to exhibits
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

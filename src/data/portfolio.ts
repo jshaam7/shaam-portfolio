@@ -204,7 +204,21 @@ export const posts: {
   url: string;
   image: string;
   alt: string;
-}[] = [];
+}[] = [
+  {
+    title: "My DSSG reflection · Photo from Lilit Vanyan’s post",
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7509904772024573952/",
+    image: "/dssg.webp",
+    alt: "UBC Data Science Institute event display",
+  },
+  {
+    title:
+      "My reshare · Final presentations and photos by UBC Data Science Institute",
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7495574373886525441/",
+    image: "/fellows.webp",
+    alt: "DSSG fellows presenting in a lecture hall",
+  },
+];
 
 export const exhibits = [
   {

@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
+import Room from "./room";
 import Gallery from "./gallery";
 import { exhibits, work, projects, profile, beyond } from "../data/portfolio";
 
@@ -34,8 +35,9 @@ const colors = [
 const dirs = ["Left", "Up", "Down", "Right"];
 
 export default function City({ panels }: { panels: React.ReactNode[] }) {
-  const [follow, setFollow] = useState(false);
-  const mode = useRef(false);
+  const [follow, setFollow] = useState(true);
+  const [reading, read] = useState(false);
+  const mode = useRef(true);
   const stage = useRef<HTMLDivElement>(null),
     dialog = useRef<HTMLDialogElement>(null);
   const keys = useRef(new Set<string>());
@@ -45,6 +47,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
   const entry = selected === null ? null : stops[selected];
   function open(i: number) {
     keys.current.clear();
+    read(false);
     select(i);
     if (i < 8) visit((v) => (v.includes(i) ? v : [...v, i]));
     dialog.current?.showModal();
@@ -95,7 +98,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
     <main className="city">
       <header className="hud">
         <button className="identity" onClick={() => open(9)}>
-          <i />
+          <img className="portrait" src="/shaam.webp" alt="" />
           <span>
             {profile.name}
             <small>UBC · Statistics + Management</small>
@@ -113,7 +116,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
         </div>
       </header>
       <div className="dash">
-        <b>✦ &nbsp; Portfolio City</b>
+        <b>✦ &nbsp; Sunset Drive</b>
         <button
           onClick={() => {
             mode.current = !mode.current;
@@ -121,7 +124,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
             stage.current?.focus();
           }}
         >
-          {follow ? "⊞ City map" : "◎ Follow car"}
+          {follow ? "⊞ City map" : "◎ Street view"}
         </button>
         <span>{visited.length} / 8 explored</span>
       </div>
@@ -158,7 +161,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
         </div>
         {!status && (
           <div className="controls">
-            <span>WASD / arrows to drive · Select a sign to explore</span>
+            <span>Drive with arrows · Drag to look · Select a sign</span>
             <div>
               {dirs.map((d, i) => (
                 <button
@@ -183,7 +186,13 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
         )}
       </div>
       <dialog
-        className={selected !== null && selected >= 13 ? "showcase" : ""}
+        className={
+          selected !== null && selected < 8 && !reading
+            ? "suite"
+            : selected !== null && selected >= 13
+              ? "showcase"
+              : ""
+        }
         aria-label={
           selected !== null
             ? exhibits[selected - 13]?.name ||
@@ -212,7 +221,16 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
             >
               ×
             </button>
-            {selected >= 13 ? (
+            {selected < 8 && !reading ? (
+              <Room
+                key={selected}
+                id={selected}
+                name={labels[selected]}
+                color={colors[selected]}
+                open={open}
+                read={() => read(true)}
+              />
+            ) : selected >= 13 ? (
               <Gallery key={selected} index={selected - 13} open={open} />
             ) : selected === 12 ? (
               <>
@@ -304,17 +322,24 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                 </button>
               </>
             )}
-            {selected < 8 && (
+            {selected < 8 && reading && (
+              <button className="link" onClick={() => read(false)}>
+                ← Return to exhibits
+              </button>
+            )}
+            {selected < 8 && reading && (
               <button className="link" onClick={() => open((selected + 1) % 8)}>
                 Next stop · {labels[(selected + 1) % 8]} →
               </button>
             )}
-            <button
-              className="btn primary"
-              onClick={() => dialog.current?.close()}
-            >
-              Back to city
-            </button>
+            {(selected >= 8 || reading) && (
+              <button
+                className="btn primary"
+                onClick={() => dialog.current?.close()}
+              >
+                Back to city
+              </button>
+            )}
           </div>
         )}
       </dialog>

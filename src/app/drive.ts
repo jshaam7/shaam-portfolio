@@ -46,8 +46,8 @@ export function drive(
   const cube = new T.BoxGeometry(),
     mat = new T.MeshStandardMaterial(),
     lit = new T.MeshBasicMaterial();
-  const blocks = new T.InstancedMesh(cube, mat, 2000),
-    neon = new T.InstancedMesh(cube, lit, 2000);
+  const blocks = new T.InstancedMesh(cube, mat, 5000),
+    neon = new T.InstancedMesh(cube, lit, 5000);
   scene.add(blocks, neon);
   const dummy = new T.Object3D();
   function box(
@@ -92,6 +92,21 @@ export function drive(
     part(0.98, 0.45, 0.34 * side, 0.08, 0.22, 0.28, "#fffac0");
     part(-0.98, 0.42, 0.34 * side, 0.08, 0.18, 0.28, "#ff1763");
   }
+  // Rear grille, bumper, wing, light bars and cabin trim.
+  part(-0.99, 0.23, 0, 0.09, 0.13, 1.08, "#18152f");
+  part(-1, 0.46, 0, 0.08, 0.19, 1.02, "#311832");
+  part(-1.05, 0.46, 0, 0.035, 0.04, 0.94, "#fb285d");
+  part(-1.055, 0.32, 0, 0.02, 0.09, 0.25, "#ffe7ac");
+  part(-0.9, 0.75, 0, 0.18, 0.045, 1.26, "#f85c39");
+  for (const side of [-1, 1]) {
+    part(-0.9, 0.65, side * 0.39, 0.08, 0.17, 0.044, "#171224");
+    part(-1.06, 0.48, side * 0.36, 0.025, 0.075, 0.24, "#ffa0a2");
+    part(-1.055, 0.215, side * 0.4, 0.05, 0.075, 0.14, "#807795");
+    part(-0.08, 0.74, side * 0.468, 1.04, 0.33, 0.055, "#131630");
+    part(0.16, 0.69, side * 0.59, 0.17, 0.07, 0.18, "#ff7941");
+    part(0, 0.58, side * 0.53, 1.87, 0.055, 0.025, "#ffae5c");
+  }
+  part(-0.6, 0.88, 0, 0.04, 0.035, 0.65, "#604175");
   const lamp = new T.PointLight(0xff5722, 7, 3);
   lamp.position.y = 0.9;
   car.add(lamp);
@@ -112,25 +127,65 @@ export function drive(
     roof = "#4b507c";
   let following = false;
   const pins: T.Vector3[] = [];
+  const street = new T.PerspectiveCamera(64, 1, 0.08, 120);
+  const haze = new T.FogExp2("#a05186", 0.022);
+  let yaw = 0,
+    drag: number | null = null;
+  const canvas = renderer.domElement;
+  canvas.style.touchAction = "none";
+  canvas.onpointerdown = (e) => {
+    if (following) {
+      canvas.setPointerCapture(e.pointerId);
+      drag = e.clientX;
+    }
+  };
+  canvas.onpointermove = (e) => {
+    if (drag !== null && following) {
+      yaw += (drag - e.clientX) * 0.006;
+      drag = e.clientX;
+      render();
+    }
+  };
+  canvas.onlostpointercapture = () => {
+    drag = null;
+  };
   function render() {
-    following = mode.current;
-    cam.zoom = following ? 1.85 : 1;
-    const x = following ? car.position.x : 0,
-      z = following ? car.position.z : 0;
-    cam.position.set(6 + x, 38, 48 + z);
-    cam.updateMatrixWorld();
-    cam.updateProjectionMatrix();
+    const { x, z } = car.position;
+    const eye = following ? street : cam;
+    scene.fog = following ? haze : null;
+    if (following) {
+      street.aspect = host.clientWidth / host.clientHeight;
+      street.fov = street.aspect < 1 ? 82 : 61;
+      street.position.set(
+        x - 4.2 * Math.cos(yaw),
+        2.25,
+        z - 4.2 * Math.sin(yaw),
+      );
+      street.lookAt(x + 6 * Math.cos(yaw), 0.62, z + 6 * Math.sin(yaw));
+    } else cam.position.set(6, 38, 48);
+    eye.updateMatrixWorld();
+    eye.updateProjectionMatrix();
     pins.forEach((pin, i) => {
-      const v = pin.clone().project(cam);
+      const [a, b] = sites[i];
+      const v = (
+        following ? new T.Vector3(a + 1, 3.1, Math.sign(b) * 2.45) : pin.clone()
+      ).project(eye);
       markers[i].hidden =
-        following && (Math.abs(v.x) > 0.86 || Math.abs(v.y) > 0.89);
+        following &&
+        (v.z > 1 ||
+          v.z < 0 ||
+          Math.abs(v.x) > 0.78 ||
+          Math.abs(v.y) > 0.84 ||
+          Math.hypot(a - x, b - z) > (street.aspect < 1 ? 10 : 15));
       markers[i].style.left = (v.x + 1) * 50 + "%";
       markers[i].style.top = (1 - v.y) * 50 + "%";
     });
-    renderer.render(scene, cam);
+    renderer.render(scene, eye);
   }
   function build() {
-    narrow = host.clientWidth / host.clientHeight < 1.12;
+    following = mode.current;
+    yaw = 0;
+    narrow = !following && host.clientWidth / host.clientHeight < 1.12;
     X = narrow ? 10 : 20;
     Z = narrow ? 18 : 9;
     const width = Math.max(
@@ -184,9 +239,72 @@ export function drive(
     for (let i = -Z + 1; i < Z; i++)
       for (const x of narrow ? [0] : [-10, 0, 10])
         box(x, 0.02, i, 0.08, 0.03, 0.52, "#929dc5", true);
+    if (following) {
+      for (const side of [-1, 1]) {
+        for (let k = -19; k <= 19; k++) {
+          box(k, 0.026, side * 1.75, 0.91, 0.018, 0.055, "#f197bd", true);
+          if (k % 5 === 0) {
+            box(k, 1.6, side * 1.91, 0.07, 3.2, 0.07, dark);
+            box(k, 3.18, side * 1.62, 0.09, 0.08, 0.66, "#ffdfa2", true);
+          }
+          if (k % 5 === 2 || k % 5 === -2) {
+            box(k, 2.35, side * 7.4, 0.19, 4.7, 0.19, "#412846");
+            for (let l = 0; l < 8; l++) {
+              const r = (l * Math.PI) / 4;
+              for (let n = 0; n < 5; n++)
+                box(
+                  k + Math.cos(r) * n * 0.34,
+                  4.6 + Math.sin(n * 0.86) * 0.38,
+                  side * 7.4 + Math.sin(r) * n * 0.34,
+                  0.49,
+                  0.14,
+                  0.29,
+                  "#183147",
+                  false,
+                  -r,
+                );
+            }
+          }
+        }
+        for (let j = -8; j < 15; j++) {
+          const h = 3 + Math.abs(Math.cos(5 * j)) * 9;
+          box(j * 3, h / 2 - 1, side * 11, 2.9, h, 2.6, "#242041");
+          for (let f = 0; f < h - 1; f += 0.63)
+            for (let n = -1; n <= 1; n++)
+              if ((j + n + Math.floor(f)) % 3)
+                box(
+                  j * 3 + n * 0.68,
+                  f,
+                  side * 9.68,
+                  0.41,
+                  0.21,
+                  0.05,
+                  n === 1 ? "#ec91ab" : "#8685fa",
+                  true,
+                );
+        }
+      }
+    }
     sites = colors.map((c, i) => {
       const x = narrow ? (i % 2) * 10 - 5 : (i % 4) * 10 - 15,
         z = narrow ? Math.floor(i / 2) * 9 - 13.5 : i < 4 ? -4.8 : 4.8;
+      if (following) {
+        for (let j = -3; j <= 3; j++)
+          box(x + j, 0.38, Math.sign(z) * 2.03, 0.92, 0.1, 0.09, c, true);
+        box(x, 1.28, Math.sign(z) * 2.48, 1.5, 1.9, 0.22, dark);
+        for (const side of [-1, 1])
+          box(
+            x + side * 0.74,
+            1.28,
+            Math.sign(z) * 2.32,
+            0.06,
+            1.88,
+            0.08,
+            c,
+            true,
+          );
+        box(x, 2.22, Math.sign(z) * 2.32, 1.55, 0.08, 0.08, c, true);
+      }
       const h = [3.8, 4, 3.1, 2.3, 3, 2.8, 4, 2][i];
       box(x, 0.16, z, 7, 0.3, 5.7, roof);
       box(x, 0.32, z, 6.8, 0.05, 5.5, navy);
@@ -336,7 +454,8 @@ export function drive(
       m.instanceColor!.needsUpdate = true;
       m.computeBoundingSphere();
     }
-    car.position.set(0, 0, 0);
+    car.position.set(following ? -17 : 0, 0, 0);
+    car.rotation.y = 0;
     last = -1;
     render();
   }
@@ -350,18 +469,34 @@ export function drive(
     frame = requestAnimationFrame(tick);
     const dt = Math.min(0.045, (now - then) / 1000);
     then = now;
-    if (following !== mode.current) render();
+    if (following !== mode.current) {
+      velocity.set(0, 0);
+      build();
+    }
     if (!keys.size && velocity.length() < 0.03) return;
     const key = (s: string) => Number(keys.has(s));
     const input = new T.Vector2(
       key("Right") - key("Left"),
       key("Down") - key("Up"),
     ).normalize();
-    velocity.lerp(input.multiplyScalar(8), 1 - Math.exp(-12 * dt));
+    if (following) {
+      if (!drag && Math.abs(yaw) > 0.001 && keys.size) yaw *= Math.exp(-8 * dt);
+      input.set(-input.y, input.x);
+    }
+    velocity.lerp(
+      input.multiplyScalar(following ? 6 : 8),
+      1 - Math.exp(-12 * dt),
+    );
     const p = car.position;
     p.x = T.MathUtils.clamp(p.x + velocity.x * dt, -X + 1, X - 1);
-    p.z = T.MathUtils.clamp(p.z + velocity.y * dt, -Z + 1, Z - 1);
-    car.rotation.y = -Math.atan2(velocity.y, velocity.x);
+    p.z = T.MathUtils.clamp(
+      p.z + velocity.y * dt,
+      following ? -1.75 : -Z + 1,
+      following ? 1.75 : Z - 1,
+    );
+    car.rotation.y = following
+      ? -velocity.y * 0.055
+      : -Math.atan2(velocity.y, velocity.x);
     const hit = sites.findIndex(
       ([x, z]) => Math.abs(p.x - x) < 3.85 && Math.abs(p.z - z) < 3.22,
     );

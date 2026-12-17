@@ -100,6 +100,15 @@ export default function Page() {
             Find me on LinkedIn ↗
           </a>
           <div className="stories">
+            <article>
+              <a href="https://www.youtube.com/watch?v=o6oWk0pg4yk">
+                <img
+                  src="/midterm.webp"
+                  alt="Sustainable Consumption Research, Data Validation and Analysis"
+                />
+                Watch my DSSG midterm presentation ↗
+              </a>
+            </article>
             {posts.map((post) => (
               <article key={post.url}>
                 <a href={post.url}>

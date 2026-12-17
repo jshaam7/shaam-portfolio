@@ -538,3 +538,233 @@ footer small:last-child {
     background: #090c1f;
   }
 }
+.portrait {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--mint);
+}
+.stage {
+  background:
+    radial-gradient(circle at 50% 38%, #fff7be 0 5%, transparent 5.2%),
+    linear-gradient(#161342, #6d378c 17%, #f55d90 32%, #ffbd66 44%, #ff92cb);
+}
+.stage canvas {
+  cursor: grab;
+}
+.stage canvas:active {
+  cursor: grabbing;
+}
+.suite {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: none;
+  border-radius: 0;
+  overflow: hidden;
+}
+.suite > div {
+  padding: 0;
+  height: 100%;
+}
+.suite > div > .close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+}
+.interior {
+  height: 100%;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 22% 57% 21%;
+  place-items: center;
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    color-mix(in srgb, var(--tone) 23%, #19182c),
+    #080817 75%
+  );
+  perspective: 1100px;
+}
+.floor,
+.ceiling {
+  position: absolute;
+  z-index: -1;
+  inset: 69% -80% -150%;
+  transform: rotateX(67deg);
+  transform-origin: top;
+  border-top: 3px solid var(--tone);
+  box-shadow: 0 0 60px color-mix(in srgb, var(--tone) 30%, transparent);
+  background:
+    repeating-linear-gradient(90deg, #ffffff20 0 1px, transparent 1px 110px),
+    repeating-linear-gradient(#ffffff20 0 1px, transparent 1px 110px), #131427;
+}
+.ceiling {
+  inset: -150% -80% 87%;
+  transform-origin: bottom;
+  transform: rotateX(-72deg);
+  background: repeating-linear-gradient(
+    90deg,
+    #0e1021 0 145px,
+    var(--tone) 145px 148px
+  );
+}
+.roomTitle {
+  text-align: center;
+  background: #0b0c1ee8;
+  padding: 10px 28px;
+  border: 1px solid var(--tone);
+  border-radius: 10px;
+}
+.roomTitle small,
+.display strong,
+.inspect a,
+.roomTitle h1 {
+  color: var(--tone);
+}
+.roomTitle h1 {
+  margin: 0;
+  line-height: 1.1;
+  font-size: clamp(22px, 3vw, 46px);
+}
+.collection,
+.roomNav {
+  display: flex;
+  gap: 3vw;
+  align-items: center;
+  justify-content: center;
+  perspective: 1100px;
+  width: 100%;
+}
+.display {
+  width: 26%;
+  transition: transform 0.25s;
+  position: relative;
+  padding: 1.2vw 1.2vw 16px;
+  background: #111528;
+  border: 1px solid #ffffff44;
+  border-bottom: 5px solid var(--tone);
+  box-shadow:
+    0 25px 28px #0009,
+    0 -18px 60px color-mix(in srgb, var(--tone) 18%, transparent);
+}
+.display:first-child {
+  transform: rotateY(23deg);
+}
+.display:last-child {
+  transform: rotateY(-23deg);
+}
+.display:hover,
+.display:focus-visible {
+  transform: translateY(-8px) scale(1.04);
+}
+.frame {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(#283154, #04051a);
+  height: clamp(90px, 32vh, 320px);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  min-height: 0;
+}
+.frame strong {
+  font-size: 5vw;
+  text-shadow: 0 0 22px var(--tone);
+}
+.roomNav {
+  font-size: clamp(12px, 1.4vw, 17px);
+}
+.roomNav .btn {
+  margin: 0;
+  background: var(--tone);
+}
+.inspect {
+  position: absolute;
+  inset: 0;
+  background: #07081bea;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  z-index: 6;
+}
+.inspect > div {
+  width: min(92%, 790px);
+  padding: 24px;
+  background: #161831;
+  border: 1px solid var(--tone);
+  border-radius: 16px;
+}
+.inspect img {
+  display: block;
+  width: 100%;
+  height: 40dvh;
+  object-fit: contain;
+}
+.stories img {
+  object-fit: contain;
+  background: #08091b;
+}
+@media (max-width: 650px) and (orientation: portrait) {
+  .interior {
+    grid-template-rows: 17% 68% 15%;
+  }
+  .collection {
+    flex-direction: column;
+    gap: 2vh;
+  }
+  .display,
+  .display:first-child,
+  .display:last-child {
+    transform: none;
+    width: 87%;
+    padding: 8px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    text-align: left;
+    font-size: 14px;
+  }
+  .frame {
+    width: 45%;
+    height: 15vh;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .frame strong {
+    font-size: 9vw;
+  }
+  .roomTitle {
+    padding: 8px 12px;
+  }
+  .roomTitle small {
+    font-size: 9px;
+  }
+  .suite > div > .close {
+    top: 6px;
+    right: 6px;
+    width: 34px;
+    height: 34px;
+  }
+  .portrait {
+    width: 29px;
+    height: 29px;
+  }
+  .identity {
+    gap: 6px;
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .display {
+    transition: none;
+  }
+}
