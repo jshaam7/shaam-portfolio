@@ -5,6 +5,7 @@ export function drive(
   keys: Set<string>,
   colors: string[],
   open: (i: number) => void,
+  mode: { current: boolean },
 ) {
   const renderer = new T.WebGLRenderer({ alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(2, devicePixelRatio));
@@ -109,11 +110,33 @@ export function drive(
   const navy = "#23234c",
     dark = "#11132d",
     roof = "#4b507c";
+  let following = false;
+  const pins: T.Vector3[] = [];
+  function render() {
+    following = mode.current;
+    cam.zoom = following ? 1.85 : 1;
+    const x = following ? car.position.x : 0,
+      z = following ? car.position.z : 0;
+    cam.position.set(6 + x, 38, 48 + z);
+    cam.updateMatrixWorld();
+    cam.updateProjectionMatrix();
+    pins.forEach((pin, i) => {
+      const v = pin.clone().project(cam);
+      markers[i].hidden =
+        following && (Math.abs(v.x) > 0.86 || Math.abs(v.y) > 0.89);
+      markers[i].style.left = (v.x + 1) * 50 + "%";
+      markers[i].style.top = (1 - v.y) * 50 + "%";
+    });
+    renderer.render(scene, cam);
+  }
   function build() {
-    narrow = host.clientWidth / host.clientHeight < 1.5;
-    X = narrow ? 10 : 15;
-    Z = narrow ? 14 : 9;
-    const width = narrow ? 26 : 37,
+    narrow = host.clientWidth / host.clientHeight < 1.12;
+    X = narrow ? 10 : 20;
+    Z = narrow ? 18 : 9;
+    const width = Math.max(
+        narrow ? 26 : 46,
+        ((narrow ? 32 : 20) * host.clientWidth) / host.clientHeight,
+      ),
       height = (width * host.clientHeight) / host.clientWidth;
     Object.assign(cam, {
       left: -width / 2,
@@ -125,18 +148,46 @@ export function drive(
     cam.updateMatrixWorld();
     renderer.setSize(host.clientWidth, host.clientHeight);
     blocks.count = neon.count = 0;
+    box(0, -2.35, 0, 180, 0.2, 180, "#111d42");
+    for (let k = 0; k < 340; k++) {
+      const a = Math.sin(k * 182.31) * 44,
+        b = Math.cos(k * 74.19) * 38;
+      box(
+        a,
+        -2.21,
+        b,
+        1 + Math.cos(k) * 0.7,
+        0.02,
+        0.055,
+        k % 2 ? "#354580" : "#225389",
+        true,
+      );
+    }
+    for (let j = -12; j <= 12; j++) {
+      const t = 2.5 + 3 * Math.cos(j * 8) ** 2;
+      for (const side of [-1, 1]) {
+        const a = side * (X + 6 + Math.sin(j) * 1.5),
+          b = j * 3.2;
+        box(a, t / 2 - 2, b, 2.7, t, 2.6, navy);
+        for (let q = 1; q < t; q += 0.8)
+          box(a, q - 2, b + 1.31, 2, 0.1, 0.03, "#60538b", true);
+        box(j * 3, t / 2 - 2, side * (Z + 7), 2.5, t, 3, navy);
+        box(j * 3, t - 1.98, side * (Z + 7), 2.4, 0.05, 2.9, "#443c76", true);
+      }
+    }
     box(0, -0.85, 0, X * 2, 1.6, Z * 2, dark);
     box(0, -0.6, 0, X * 2 + 0.04, 0.08, Z * 2 + 0.04, "#8657ff", true);
     box(0, -0.08, 0, X * 2, 0.16, Z * 2, "#242442");
-    for (let i = -X + 1; i < X; i++)
-      box(i, 0.02, 0, 0.5, 0.03, 0.075, "#bec3ed", true);
+    for (const lane of narrow ? [-9, 0, 9] : [0])
+      for (let i = -X + 1; i < X; i++)
+        box(i, 0.02, lane, 0.5, 0.03, 0.075, "#bec3ed", true);
     for (let i = -Z + 1; i < Z; i++)
-      for (const x of narrow ? [0] : [-5, 5])
+      for (const x of narrow ? [0] : [-10, 0, 10])
         box(x, 0.02, i, 0.08, 0.03, 0.52, "#929dc5", true);
     sites = colors.map((c, i) => {
-      const x = narrow ? (i % 2) * 10 - 5 : (i % 3) * 10 - 10,
-        z = narrow ? Math.floor(i / 2) * 9 - 9 : i < 3 ? -4.8 : 4.8;
-      const h = [3.8, 4, 3.1, 2.3, 3, 2.8][i];
+      const x = narrow ? (i % 2) * 10 - 5 : (i % 4) * 10 - 15,
+        z = narrow ? Math.floor(i / 2) * 9 - 13.5 : i < 4 ? -4.8 : 4.8;
+      const h = [3.8, 4, 3.1, 2.3, 3, 2.8, 4, 2][i];
       box(x, 0.16, z, 7, 0.3, 5.7, roof);
       box(x, 0.32, z, 6.8, 0.05, 5.5, navy);
       box(x, 0.36, z + 2.76, 6.7, 0.07, 0.065, c, true);
@@ -160,7 +211,61 @@ export function drive(
           box(x + a + w / 2, y, z + b, 0.04, 0.12, d * 0.83, c, true);
         }
       };
-      if (i === 0 || i === 5) {
+      if (i === 6) {
+        tower(-1.95, -0.65, 1.8, 1.7, 2.4);
+        tower(1.95, -0.65, 1.8, 1.7, 2.4);
+        box(x, 2.4, z, 0.88, 4.1, 0.85, "#bfa57d");
+        box(x, 4.55, z, 1.22, 1.18, 1.2, "#d2c4a6");
+        box(x, 5.22, z, 1.42, 0.2, 1.4, c, true);
+        box(x, 4.6, z + 0.61, 0.84, 0.84, 0.05, c, true);
+        box(x, 4.73, z + 0.66, 0.07, 0.35, 0.04, dark);
+        box(x + 0.13, 4.59, z + 0.66, 0.3, 0.07, 0.04, dark);
+        for (let k = 0; k < 4; k++)
+          box(x, 0.4, z + 0.8 + k * 0.4, 1.45, 0.12, 0.34, "#bfb9bb");
+      } else if (i === 7) {
+        box(x, 0.4, z, 5.7, 0.1, 4.3, "#176448");
+        for (let j = 0; j < 9; j++)
+          box(
+            x + (j - 4) * 0.55,
+            0.47,
+            z,
+            0.55,
+            0.03,
+            3.45,
+            j % 2 ? "#299557" : "#208251",
+          );
+        box(x, 0.52, z, 0.6, 0.05, 2, "#debd83");
+        for (let j = 0; j < 40; j++) {
+          const a = (j * Math.PI) / 20;
+          for (let t = 0; t < 3; t++)
+            box(
+              x + (2.54 + t * 0.19) * Math.sin(a),
+              0.66 + t * 0.23,
+              z + (1.89 + t * 0.18) * Math.cos(a),
+              0.52,
+              0.23,
+              0.26,
+              t === 2 ? c : roof,
+              t === 2,
+              a,
+            );
+        }
+        for (const side of [-1, 1]) {
+          for (let k = -1; k <= 1; k++)
+            box(
+              x + k * 0.09,
+              0.7,
+              z + side * 0.84,
+              0.04,
+              0.36,
+              0.04,
+              "#ffffff",
+              true,
+            );
+          box(x + side * 2.55, 1.78, z - 1.3, 0.12, 2.9, 0.12, roof);
+          box(x + side * 2.55, 3.25, z - 1.3, 1, 0.4, 0.15, "#f5fff0", true);
+        }
+      } else if (i === 0 || i === 5) {
         for (let k = -1; k <= 1; k++)
           tower(
             k * 1.55,
@@ -217,16 +322,14 @@ export function drive(
             0.6,
           );
       }
-      const v = (
+      pins[i] =
         z > 0
-          ? new T.Vector3(x, 0, z + 3.35)
-          : new T.Vector3(x, h + 1.65, z - 0.55)
-      ).project(cam);
+          ? new T.Vector3(x, 0, z + 3.25)
+          : new T.Vector3(x, narrow ? 3.65 : h + 1.5, z - 0.35);
       lights[i].position.set(x, 1.8, z + 1.8);
-      markers[i].style.left = (v.x + 1) * 50 + "%";
-      markers[i].style.top = (1 - v.y) * 50 + "%";
       return [x, z];
     });
+    landmarks[6].visible = landmarks[7].visible = false;
     landmarks[2].visible = landmarks[5].visible = false;
     for (const m of [blocks, neon]) {
       m.instanceMatrix.needsUpdate = true;
@@ -235,7 +338,7 @@ export function drive(
     }
     car.position.set(0, 0, 0);
     last = -1;
-    renderer.render(scene, cam);
+    render();
   }
   const observer = new ResizeObserver(build);
   observer.observe(host);
@@ -247,6 +350,7 @@ export function drive(
     frame = requestAnimationFrame(tick);
     const dt = Math.min(0.045, (now - then) / 1000);
     then = now;
+    if (following !== mode.current) render();
     if (!keys.size && velocity.length() < 0.03) return;
     const key = (s: string) => Number(keys.has(s));
     const input = new T.Vector2(
@@ -272,7 +376,7 @@ export function drive(
       else p.z = z + Math.sign(p.z - z) * 3.21;
     }
     last = hit;
-    renderer.render(scene, cam);
+    render();
   }
   frame = requestAnimationFrame(tick);
   return () => {

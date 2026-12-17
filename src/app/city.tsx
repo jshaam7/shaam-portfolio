@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
-import { work, projects, profile } from "../data/portfolio";
+import { work, projects, profile, beyond } from "../data/portfolio";
 
 const stops = [
   work[0],
@@ -17,6 +17,8 @@ const labels = [
   "Bike Share",
   "Deepfakes",
   "Datathon",
+  "UBC Campus",
+  "Cricket Stadium",
 ];
 const colors = [
   "#47f6ff",
@@ -25,10 +27,14 @@ const colors = [
   "#6bf6a8",
   "#ffc35c",
   "#56baff",
+  "#ffe7ab",
+  "#91ff63",
 ];
 const dirs = ["Left", "Up", "Down", "Right"];
 
-export default function City() {
+export default function City({ panels }: { panels: React.ReactNode[] }) {
+  const [follow, setFollow] = useState(false);
+  const mode = useRef(false);
   const stage = useRef<HTMLDivElement>(null),
     dialog = useRef<HTMLDialogElement>(null);
   const keys = useRef(new Set<string>());
@@ -39,8 +45,9 @@ export default function City() {
   function open(i: number) {
     keys.current.clear();
     select(i);
-    visit((v) => (v.includes(i) ? v : [...v, i]));
+    if (i < 8) visit((v) => (v.includes(i) ? v : [...v, i]));
     dialog.current?.showModal();
+    dialog.current?.scrollTo(0, 0);
   }
   useEffect(() => {
     let disposed = false,
@@ -49,11 +56,27 @@ export default function City() {
     function blur() {
       keys.current.clear();
     }
+    const steer = (e: KeyboardEvent) => {
+      if (dialog.current?.open || e.metaKey || e.ctrlKey || e.altKey) return;
+      const d =
+        (
+          { a: "Left", s: "Down", w: "Up", d: "Right" } as Record<
+            string,
+            string
+          >
+        )[e.key.toLowerCase()] || e.key.replace("Arrow", "");
+      if (!dirs.includes(d)) return;
+      e.preventDefault();
+      if (e.type === "keydown") keys.current.add(d);
+      else keys.current.delete(d);
+    };
+    window.addEventListener("keydown", steer);
+    window.addEventListener("keyup", steer);
     window.addEventListener("blur", blur);
     import("./drive")
       .then(({ drive }) => {
         if (disposed) return;
-        cleanup = drive(host, keys.current, colors, open);
+        cleanup = drive(host, keys.current, colors, open, mode);
         setStatus("");
       })
       .catch(() => {
@@ -62,14 +85,44 @@ export default function City() {
     return () => {
       disposed = true;
       cleanup?.();
+      window.removeEventListener("keydown", steer);
+      window.removeEventListener("keyup", steer);
       window.removeEventListener("blur", blur);
     };
   }, []);
   return (
-    <div className="city">
+    <main className="city">
+      <header className="hud">
+        <button className="identity" onClick={() => open(9)}>
+          <i />
+          <span>
+            {profile.name}
+            <small>UBC · Statistics + Management</small>
+          </span>
+        </button>
+        <div className="quick">
+          {["Directory", "GitHub", "About", "Community", "Contact"].map(
+            (l, i) => (
+              <button key={l} onClick={() => open(i ? i + 7 : 12)}>
+                {l}
+              </button>
+            ),
+          )}
+          <a href="/resume.pdf">Resume ↗</a>
+        </div>
+      </header>
       <div className="dash">
         <b>✦ &nbsp; Portfolio City</b>
-        <span>{visited.length} / 6 explored</span>
+        <button
+          onClick={() => {
+            mode.current = !mode.current;
+            setFollow(mode.current);
+            stage.current?.focus();
+          }}
+        >
+          {follow ? "⊞ City map" : "◎ Follow car"}
+        </button>
+        <span>{visited.length} / 8 explored</span>
       </div>
       <div
         ref={stage}
@@ -77,21 +130,6 @@ export default function City() {
         tabIndex={0}
         role="group"
         aria-label="Portfolio City. Drive with arrow keys or WASD, or choose a landmark."
-        onBlur={() => keys.current.clear()}
-        onKeyDown={(e) => {
-          const d =
-            (
-              { a: "Left", w: "Up", s: "Down", d: "Right" } as Record<
-                string,
-                string
-              >
-            )[e.key.toLowerCase()] || e.key.replace("Arrow", "");
-          if (dirs.includes(d) && !e.metaKey && !e.ctrlKey) {
-            e.preventDefault();
-            keys.current.add(d);
-          }
-        }}
-        onKeyUp={() => keys.current.clear()}
       >
         {status && <p>{status}</p>}
         {labels.map((l, i) => (
@@ -107,9 +145,7 @@ export default function City() {
       </div>
       {!status && (
         <div className="controls">
-          <span>
-            Click the city to drive with WASD or arrows · Or select a sign
-          </span>
+          <span>WASD / arrows to drive · Select a sign to explore</span>
           <div>
             {dirs.map((d, i) => (
               <button
@@ -133,13 +169,25 @@ export default function City() {
         </div>
       )}
       <dialog
+        aria-label={
+          selected !== null
+            ? labels[selected] ||
+              [
+                "GitHub projects",
+                "About",
+                "Community",
+                "Contact",
+                "City directory",
+              ][selected - 8]
+            : "City"
+        }
         ref={dialog}
         onClose={() => select(null)}
         onClick={(e) => {
           if (e.target === e.currentTarget) dialog.current?.close();
         }}
       >
-        {entry && (
+        {selected !== null && (
           <div>
             <button
               className="close"
@@ -148,18 +196,81 @@ export default function City() {
             >
               ×
             </button>
-            <small>{entry.date}</small>
-            <h3>{entry.title}</h3>
-            <b>{entry.org}</b>
-            <p>{entry.intro}</p>
-            {entry.detail.map((t) => (
-              <p key={t}>{t}</p>
-            ))}
-            {entry.links.map((k) => (
-              <a className="link" key={k} href={profile.github + "/" + k}>
-                {k} ↗
-              </a>
-            ))}
+            {selected === 12 ? (
+              <>
+                <small>City directory</small>
+                <h3>I turn data into decisions.</h3>
+                <p>
+                  UBC B+MM student seeking co-ops in data science, analytics,
+                  AI/ML, product and technology consulting.
+                </p>
+                <div className="places">
+                  {[
+                    ...labels,
+                    "GitHub projects",
+                    "About & skills",
+                    "Community",
+                    "Contact",
+                  ].map((l, i) => (
+                    <button
+                      key={l}
+                      style={{ color: colors[i] }}
+                      onClick={() => open(i)}
+                    >
+                      {l} ↗
+                    </button>
+                  ))}
+                </div>
+              </>
+            ) : selected >= 8 ? (
+              panels[selected - 8]
+            ) : entry ? (
+              <>
+                <small>{entry.date}</small>
+                <h3>{entry.title}</h3>
+                <b>{entry.org}</b>
+                <p>{entry.intro}</p>
+                {entry.detail.map((t) => (
+                  <p key={t}>{t}</p>
+                ))}
+                {entry.links.map((k) => (
+                  <a className="link" key={k} href={profile.github + "/" + k}>
+                    {k} ↗
+                  </a>
+                ))}
+                <p>{entry.tools}</p>
+              </>
+            ) : (
+              <>
+                <small>
+                  {selected === 6
+                    ? "Leadership · University of British Columbia"
+                    : "Beyond work · Vancouver"}
+                </small>
+                <h3>{labels[selected]}</h3>
+                {beyond
+                  .slice(selected === 6 ? 0 : 2, selected === 6 ? 2 : 3)
+                  .map(([title, org, body]) => (
+                    <div key={title}>
+                      <b>
+                        {title} · {org}
+                      </b>
+                      <p>{body}</p>
+                    </div>
+                  ))}
+                {selected === 7 && (
+                  <a href={profile.cricket}>BCMCL player profile ↗</a>
+                )}
+                <button className="link" onClick={() => open(10)}>
+                  Explore community photos ↗
+                </button>
+              </>
+            )}
+            {selected < 8 && (
+              <button className="link" onClick={() => open((selected + 1) % 8)}>
+                Next stop · {labels[(selected + 1) % 8]} →
+              </button>
+            )}
             <button
               className="btn primary"
               onClick={() => dialog.current?.close()}
@@ -169,6 +280,6 @@ export default function City() {
           </div>
         )}
       </dialog>
-    </div>
+    </main>
   );
 }

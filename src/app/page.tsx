@@ -1,55 +1,12 @@
 import City from "./city";
-import { Header, Metrics } from "./live";
-import {
-  profile as p,
-  work,
-  projects,
-  repos,
-  Entry,
-  skills,
-  beyond,
-} from "../data/portfolio";
+
+import { profile as p, repos, skills, beyond, posts } from "../data/portfolio";
 function Social() {
   return (
     <div className="social">
       <a href={p.github}>GitHub ↗</a>
       <a href={p.linkedin}>LinkedIn ↗</a>
     </div>
-  );
-}
-function Card({ item: i }: { item: Entry }) {
-  return (
-    <article id={i.id}>
-      <small>{i.date}</small>
-      <div>
-        <h3>{i.title}</h3>
-        <b>{i.org}</b>
-        <p>{i.intro}</p>
-        <details>
-          <summary>View details</summary>
-          {i.detail.map((d) => (
-            <p key={d}>{d}</p>
-          ))}
-          {i.links.map((k) => (
-            <a className="link" key={k} href={p.github + "/" + k}>
-              {repos[k][0]} on GitHub ↗
-            </a>
-          ))}
-        </details>
-        {i.tools && <div className="tools">{i.tools}</div>}
-      </div>
-    </article>
-  );
-}
-function Timeline() {
-  return (
-    <section id="work">
-      <small>01 / Experience</small>
-      <h2>Selected work</h2>
-      {work.map((i) => (
-        <Card key={i.title} item={i} />
-      ))}
-    </section>
   );
 }
 function Footer() {
@@ -76,45 +33,9 @@ function Footer() {
 }
 export default function Page() {
   return (
-    <div id="top">
-      <Header />
-      <main className="wrap">
-        <div className="intro">
-          <div>
-            <small className="name">{p.name}</small>
-            <h1>
-              I turn data into <em>decisions.</em>
-            </h1>
-            <p>
-              UBC B+MM · BSc Statistics + Master of Management
-              <br />
-              Seeking co-ops in data science, analytics, AI/ML, product and
-              technology consulting.
-            </p>
-          </div>
-          <div>
-            <div className="actions">
-              <a className="btn primary" href="#work">
-                Explore my work ↓
-              </a>
-              <a className="btn" href="#contact">
-                Get in touch ↗
-              </a>
-            </div>
-            <Social />
-          </div>
-        </div>
-        <City />
-        <Metrics />
-        <Timeline />
-        <section id="projects">
-          <small>02 / Projects</small>
-          <h2>Selected projects</h2>
-          <div className="grid">
-            {projects.map((i) => (
-              <Card key={i.title} item={i} />
-            ))}
-          </div>
+    <City
+      panels={[
+        <section key="repos">
           <h3>GitHub projects</h3>
           {Object.entries(repos).map(([key, [name, tech, text]]) => (
             <a key={key} className="row" href={p.github + "/" + key}>
@@ -126,8 +47,8 @@ export default function Page() {
           <a className="link" href={p.github}>
             More on GitHub ↗
           </a>
-        </section>
-        <section id="about">
+        </section>,
+        <section key="about">
           <small>03 / About</small>
           <h2>How I work</h2>
           <div className="two">
@@ -171,10 +92,23 @@ export default function Page() {
               <span>{v}</span>
             </div>
           ))}
-        </section>
-        <section id="beyond-work">
+        </section>,
+        <section key="community">
           <small>04 / Beyond work</small>
           <h2>Community & sport</h2>
+          <a className="link" href={p.linkedin}>
+            Find me on LinkedIn ↗
+          </a>
+          <div className="stories">
+            {posts.map((post) => (
+              <article key={post.url}>
+                <a href={post.url}>
+                  <img loading="lazy" src={post.image} alt={post.alt} />
+                  {post.title} · LinkedIn ↗
+                </a>
+              </article>
+            ))}
+          </div>
           <div className="grid">
             {beyond.map(([title, org, text], i) => (
               <article key={title} id={["housing", "club", "cricket"][i]}>
@@ -251,9 +185,9 @@ export default function Page() {
               </div>
             </article>
           </div>
-        </section>
-      </main>
-      <Footer />
-    </div>
+        </section>,
+        <Footer key="contact" />,
+      ]}
+    />
   );
 }

@@ -197,3 +197,11 @@ export const beyond = [
     "I play competitive cricket. I like the decisions between deliveries, when a change in the field can change the next shot. I also follow basketball and football.",
   ],
 ];
+
+// Add verified public post links and corresponding local images here.
+export const posts: {
+  title: string;
+  url: string;
+  image: string;
+  alt: string;
+}[] = [];
