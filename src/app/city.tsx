@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
-import { work, projects, profile, beyond } from "../data/portfolio";
+import Gallery from "./gallery";
+import { exhibits, work, projects, profile, beyond } from "../data/portfolio";
 
 const stops = [
   work[0],
@@ -143,35 +144,50 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
           </button>
         ))}
       </div>
-      {!status && (
-        <div className="controls">
-          <span>WASD / arrows to drive · Select a sign to explore</span>
-          <div>
-            {dirs.map((d, i) => (
-              <button
-                key={d}
-                aria-label={"Drive " + d}
-                onPointerDown={(e) => {
-                  e.currentTarget.setPointerCapture(e.pointerId);
-                  keys.current.add(d);
-                }}
-                onLostPointerCapture={() => keys.current.delete(d)}
-                onKeyDown={(e) => {
-                  if ([" ", "Enter"].includes(e.key)) keys.current.add(d);
-                }}
-                onKeyUp={() => keys.current.delete(d)}
-                onBlur={() => keys.current.delete(d)}
-              >
-                {["←", "↑", "↓", "→"][i]}
-              </button>
-            ))}
-          </div>
+      <div className="dock">
+        <div className="shelf" aria-label="Project gallery">
+          {exhibits.map((ex, i) => (
+            <button key={ex.name} onClick={() => open(13 + i)}>
+              <img src={"/" + ex.frames[0][0] + ".webp"} alt="" />
+              <span>
+                {ex.name}
+                <small>{ex.tool}</small>
+              </span>
+            </button>
+          ))}
         </div>
-      )}
+        {!status && (
+          <div className="controls">
+            <span>WASD / arrows to drive · Select a sign to explore</span>
+            <div>
+              {dirs.map((d, i) => (
+                <button
+                  key={d}
+                  aria-label={"Drive " + d}
+                  onPointerDown={(e) => {
+                    e.currentTarget.setPointerCapture(e.pointerId);
+                    keys.current.add(d);
+                  }}
+                  onLostPointerCapture={() => keys.current.delete(d)}
+                  onKeyDown={(e) => {
+                    if ([" ", "Enter"].includes(e.key)) keys.current.add(d);
+                  }}
+                  onKeyUp={() => keys.current.delete(d)}
+                  onBlur={() => keys.current.delete(d)}
+                >
+                  {["←", "↑", "↓", "→"][i]}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
       <dialog
+        className={selected !== null && selected >= 13 ? "showcase" : ""}
         aria-label={
           selected !== null
-            ? labels[selected] ||
+            ? exhibits[selected - 13]?.name ||
+              labels[selected] ||
               [
                 "GitHub projects",
                 "About",
@@ -196,7 +212,9 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
             >
               ×
             </button>
-            {selected === 12 ? (
+            {selected >= 13 ? (
+              <Gallery key={selected} index={selected - 13} open={open} />
+            ) : selected === 12 ? (
               <>
                 <small>City directory</small>
                 <h3>I turn data into decisions.</h3>
@@ -204,6 +222,10 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                   UBC B+MM student seeking co-ops in data science, analytics,
                   AI/ML, product and technology consulting.
                 </p>
+                <button className="btn" onClick={() => open(13)}>
+                  View project gallery ↗
+                </button>
+                <br />
                 <div className="places">
                   {[
                     ...labels,
@@ -229,6 +251,22 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                 <small>{entry.date}</small>
                 <h3>{entry.title}</h3>
                 <b>{entry.org}</b>
+                {(selected === 3 || selected === 4) && (
+                  <button
+                    className="preview"
+                    onClick={() => open(selected + 10)}
+                  >
+                    <img
+                      alt=""
+                      src={selected === 3 ? "/tableau.webp" : "/matrix.webp"}
+                    />
+                    Explore the original{" "}
+                    {selected === 3
+                      ? "dashboard & R charts"
+                      : "model evaluation plots"}{" "}
+                    →
+                  </button>
+                )}
                 <p>{entry.intro}</p>
                 {entry.detail.map((t) => (
                   <p key={t}>{t}</p>

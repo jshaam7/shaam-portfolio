@@ -23,3 +23,5 @@ To deploy, use `npx vercel login`, link the existing project with `npx vercel li
 - Check live response headers with `curl -I https://shaam-portfolio.vercel.app`. Framing, referrer disclosure and device permissions are restricted in `next.config.ts`.
 - Test mobile layout, keyboard navigation, reduced motion, city destinations and the deployed PDF after changes.
 Use Follow car to zoom in. The city fills the viewport and longer panels scroll internally. Add verified LinkedIn links and licensed local photos to posts in src/data/portfolio.ts.
+
+The gallery uses the public Cyclistic Tableau and R exports, deepfake notebook evaluation plots, and a cropped application frame and UML diagram from the hotel management repository. Edit exhibits in src/data/portfolio.ts to update captions and source links. Keep guest information, desktop content and raw training images out of the gallery.

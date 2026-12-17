@@ -353,3 +353,188 @@ footer small:last-child {
     display: none;
   }
 }
+.dock,
+.shelf,
+.shelf button,
+.switcher,
+.thumbs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dock {
+  justify-content: space-between;
+  padding: 10px 2vw;
+  border-top: 1px solid var(--line);
+  background: linear-gradient(110deg, #151836, #090c1f);
+}
+.dock .controls {
+  background: none;
+  padding: 0;
+  border: none;
+  gap: 12px;
+}
+.dock .controls span {
+  font-size: 12px;
+  max-width: 170px;
+}
+.shelf button,
+.switcher button,
+.thumbs button {
+  border-radius: 12px;
+  background: #1d2343;
+  border: 1px solid #41466c;
+  padding: 7px 12px;
+  text-align: left;
+  font-size: 13px;
+}
+.shelf img,
+.thumbs img {
+  width: 68px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+.shelf button:hover,
+.thumbs button[aria-pressed="true"],
+.switcher button[aria-pressed="true"] {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+.showcase {
+  width: min(94%, 950px);
+}
+.viewer {
+  position: relative;
+  display: block;
+  margin: 14px 0;
+  border-radius: 12px;
+  background: white;
+  overflow: hidden;
+}
+.viewer img,
+.preview img {
+  display: block;
+  width: 100%;
+  height: min(40dvh, 460px);
+  object-fit: contain;
+}
+.viewer span {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: #12162d;
+  color: white;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+.thumbs {
+  margin-bottom: 20px;
+  align-items: stretch;
+}
+.thumbs button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  font-size: 12px;
+}
+.switcher {
+  flex-wrap: wrap;
+}
+.preview {
+  display: block;
+  margin-top: 18px;
+  width: 100%;
+  color: var(--mint);
+}
+.preview img {
+  height: 160px;
+  border-radius: 12px;
+  background: white;
+  margin-bottom: 8px;
+}
+@media (max-width: 1160px) {
+  .shelf img {
+    width: 46px;
+    height: 40px;
+  }
+  .shelf button {
+    gap: 6px;
+    padding: 6px;
+  }
+  .dock .controls span {
+    max-width: 120px;
+  }
+}
+@media (max-width: 960px) {
+  .dock .controls span,
+  .shelf small {
+    display: none;
+  }
+  .shelf button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 790px) and (min-height: 541px) {
+  .dock {
+    flex-direction: column;
+    gap: 6px;
+    padding: 6px;
+  }
+  .shelf {
+    gap: 5px;
+    width: 100%;
+    justify-content: center;
+  }
+  .shelf button {
+    flex-direction: column;
+    flex: 1;
+    font-size: 11px;
+    gap: 2px;
+    padding: 4px;
+  }
+  .shelf img {
+    width: 100%;
+    height: 36px;
+  }
+  .shelf button {
+    min-width: 0;
+  }
+  .shelf button span {
+    white-space: nowrap;
+  }
+  .controls button {
+    height: 36px;
+  }
+  .thumbs button {
+    flex-direction: column;
+    padding: 4px;
+    font-size: 10px;
+  }
+  .thumbs {
+    gap: 4px;
+  }
+  .switcher {
+    gap: 4px;
+  }
+  .switcher button {
+    font-size: 11px;
+    padding: 6px;
+  }
+}
+@media (max-height: 540px) {
+  .dock {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    padding: 0;
+  }
+  .shelf {
+    display: none;
+  }
+  .dock .controls {
+    background: #090c1f;
+  }
+}

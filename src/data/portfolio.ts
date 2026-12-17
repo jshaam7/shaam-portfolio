@@ -205,3 +205,65 @@ export const posts: {
   image: string;
   alt: string;
 }[] = [];
+
+export const exhibits = [
+  {
+    name: "Cyclistic",
+    tool: "R + Tableau",
+    repo: "cyclistic-bike-share-analysis",
+    stop: 3,
+    frames: [
+      [
+        "tableau",
+        "Rider behavior dashboard",
+        "I put trip counts and duration side by side. Members account for more trips, but casual riders spend longer on each ride. Those patterns suggest different offers for the two groups.",
+      ],
+      [
+        "rides",
+        "Ride volume by weekday",
+        "Member trips peak midweek and drop on weekends. The pattern is consistent with commuting, though the counts alone can’t tell us why people rode.",
+      ],
+      [
+        "duration",
+        "Average ride duration",
+        "Casual rides are longer across the week. The Wednesday spike is worth checking for unusually long trips before using the mean to set prices.",
+      ],
+    ],
+  },
+  {
+    name: "Deepfake CNN",
+    tool: "Python + Keras",
+    repo: "deepfake-detection-cnn-model",
+    stop: 4,
+    frames: [
+      [
+        "matrix",
+        "Where the classifier went wrong",
+        "The model correctly classified 63 of 77 test images. It missed eight altered images and flagged six real ones. Those mistakes have different consequences in a screening tool.",
+      ],
+      [
+        "training",
+        "Training and validation accuracy",
+        "The blue line tracks training accuracy. The orange line tracks validation accuracy. Both peaked at epoch eight, then fell. More training didn’t guarantee better predictions.",
+      ],
+    ],
+  },
+  {
+    name: "Hotel reception",
+    tool: "Java + JSON",
+    repo: "hotel-guest-management-system",
+    stop: null,
+    frames: [
+      [
+        "hotel",
+        "Front desk application",
+        "I built a Java desktop app for checking guests in and out, finding overstays, and saving hotel records between sessions. The reception menu groups those tasks in one window.",
+      ],
+      [
+        "uml",
+        "From the interface to saved data",
+        "My hand-drawn class diagram connects the hotel and guest objects to the desktop interface. Separate JSON reader and writer classes handle loading and saving.",
+      ],
+    ],
+  },
+] as const;
