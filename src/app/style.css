@@ -1072,3 +1072,65 @@ dialog.portfolio-dialog {
     text-align: center;
   }
 }
+.behind > :not(dialog) {
+  display: none;
+}
+.city.behind {
+  height: 0;
+}
+.landing {
+  background: #131a18;
+  color: #f2efe6;
+  overflow-wrap: anywhere;
+}
+.landing h2,
+.landing h3 {
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+.landing h2 {
+  font-size: 32px;
+}
+.folio-top button {
+  background: var(--mint);
+  color: #17241f;
+  padding: 8px 14px;
+  border-radius: 10px;
+}
+.landing .folio-top {
+  padding-right: 0;
+}
+.repo-art {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  background: white;
+  border-radius: 7px;
+}
+.graphic {
+  display: grid;
+  place-items: center;
+  font: 600 21px monospace;
+  background-image: repeating-radial-gradient(
+    circle at 0 100%,
+    transparent 0 15px,
+    #ffffff12 16px 17px
+  );
+}
+.repo-grid small {
+  margin-top: auto;
+}
+@media (max-width: 450px) {
+  .folio-top button {
+    padding: 6px;
+    font-size: 11px;
+  }
+  .folio-top {
+    gap: 7px;
+  }
+}
+@media (min-width: 960px) {
+  .folio-grid:has(article:nth-child(4)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

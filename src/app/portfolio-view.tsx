@@ -1,6 +1,13 @@
 "use client";
 import { useState } from "react";
-import { work, projects, skills, profile, repos } from "../data/portfolio";
+import {
+  work,
+  projects,
+  beyond,
+  skills,
+  profile,
+  repos,
+} from "../data/portfolio";
 import Repositories from "./repositories";
 const sections = ["Overview", "Experience", "Projects", "Tech stack", "GitHub"];
 export default function PortfolioView({
@@ -16,7 +23,7 @@ export default function PortfolioView({
   return (
     <div className="folio">
       <div className="folio-top">
-        <button onClick={close}>← City view</button>
+        <button onClick={close}>Explore 3D city →</button>
         <a href="/resume.pdf">Résumé ↗</a>
         <a href={profile.linkedin}>LinkedIn ↗</a>
       </div>
@@ -143,11 +150,25 @@ export default function PortfolioView({
                   </button>
                 </article>
               ))}
+              {tab === 1 && (
+                <article>
+                  <img src="/campus.webp" alt="UBC campus" />
+                  <small>{beyond[0][1]}</small>
+                  <h3>{beyond[0][0]}</h3>
+                  <p>{beyond[0][2]}</p>
+                  <button onClick={() => open(6, true)}>
+                    Residence and leadership →
+                  </button>
+                </article>
+              )}
             </div>
             {tab === 2 && (
-              <button className="link" onClick={() => open(13)}>
-                Explore the project gallery →
-              </button>
+              <>
+                <button className="link" onClick={() => open(13)}>
+                  Explore the project gallery →
+                </button>
+                <Repositories />
+              </>
             )}
           </>
         )}

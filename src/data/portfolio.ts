@@ -17,6 +17,11 @@ export const metrics = [
   ["200+", "Residents supported by my team"],
 ];
 export const repos = {
+  "nlp-variable-matching": [
+    "NLP variable matching",
+    "Python",
+    "Matching survey variables across data dictionaries.",
+  ],
   "shaam-portfolio": [
     "Portfolio city",
     "Three.js · Next.js",
@@ -116,7 +121,7 @@ export const work: Entry[] = [
       "I used sentence-transformer embeddings and semantic reranking to match variables across surveys. I also built a Shiny app to compare synthetic and original data using regression coefficients, confidence intervals and weighted analyses.",
     ],
     tools: "R, LightGBM, R Shiny, sentence transformers",
-    links: ["consumption-wellbeing"],
+    links: ["consumption-wellbeing", "nlp-variable-matching"],
   },
   {
     id: "documents",

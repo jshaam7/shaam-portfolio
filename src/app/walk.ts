@@ -1,4 +1,3 @@
-import { repos } from "../data/portfolio";
 import { life } from "./life";
 import { materials, venue } from "./venues";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
@@ -11,6 +10,7 @@ export function interior(
   keys: Set<string>,
   inspect: (i: number) => void,
   exit: () => void,
+  names: string[],
 ) {
   const renderer = new T.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(1.7, devicePixelRatio));
@@ -163,12 +163,19 @@ export function interior(
     if (word === "GitHub") {
       ctx.textAlign = "left";
       ctx.font = "bold 42px monospace";
-      ctx.fillText("GitHub   /   jshaam7", 46, 70);
+      ctx.fillText(
+        "GitHub   /   jshaam7    ·    " + names.length + " repos",
+        46,
+        70,
+        930,
+      );
       ctx.font = "25px monospace";
-      Object.keys(repos).forEach((slug, i) => {
+      names.slice(0, 14).forEach((slug, i) => {
         ctx.fillStyle = i % 2 ? "#e5c091" : "#b9dbc7";
         ctx.fillText(
-          slug,
+          i === 13 && names.length > 14
+            ? "Browse all " + names.length + " →"
+            : slug,
           46 + Math.floor(i / 7) * 480,
           144 + (i % 7) * 61,
           440,
@@ -309,10 +316,10 @@ export function interior(
       0,
       2.94,
       -4.79,
-      3.65,
+      id === 0 ? 1.68 : 3.65,
       0.62,
       [
-        "SYSTEMS LAB",
+        "WORK",
         "GITHUB   /   REPOSITORIES",
         "DOCUMENT ARCHIVE",
         "CYCLE WORKSHOP",
@@ -323,12 +330,20 @@ export function interior(
       ][id],
     );
     const ranges: number[] = [];
-    const positions = [
-      [-3, -2],
-      [0, -3.55],
-      [3, -2],
-    ];
-    for (let i = 0; i < 3; i++) {
+    const positions =
+      id === 0
+        ? [
+            [-2.8, -3.35],
+            [2.8, -3.35],
+            [-2.8, 3.35],
+            [2.8, 3.35],
+          ]
+        : [
+            [-3, -2],
+            [0, -3.55],
+            [3, -2],
+          ];
+    for (let i = 0; i < positions.length; i++) {
       ranges.push(scene.children.length);
       const [x, z] = positions[i],
         p = items[i];
@@ -367,21 +382,80 @@ export function interior(
         obs.push([x, z, 1.9, 0.46]);
         continue;
       }
-      if (id === 0 && i !== 1) {
-        obs.push([x, z, 0.93, 0.69]);
-        box(x, 1.05, z, 1.32, 2.1, 0.82, black);
-        for (let k = 0; k < 11; k++) {
-          box(x, 0.19 + k * 0.17, z + 0.42, 1.16, 0.136, 0.06, metal);
-          box(
-            x - 0.46,
-            0.19 + k * 0.17,
-            z + 0.46,
-            0.09,
-            0.033,
-            0.02,
-            k % 2 ? oak : "#89c799",
-          );
+      if (id === 0) {
+        const accent = ["#25423e", "#27456a", "#824d32", "#53653f"][i];
+        box(x, 1.6, z - 1.42, 3.72, 3.2, 0.12, accent);
+        box(x, 0.015, z, 3.64, 0.025, 2.95, accent);
+        table(x, z, 2.45, 1, oak);
+        points[i].y = 2.72;
+        if (i === 0) {
+          for (const side of [-1, 1]) {
+            const u = x + side * 0.58;
+            box(u, 1.12, z, 0.12, 0.6, 0.13, metal);
+            panel(u, 1.52, z, 1.03, 0.72, side < 0 ? "AI LAB" : "DATA");
+            for (let j = 0; j < 6; j++)
+              box(
+                u - 0.37 + j * 0.14,
+                1.35 + 0.04 * (j % 3),
+                z + 0.07,
+                0.084,
+                0.11 + 0.08 * (j % 3),
+                0.025,
+                "#81b3a1",
+              );
+          }
+          box(x, 0.89, z + 0.34, 0.85, 0.045, 0.25, metal);
+        } else if (i === 1) {
+          panel(x, 1.82, z - 0.83, 2.85, 1.57, "DSSG", "midterm");
+          for (let j = 0; j < 4; j++)
+            box(
+              x - 0.62,
+              0.89 + j * 0.068,
+              z,
+              0.65,
+              0.062,
+              0.42,
+              j % 2 ? ivory : accent,
+            );
+          box(x + 0.49, 0.89, z, 0.78, 0.05, 0.49, black);
+          panel(x + 0.49, 1.16, z - 0.23, 0.76, 0.44, "R Shiny");
+        } else if (i === 2) {
+          box(x - 0.46, 1.07, z, 1, 0.39, 0.69, metal);
+          box(x - 0.46, 1.3, z, 1.08, 0.1, 0.78, black);
+          box(x - 0.46, 1.09, z + 0.34, 0.8, 0.06, 0.1, black);
+          for (let j = 0; j < 6; j++)
+            box(
+              x + 0.48,
+              0.89 + j * 0.046,
+              z,
+              0.55,
+              0.04,
+              0.68,
+              j % 2 ? ivory : oak,
+            ).rotation.y = 0.09 * j;
+          panel(x, 1.95, z - 0.77, 2.25, 0.63, "OCR   /   EXTRACTION");
+        } else {
+          panel(x, 1.98, z - 0.97, 2.6, 1.34, "Residence life", "campus");
+          for (let j = 0; j < 5; j++) {
+            box(
+              x - 0.8 + j * 0.4,
+              0.95,
+              z,
+              0.32,
+              0.18,
+              0.47,
+              [oak, accent, wood, metal, ivory][j],
+            );
+            box(x - 0.8 + j * 0.4, 0.95, z + 0.24, 0.21, 0.065, 0.01, ivory);
+          }
         }
+        // Rotate the rear stations towards the central aisle.
+        if (z > 0)
+          for (const m of scene.children.slice(ranges[i])) {
+            m.position.x = 2 * x - m.position.x;
+            m.position.z = 2 * z - m.position.z;
+            m.rotateY(Math.PI);
+          }
         continue;
       }
       if (id === 2 && i !== 1) {
@@ -421,7 +495,7 @@ export function interior(
     }
     ranges.push(scene.children.length);
     ranges
-      .slice(0, 3)
+      .slice(0, positions.length)
       .forEach((start, i) =>
         scene.children
           .slice(start, ranges[i + 1])
@@ -430,35 +504,17 @@ export function interior(
     // Give each space an identifiable silhouette even before the exhibits open.
     if (id === 0) {
       for (const side of [-1, 1]) {
-        for (let k = 0; k < 3; k++) {
-          const x = side * 4.24,
-            z = 0.1 + k * 1.17;
-          box(x, 1.42, z, 0.89, 2.84, 1.05, black);
-          obs.push([x, z, 0.68, 0.78]);
-          for (let n = 0; n < 13; n++) {
-            box(x - side * 0.45, 0.3 + n * 0.184, z, 0.04, 0.132, 0.95, metal);
-            box(
-              x - side * 0.48,
-              0.3 + n * 0.184,
-              z - 0.34,
-              0.028,
-              0.036,
-              0.095,
-              "#85d9ae",
-            ).material.emissive.set("#429969");
-          }
-        }
-        for (let k = 0; k < 4; k++)
-          bar(
-            side * (2.9 + k * 0.14),
-            3.41,
-            -4.85,
-            side * (2.9 + k * 0.14),
-            3.41,
-            4.8,
-            0.057,
-            k % 2 ? metal : "#85533f",
-          );
+        shelf(side * 4.1, 0);
+        for (const z of [-2.6, 2.6])
+          box(
+            side * 2.75,
+            3.58,
+            z,
+            2.5,
+            0.08,
+            0.22,
+            ivory,
+          ).material.emissive.set("#8c764f");
       }
     } else if (id === 3) {
       for (const side of [-1, 1]) {
@@ -621,12 +677,12 @@ export function interior(
       z = points[i].z * scale + 50;
     g.setAttribute(
       "transform",
-      `translate(${x - [20, 50, 80][i]} ${z - (i === 1 ? 14 : 30)})`,
+      `translate(${x - [20, 50, 80, 70][i]} ${z - (i === 1 ? 14 : 30)})`,
     );
     if (field) {
       g.setAttribute(
         "transform",
-        `translate(${x} ${z}) scale(.56) translate(${-[20, 50, 80][i]} ${-(i === 1 ? 14 : 30)})`,
+        `translate(${x} ${z}) scale(.56) translate(${-[20, 50, 80, 70][i]} ${-(i === 1 ? 14 : 30)})`,
       );
     }
   });

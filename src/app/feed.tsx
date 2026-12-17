@@ -1,0 +1,46 @@
+"use client";
+import { createContext, useEffect, useState } from "react";
+import { repos } from "../data/portfolio";
+type Card = {
+  slug: string;
+  title: string;
+  tech: string;
+  description: string;
+  image?: string;
+  updated?: string;
+};
+const snapshot: Card[] = Object.entries(repos).map(
+  ([slug, [title, tech, description]]) => ({ slug, title, tech, description }),
+);
+export const Feed = createContext(snapshot);
+export function useFeed() {
+  const [cards, set] = useState(snapshot);
+  useEffect(() => {
+    const controller = new AbortController();
+    async function refresh() {
+      if (document.hidden) return;
+      try {
+        const response = await fetch("/api/repos", {
+          signal: controller.signal,
+        });
+        if (!response.ok) return;
+        const data: Card[] = await response.json();
+        if (Array.isArray(data))
+          set((old) =>
+            JSON.stringify(old) === JSON.stringify(data) ? old : data,
+          );
+      } catch {
+        /* Keep the most recent successful feed. */
+      }
+    }
+    refresh();
+    const timer = setInterval(refresh, 300000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      controller.abort();
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
+  return cards;
+}

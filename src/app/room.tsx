@@ -1,7 +1,9 @@
 "use client";
 import { destinations, nextStop } from "./stops";
+import { Feed } from "./feed";
+import { useContext } from "react";
 import { useState, useRef, useEffect } from "react";
-import { posts, profile, beyond } from "../data/portfolio";
+import { posts, profile, beyond, work } from "../data/portfolio";
 type Piece = {
   name: string;
   image?: string;
@@ -20,23 +22,16 @@ const screening: Piece = {
 };
 const rooms: Piece[][] = [
   [
+    ...work.map((entry, i) => ({
+      name: entry.title,
+      caption: entry.org + " · " + [entry.intro, ...entry.detail].join(" "),
+      image: i === 1 ? "midterm" : undefined,
+      href: i === 1 ? video : undefined,
+    })),
     {
-      name: "Application review",
-      symbol: "▤",
-      caption:
-        "I built a pipeline to help teams assess applications and decide what to modernize, combine or retire.",
-    },
-    {
-      name: "Entity matching",
-      symbol: "◎",
-      caption:
-        "I fine-tuned language models to recognize when records refer to the same entity.",
-    },
-    {
-      name: "Synthetic data",
-      symbol: "⠿",
-      caption:
-        "I built a pipeline to generate training examples and check their quality.",
+      name: beyond[0][0],
+      caption: beyond[0][1] + " · " + beyond[0][2],
+      image: "campus",
     },
   ],
   [
@@ -203,6 +198,8 @@ export default function Room({
   const host = useRef<HTMLDivElement>(null),
     keys = useRef(new Set<string>());
   const [fallback, setFallback] = useState(false);
+  const cards = useContext(Feed);
+  const names = id === 1 ? cards.map((c) => c.slug).join("|") : "";
   const leave = useRef(exit);
   useEffect(() => {
     let stopped = false,
@@ -217,6 +214,7 @@ export default function Room({
             keys.current,
             set,
             leave.current,
+            names.split("|"),
           );
       })
       .catch(() => setFallback(true));
@@ -224,7 +222,7 @@ export default function Room({
       stopped = true;
       clean?.();
     };
-  }, [id, pieces]);
+  }, [id, pieces, names]);
   useEffect(() => {
     if (id === 1 && focus === 1) open(8);
   }, [id, focus, open]);
@@ -243,7 +241,7 @@ export default function Room({
           ↗
         </button>
       </div>
-      <svg className="floorplan" viewBox="0 0 100 100" role="img">
+      <svg className="floorplan" viewBox="0 0 100 100" role="group">
         <rect
           x="2"
           y="2"
@@ -253,8 +251,22 @@ export default function Room({
           fill="#192420"
           stroke="#ddd4bf"
         />
-        {[20, 50, 80].map((x, i) => (
-          <g key={x}>
+        {(id === 0 ? [20, 50, 80, 70] : [20, 50, 80]).map((x, i) => (
+          <g
+            key={x}
+            role="button"
+            tabIndex={0}
+            aria-label={pieces[i].name}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                set(i);
+              }
+            }}
+            onClick={() => set(i)}
+            style={{ cursor: "pointer" }}
+          >
+            <title>{pieces[i].name}</title>
             <rect
               x={x - 11}
               y={i === 1 ? 8 : 24}
@@ -293,7 +305,9 @@ export default function Room({
         <button onClick={() => open(nextStop(id))}>Next →</button>
       </div>
       <div className="walkhint">
-        WASD to walk · Drag to look · E to inspect nearby objects
+        {id === 0
+          ? "Turn around for stations 3 & 4 · Select a number on the map"
+          : "WASD to walk · Drag to look · E to inspect nearby objects"}
       </div>
       <div className="itemlist">
         {pieces.map((p, i) => (
