@@ -22,10 +22,12 @@ To deploy, use `npx vercel login`, link the existing project with `npx vercel li
 - The site publishes a contact email and profile links. It uses mailto, locally hosted Manrope (SIL OFL) and curated repository data. No application analytics, tracking scripts, contact database or API keys are required. Hosting providers and external sites may log requests.
 - Check live response headers with `curl -I https://shaam-portfolio.vercel.app`. Framing, referrer disclosure and device permissions are restricted in `next.config.ts`.
 - Test mobile layout, keyboard navigation, reduced motion, city destinations and the deployed PDF after changes.
-Use Follow car to zoom in. The city fills the viewport and longer panels scroll internally. Add verified LinkedIn links and licensed local photos to posts in src/data/portfolio.ts.
+Tap the mini-map to view the city from above. The city fills the viewport and longer panels scroll internally. Add verified LinkedIn links and licensed local photos to posts in src/data/portfolio.ts.
 
 The gallery uses the public Cyclistic Tableau and R exports, deepfake notebook evaluation plots, and a cropped application frame and UML diagram from the hotel management repository. Edit exhibits in src/data/portfolio.ts to update captions and source links. Keep guest information, desktop content and raw training images out of the gallery.
 
-Street view starts on Sunset Drive. Drive forward or reverse with Up and Down. Steer into a doorway with Left or Right, drag to look around or select a sign. City map restores overhead navigation. Choose any of the three exhibits per room or use the case study button.
+Street view starts on Sunset Drive. Drive forward or reverse with Up and Down. Press F or Get out to park and walk. Drag to look, walk through a doorway or select its sign, and press F again outdoors to return to your parked car. City map restores overhead navigation. Choose any of the three exhibits per room or use the case study button.
 
 Public activity credits are in the Community panel. The research reflection quotes a post by Lilit Vanyan (event display photo), and the final presentation collage is from the UBC Data Science Institute reshare. The screening poster links to the DSSG midterm on YouTube. Keep signed media URLs and browser exports out of version control.
+
+Inside each room, use WASD to move, arrow keys to turn and move, or the touch controls. Drag to look around. Click objects or press E near one to inspect it. The room map marks the exit in orange. Walk through it or choose Exit. Room geometry, collision boundaries and object picking live in src/app/walk.ts.

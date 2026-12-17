@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { posts, profile, beyond } from "../data/portfolio";
 type Piece = {
   name: string;
@@ -186,47 +186,109 @@ export default function Room({
   color,
   open,
   read,
+  exit,
 }: {
   id: number;
   name: string;
   color: string;
   open: (i: number) => void;
   read: () => void;
+  exit: () => void;
 }) {
   const [focus, set] = useState<number | null>(null);
   const pieces = rooms[id],
     item = focus === null ? null : pieces[focus];
+  const host = useRef<HTMLDivElement>(null),
+    keys = useRef(new Set<string>());
+  const [fallback, setFallback] = useState(false);
+  const leave = useRef(exit);
+  useEffect(() => {
+    let stopped = false,
+      clean: (() => void) | undefined;
+    import("./walk")
+      .then(({ interior }) => {
+        if (!stopped)
+          clean = interior(
+            host.current!,
+            id,
+            pieces,
+            keys.current,
+            set,
+            leave.current,
+          );
+      })
+      .catch(() => setFallback(true));
+    return () => {
+      stopped = true;
+      clean?.();
+    };
+  }, [id, pieces]);
   return (
-    <div
-      className="interior"
-      style={{ "--tone": color } as React.CSSProperties}
-    >
+    <div className={"walkroom" + (fallback ? " flat" : "")} ref={host}>
       <div className="roomTitle">
-        <small>Suite 0{id + 1} · Explore the exhibits</small>
-        <h1>{name}</h1>
+        <small>
+          0{id + 1} / {name}
+        </small>
+        <button onClick={read}>{id < 6 ? "Case study" : "My story"} ↗</button>
       </div>
-      <div className="floor" />
-      <div className="ceiling" />
-      <div className="collection">
-        {pieces.map((p, i) => (
-          <button key={p.name} onClick={() => set(i)} className="display">
-            <div className="frame">
-              {p.image ? (
-                <img src={"/" + p.image + ".webp"} alt="" />
-              ) : (
-                <strong>{p.symbol}</strong>
-              )}
-            </div>
-            <span>{p.name} ↗</span>
+      <svg className="floorplan" viewBox="0 0 100 100" role="img">
+        <rect
+          x="2"
+          y="2"
+          width="96"
+          height="96"
+          rx="4"
+          fill="#192420"
+          stroke="#ddd4bf"
+        />
+        {[20, 50, 80].map((x, i) => (
+          <g key={x}>
+            <rect
+              x={x - 11}
+              y={i === 1 ? 8 : 24}
+              width="22"
+              height="13"
+              fill="#c7a97e"
+            />
+            <text x={x} y={i === 1 ? 18 : 34} fontSize="10" textAnchor="middle">
+              {i + 1}
+            </text>
+          </g>
+        ))}
+        <path d="M42 97H58" stroke="#ef8953" strokeWidth="5" />
+        <path className="locator" d="M0 -7 L5 5 L0 3 L-5 5Z" fill="white" />
+      </svg>
+      {pieces.map((p, i) => (
+        <button className="object" key={p.name} onClick={() => set(i)}>
+          {i + 1} · {p.name}
+        </button>
+      ))}
+      <div className="walkbar">
+        <button onClick={exit}>Exit</button>
+        {["ArrowLeft", "KeyW", "KeyS", "ArrowRight"].map((k, i) => (
+          <button
+            key={k}
+            aria-label={["Turn left", "Forward", "Backward", "Turn right"][i]}
+            onPointerDown={(e) => {
+              e.currentTarget.setPointerCapture(e.pointerId);
+              keys.current.add(k);
+            }}
+            onLostPointerCapture={() => keys.current.delete(k)}
+          >
+            {["↶", "↑", "↓", "↷"][i]}
           </button>
         ))}
-      </div>
-      <div className="roomNav">
-        <button onClick={() => open((id + 7) % 8)}>← Previous</button>
-        <button className="btn" onClick={read}>
-          {id < 6 ? "Case study" : "My story"}
-        </button>
         <button onClick={() => open((id + 1) % 8)}>Next →</button>
+      </div>
+      <div className="walkhint">
+        WASD to walk · Drag to look · E to inspect nearby objects
+      </div>
+      <div className="itemlist">
+        {pieces.map((p, i) => (
+          <button key={p.name} onClick={() => set(i)}>
+            {i + 1} · {p.name}
+          </button>
+        ))}
       </div>
       {item && (
         <div className="inspect">

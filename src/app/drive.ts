@@ -6,6 +6,7 @@ export function drive(
   colors: string[],
   open: (i: number) => void,
   mode: { current: boolean },
+  foot: { current: boolean },
 ) {
   const renderer = new T.WebGLRenderer({ alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(2, devicePixelRatio));
@@ -14,7 +15,7 @@ export function drive(
     cam = new T.OrthographicCamera(-20, 20, 12, -12, 0.1, 160);
   cam.position.set(6, 38, 48);
   cam.lookAt(0, 1, 0);
-  scene.add(new T.HemisphereLight(0xbddcff, 0x8271cd, 1.8));
+  scene.add(new T.HemisphereLight(0xfff5e5, 0xafad9b, 1.8));
   const sun = new T.DirectionalLight(0xffebff, 2.2);
   sun.position.set(5, 10, 6);
   scene.add(sun);
@@ -34,7 +35,7 @@ export function drive(
         map: glow,
         blending: T.AdditiveBlending,
         depthWrite: false,
-        opacity: 0.54,
+        opacity: 0.08,
       }),
     );
     sprite.scale.set(8, 6, 1);
@@ -83,9 +84,9 @@ export function drive(
     m.scale.set(w, h, d);
     car.add(m);
   }
-  part(0, 0.36, 0, 1.95, 0.48, 1.06, "#ff5226");
-  part(-0.09, 0.72, 0, 1, 0.42, 0.94, "#271e46");
-  part(-0.09, 0.95, 0, 0.84, 0.1, 1, "#ffad37");
+  part(0, 0.36, 0, 1.95, 0.48, 1.06, "#995038");
+  part(-0.09, 0.72, 0, 1, 0.42, 0.94, "#253436");
+  part(-0.09, 0.95, 0, 0.84, 0.1, 1, "#c28b61");
   for (const side of [-1, 1]) {
     for (const end of [-1, 1])
       part(0.61 * end, 0.24, 0.51 * side, 0.44, 0.45, 0.18, "#08071c");
@@ -97,7 +98,7 @@ export function drive(
   part(-1, 0.46, 0, 0.08, 0.19, 1.02, "#311832");
   part(-1.05, 0.46, 0, 0.035, 0.04, 0.94, "#fb285d");
   part(-1.055, 0.32, 0, 0.02, 0.09, 0.25, "#ffe7ac");
-  part(-0.9, 0.75, 0, 0.18, 0.045, 1.26, "#f85c39");
+  part(-0.9, 0.75, 0, 0.18, 0.045, 1.26, "#934833");
   for (const side of [-1, 1]) {
     part(-0.9, 0.65, side * 0.39, 0.08, 0.17, 0.044, "#171224");
     part(-1.06, 0.48, side * 0.36, 0.025, 0.075, 0.24, "#ffa0a2");
@@ -106,7 +107,7 @@ export function drive(
     part(0.16, 0.69, side * 0.59, 0.17, 0.07, 0.18, "#ff7941");
     part(0, 0.58, side * 0.53, 1.87, 0.055, 0.025, "#ffae5c");
   }
-  part(-0.6, 0.88, 0, 0.04, 0.035, 0.65, "#604175");
+  part(-0.6, 0.88, 0, 0.04, 0.035, 0.65, "#43352c");
   const lamp = new T.PointLight(0xff5722, 7, 3);
   lamp.position.y = 0.9;
   car.add(lamp);
@@ -120,15 +121,18 @@ export function drive(
   let narrow = false,
     X = 0,
     Z = 0,
-    sites: number[][] = [],
-    last = -1;
-  const navy = "#23234c",
-    dark = "#11132d",
-    roof = "#4b507c";
-  let following = false;
+    sites: number[][] = [];
+
+  const navy = "#61594e",
+    dark = "#292e2d",
+    roof = "#918b7d";
+  let following = false,
+    walking = false;
+  const person = new T.Vector3();
+  car.position.set(-17, 0, 0);
   const pins: T.Vector3[] = [];
   const street = new T.PerspectiveCamera(64, 1, 0.08, 120);
-  const haze = new T.FogExp2("#a05186", 0.022);
+  const haze = new T.FogExp2("#d6b897", 0.022);
   let yaw = 0,
     drag: number | null = null;
   const canvas = renderer.domElement;
@@ -150,7 +154,16 @@ export function drive(
     drag = null;
   };
   function render() {
-    const { x, z } = car.position;
+    const { x, z } = walking ? person : car.position;
+    host
+      .querySelector(".you")
+      ?.setAttribute("transform", `translate(${100 + x * 5} ${44 + z * 6})`);
+    host
+      .querySelector(".park")
+      ?.setAttribute(
+        "transform",
+        `translate(${100 + car.position.x * 5} ${44 + car.position.z * 6})`,
+      );
     const eye = following ? street : cam;
     scene.fog = following ? haze : null;
     if (following) {
@@ -162,13 +175,23 @@ export function drive(
         z - 4.2 * Math.sin(yaw),
       );
       street.lookAt(x + 6 * Math.cos(yaw), 0.62, z + 6 * Math.sin(yaw));
+      if (walking) {
+        street.position.set(x, 1.57, z);
+        street.lookAt(x + Math.cos(yaw), 1.51, z + Math.sin(yaw));
+      }
     } else cam.position.set(6, 38, 48);
     eye.updateMatrixWorld();
     eye.updateProjectionMatrix();
     pins.forEach((pin, i) => {
       const [a, b] = sites[i];
       const v = (
-        following ? new T.Vector3(a + 1, 3.1, Math.sign(b) * 2.45) : pin.clone()
+        following
+          ? new T.Vector3(
+              a + (walking ? 0 : 1),
+              walking ? 1.88 : 3.1,
+              Math.sign(b) * 2.45,
+            )
+          : pin.clone()
       ).project(eye);
       markers[i].hidden =
         following &&
@@ -179,6 +202,13 @@ export function drive(
           Math.hypot(a - x, b - z) > (street.aspect < 1 ? 10 : 15));
       markers[i].style.left = (v.x + 1) * 50 + "%";
       markers[i].style.top = (1 - v.y) * 50 + "%";
+      const nearby = following && walking && Math.abs(a - x) < 2.65;
+      markers[i].classList.toggle("nearDoor", nearby);
+      if (nearby) {
+        markers[i].hidden = false;
+        markers[i].style.left = b < 0 ? "24%" : "76%";
+        markers[i].style.top = "66%";
+      }
     });
     renderer.render(scene, eye);
   }
@@ -225,14 +255,14 @@ export function drive(
           b = j * 3.2;
         box(a, t / 2 - 2, b, 2.7, t, 2.6, navy);
         for (let q = 1; q < t; q += 0.8)
-          box(a, q - 2, b + 1.31, 2, 0.1, 0.03, "#60538b", true);
+          box(a, q - 2, b + 1.31, 2, 0.1, 0.03, "#918571", true);
         box(j * 3, t / 2 - 2, side * (Z + 7), 2.5, t, 3, navy);
-        box(j * 3, t - 1.98, side * (Z + 7), 2.4, 0.05, 2.9, "#443c76", true);
+        box(j * 3, t - 1.98, side * (Z + 7), 2.4, 0.05, 2.9, "#737066", true);
       }
     }
     box(0, -0.85, 0, X * 2, 1.6, Z * 2, dark);
-    box(0, -0.6, 0, X * 2 + 0.04, 0.08, Z * 2 + 0.04, "#8657ff", true);
-    box(0, -0.08, 0, X * 2, 0.16, Z * 2, "#242442");
+    box(0, -0.6, 0, X * 2 + 0.04, 0.08, Z * 2 + 0.04, "#8e7660", true);
+    box(0, -0.08, 0, X * 2, 0.16, Z * 2, "#494a48");
     for (const lane of narrow ? [-9, 0, 9] : [0])
       for (let i = -X + 1; i < X; i++)
         box(i, 0.02, lane, 0.5, 0.03, 0.075, "#bec3ed", true);
@@ -242,7 +272,7 @@ export function drive(
     if (following) {
       for (const side of [-1, 1]) {
         for (let k = -19; k <= 19; k++) {
-          box(k, 0.026, side * 1.75, 0.91, 0.018, 0.055, "#f197bd", true);
+          box(k, 0.026, side * 1.75, 0.91, 0.018, 0.055, "#ccc2a4", true);
           if (k % 5 === 0) {
             box(k, 1.6, side * 1.91, 0.07, 3.2, 0.07, dark);
             box(k, 3.18, side * 1.62, 0.09, 0.08, 0.66, "#ffdfa2", true);
@@ -268,7 +298,7 @@ export function drive(
         }
         for (let j = -8; j < 15; j++) {
           const h = 3 + Math.abs(Math.cos(5 * j)) * 9;
-          box(j * 3, h / 2 - 1, side * 11, 2.9, h, 2.6, "#242041");
+          box(j * 3, h / 2 - 1, side * 11, 2.9, h, 2.6, "#626057");
           for (let f = 0; f < h - 1; f += 0.63)
             for (let n = -1; n <= 1; n++)
               if ((j + n + Math.floor(f)) % 3)
@@ -279,7 +309,7 @@ export function drive(
                   0.41,
                   0.21,
                   0.05,
-                  n === 1 ? "#ec91ab" : "#8685fa",
+                  n === 1 ? "#f2d4a5" : "#c3c3af",
                   true,
                 );
         }
@@ -435,7 +465,7 @@ export function drive(
             0.95 - j * 0.24,
             0.55,
             0.95 - j * 0.24,
-            "#22727a",
+            "#40583f",
             false,
             0.6,
           );
@@ -454,9 +484,9 @@ export function drive(
       m.instanceColor!.needsUpdate = true;
       m.computeBoundingSphere();
     }
-    car.position.set(following ? -17 : 0, 0, 0);
+    car.visible = following;
     car.rotation.y = 0;
-    last = -1;
+
     render();
   }
   const observer = new ResizeObserver(build);
@@ -473,6 +503,20 @@ export function drive(
       velocity.set(0, 0);
       build();
     }
+    if (walking !== foot.current) {
+      walking = foot.current;
+      velocity.set(0, 0);
+      yaw = 0;
+      if (walking) {
+        person.copy(car.position);
+        person.z += person.z > 0 ? -1 : 1;
+      }
+      render();
+    }
+    if (!following || host.closest("main")?.querySelector("dialog[open]")) {
+      velocity.set(0, 0);
+      return;
+    }
     if (!keys.size && velocity.length() < 0.03) return;
     const key = (s: string) => Number(keys.has(s));
     const input = new T.Vector2(
@@ -480,37 +524,36 @@ export function drive(
       key("Down") - key("Up"),
     ).normalize();
     if (following) {
-      if (!drag && Math.abs(yaw) > 0.001 && keys.size) yaw *= Math.exp(-8 * dt);
+      if (!walking && !drag && Math.abs(yaw) > 0.001 && keys.size)
+        yaw *= Math.exp(-8 * dt);
       input.set(-input.y, input.x);
+      if (walking) input.rotateAround(new T.Vector2(), yaw);
     }
     velocity.lerp(
-      input.multiplyScalar(following ? 6 : 8),
+      input.multiplyScalar(walking ? 2.9 : 6),
       1 - Math.exp(-12 * dt),
     );
-    const p = car.position;
-    p.x = T.MathUtils.clamp(p.x + velocity.x * dt, -X + 1, X - 1);
-    p.z = T.MathUtils.clamp(
-      p.z + velocity.y * dt,
-      following ? -1.75 : -Z + 1,
-      following ? 1.75 : Z - 1,
-    );
-    car.rotation.y = following
-      ? -velocity.y * 0.055
-      : -Math.atan2(velocity.y, velocity.x);
-    const hit = sites.findIndex(
-      ([x, z]) => Math.abs(p.x - x) < 3.85 && Math.abs(p.z - z) < 3.22,
-    );
-    if (hit >= 0 && hit !== last) {
-      velocity.set(0, 0);
-      open(hit);
+    const p = walking ? person : car.position;
+    const limit = walking ? 2.14 : 1.22;
+    const clear = (x: number, z: number) =>
+      !walking ||
+      Math.abs(x - car.position.x) > 1.14 ||
+      Math.abs(z - car.position.z) > 0.71;
+    const x = T.MathUtils.clamp(p.x + velocity.x * dt, -19, 19);
+    const z = T.MathUtils.clamp(p.z + velocity.y * dt, -limit, limit);
+    if (clear(x, p.z)) p.x = x;
+    if (clear(p.x, z)) p.z = z;
+    if (!walking) car.rotation.y = -velocity.y * 0.055;
+    if (walking) {
+      const hit = sites.findIndex(
+        ([a, b]) => Math.abs(p.x - a) < 0.89 && Math.sign(b) * p.z >= 2,
+      );
+      if (hit >= 0) {
+        velocity.set(0, 0);
+        p.z = Math.sign(p.z) * 1.8;
+        open(hit);
+      }
     }
-    if (hit >= 0) {
-      const [x, z] = sites[hit];
-      if (Math.abs(p.x - x) - 3.85 > Math.abs(p.z - z) - 3.22)
-        p.x = x + Math.sign(p.x - x) * 3.84;
-      else p.z = z + Math.sign(p.z - z) * 3.21;
-    }
-    last = hit;
     render();
   }
   frame = requestAnimationFrame(tick);

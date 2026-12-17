@@ -3,12 +3,12 @@
 }
 :root {
   color-scheme: dark;
-  --mint: #69f9da;
+  --mint: #e8ba82;
   --line: #ffffff20;
 }
 body {
   margin: 0;
-  background: #090c1f;
+  background: #202521;
   color: #f7f8ff;
   font:
     500 16px/1.6 "Manrope Variable",
@@ -57,7 +57,7 @@ button:hover,
 .controls {
   justify-content: space-between;
   padding: 15px 3vw;
-  background: #090c1f;
+  background: #202521;
   border-bottom: 1px solid var(--line);
 }
 .hud {
@@ -93,7 +93,7 @@ small,
 .close,
 .dash button {
   border: 1px solid var(--line);
-  background: #1a2140;
+  background: #354039;
   border-radius: 12px;
   padding: 9px 16px;
 }
@@ -115,7 +115,7 @@ small,
 .marker {
   position: absolute;
   transform: translate(-50%, -50%);
-  background: #080c22ed;
+  background: #212721ed;
   border: 1px solid currentColor;
   border-radius: 24px;
   padding: 6px 11px;
@@ -134,7 +134,7 @@ small,
   left: 50%;
   transform: translateX(-50%);
   z-index: 2;
-  background: #090d24e8;
+  background: #202521e8;
   border: 1px solid var(--line);
   padding: 5px 12px;
   white-space: nowrap;
@@ -150,7 +150,7 @@ small,
 .controls {
   border-top: 1px solid var(--line);
   padding-block: 10px;
-  color: #c5cfe9;
+  color: #dbd9cf;
   font-size: 14px;
 }
 .controls div {
@@ -167,7 +167,7 @@ small,
 }
 .controls button:active,
 .places button:hover {
-  background: #473799;
+  background: #7b563c;
 }
 .offline {
   display: grid;
@@ -183,7 +183,7 @@ small,
   transform: none;
 }
 dialog {
-  background: #12162d;
+  background: #232c27;
   color: white;
   border: 1px solid #444c73;
   border-radius: 20px;
@@ -366,7 +366,7 @@ footer small:last-child {
   justify-content: space-between;
   padding: 10px 2vw;
   border-top: 1px solid var(--line);
-  background: linear-gradient(110deg, #151836, #090c1f);
+  background: linear-gradient(110deg, #303b34, #202521);
 }
 .dock .controls {
   background: none;
@@ -382,8 +382,8 @@ footer small:last-child {
 .switcher button,
 .thumbs button {
   border-radius: 12px;
-  background: #1d2343;
-  border: 1px solid #41466c;
+  background: #303b34;
+  border: 1px solid #515d54;
   padding: 7px 12px;
   text-align: left;
   font-size: 13px;
@@ -423,7 +423,7 @@ footer small:last-child {
   position: absolute;
   bottom: 8px;
   right: 8px;
-  background: #12162d;
+  background: #232c27;
   color: white;
   font-size: 12px;
   padding: 4px 10px;
@@ -535,7 +535,7 @@ footer small:last-child {
     display: none;
   }
   .dock .controls {
-    background: #090c1f;
+    background: #202521;
   }
 }
 .portrait {
@@ -548,7 +548,7 @@ footer small:last-child {
 .stage {
   background:
     radial-gradient(circle at 50% 38%, #fff7be 0 5%, transparent 5.2%),
-    linear-gradient(#161342, #6d378c 17%, #f55d90 32%, #ffbd66 44%, #ff92cb);
+    linear-gradient(#72909c, #bbc5bc 17%, #e8cfaf 32%, #f4c693 44%, #c9b093);
 }
 .stage canvas {
   cursor: grab;
@@ -575,118 +575,6 @@ footer small:last-child {
   right: 16px;
   z-index: 5;
 }
-.interior {
-  height: 100%;
-  isolation: isolate;
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  grid-template-rows: 22% 57% 21%;
-  place-items: center;
-  background: radial-gradient(
-    ellipse at 50% 38%,
-    color-mix(in srgb, var(--tone) 23%, #19182c),
-    #080817 75%
-  );
-  perspective: 1100px;
-}
-.floor,
-.ceiling {
-  position: absolute;
-  z-index: -1;
-  inset: 69% -80% -150%;
-  transform: rotateX(67deg);
-  transform-origin: top;
-  border-top: 3px solid var(--tone);
-  box-shadow: 0 0 60px color-mix(in srgb, var(--tone) 30%, transparent);
-  background:
-    repeating-linear-gradient(90deg, #ffffff20 0 1px, transparent 1px 110px),
-    repeating-linear-gradient(#ffffff20 0 1px, transparent 1px 110px), #131427;
-}
-.ceiling {
-  inset: -150% -80% 87%;
-  transform-origin: bottom;
-  transform: rotateX(-72deg);
-  background: repeating-linear-gradient(
-    90deg,
-    #0e1021 0 145px,
-    var(--tone) 145px 148px
-  );
-}
-.roomTitle {
-  text-align: center;
-  background: #0b0c1ee8;
-  padding: 10px 28px;
-  border: 1px solid var(--tone);
-  border-radius: 10px;
-}
-.roomTitle small,
-.display strong,
-.inspect a,
-.roomTitle h1 {
-  color: var(--tone);
-}
-.roomTitle h1 {
-  margin: 0;
-  line-height: 1.1;
-  font-size: clamp(22px, 3vw, 46px);
-}
-.collection,
-.roomNav {
-  display: flex;
-  gap: 3vw;
-  align-items: center;
-  justify-content: center;
-  perspective: 1100px;
-  width: 100%;
-}
-.display {
-  width: 26%;
-  transition: transform 0.25s;
-  position: relative;
-  padding: 1.2vw 1.2vw 16px;
-  background: #111528;
-  border: 1px solid #ffffff44;
-  border-bottom: 5px solid var(--tone);
-  box-shadow:
-    0 25px 28px #0009,
-    0 -18px 60px color-mix(in srgb, var(--tone) 18%, transparent);
-}
-.display:first-child {
-  transform: rotateY(23deg);
-}
-.display:last-child {
-  transform: rotateY(-23deg);
-}
-.display:hover,
-.display:focus-visible {
-  transform: translateY(-8px) scale(1.04);
-}
-.frame {
-  display: grid;
-  place-items: center;
-  background: radial-gradient(#283154, #04051a);
-  height: clamp(90px, 32vh, 320px);
-  margin-bottom: 12px;
-  overflow: hidden;
-}
-.frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  min-height: 0;
-}
-.frame strong {
-  font-size: 5vw;
-  text-shadow: 0 0 22px var(--tone);
-}
-.roomNav {
-  font-size: clamp(12px, 1.4vw, 17px);
-}
-.roomNav .btn {
-  margin: 0;
-  background: var(--tone);
-}
 .inspect {
   position: absolute;
   inset: 0;
@@ -699,7 +587,7 @@ footer small:last-child {
 .inspect > div {
   width: min(92%, 790px);
   padding: 24px;
-  background: #161831;
+  background: #212924;
   border: 1px solid var(--tone);
   border-radius: 16px;
 }
@@ -713,58 +601,224 @@ footer small:last-child {
   object-fit: contain;
   background: #08091b;
 }
-@media (max-width: 650px) and (orientation: portrait) {
-  .interior {
-    grid-template-rows: 17% 68% 15%;
+.radar,
+.floorplan {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  z-index: 2;
+  width: clamp(124px, 16vw, 210px);
+  padding: 5px;
+  background: #1c251fe6;
+  border: 1px solid #ded6be66;
+  border-radius: 10px;
+  box-shadow: 0 6px 24px #15151238;
+}
+.radar svg {
+  display: block;
+}
+.radar:hover {
+  outline: 2px solid #edc898;
+}
+.marker {
+  box-shadow: 0 4px 10px #332c243d;
+}
+.marker:hover {
+  box-shadow: 0 0 0 2px #fff;
+}
+.walkroom {
+  position: relative;
+  height: 100%;
+  --tone: #eac59d;
+  background: #252b26;
+}
+.walkroom canvas {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+}
+.floorplan {
+  top: 18px;
+  bottom: auto;
+  width: 122px;
+  padding: 0;
+}
+.roomTitle,
+.object,
+.walkbar,
+.walkhint,
+.itemlist {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1d2822ed;
+  border-radius: 9px;
+  padding: 9px 16px;
+  color: #fff8ed;
+  box-shadow: 0 4px 18px #20190d3b;
+}
+.roomTitle {
+  top: 16px;
+  text-align: center;
+}
+.object {
+  transform: translate(-50%, -50%);
+  border: 1px solid #fff9;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.object.near,
+.object:hover {
+  background: #f1d1a4;
+  color: #211e17;
+}
+.walkbar,
+.itemlist {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  bottom: 16px;
+  white-space: nowrap;
+}
+.walkbar button {
+  min-width: 44px;
+  height: 42px;
+  background: #ffffff14;
+  border-radius: 7px;
+  padding: 0 8px;
+  touch-action: none;
+  user-select: none;
+}
+.walkhint {
+  bottom: 86px;
+  font-size: 13px;
+  text-align: center;
+}
+.itemlist {
+  display: none;
+}
+.flat .object,
+.flat .walkhint,
+.flat .floorplan {
+  display: none;
+}
+.flat .itemlist {
+  display: flex;
+  flex-direction: column;
+  top: 25%;
+  bottom: auto;
+}
+.inspect {
+  --tone: #e8ba82;
+}
+.stories img {
+  object-fit: contain;
+}
+@media (max-width: 760px) {
+  .radar {
+    bottom: 6px;
+    left: 6px;
+    width: 115px;
   }
-  .collection {
-    flex-direction: column;
-    gap: 2vh;
-  }
-  .display,
-  .display:first-child,
-  .display:last-child {
-    transform: none;
-    width: 87%;
-    padding: 8px;
-    display: flex;
-    gap: 16px;
-    align-items: center;
-    text-align: left;
-    font-size: 14px;
-  }
-  .frame {
-    width: 45%;
-    height: 15vh;
-    flex-shrink: 0;
-    margin: 0;
-  }
-  .frame strong {
-    font-size: 9vw;
+  .floorplan {
+    width: 74px;
+    top: 6px;
+    left: 6px;
   }
   .roomTitle {
-    padding: 8px 12px;
+    top: 6px;
+    padding: 6px;
+    font-size: 13px;
   }
   .roomTitle small {
-    font-size: 9px;
-  }
-  .suite > div > .close {
-    top: 6px;
-    right: 6px;
-    width: 34px;
-    height: 34px;
-  }
-  .portrait {
-    width: 29px;
-    height: 29px;
-  }
-  .identity {
-    gap: 6px;
     font-size: 10px;
   }
+  .object {
+    font-size: 11px;
+    padding: 6px;
+  }
+  .walkhint {
+    display: none;
+  }
+  .walkbar {
+    padding: 5px;
+    gap: 4px;
+    bottom: 8px;
+    font-size: 13px;
+  }
+  .walkbar button {
+    min-width: 39px;
+    padding: 0 6px;
+  }
+  .itemlist {
+    display: flex;
+    bottom: 68px;
+    font-size: 11px;
+    width: 95%;
+    white-space: normal;
+    padding: 6px;
+  }
+  .identity {
+    gap: 4px;
+    font-size: 10px;
+  }
+  .portrait {
+    width: 28px;
+    height: 28px;
+  }
+  .dash {
+    gap: 8px;
+    top: 65px;
+  }
+  .dash span {
+    font-size: 9px;
+  }
+  .dash button {
+    font-size: 11px;
+    padding: 6px;
+  }
 }
-@media (prefers-reduced-motion: reduce) {
-  .display {
-    transition: none;
+@media (max-height: 540px) {
+  .walkhint,
+  .walkroom:not(.flat) .itemlist {
+    display: none;
+  }
+  .floorplan {
+    width: 70px;
+  }
+  .walkbar {
+    bottom: 3px;
+    padding: 2px;
+  }
+  .object {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+  .roomTitle {
+    top: 3px;
+    font-size: 11px;
+    padding: 5px;
+  }
+  .dash {
+    top: auto;
+  }
+}
+.nearDoor:before {
+  content: "Enter ";
+  color: white;
+}
+.nearDoor {
+  background: #212721f5;
+  max-width: 45%;
+  white-space: normal;
+}
+@media (max-width: 360px) {
+  .dash span {
+    display: none;
+  }
+  .roomTitle {
+    max-width: 48%;
   }
 }

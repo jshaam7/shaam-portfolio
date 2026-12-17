@@ -23,20 +23,29 @@ const labels = [
   "Cricket Stadium",
 ];
 const colors = [
-  "#47f6ff",
-  "#a88aff",
-  "#ff6eb7",
-  "#6bf6a8",
-  "#ffc35c",
-  "#56baff",
-  "#ffe7ab",
-  "#91ff63",
+  "#b7ccca",
+  "#e7c58d",
+  "#e2b69d",
+  "#abcbad",
+  "#dfc990",
+  "#b4c4dc",
+  "#dfc4a2",
+  "#cfdaa4",
 ];
 const dirs = ["Left", "Up", "Down", "Right"];
 
 export default function City({ panels }: { panels: React.ReactNode[] }) {
   const [follow, setFollow] = useState(true);
   const [reading, read] = useState(false);
+  const [walking, setWalking] = useState(false);
+  const foot = useRef(false);
+  function toggleWalk() {
+    foot.current = !foot.current;
+    setWalking(foot.current);
+    keys.current.clear();
+    mode.current = true;
+    setFollow(true);
+  }
   const mode = useRef(true);
   const stage = useRef<HTMLDivElement>(null),
     dialog = useRef<HTMLDialogElement>(null);
@@ -62,6 +71,10 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
     }
     const steer = (e: KeyboardEvent) => {
       if (dialog.current?.open || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.code === "KeyF" && e.type === "keydown" && !e.repeat) {
+        toggleWalk();
+        return;
+      }
       const d =
         (
           { a: "Left", s: "Down", w: "Up", d: "Right" } as Record<
@@ -80,7 +93,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
     import("./drive")
       .then(({ drive }) => {
         if (disposed) return;
-        cleanup = drive(host, keys.current, colors, open, mode);
+        cleanup = drive(host, keys.current, colors, open, mode, foot);
         setStatus("");
       })
       .catch(() => {
@@ -116,7 +129,9 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
         </div>
       </header>
       <div className="dash">
-        <b>✦ &nbsp; Sunset Drive</b>
+        <button onClick={toggleWalk} title="F">
+          {walking ? "Return to car" : "Get out · F"}
+        </button>
         <button
           onClick={() => {
             mode.current = !mode.current;
@@ -136,6 +151,63 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
         aria-label="Portfolio City. Drive with arrow keys or WASD, or choose a landmark."
       >
         {status && <p>{status}</p>}
+        {!status && follow && (
+          <button
+            className="radar"
+            aria-label="Expand city map"
+            onClick={() => {
+              mode.current = false;
+              setFollow(false);
+            }}
+          >
+            <svg viewBox="0 0 200 88">
+              <path d="M0 44H200" stroke="#a9a396" strokeDasharray="6 4" />
+              {labels.map((l, i) => (
+                <g
+                  key={l}
+                  transform={`translate(${(i % 4) * 50 + 3} ${i < 4 ? 5 : 59})`}
+                >
+                  <rect width="44" height="24" rx="3" fill={colors[i]} />
+                  <text
+                    x="22"
+                    y="16"
+                    textAnchor="middle"
+                    fill="#222"
+                    fontSize="10"
+                  >
+                    {
+                      [
+                        "AI",
+                        "DSI",
+                        "OCR",
+                        "Bike",
+                        "CNN",
+                        "BOLT",
+                        "UBC",
+                        "Cricket",
+                      ][i]
+                    }
+                  </text>
+                </g>
+              ))}
+              <rect
+                className="park"
+                x="-5"
+                y="-3"
+                width="10"
+                height="6"
+                fill="#d46837"
+              />
+              <circle
+                className="you"
+                r="5"
+                stroke="#fff"
+                strokeWidth="2"
+                fill="#156956"
+              />
+            </svg>
+          </button>
+        )}
         {labels.map((l, i) => (
           <button
             className="marker"
@@ -161,12 +233,16 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
         </div>
         {!status && (
           <div className="controls">
-            <span>Drive with arrows · Drag to look · Select a sign</span>
+            <span>
+              {walking
+                ? "Walk into a door · Drag to look"
+                : "Arrows to drive · F to walk"}
+            </span>
             <div>
               {dirs.map((d, i) => (
                 <button
                   key={d}
-                  aria-label={"Drive " + d}
+                  aria-label={(walking ? "Walk " : "Drive ") + d}
                   onPointerDown={(e) => {
                     e.currentTarget.setPointerCapture(e.pointerId);
                     keys.current.add(d);
@@ -223,6 +299,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
             </button>
             {selected < 8 && !reading ? (
               <Room
+                exit={() => dialog.current?.close()}
                 key={selected}
                 id={selected}
                 name={labels[selected]}
