@@ -1,3 +1,5 @@
+import { life } from "./life";
+import { destinations } from "./stops";
 import { avenue } from "./avenue";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import * as T from "three";
@@ -145,6 +147,23 @@ export function drive(
     part(0, 0.58, side * 0.53, 1.87, 0.055, 0.025, "#ffae5c");
   }
   part(-0.6, 0.88, 0, 0.04, 0.035, 0.65, "#43352c");
+  const crowd = life(streets.group, -1);
+  const traffic = [0x335458, 0xdfd5bb, 0x43506a].map((paint, i) => {
+    const vehicle = car.clone();
+    const body = vehicle.children[0] as T.Mesh<
+      T.BufferGeometry,
+      T.MeshStandardMaterial
+    >;
+    body.material = body.material.clone();
+    body.material.color.setHex(paint);
+    vehicle.rotation.y = Math.PI;
+    vehicle.position.set(-7 + i * 18, 0, -0.92);
+    vehicle.scale.set(1, 0.94 + i * 0.08, 0.9);
+    streets.group.add(vehicle);
+    return vehicle;
+  });
+  let clock = 0,
+    previous = 0;
   const lamp = new T.PointLight(0xff5722, 7, 3);
   lamp.position.y = 0.9;
   car.add(lamp);
@@ -166,7 +185,7 @@ export function drive(
   let following = false,
     walking = false;
   const person = new T.Vector3();
-  car.position.set(-17, 0, 0);
+  car.position.set(-17, 0, 0.68);
   const pins: T.Vector3[] = [];
   const street = new T.PerspectiveCamera(64, 1, 0.08, 120);
   const haze = new T.FogExp2("#d6b897", 0.022);
@@ -220,6 +239,8 @@ export function drive(
     eye.updateMatrixWorld();
     eye.updateProjectionMatrix();
     pins.forEach((pin, i) => {
+      const marker = markers[destinations.indexOf(i)];
+      if (!marker) return;
       const [a, b] = sites[i];
       const v = (
         following
@@ -230,21 +251,21 @@ export function drive(
             )
           : pin.clone()
       ).project(eye);
-      markers[i].hidden =
+      marker.hidden =
         following &&
         (v.z > 1 ||
           v.z < 0 ||
           Math.abs(v.x) > 0.78 ||
           Math.abs(v.y) > 0.84 ||
           Math.hypot(a - x, b - z) > (street.aspect < 1 ? 10 : 15));
-      markers[i].style.left = (v.x + 1) * 50 + "%";
-      markers[i].style.top = (1 - v.y) * 50 + "%";
+      marker.style.left = (v.x + 1) * 50 + "%";
+      marker.style.top = (1 - v.y) * 50 + "%";
       const nearby = following && walking && Math.abs(a - x) < 2.65;
-      markers[i].classList.toggle("nearDoor", nearby);
+      marker.classList.toggle("nearDoor", nearby);
       if (nearby) {
-        markers[i].hidden = false;
-        markers[i].style.left = b < 0 ? "24%" : "76%";
-        markers[i].style.top = "66%";
+        marker.hidden = false;
+        marker.style.left = b < 0 ? "24%" : "76%";
+        marker.style.top = "66%";
       }
     });
     renderer.render(scene, eye);
@@ -332,6 +353,14 @@ export function drive(
         z = narrow ? Math.floor(i / 2) * 9 - 13.5 : i < 4 ? -4.8 : 4.8;
       if (following) {
         pins[i] = new T.Vector3(x, 3, z);
+        return [x, z];
+      }
+      if (!destinations.includes(i)) {
+        box(x, 0.1, z, 8, 0.2, 5, "#647750");
+        for (const dx of [-2, 0, 2]) {
+          box(x + dx, 0.65, z, 0.2, 1, 0.2, roof);
+          box(x + dx, 1.4, z, 1.4, 1.5, 1.4, "#40583f", false, 0.65);
+        }
         return [x, z];
       }
       const h = [3.8, 4, 3.1, 2.3, 3, 2.8, 4, 2][i];
@@ -485,7 +514,9 @@ export function drive(
     }
     streets.group.visible = following;
     if (following) landmarks.forEach((m) => (m.visible = false));
-    lights.forEach((m) => (m.visible = !following));
+    lights.forEach(
+      (m, i) => (m.visible = !following && destinations.includes(i)),
+    );
     car.visible = following;
     car.rotation.y = 0;
 
@@ -519,7 +550,34 @@ export function drive(
       velocity.set(0, 0);
       return;
     }
-    if (!keys.size && velocity.length() < 0.03) return;
+    const idle = !keys.size && velocity.length() < 0.03;
+    const moving = host.closest("main")?.dataset.motion === "on";
+    if (idle && (!moving || now - previous < 33)) return;
+    const elapsed = Math.min(0.1, (now - previous) / 1000);
+    previous = now;
+    if (moving) {
+      clock += elapsed;
+      crowd.draw(clock);
+      for (const vehicle of traffic) {
+        const dx = vehicle.position.x - person.x;
+        if (
+          (walking && dx > 0 && dx < 2.5 && Math.abs(person.z + 0.92) < 1) ||
+          traffic.some(
+            (other) =>
+              other !== vehicle &&
+              vehicle.position.x > other.position.x &&
+              vehicle.position.x - other.position.x < 3.6,
+          )
+        )
+          continue;
+        vehicle.position.x -= elapsed * 4.1;
+        if (vehicle.position.x < -27) vehicle.position.x += 54;
+      }
+    }
+    if (idle) {
+      render();
+      return;
+    }
     const key = (s: string) => Number(keys.has(s));
     const input = new T.Vector2(
       key("Right") - key("Left"),
@@ -542,13 +600,20 @@ export function drive(
       Math.abs(x - car.position.x) > 1.14 ||
       Math.abs(z - car.position.z) > 0.71;
     const x = T.MathUtils.clamp(p.x + velocity.x * dt, -19, 19);
-    const z = T.MathUtils.clamp(p.z + velocity.y * dt, -limit, limit);
+    const z = T.MathUtils.clamp(
+      p.z + velocity.y * dt,
+      walking ? -limit : 0.28,
+      limit,
+    );
     if (clear(x, p.z)) p.x = x;
     if (clear(p.x, z)) p.z = z;
     if (!walking) car.rotation.y = -velocity.y * 0.055;
     if (walking) {
       const hit = sites.findIndex(
-        ([a, b]) => Math.abs(p.x - a) < 0.89 && Math.sign(b) * p.z >= 2,
+        ([a, b], i) =>
+          destinations.includes(i) &&
+          Math.abs(p.x - a) < 0.89 &&
+          Math.sign(b) * p.z >= 2,
       );
       if (hit >= 0) {
         velocity.set(0, 0);
@@ -571,6 +636,7 @@ export function drive(
     scene.traverse((m) => {
       if (m instanceof T.Mesh) m.material.dispose();
     });
+    crowd.dispose();
     streets.dispose();
     sun.shadow.dispose();
     car.traverse((o) => {

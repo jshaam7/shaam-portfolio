@@ -1,3 +1,5 @@
+import { repos } from "../data/portfolio";
+import { life } from "./life";
 import { materials, venue } from "./venues";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import * as T from "three";
@@ -158,7 +160,21 @@ export function interior(
     ctx.fillStyle = ivory;
     ctx.textAlign = "center";
     ctx.font = word.length < 6 ? "bold 215px Georgia" : "bold 68px sans-serif";
-    ctx.fillText(word, 512, sheet.height / 2 + 20, 930);
+    if (word === "GitHub") {
+      ctx.textAlign = "left";
+      ctx.font = "bold 42px monospace";
+      ctx.fillText("GitHub   /   jshaam7", 46, 70);
+      ctx.font = "25px monospace";
+      Object.keys(repos).forEach((slug, i) => {
+        ctx.fillStyle = i % 2 ? "#e5c091" : "#b9dbc7";
+        ctx.fillText(
+          slug,
+          46 + Math.floor(i / 7) * 480,
+          144 + (i % 7) * 61,
+          440,
+        );
+      });
+    } else ctx.fillText(word, 512, sheet.height / 2 + 20, 930);
     if (file) {
       const img = new Image();
       img.onload = () => {
@@ -297,7 +313,7 @@ export function interior(
       0.62,
       [
         "SYSTEMS LAB",
-        "DSSG",
+        "GITHUB   /   REPOSITORIES",
         "DOCUMENT ARCHIVE",
         "CYCLE WORKSHOP",
         "VISION STUDIO",
@@ -616,9 +632,9 @@ export function interior(
   });
   const pos = camera.position;
   const start = field ? 15.6 : hall ? 6.95 : 3.55;
-  pos.set(0, 1.58 + rise(start), start);
+  pos.set(field ? 4 : 0, 1.58 + rise(start), start);
   camera.rotation.order = "YXZ";
-  let yaw = 0,
+  let yaw = field ? 0.43 : 0,
     pitch = hall ? -0.155 : field ? -0.11 : -0.06,
     drag: number[] | null = null;
   const ray = new T.Raycaster();
@@ -697,6 +713,9 @@ export function interior(
   window.addEventListener("keydown", down);
   window.addEventListener("keyup", up);
   window.addEventListener("blur", blur);
+  const actors = id === 6 || id === 7 ? life(scene, id) : null;
+  let previous = 0,
+    clock = 0;
   let last = 0,
     frame = 0;
   function tick(now: number) {
@@ -738,6 +757,16 @@ export function interior(
       }
       dirty = true;
     }
+    if (
+      actors &&
+      host.closest("main")?.dataset.motion === "on" &&
+      now - previous >= 33
+    ) {
+      clock += Math.min(0.1, (now - previous) / 1000);
+      actors.draw(clock);
+      previous = now;
+      dirty = true;
+    }
     if (!dirty) return;
     dirty = false;
     camera.rotation.set(pitch, yaw, 0);
@@ -762,6 +791,7 @@ export function interior(
   }
   tick(0);
   return () => {
+    actors?.dispose();
     dead = true;
     cancelAnimationFrame(frame);
     observer.disconnect();

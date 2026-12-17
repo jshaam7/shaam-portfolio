@@ -1,5 +1,7 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
+import { destinations, nextStop } from "./stops";
+import PortfolioView from "./portfolio-view";
 import Room from "./room";
 import Gallery from "./gallery";
 import { exhibits, work, projects, profile, beyond } from "../data/portfolio";
@@ -13,8 +15,8 @@ const stops = [
   projects[2],
 ];
 const labels = [
-  "AI Lab",
-  "Research",
+  "Work",
+  "GitHub",
   "Document AI",
   "Bike Share",
   "Deepfakes",
@@ -51,20 +53,27 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
     dialog = useRef<HTMLDialogElement>(null);
   const keys = useRef(new Set<string>());
   const [selected, select] = useState<number | null>(null);
+  const [motion, setMotion] = useState(false);
+  useEffect(
+    () => setMotion(!matchMedia("(prefers-reduced-motion: reduce)").matches),
+    [],
+  );
   const [visited, visit] = useState<number[]>([]);
   const [status, setStatus] = useState("Loading city…");
   const entry = selected === null ? null : stops[selected];
-  function open(i: number) {
+  function open(i: number, story = false) {
     keys.current.clear();
-    read(false);
+    read(story);
     select(i);
-    if (i < 8) visit((v) => (v.includes(i) ? v : [...v, i]));
+    if (!story && destinations.includes(i))
+      visit((v) => (v.includes(i) ? v : [...v, i]));
     dialog.current?.showModal();
     dialog.current?.scrollTo(0, 0);
   }
   useEffect(() => {
     let disposed = false,
       cleanup: (() => void) | undefined;
+    if (location.hash === "#portfolio") open(12);
     const host = stage.current!;
     function blur() {
       keys.current.clear();
@@ -108,7 +117,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
     };
   }, []);
   return (
-    <main className="city">
+    <main className="city" data-motion={motion ? "on" : "off"}>
       <header className="hud">
         <button className="identity" onClick={() => open(9)}>
           <img className="portrait" src="/shaam.webp" alt="" />
@@ -118,7 +127,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
           </span>
         </button>
         <div className="quick">
-          {["Directory", "GitHub", "About", "Community", "Contact"].map(
+          {["Portfolio", "GitHub", "About", "Community", "Contact"].map(
             (l, i) => (
               <button key={l} onClick={() => open(i ? i + 7 : 12)}>
                 {l}
@@ -141,7 +150,10 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
         >
           {follow ? "⊞ City map" : "◎ Street view"}
         </button>
-        <span>{visited.length} / 8 explored</span>
+        <button onClick={() => setMotion(!motion)}>
+          {motion ? "Pause" : "Play"}
+        </button>
+        <span>{visited.length} / 4 explored</span>
       </div>
       <div
         ref={stage}
@@ -162,34 +174,37 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
           >
             <svg viewBox="0 0 200 88">
               <path d="M0 44H200" stroke="#a9a396" strokeDasharray="6 4" />
-              {labels.map((l, i) => (
-                <g
-                  key={l}
-                  transform={`translate(${(i % 4) * 50 + 3} ${i < 4 ? 5 : 59})`}
-                >
-                  <rect width="44" height="24" rx="3" fill={colors[i]} />
-                  <text
-                    x="22"
-                    y="16"
-                    textAnchor="middle"
-                    fill="#222"
-                    fontSize="10"
-                  >
-                    {
-                      [
-                        "AI",
-                        "DSI",
-                        "OCR",
-                        "Bike",
-                        "CNN",
-                        "BOLT",
-                        "UBC",
-                        "Cricket",
-                      ][i]
-                    }
-                  </text>
-                </g>
-              ))}
+              {labels.map(
+                (l, i) =>
+                  destinations.includes(i) && (
+                    <g
+                      key={l}
+                      transform={`translate(${(i % 4) * 50 + 3} ${i < 4 ? 5 : 59})`}
+                    >
+                      <rect width="44" height="24" rx="3" fill={colors[i]} />
+                      <text
+                        x="22"
+                        y="16"
+                        textAnchor="middle"
+                        fill="#222"
+                        fontSize="10"
+                      >
+                        {
+                          [
+                            "Work",
+                            "GitHub",
+                            "OCR",
+                            "Bike",
+                            "CNN",
+                            "BOLT",
+                            "UBC",
+                            "Cricket",
+                          ][i]
+                        }
+                      </text>
+                    </g>
+                  ),
+              )}
               <rect
                 className="park"
                 x="-5"
@@ -208,16 +223,19 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
             </svg>
           </button>
         )}
-        {labels.map((l, i) => (
-          <button
-            className="marker"
-            key={l}
-            style={{ color: colors[i] }}
-            onClick={() => open(i)}
-          >
-            {visited.includes(i) ? "✓" : "◆"} {l}
-          </button>
-        ))}
+        {labels.map(
+          (l, i) =>
+            destinations.includes(i) && (
+              <button
+                className="marker"
+                key={l}
+                style={{ color: colors[i] }}
+                onClick={() => open(i)}
+              >
+                {visited.includes(i) ? "✓" : "◆"} {l}
+              </button>
+            ),
+        )}
       </div>
       <div className="dock">
         {!status && (
@@ -254,21 +272,19 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
         className={
           selected !== null && selected < 8 && !reading
             ? "suite"
-            : selected !== null && selected >= 13
-              ? "showcase"
-              : ""
+            : selected === 8 || selected === 12
+              ? "portfolio-dialog"
+              : selected !== null && selected >= 13
+                ? "showcase"
+                : ""
         }
         aria-label={
           selected !== null
             ? exhibits[selected - 13]?.name ||
               labels[selected] ||
-              [
-                "GitHub projects",
-                "About",
-                "Community",
-                "Contact",
-                "City directory",
-              ][selected - 8]
+              ["GitHub projects", "About", "Community", "Contact", "Portfolio"][
+                selected - 8
+              ]
             : "City"
         }
         ref={dialog}
@@ -294,44 +310,41 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                 name={labels[selected]}
                 color={colors[selected]}
                 open={open}
-                read={() => read(true)}
+                read={() => (selected === 1 ? open(8) : read(true))}
               />
             ) : selected >= 13 ? (
-              <Gallery key={selected} index={selected - 13} open={open} />
-            ) : selected === 12 ? (
-              <>
-                <small>City directory</small>
-                <h3>I turn data into decisions.</h3>
-                <p>
-                  UBC B+MM student seeking co-ops in data science, analytics,
-                  AI/ML, product and technology consulting.
-                </p>
-                <button className="btn" onClick={() => open(13)}>
-                  View project gallery ↗
-                </button>
-                <br />
-                <div className="places">
-                  {[
-                    ...labels,
-                    "GitHub projects",
-                    "About & skills",
-                    "Community",
-                    "Contact",
-                  ].map((l, i) => (
-                    <button
-                      key={l}
-                      style={{ color: colors[i] }}
-                      onClick={() => open(i)}
-                    >
-                      {l} ↗
-                    </button>
-                  ))}
-                </div>
-              </>
+              <Gallery
+                key={selected}
+                index={selected - 13}
+                open={(i) => {
+                  open(i, i < 6);
+                }}
+              />
+            ) : selected === 12 || selected === 8 ? (
+              <PortfolioView
+                key={selected}
+                github={selected === 8}
+                open={(id, story) => {
+                  open(id, story);
+                }}
+                close={() => dialog.current?.close()}
+              />
             ) : selected >= 8 ? (
               panels[selected - 8]
             ) : entry ? (
               <>
+                {selected < 3 &&
+                  stops.slice(0, 3).map((e, i) => (
+                    <button
+                      className="link"
+                      key={e.title}
+                      onClick={() => {
+                        open(i, true);
+                      }}
+                    >
+                      {e.title} ↗
+                    </button>
+                  ))}
                 <small>{entry.date}</small>
                 <h3>{entry.title}</h3>
                 <b>{entry.org}</b>
@@ -389,23 +402,48 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
               </>
             )}
             {selected < 8 && reading && (
-              <button className="link" onClick={() => read(false)}>
+              <button
+                className="link"
+                onClick={() =>
+                  open(selected < 3 ? 0 : selected < 6 ? 1 : selected)
+                }
+              >
                 ← Return to exhibits
               </button>
             )}
             {selected < 8 && reading && (
-              <button className="link" onClick={() => open((selected + 1) % 8)}>
-                Next stop · {labels[(selected + 1) % 8]} →
-              </button>
-            )}
-            {(selected >= 8 || reading) && (
               <button
-                className="btn primary"
-                onClick={() => dialog.current?.close()}
+                className="link"
+                onClick={() =>
+                  open(nextStop(selected < 3 ? 0 : selected < 6 ? 1 : selected))
+                }
               >
-                Back to city
+                Next stop ·{" "}
+                {
+                  labels[
+                    nextStop(selected < 3 ? 0 : selected < 6 ? 1 : selected)
+                  ]
+                }{" "}
+                →
               </button>
             )}
+            {selected !== 12 &&
+              selected !== 8 &&
+              (selected >= 8 || reading) && (
+                <button className="link" onClick={() => open(12)}>
+                  Portfolio view →
+                </button>
+              )}
+            {selected !== 12 &&
+              selected !== 8 &&
+              (selected >= 8 || reading) && (
+                <button
+                  className="btn primary"
+                  onClick={() => dialog.current?.close()}
+                >
+                  Back to city
+                </button>
+              )}
           </div>
         )}
       </dialog>

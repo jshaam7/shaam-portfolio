@@ -1,4 +1,5 @@
 "use client";
+import { destinations, nextStop } from "./stops";
 import { useState, useRef, useEffect } from "react";
 import { posts, profile, beyond } from "../data/portfolio";
 type Piece = {
@@ -16,13 +17,6 @@ const screening: Piece = {
   caption:
     "Sustainable Consumption Research · Data Validation and Analysis. Watch my DSSG midterm presentation for the UBC Sustainable Materials Lab.",
   href: video,
-};
-const journal: Piece = {
-  name: "Research journal",
-  image: "dssg",
-  caption:
-    "How do we know whether synthetic data preserves the relationships that matter? My reflection on building a Shiny validation tool with the fusionACS team. Photo from Lilit Vanyan’s post.",
-  href: posts[0].url,
 };
 const rooms: Piece[][] = [
   [
@@ -46,14 +40,22 @@ const rooms: Piece[][] = [
     },
   ],
   [
-    journal,
-    screening,
     {
-      name: "Final presentations",
-      image: "fellows",
-      caption:
-        "UBC Data Science Institute’s recap of the fellows’ presentations, which I reshared on LinkedIn. Photos by UBC Data Science Institute.",
-      href: posts[1].url,
+      name: "Cyclistic",
+      image: "tableau",
+      caption: "Explore my bike-share dashboard and trip analysis.",
+      action: 13,
+    },
+    {
+      name: "GitHub",
+      caption: "Search all my public repositories by name, topic or tool.",
+      action: 8,
+    },
+    {
+      name: "Deepfake detection",
+      image: "matrix",
+      caption: "Inspect the results of my image classifier.",
+      action: 14,
     },
   ],
   [
@@ -223,13 +225,23 @@ export default function Room({
       clean?.();
     };
   }, [id, pieces]);
+  useEffect(() => {
+    if (id === 1 && focus === 1) open(8);
+  }, [id, focus, open]);
   return (
     <div className={"walkroom" + (fallback ? " flat" : "")} ref={host}>
       <div className="roomTitle">
         <small>
-          0{id + 1} / {name}
+          0{destinations.indexOf(id) + 1} / {name}
         </small>
-        <button onClick={read}>{id < 6 ? "Case study" : "My story"} ↗</button>
+        <button onClick={read}>
+          {id === 1
+            ? "Browse repositories"
+            : id < 6
+              ? "Work experience"
+              : "My story"}{" "}
+          ↗
+        </button>
       </div>
       <svg className="floorplan" viewBox="0 0 100 100" role="img">
         <rect
@@ -278,7 +290,7 @@ export default function Room({
             {["↶", "↑", "↓", "↷"][i]}
           </button>
         ))}
-        <button onClick={() => open((id + 1) % 8)}>Next →</button>
+        <button onClick={() => open(nextStop(id))}>Next →</button>
       </div>
       <div className="walkhint">
         WASD to walk · Drag to look · E to inspect nearby objects

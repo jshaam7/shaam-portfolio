@@ -244,23 +244,6 @@ export function venue(
           rod(x, 0.755, z, 0.097, 0.013, "#bb8447").rotation.z = Math.PI / 2;
         obs.push([0, z, 0.29, 0.19]);
       }
-      box(-0.56, 0.46, 10.14, 0.115, 0.81, 0.075, timber, 0.024).rotation.z =
-        -0.19;
-      rod(-0.46, 0.98, 10.14, 0.34, 0.022, green).rotation.z = -0.19;
-      const ball = add(
-        new T.SphereGeometry(0.043, 24, 16),
-        solid("#891921"),
-        0.41,
-        0.082,
-        10.5,
-      );
-      add(
-        new T.TorusGeometry(0.043, 0.0022, 6, 30),
-        solid(white),
-        ball.position.x,
-        ball.position.y,
-        ball.position.z,
-      );
     });
     exhibit(2, 8, 3.45, -7, () => {
       box(8, 2.45, -7, 5, 0.16, 3, green).rotation.x = 0.12;

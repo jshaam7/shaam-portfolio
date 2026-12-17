@@ -1,6 +1,6 @@
 import City from "./city";
 
-import { profile as p, repos, skills, beyond, posts } from "../data/portfolio";
+import { profile as p, skills, beyond, posts } from "../data/portfolio";
 function Social() {
   return (
     <div className="social">
@@ -35,19 +35,7 @@ export default function Page() {
   return (
     <City
       panels={[
-        <section key="repos">
-          <h3>GitHub projects</h3>
-          {Object.entries(repos).map(([key, [name, tech, text]]) => (
-            <a key={key} className="row" href={p.github + "/" + key}>
-              <b>{name}</b>
-              <span>{text}</span>
-              <span>{tech} ↗</span>
-            </a>
-          ))}
-          <a className="link" href={p.github}>
-            More on GitHub ↗
-          </a>
-        </section>,
+        null,
         <section key="about">
           <small>03 / About</small>
           <h2>How I work</h2>

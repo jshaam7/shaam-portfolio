@@ -2,7 +2,7 @@
 
 [Visit the site](https://shaam-portfolio.vercel.app) · Next.js App Router, TypeScript and CSS
 
-Use the directory for direct access or drive with WASD, arrow keys or the touch controls. Reach a building or select its sign to open a story. Escape closes it. The directory and links remain available without WebGL.
+Use [Portfolio view](https://shaam-portfolio.vercel.app/#portfolio) for direct access or drive with WASD, arrow keys or the touch controls. Reach a building or select its sign to open a story. Escape closes it. The portfolio and links remain available without WebGL.
 
 Photos are optimized copies of [Vancouver UBC clock by PerryPlanet](https://commons.wikimedia.org/wiki/File:Vancouver_ubc_clock.jpg) (public domain) and [Cricket ball on grass by Matthew Bowden, www.digitallyrefreshing.com](https://commons.wikimedia.org/wiki/File:Cricket_ball_on_grass.jpg) (attribution). Club profiles are outbound links only.
 
@@ -10,7 +10,7 @@ Photos are optimized copies of [Vancouver UBC clock by PerryPlanet](https://comm
 
 Use Node 22 or 24. Run `npm ci` and `npm run dev`, then visit http://localhost:3000. Run `npm run build` and `npm start` to test production.
 
-Edit `src/data/portfolio.ts` for content, links and the update date. Add a verified GitHub slug to `repos` with a title, tools and summary. To feature it, add an entry to `projects` with a unique ID. Update the eight destinations in `src/app/city.tsx` when reordering entries. Three.js rendering and movement live in `src/app/drive.ts`.
+Edit `src/data/portfolio.ts` for content, links and the update date. Add a verified GitHub slug to `repos` with a title, tools and summary. To feature it, add an entry to `projects` with a unique ID. The four map stops are defined in `src/app/stops.ts`. Keep the public repository snapshot in sync with GitHub and label forks. Motion respects reduced-motion preferences and can be paused in the street controls. Three.js rendering and movement live in `src/app/drive.ts`.
 
 To deploy, use `npx vercel login`, link the existing project with `npx vercel link`, then run `npx vercel --prod`.
 

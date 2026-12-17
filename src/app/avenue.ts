@@ -84,8 +84,8 @@ export function avenue(refresh: () => void) {
   lane.rotation.x = -Math.PI / 2;
   lane.castShadow = false;
   const names = [
-    "APPLIED AI",
-    "RESEARCH INSTITUTE",
+    "WORK",
+    "GitHub",
     "DOCUMENT ARCHIVE",
     "CYCLE WORKSHOP",
     "VISION STUDIO",
@@ -99,9 +99,9 @@ export function avenue(refresh: () => void) {
     for (const x of [-10, 0, 10]) {
       for (let j = 0; j < 7; j++)
         box(x, 0.014, j * 0.49 - 1.47, 1.12, 0.006, 0.22, white);
-      pole(x - 1.5, 1.61, s * 2.05, 3.2, 0.037, dark);
+      pole(x - 1.5, 1.61, s * 1.87, 3.2, 0.037, dark);
       box(x - 1.5, 3.18, s * 1.82, 0.18, 0.09, 0.56, white, 0.032);
-      pole(x + 1.36, 1.1, s * 2.36, 2.2, 0.099, "#604933");
+      pole(x + 1.36, 1.1, s * 2.65, 2.2, 0.099, "#604933");
       for (let j = 0; j < 12; j++) {
         const crown = mesh(
           new T.IcosahedronGeometry(0.62, 1),
@@ -117,6 +117,25 @@ export function avenue(refresh: () => void) {
       const x = k * 10 - 15,
         i = k + (s > 0 ? 4 : 0),
         h = [5.5, 4.8, 4, 3.35, 5, 3.9, 5.7, 3.4][i];
+      if (![0, 1, 6, 7].includes(i)) {
+        box(x, 0.1, s * 5.5, 9.9, 0.2, 5.9, "#536846");
+        for (const a of [-3, 0, 3]) {
+          pole(x + a, 1.45, s * 5, 2.8, 0.15, "#604933");
+          for (let j = 0; j < 6; j++)
+            mesh(
+              new T.IcosahedronGeometry(1.14, 1),
+              j % 2 ? "#415c38" : "#637844",
+              x + a + Math.cos(j) * 0.65,
+              2.6 + j * 0.23,
+              s * 5 + Math.sin(j) * 0.75,
+            );
+        }
+        box(x, 0.58, s * 3.25, 2.6, 0.12, 0.55, oak);
+        box(x, 0.93, s * 3.52, 2.6, 0.5, 0.08, oak);
+        for (const a of [-1, 1])
+          box(x + a, 0.34, s * 3.25, 0.08, 0.5, 0.49, dark);
+        continue;
+      }
       const base = [stone, glass, brick, brick, dark, oak, brick, stucco][i];
       box(x, h / 2, s * 5.42, 8.2, h, 5, base, 0.045);
       box(x, h, s * 5.4, 8.43, 0.18, 5.26, i === 3 ? oak : dark, 0.04);

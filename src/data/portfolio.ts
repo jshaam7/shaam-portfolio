@@ -17,6 +17,13 @@ export const metrics = [
   ["200+", "Residents supported by my team"],
 ];
 export const repos = {
+  "shaam-portfolio": [
+    "Portfolio city",
+    "Three.js · Next.js",
+    "The interactive city you’re exploring.",
+  ],
+  jshaam7: ["Profile README", "Markdown", "My GitHub profile."],
+  "citz-imb-ai": ["citz-imb-ai", "Fork", "Public fork of an upstream project."],
   "cyclistic-bike-share-analysis": [
     "Cyclistic bike-share",
     "R · Tableau",
