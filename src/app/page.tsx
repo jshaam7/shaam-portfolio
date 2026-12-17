@@ -1,4 +1,5 @@
-import { Header, Metrics, Wave } from "./live";
+import City from "./city";
+import { Header, Metrics } from "./live";
 import {
   profile as p,
   work,
@@ -78,19 +79,20 @@ export default function Page() {
     <div id="top">
       <Header />
       <main className="wrap">
-        <div className="hero">
+        <div className="intro">
           <div>
             <small className="name">{p.name}</small>
             <h1>
-              I turn data into
-              <br />
-              <em>decisions.</em>
+              I turn data into <em>decisions.</em>
             </h1>
             <p>
-              UBC B+MM · BSc Statistics + Master of Management. I build
-              practical AI tools and seek co-ops in data science, analytics,
-              AI/ML, product and technology consulting.
+              UBC B+MM · BSc Statistics + Master of Management
+              <br />
+              Seeking co-ops in data science, analytics, AI/ML, product and
+              technology consulting.
             </p>
+          </div>
+          <div>
             <div className="actions">
               <a className="btn primary" href="#work">
                 Explore my work ↓
@@ -101,12 +103,8 @@ export default function Page() {
             </div>
             <Social />
           </div>
-          {p.portrait ? (
-            <img width="100%" src={p.portrait} alt={p.name} />
-          ) : (
-            <Wave />
-          )}
         </div>
+        <City />
         <Metrics />
         <Timeline />
         <section id="projects">
@@ -191,6 +189,67 @@ export default function Page() {
                 )}
               </article>
             ))}
+          </div>
+          <div className="stories">
+            <article>
+              <img
+                loading="lazy"
+                src="/campus.webp"
+                alt="Clock tower at UBC Vancouver"
+              />
+              <div>
+                <small>On campus</small>
+                <h3>Learning together</h3>
+                <p>
+                  At UBC, students can find a mentor, join a workshop or meet
+                  teammates for a data science competition.
+                </p>
+                <a href="https://www.ubcdsci.com/">UBC Data Science Club ↗</a>{" "}
+                <a className="link" href="https://www.instagram.com/ubcdsci/">
+                  @ubcdsci ↗
+                </a>
+                <a
+                  className="credit"
+                  href="https://commons.wikimedia.org/wiki/File:Vancouver_ubc_clock.jpg"
+                >
+                  Photo by PerryPlanet · Public domain
+                </a>
+              </div>
+            </article>
+            <article>
+              <img
+                loading="lazy"
+                src="/cricket.webp"
+                alt="Red cricket ball on grass"
+              />
+              <div>
+                <small>Around Vancouver</small>
+                <h3>Cricket in the city</h3>
+                <p>
+                  Explore campus drop-ins and The Overcast podcast at UBC, or
+                  discover club cricket in Kitsilano.
+                </p>
+                <a href="https://linktr.ee/Ubccricketclub">
+                  AMS Cricket Club ↗
+                </a>{" "}
+                · <a href="https://www.meralomacricket.com/">Meraloma ↗</a>{" "}
+                <div className="link">
+                  <a href="https://www.instagram.com/amsubccricketclub/">
+                    @amsubccricketclub ↗
+                  </a>{" "}
+                  ·{" "}
+                  <a href="https://www.instagram.com/meralomacricket/">
+                    @meralomacricket ↗
+                  </a>
+                </div>
+                <a
+                  className="credit"
+                  href="https://commons.wikimedia.org/wiki/File:Cricket_ball_on_grass.jpg"
+                >
+                  Photo by Matthew Bowden · www.digitallyrefreshing.com
+                </a>
+              </div>
+            </article>
           </div>
         </section>
       </main>

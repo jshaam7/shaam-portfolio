@@ -2,13 +2,15 @@
 
 [Visit the site](https://shaam-portfolio.vercel.app) · Next.js App Router, TypeScript and CSS
 
-Choose a point on the homepage chart to explore analytics, AI or community work. Use Next and Previous to move through a tour or Escape to exit.
+Focus the city and drive with WASD, arrow keys or the touch controls. Reach a building or select its sign to open a story. Escape closes it. The links and regular portfolio remain available without WebGL.
+
+Photos are optimized copies of [Vancouver UBC clock by PerryPlanet](https://commons.wikimedia.org/wiki/File:Vancouver_ubc_clock.jpg) (public domain) and [Cricket ball on grass by Matthew Bowden, www.digitallyrefreshing.com](https://commons.wikimedia.org/wiki/File:Cricket_ball_on_grass.jpg) (attribution). Club profiles are outbound links only.
 
 ## Development
 
 Use Node 22 or 24. Run `npm ci` and `npm run dev`, then visit http://localhost:3000. Run `npm run build` and `npm start` to test production.
 
-Edit `src/data/portfolio.ts` for content, links and the update date. Add a verified GitHub slug to `repos` with a title, tools and summary. To feature it, add an entry to `projects` with a unique ID. Tour stops in `src/app/live.tsx` reference those IDs.
+Edit `src/data/portfolio.ts` for content, links and the update date. Add a verified GitHub slug to `repos` with a title, tools and summary. To feature it, add an entry to `projects` with a unique ID. Update the six destinations in `src/app/city.tsx` when reordering entries. Three.js rendering and movement live in `src/app/drive.ts`.
 
 To deploy, use `npx vercel login`, link the existing project with `npx vercel link`, then run `npx vercel --prod`.
 
@@ -19,4 +21,4 @@ To deploy, use `npx vercel login`, link the existing project with `npx vercel li
 - Treat every committed file as public. Check résumé text, metadata, embedded files and links for private details. Use only the public PDF. Keep employer descriptions general and exclude internal data, documents and results.
 - The site publishes a contact email and profile links. It uses mailto, locally hosted Manrope (SIL OFL) and curated repository data. No application analytics, tracking scripts, contact database or API keys are required. Hosting providers and external sites may log requests.
 - Check live response headers with `curl -I https://shaam-portfolio.vercel.app`. Framing, referrer disclosure and device permissions are restricted in `next.config.ts`.
-- Test mobile layout, keyboard navigation, reduced motion, tour destinations and the deployed PDF after changes.
+- Test mobile layout, keyboard navigation, reduced motion, city destinations and the deployed PDF after changes.

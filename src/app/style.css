@@ -2,10 +2,10 @@
   box-sizing: border-box;
 }
 :root {
-  --ink: #122335;
-  --accent: #f45119;
-  --line: #d6d9d6;
-  --paper: #faf9f5;
+  --ink: #f3f6ff;
+  --accent: #6af3da;
+  --line: #2b3049;
+  --paper: #080918;
   scroll-behavior: smooth;
   scroll-padding-top: 75px;
 }
@@ -34,7 +34,7 @@ summary {
 }
 a:hover,
 summary:hover {
-  color: #bb3908;
+  color: #ff92d0;
 }
 :focus-visible {
   outline: 3px solid #1470be;
@@ -101,7 +101,7 @@ button {
 .primary,
 .btn:hover,
 footer {
-  background: var(--ink);
+  background: #10132a;
   color: white;
   border-color: var(--ink);
 }
@@ -122,7 +122,7 @@ small {
     monospace;
   letter-spacing: 1.4px;
   text-transform: uppercase;
-  color: #ad380e;
+  color: #6af3da;
 }
 .name {
   display: flex;
@@ -155,12 +155,12 @@ em {
     italic 1.21em/0.94 Georgia,
     "Times New Roman",
     serif;
-  color: #ec4912;
+  color: #6af3da;
   letter-spacing: -0.065em;
 }
 p,
 .row span {
-  color: #475463;
+  color: #bbc4dc;
 }
 .hero p {
   max-width: 520px;
@@ -176,32 +176,6 @@ p,
   margin-top: 25px;
   font-size: 14px;
 }
-figure {
-  position: relative;
-  margin: 0;
-  background-image:
-    linear-gradient(#23395110 1px, transparent 1px),
-    linear-gradient(90deg, #23395110 1px, transparent 1px);
-  background-size: 10% 12.5%;
-}
-canvas,
-figure svg {
-  width: 100%;
-  display: block;
-}
-figure svg {
-  position: absolute;
-  inset: 0;
-}
-figure small {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  font-size: 10px;
-  color: #526171;
-  background: var(--paper);
-  padding-left: 10px;
-}
 .metrics,
 .grid,
 .two {
@@ -215,7 +189,7 @@ figure small {
 .metrics div {
   padding: 0 16% 0 12%;
   font-size: 15px;
-  color: #475463;
+  color: #bbc4dc;
 }
 .metrics div:first-child {
   padding-left: 0;
@@ -275,7 +249,7 @@ summary {
 }
 .link,
 summary {
-  color: #ad380e;
+  color: #6af3da;
 }
 .grid {
   grid-template-columns: repeat(3, 1fr);
@@ -287,7 +261,7 @@ summary {
   padding: 26px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #fff;
+  background: #12162b;
 }
 .grid small {
   margin-bottom: 24px;
@@ -300,7 +274,7 @@ summary {
   gap: 14px;
 }
 a.row:hover {
-  background: #fff;
+  background: #12162b;
 }
 .two {
   grid-template-columns: 1fr 1fr;
@@ -311,7 +285,7 @@ li {
   padding: 9px;
 }
 li::marker {
-  color: #ad380e;
+  color: #6af3da;
   font-weight: bold;
 }
 footer p,
@@ -458,97 +432,252 @@ figure {
 .email {
   overflow-wrap: anywhere;
 }
-.point,
-.tour button {
-  display: block;
-  border: 0;
-  font:
-    750 14px "Manrope Variable",
-    sans-serif;
+:root {
+  color-scheme: dark;
 }
-.point {
-  position: absolute;
-  transform: translate(-50%, -100%);
-  padding: 0 0 32px;
-  background: transparent;
-  margin-top: 12px;
-  white-space: nowrap;
+.brand i {
+  background: repeating-linear-gradient(
+    90deg,
+    #6af3da 0 6px,
+    transparent 6px 10px
+  );
 }
-.point span,
-.tour {
-  background: var(--ink);
-  color: white;
-  border-radius: 24px;
-  box-shadow: 0 5px 20px #12233524;
-}
-.point span {
-  display: block;
-  padding: 7px 14px;
-}
-.point:hover span,
-.point:focus-visible span {
-  background: #b73606;
-}
-.tour {
-  position: fixed;
-  bottom: max(18px, env(safe-area-inset-bottom));
-  left: 50%;
-  transform: translateX(-50%);
+.intro,
+.dash,
+.controls {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px 7px 6px 17px;
-  z-index: 8;
-  white-space: nowrap;
-  font-size: 14px;
+  justify-content: space-between;
+  gap: 16px;
 }
-.tour span {
-  margin-right: 10px;
+.intro {
+  padding: 38px 0 28px;
 }
-.tour button {
-  background: transparent;
-  color: white;
-  min-width: 38px;
-  height: 38px;
-  border-radius: 24px;
+.intro h1 {
+  font-size: clamp(38px, 4.4vw, 68px);
+  margin: 14px 0;
+}
+.intro p {
+  margin: 0;
+  font-size: 15px;
+}
+.intro .actions {
   margin: 0;
 }
-.tour button:nth-child(3) {
-  background: white;
-  color: var(--ink);
-  padding: 0 14px;
+.intro .social {
+  justify-content: flex-end;
+  margin-top: 14px;
 }
-.tour button:disabled {
-  opacity: 0.45;
+.primary,
+.btn:hover,
+.primary:hover {
+  background: #6af3da;
+  color: #070a19;
+  border-color: #6af3da;
 }
-.tour button:hover:enabled {
-  background: #bd390b;
+.primary:hover {
+  background: #ff92d0;
+}
+.city {
+  background: radial-gradient(
+    ellipse at 48% 47%,
+    #392870,
+    #121630 65%,
+    #0e1125
+  );
+  border: 1px solid #383962;
+  border-radius: 24px;
+  margin-bottom: 32px;
+  position: relative;
+}
+.dash,
+.controls {
+  padding: 15px 24px;
+  color: #bac3e5;
+  font-size: 14px;
+}
+.dash b {
+  color: #69f9da;
+  font: 700 14px monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.95;
+  background-image: radial-gradient(#9f9cff44 0.8px, transparent 1px);
+  background-size: 26px 26px;
+}
+.stage canvas {
+  position: absolute;
+  inset: 0;
+}
+.stage:focus-visible {
+  outline: 2px solid #6af3da;
+}
+.city button {
+  display: block;
+  margin: 0;
+  font:
+    700 14px "Manrope Variable",
+    sans-serif;
+}
+.marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #090b20ed;
+  border: 1px solid currentColor;
+  border-radius: 24px;
+  padding: 7px 14px;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px #06072288;
+}
+.marker:hover,
+.marker:focus-visible {
+  box-shadow: 0 0 20px currentColor;
+  transform: translate(-50%, -55%);
+}
+.controls div {
+  display: flex;
+  gap: 6px;
+}
+.controls button,
+.city .close {
+  background: #242748;
+  border: 1px solid #43496a;
   color: white;
+  border-radius: 10px;
+  width: 44px;
+  height: 42px;
+  font-size: 20px;
+  touch-action: none;
+  user-select: none;
 }
-article {
-  scroll-margin-top: 38px;
+.controls button:active {
+  background: #7551d1;
 }
-article.spotlight {
-  outline: 2px solid var(--accent);
-  outline-offset: 7px;
-  border-radius: 12px;
-  background: #fff8ef;
+.offline {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  place-items: center;
+  padding: 16px;
 }
-#work .spotlight {
-  padding-inline: 16px;
+.offline p {
+  grid-column: span 2;
 }
-body:has(.tour) {
-  padding-bottom: 80px;
+.offline .marker {
+  position: static;
+  transform: none;
 }
-@media (max-width: 600px) {
-  .point {
-    font-size: 12px;
-    padding-bottom: 24px;
+dialog {
+  background: #131731;
+  color: white;
+  width: min(92%, 580px);
+  border: 1px solid #565487;
+  border-radius: 20px;
+  padding: 0;
+}
+dialog > div {
+  padding: 32px;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #030519d9;
+  backdrop-filter: blur(5px);
+}
+.city .close {
+  float: right;
+}
+dialog h3,
+.city dialog .primary {
+  margin-top: 22px;
+}
+.stories {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.stories article {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  background: #13162c;
+  border-radius: 18px;
+}
+.stories img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+.stories article div {
+  padding: 22px;
+}
+.stories h3,
+.credit {
+  display: block;
+  margin-top: 16px;
+}
+.credit {
+  color: #bdc4dc;
+  font-size: 12px;
+}
+@media (max-width: 1000px) {
+  .intro {
+    display: block;
   }
-  .point span {
-    padding: 6px 9px;
+  .intro .actions {
+    margin-top: 16px;
   }
-  .tour {
+  .intro .social {
+    justify-content: flex-start;
+  }
+  .marker {
+    font-size: 12px !important;
+    padding: 5px 9px;
+  }
+}
+@media (max-width: 720px) {
+  .wrap {
+    width: 93%;
+  }
+  .controls,
+  .intro {
+    flex-direction: column;
+  }
+  .stories {
+    grid-template-columns: 1fr;
+  }
+  .dash {
+    padding: 14px;
     font-size: 12px;
+  }
+  .dash b {
+    font-size: 12px;
+  }
+  .controls {
+    font-size: 12px;
+    text-align: center;
+  }
+  .stage {
+    aspect-ratio: 1.95;
+  }
+  .intro h1 {
+    line-height: 1.14;
+  }
+}
+@media (max-width: 669px) {
+  .stage {
+    aspect-ratio: 0.94;
+  }
+  .marker {
+    font-size: 11px !important;
+    padding: 6px;
+  }
+  .controls {
+    padding: 10px;
+  }
+  .city button.marker {
+    min-height: 29px;
   }
 }
