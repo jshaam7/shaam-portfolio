@@ -337,6 +337,7 @@ export function interior(
             [2.8, -3.35],
             [-2.8, 3.35],
             [2.8, 3.35],
+            [0, -3.85],
           ]
         : [
             [-3, -2],
@@ -383,6 +384,18 @@ export function interior(
         continue;
       }
       if (id === 0) {
+        if (i === 4) {
+          points[i].y = 2.05;
+          box(x, 0.54, z, 0.92, 1.08, 0.57, wood);
+          box(x, 1.1, z, 1.08, 0.09, 0.69, metal);
+          box(x, 0.73, z + 0.29, 0.84, 0.47, 0.025, "#183f79");
+          panel(x, 0.74, z + 0.32, 0.68, 0.28, "DSCI");
+          bar(x + 0.3, 1.1, z, x + 0.3, 1.4, z - 0.12, 0.018, black);
+          ball(x + 0.3, 1.4, z - 0.12, 0.046, black);
+          panel(x, 1.65, z - 0.83, 1.58, 1.08, "UBC DATA SCIENCE CLUB");
+          obs.push([x, z, 0.76, 0.57]);
+          continue;
+        }
         const accent = ["#25423e", "#27456a", "#824d32", "#53653f"][i];
         box(x, 1.6, z - 1.42, 3.72, 3.2, 0.12, accent);
         box(x, 0.015, z, 3.64, 0.025, 2.95, accent);
@@ -405,6 +418,20 @@ export function interior(
               );
           }
           box(x, 0.89, z + 0.34, 0.85, 0.045, 0.25, metal);
+          const u = x + 0.87;
+          box(u, 0.936, z + 0.28, 0.38, 0.135, 0.38, "#bd995f");
+          box(u, 0.93, z + 0.473, 0.36, 0.103, 0.012, black);
+          for (let j = 0; j < 18; j++)
+            box(
+              u - 0.166 + j * 0.0195,
+              0.93,
+              z + 0.48,
+              0.008,
+              0.102,
+              0.009,
+              "#cbab73",
+            ).rotation.z = 0.21;
+          panel(u, 1.07, z + 0.22, 0.61, 0.105, "NVIDIA DGX Spark");
         } else if (i === 1) {
           panel(x, 1.82, z - 0.83, 2.85, 1.57, "DSSG", "midterm");
           for (let j = 0; j < 4; j++)
@@ -435,7 +462,7 @@ export function interior(
             ).rotation.y = 0.09 * j;
           panel(x, 1.95, z - 0.77, 2.25, 0.63, "OCR   /   EXTRACTION");
         } else {
-          panel(x, 1.98, z - 0.97, 2.6, 1.34, "Residence life", "campus");
+          panel(x, 1.98, z - 0.97, 2.6, 1.34, "Totem Park", "totem");
           for (let j = 0; j < 5; j++) {
             box(
               x - 0.8 + j * 0.4,
@@ -677,12 +704,12 @@ export function interior(
       z = points[i].z * scale + 50;
     g.setAttribute(
       "transform",
-      `translate(${x - [20, 50, 80, 70][i]} ${z - (i === 1 ? 14 : 30)})`,
+      `translate(${x - [20, 50, 80, 70, 45][i]} ${z - (i === 1 ? 14 : 30)})`,
     );
     if (field) {
       g.setAttribute(
         "transform",
-        `translate(${x} ${z}) scale(.56) translate(${-[20, 50, 80, 70][i]} ${-(i === 1 ? 14 : 30)})`,
+        `translate(${x} ${z}) scale(.56) translate(${-[20, 50, 80, 70, 45][i]} ${-(i === 1 ? 14 : 30)})`,
       );
     }
   });

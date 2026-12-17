@@ -90,7 +90,7 @@ export function avenue(refresh: () => void) {
     "CYCLE WORKSHOP",
     "VISION STUDIO",
     "BOLT",
-    "UBC   /   LECTURE HALL",
+    "UBC   /   COURSEWORK",
     "CRICKET GROUND",
   ];
   for (const s of [-1, 1]) {

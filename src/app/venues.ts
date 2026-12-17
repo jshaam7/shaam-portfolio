@@ -323,16 +323,16 @@ export function venue(
   }
   box(0, 2.84, 7.82, 2, 2.75, 0.15, timber);
   exhibit(0, -5.25, 3.62, -6.7, () =>
-    panel(-5.25, 2.33, -6.7, 2.6, 2.25, "Residence life", "campus"),
+    panel(-5.25, 2.33, -6.7, 2.6, 2.25, "AI ENGINEERING"),
   );
   exhibit(1, 0, 4.88, -7.4, () => {
-    panel(0, 3.03, -7.4, 6.65, 3.37, "UBC    /    DATA SCIENCE CLUB");
+    panel(0, 3.03, -7.4, 6.65, 3.37, "DATA SCIENCE");
     box(0, 0.59, -5.65, 1.35, 1.18, 0.76, timber, 0.05);
     box(0, 1.22, -5.65, 1.49, 0.09, 0.88, steel);
     rod(0.49, 1.45, -5.7, 0.43, 0.022, steel).rotation.x = 0.4;
     obs.push([0, -5.65, 0.88, 0.6]);
   });
   exhibit(2, 5.25, 3.62, -6.7, () =>
-    panel(5.25, 2.33, -6.7, 2.6, 1.65, "DSSG", "midterm"),
+    panel(5.25, 2.33, -6.7, 2.6, 1.65, "PRODUCT  /  CONSULTING"),
   );
 }

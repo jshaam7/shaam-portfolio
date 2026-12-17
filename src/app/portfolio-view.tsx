@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   work,
   projects,
@@ -19,11 +19,35 @@ export default function PortfolioView({
   open: (id: number, story?: boolean) => void;
   close: () => void;
 }) {
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    let value = document.documentElement.dataset.theme === "dark";
+    try {
+      value = localStorage.getItem("portfolio-theme") === "dark";
+    } catch {}
+    document.documentElement.dataset.theme = value ? "dark" : "light";
+    setDark(value);
+  }, []);
   const [tab, setTab] = useState(github ? 4 : 0);
   return (
     <div className="folio">
       <div className="folio-top">
         <button onClick={close}>Explore 3D city →</button>
+        <button
+          className="theme-toggle"
+          aria-label="Dark mode"
+          aria-pressed={dark}
+          onClick={() => {
+            const next = dark ? "light" : "dark";
+            document.documentElement.dataset.theme = next;
+            setDark(!dark);
+            try {
+              localStorage.setItem("portfolio-theme", next);
+            } catch {}
+          }}
+        >
+          {dark ? "☀ Light" : "☾ Dark"}
+        </button>
         <a href="/resume.pdf">Résumé ↗</a>
         <a href={profile.linkedin}>LinkedIn ↗</a>
       </div>
@@ -115,6 +139,11 @@ export default function PortfolioView({
         ) : (
           <>
             <h2>{sections[tab]}</h2>
+            {tab === 1 && (
+              <button className="course-link" onClick={() => open(6, true)}>
+                UBC · Selected coursework ↗
+              </button>
+            )}
             <div className="folio-grid">
               {(tab === 1 ? work : projects).map((entry, i) => (
                 <article key={entry.id}>
@@ -152,13 +181,22 @@ export default function PortfolioView({
               ))}
               {tab === 1 && (
                 <article>
-                  <img src="/campus.webp" alt="UBC campus" />
+                  <img src="/totem.webp" alt="Totem Park Residence, UBC" />
                   <small>{beyond[0][1]}</small>
                   <h3>{beyond[0][0]}</h3>
                   <p>{beyond[0][2]}</p>
-                  <button onClick={() => open(6, true)}>
+                  <button onClick={() => open(10)}>
                     Residence and leadership →
                   </button>
+                </article>
+              )}
+              {tab === 1 && (
+                <article>
+                  <small>{beyond[1][1]}</small>
+                  <h3>President</h3>
+                  <p>{beyond[1][2]}</p>
+                  <a href="https://www.ubcdsci.com/">Club website ↗</a>
+                  <button onClick={() => open(10)}>Community →</button>
                 </article>
               )}
             </div>

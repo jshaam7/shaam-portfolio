@@ -2,6 +2,7 @@
 import { useRef, useState, useEffect } from "react";
 import { destinations, nextStop } from "./stops";
 import { Feed, useFeed } from "./feed";
+import { Courses, tracks } from "./coursework";
 import PortfolioView from "./portfolio-view";
 import Room from "./room";
 import Gallery from "./gallery";
@@ -22,7 +23,7 @@ const labels = [
   "Bike Share",
   "Deepfakes",
   "Datathon",
-  "UBC Lecture Hall",
+  "UBC Coursework",
   "Cricket Ground",
 ];
 const colors = [
@@ -384,8 +385,8 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                       </button>
                     ))}
                   {selected < 3 && (
-                    <button className="link" onClick={() => open(6, true)}>
-                      {beyond[0][0]} ↗
+                    <button className="link" onClick={() => open(10)}>
+                      Residence & club leadership ↗
                     </button>
                   )}
                   <small>{entry.date}</small>
@@ -420,28 +421,26 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                 </>
               ) : (
                 <>
-                  <small>
-                    {selected === 6
-                      ? "Leadership · University of British Columbia"
-                      : "Beyond work · Vancouver"}
-                  </small>
-                  <h3>{labels[selected]}</h3>
-                  {beyond
-                    .slice(selected === 6 ? 0 : 2, selected === 6 ? 2 : 3)
-                    .map(([title, org, body]) => (
-                      <div key={title}>
-                        <b>
-                          {title} · {org}
-                        </b>
-                        <p>{body}</p>
-                      </div>
-                    ))}
+                  {selected === 6 ? (
+                    <>
+                      <small>UBC · Dean’s List 2024–25</small>
+                      <h2>Selected coursework</h2>
+                      {tracks.map((track, i) => (
+                        <section key={track.name}>
+                          <h3>{track.name}</h3>
+                          <Courses index={i} />
+                        </section>
+                      ))}
+                    </>
+                  ) : (
+                    <>
+                      <h3>{labels[selected]}</h3>
+                      <p>{beyond[2][2]}</p>
+                    </>
+                  )}
                   {selected === 7 && (
                     <a href={profile.cricket}>BCMCL player profile ↗</a>
                   )}
-                  <button className="link" onClick={() => open(10)}>
-                    Explore community photos ↗
-                  </button>
                 </>
               )}
               {selected < 8 && reading && (

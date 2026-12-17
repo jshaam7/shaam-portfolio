@@ -1,4 +1,5 @@
 "use client";
+import { Courses, tracks } from "./coursework";
 import { destinations, nextStop } from "./stops";
 import { Feed } from "./feed";
 import { useContext } from "react";
@@ -13,13 +14,6 @@ type Piece = {
   symbol?: string;
 };
 const video = "https://www.youtube.com/watch?v=o6oWk0pg4yk";
-const screening: Piece = {
-  name: "DSSG screening",
-  image: "midterm",
-  caption:
-    "Sustainable Consumption Research · Data Validation and Analysis. Watch my DSSG midterm presentation for the UBC Sustainable Materials Lab.",
-  href: video,
-};
 const rooms: Piece[][] = [
   [
     ...work.map((entry, i) => ({
@@ -31,7 +25,12 @@ const rooms: Piece[][] = [
     {
       name: beyond[0][0],
       caption: beyond[0][1] + " · " + beyond[0][2],
-      image: "campus",
+      image: "totem",
+    },
+    {
+      name: "President · UBC Data Science Club",
+      caption: beyond[1][2],
+      href: "https://www.ubcdsci.com/",
     },
   ],
   [
@@ -139,21 +138,7 @@ const rooms: Piece[][] = [
         "Influencer outreach and Instagram Shopping were projected to increase impressions from 60K to 120K. This was a forecast.",
     },
   ],
-  [
-    {
-      name: "Residence life",
-      image: "campus",
-      caption: beyond[0][2] + " Campus photo by PerryPlanet.",
-      action: 10,
-    },
-    {
-      name: "Data Science Club",
-      symbol: "DSCI",
-      caption: beyond[1][2],
-      href: "https://www.ubcdsci.com/",
-    },
-    screening,
-  ],
+  tracks,
   [
     {
       name: "Player profile",
@@ -237,7 +222,9 @@ export default function Room({
             ? "Browse repositories"
             : id < 6
               ? "Work experience"
-              : "My story"}{" "}
+              : id === 6
+                ? "All courses"
+                : "My story"}{" "}
           ↗
         </button>
       </div>
@@ -251,7 +238,7 @@ export default function Room({
           fill="#192420"
           stroke="#ddd4bf"
         />
-        {(id === 0 ? [20, 50, 80, 70] : [20, 50, 80]).map((x, i) => (
+        {(id === 0 ? [20, 50, 80, 70, 45] : [20, 50, 80]).map((x, i) => (
           <g
             key={x}
             role="button"
@@ -306,7 +293,7 @@ export default function Room({
       </div>
       <div className="walkhint">
         {id === 0
-          ? "Turn around for stations 3 & 4 · Select a number on the map"
+          ? "Select a station on the map · Turn around for 3 and 4"
           : "WASD to walk · Drag to look · E to inspect nearby objects"}
       </div>
       <div className="itemlist">
@@ -332,6 +319,19 @@ export default function Room({
               <img src={"/" + item.image + ".webp"} alt={item.name} />
             )}
             <p>{item.caption}</p>
+            {id === 6 && focus !== null && <Courses index={focus} />}
+            {id === 0 && focus === 0 && (
+              <a
+                href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                On the desk · NVIDIA DGX Spark ↗
+              </a>
+            )}
+            {id === 0 && focus === 3 && (
+              <small>Totem Park Residence · Daderot, CC0</small>
+            )}
             {item.href && (
               <a href={item.href} target="_blank" rel="noreferrer">
                 {item.href === video

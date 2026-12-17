@@ -45,3 +45,9 @@ The local WebP materials are optimized from Poly Haven CC0 assets. Sources inclu
 The Projects and GitHub tabs and the GitHub room share `/api/repos`. The endpoint lists public repositories without a token and caches responses on Vercel for five minutes. Visible tabs check every five minutes and on return. Allow time for GitHub caching. No redeploy is needed for new repositories.
 
 Add a short introductory paragraph and a screenshot such as `![Preview](docs/preview.png)` to the default branch’s root README.md. The feed uses plain text and GitHub-hosted images. Forks, the profile and government repositories are excluded from automatic excerpts. Review screenshots and text before making a repository public. The filters cannot detect every sensitive detail.
+
+## Design and exhibits
+
+[Color system and contrast tests](COLOR-SYSTEM.md) · [CSS tokens](public/colors.css)
+
+Work includes four corner stations and a central club presidency lectern. [Totem Park Residence by Daderot](https://commons.wikimedia.org/wiki/File:Totem_Park_Residence_-_University_of_British_Columbia_Vancouver_-_DSC07672.jpg) is a CC0 photograph converted to WebP. The desk includes a stylized [NVIDIA DGX Spark](https://docs.nvidia.com/dgx/dgx-spark/hardware.html). UBC Coursework links to the university calendar. Only selected completed academic courses are published.
