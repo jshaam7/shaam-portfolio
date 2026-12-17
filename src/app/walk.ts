@@ -1,3 +1,5 @@
+import { materials, venue } from "./venues";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import * as T from "three";
 type Piece = { name: string; image?: string; symbol?: string };
 export function interior(
@@ -32,7 +34,7 @@ export function interior(
   ][id];
   const metal = "#526263";
   const mats = new Map<string, T.MeshStandardMaterial>();
-  const cube = new T.BoxGeometry(),
+  const cube = new RoundedBoxGeometry(1, 1, 1, 1, 0.022),
     cylinder = new T.CylinderGeometry(1, 1, 1, 24),
     orb = new T.SphereGeometry(1, 20, 16);
   function shape(
@@ -106,79 +108,6 @@ export function interior(
   scene.add(glow);
   const studio = id === 4,
     lab = id === 0 || id === 2;
-  const timber = ["#ac805b", "#af825e", "#a57a56", "#ae8564"];
-  const flooring = lab
-    ? ["#969993", "#94958f"]
-    : studio
-      ? ["#383936", "#3e403d"]
-      : id === 7
-        ? ["#416247", "#466b50"]
-        : timber;
-  for (let i = 0; i < 40; i++)
-    box(
-      0,
-      -0.055,
-      -4.875 + i * 0.25,
-      10,
-      0.1,
-      0.249,
-      flooring[i % flooring.length],
-    );
-  box(0, 2, -5, 10, 4, 0.13, wall);
-  box(0, 2, 5, 10, 4, 0.13, ivory);
-  box(0, 4, 0, 10, 0.1, 10, ivory).castShadow = false;
-  for (const sign of [-1, 1]) {
-    box(5 * sign, 2, 0, 0.13, 4, 10, sign === 1 ? ivory : wall);
-    box(4.89 * sign, 0.12, 0, 0.1, 0.24, 10, wood);
-    for (const z of studio || id === 0 ? [] : [-2, 1.45]) {
-      const glass = box(sign * 4.88, 2, z, 0.04, 2.35, 2.65, "#c2d4d7");
-      glass.material.emissive.set("#869da1");
-      for (let j = -1; j <= 1; j++)
-        box(sign * 4.83, 2, z + j * 1.33, 0.09, 2.47, 0.07, oak);
-      for (const y of [0.8, 2.15, 3.2])
-        box(sign * 4.81, y, z, 0.14, 0.085, 2.79, oak);
-    }
-    if (studio || id === 0) {
-      for (let j = -6; j <= 6; j++)
-        box(sign * 4.86, 2, j * 0.72, 0.15, 3.9, 0.63, studio ? black : metal);
-    }
-    if (id === 1 || id === 6)
-      for (let j = 0; j < 16; j++)
-        box(
-          sign * (3.1 + j * 0.105),
-          1.97,
-          -4.81 + 0.07 * (j % 2),
-          0.13,
-          3.94,
-          0.11,
-          id === 1 ? "#6e302b" : wood,
-        );
-  }
-  for (let j = 0; j < 5; j++)
-    box(0, 3.86, j * 2 - 4, 10, 0.2, 0.16, lab || studio ? metal : wood);
-  if (lab || studio) {
-    for (const x of [-3, 0, 3])
-      box(x, 3.69, 0, 0.25, 0.06, 7, "#f5e8cf").material.emissive.set(
-        "#ffeacc",
-      );
-  } else {
-    for (let j = -1; j <= 1; j++) {
-      bar(j * 3, 3.9, -2, j * 3, 3.35, -2, 0.018, black);
-      shape(cylinder, j * 3, 3.3, -2, 0.39, 0.21, 0.39, black);
-      shape(
-        cylinder,
-        j * 3,
-        3.18,
-        -2,
-        0.35,
-        0.04,
-        0.35,
-        "#ffe5af",
-      ).material.emissive.set("#ffc675");
-    }
-  }
-  box(0, 1.29, 4.88, 1.62, 2.58, 0.1, wood);
-  ball(0.58, 1.15, 4.74, 0.064, oak);
   const obs: number[][] = [];
   function table(x: number, z: number, w: number, d: number, c = wood) {
     obs.push([x, z, w / 2 + 0.21, d / 2 + 0.21]);
@@ -198,6 +127,16 @@ export function interior(
   let dirty = true,
     dead = false;
   const maps: T.Texture[] = [];
+  const surfaces = materials(() => {
+    dirty = true;
+  });
+  const field = id === 7,
+    hall = id === 6;
+  const scale = field ? 0.97 : hall ? 6 : 10;
+  const rise = (z: number) =>
+    hall
+      ? Math.min(7, Math.max(0, Math.floor((z + 2.69) / 1.38) + 1)) * 0.21
+      : 0;
   function panel(
     x: number,
     y: number,
@@ -264,220 +203,384 @@ export function interior(
         );
     }
   }
-  panel(
-    0,
-    2.94,
-    -4.79,
-    3.65,
-    0.62,
-    [
-      "SYSTEMS LAB",
-      "DSSG",
-      "DOCUMENT ARCHIVE",
-      "CYCLE WORKSHOP",
-      "VISION STUDIO",
-      "BOLT",
-      "UBC   /   COMMONS",
-      "CRICKET PAVILION",
-    ][id],
-  );
-  const ranges: number[] = [];
-  const positions = [
-    [-3, -2],
-    [0, -3.55],
-    [3, -2],
-  ];
-  for (let i = 0; i < 3; i++) {
-    ranges.push(scene.children.length);
-    const [x, z] = positions[i],
-      p = items[i];
-    points.push(new T.Vector3(x, 2.52, z));
-    if (id === 3 && i === 1) {
-      for (const a of [-1, 1]) {
-        const wheel = new T.Mesh(
-          new T.TorusGeometry(0.64, 0.066, 12, 48),
-          mats.get(black),
-        );
-        wheel.position.set(a * 1.03, 0.72, z);
-        scene.add(wheel);
-        for (let j = 0; j < 12; j++)
-          bar(
-            a * 1.03,
-            0.72,
-            z,
-            a * 1.03 + 0.61 * Math.sin(j * 0.524),
-            0.72 + 0.61 * Math.cos(j * 0.524),
-            z,
-            0.009,
-            metal,
+  if (field || hall) {
+    glow.intensity = field ? 0 : 6;
+    venue(id, { scene, light, maps: surfaces, points, obs, panel });
+  } else {
+    const flooring = new T.MeshStandardMaterial({
+      map: surfaces.get(
+        lab
+          ? "concrete_wall_004"
+          : studio
+            ? "asphalt_floor"
+            : "oak_wood_planks",
+        4,
+        4,
+      ),
+    });
+    box(0, -0.055, 0, 10, 0.1, 10, ivory).material = flooring;
+    box(0, 2, -5, 10, 4, 0.13, wall).material = new T.MeshStandardMaterial({
+      map: surfaces.get(
+        id === 3 ? "factory_brick" : lab ? "concrete_wall_004" : "grey_plaster",
+        3,
+        1.2,
+      ),
+      color: id === 3 ? ivory : wall,
+    });
+    box(0, 2, 5, 10, 4, 0.13, ivory);
+    box(0, 4, 0, 10, 0.1, 10, ivory).castShadow = false;
+    for (const sign of [-1, 1]) {
+      box(5 * sign, 2, 0, 0.13, 4, 10, sign === 1 ? ivory : wall);
+      box(4.89 * sign, 0.12, 0, 0.1, 0.24, 10, wood);
+      for (const z of studio || id === 0 ? [] : [-2, 1.45]) {
+        const glass = box(sign * 4.88, 2, z, 0.04, 2.35, 2.65, "#c2d4d7");
+        glass.material.emissive.set("#869da1");
+        for (let j = -1; j <= 1; j++)
+          box(sign * 4.83, 2, z + j * 1.33, 0.09, 2.47, 0.07, oak);
+        for (const y of [0.8, 2.15, 3.2])
+          box(sign * 4.81, y, z, 0.14, 0.085, 2.79, oak);
+      }
+      if (studio || id === 0) {
+        for (let j = -6; j <= 6; j++)
+          box(
+            sign * 4.86,
+            2,
+            j * 0.72,
+            0.15,
+            3.9,
+            0.63,
+            studio ? black : metal,
           );
       }
-      for (const [a, b, c, d] of [
-        [-1, 0.72, -0.45, 1.55],
-        [-1, 0.72, 0, 0.6],
-        [0, 0.6, -0.45, 1.55],
-        [0, 0.6, 0.74, 1.52],
-        [-0.45, 1.55, 0.74, 1.52],
-        [1, 0.72, 0.6, 1.96],
-      ])
-        bar(a, b, z, c, d, z, 0.052, "#d55d29");
-      box(-0.45, 1.61, z, 0.48, 0.1, 0.21, black);
-      box(0.61, 1.95, z, 0.09, 0.08, 0.68, black);
-      obs.push([x, z, 1.9, 0.46]);
-      continue;
-    }
-    if (id === 7 && i === 1) {
-      box(0, 0.009, -1, 2, 0.014, 6, "#ba9d6c");
-      for (let k = -1; k <= 1; k++)
-        bar(k * 0.15, 0, z, k * 0.15, 1.22, z, 0.044, oak);
-      box(0, 1.24, z, 0.44, 0.055, 0.07, wood);
-      ball(0.47, 0.14, z + 0.18, 0.14, "#9f2c20");
-      box(-0.69, 0.63, z, 0.34, 1.24, 0.15, oak).rotation.z = -0.24;
-      bar(-0.55, 1.2, z, -0.39, 1.88, z, 0.066, black);
-      obs.push([x, z, 1.1, 0.55]);
-      continue;
-    }
-    if (id === 0 && i !== 1) {
-      obs.push([x, z, 0.93, 0.69]);
-      box(x, 1.05, z, 1.32, 2.1, 0.82, black);
-      for (let k = 0; k < 11; k++) {
-        box(x, 0.19 + k * 0.17, z + 0.42, 1.16, 0.136, 0.06, metal);
-        box(
-          x - 0.46,
-          0.19 + k * 0.17,
-          z + 0.46,
-          0.09,
-          0.033,
-          0.02,
-          k % 2 ? oak : "#89c799",
-        );
-      }
-      continue;
-    }
-    if (id === 2 && i !== 1) {
-      table(x, z, 2, 1);
-      for (let j = 0; j < 3; j++)
-        for (let k = 0; k < 6; k++)
+      if (id === 1)
+        for (let j = 0; j < 16; j++)
           box(
-            x + (j - 1) * 0.54,
-            0.885 + k * 0.069,
-            z,
-            0.48,
-            0.064,
-            0.67,
-            k % 3 ? ivory : wall,
-          ).rotation.y = 0.07 * k;
-      panel(x, 1.94, z - 0.38, 1.83, 0.52, p.name);
-      continue;
+            sign * (3.1 + j * 0.105),
+            1.97,
+            -4.81 + 0.07 * (j % 2),
+            0.13,
+            3.94,
+            0.11,
+            id === 1 ? "#6e302b" : wood,
+          );
     }
-    if (id === 6 && i === 0) {
-      shelf(x, z);
-      continue;
-    }
-    if (id === 1 && i === 1) {
-      panel(x, 1.93, z, 3.65, 2.05, p.name, p.image);
-      points[i].y = 3.14;
-      continue;
-    }
-    if (id === 7) {
-      const paint = i === 0 ? "#eedbb3" : "#b7c3b3";
-      bar(x, 0, z, x, 2.4, z, 0.05, black);
-      bar(x - 0.78, 2.33, z, x + 0.78, 2.33, z, 0.046, black);
-      box(x, 1.58, z, 0.98, 1.32, 0.2, paint);
-      for (const a of [-1, 1])
-        box(x + a * 0.63, 1.93, z, 0.36, 0.63, 0.19, paint).rotation.z =
-          0.5 * a;
-      panel(x, 1.71, z + 0.105, 0.65, 0.34, i === 0 ? "BCMCL" : "UBC");
-      box(x, 0.12, z, 1.38, 0.21, 0.6, wood);
-      obs.push([x, z, 0.94, 0.57]);
-      continue;
-    }
-    if (id === 5 || (id === 6 && i === 1)) {
-      box(x, 1.62, z, 2.46, 1.42, 0.14, wood);
-      panel(x, 1.62, z + 0.072, 2.24, 1.22, p.symbol || p.name);
-      for (const a of [-1, 1])
-        bar(x + a * 0.96, 0, z, x + a * 0.8, 1.3, z, 0.05, wood);
-      obs.push([x, z, 1.3, 0.37]);
-      continue;
-    }
-    table(x, z, 2.19, 1.04, id === 4 ? metal : oak);
-    box(x, 1.1, z, 0.11, 0.48, 0.13, black);
-    box(x, 1.67, z, 1.96, 1.19, 0.12, black);
-    panel(x, 1.67, z + 0.04, 1.87, 1.09, p.symbol || p.name, p.image);
-    box(x, 0.88, z + 0.34, 0.8, 0.047, 0.23, metal);
-  }
-  ranges.push(scene.children.length);
-  ranges
-    .slice(0, 3)
-    .forEach((start, i) =>
-      scene.children
-        .slice(start, ranges[i + 1])
-        .forEach((m) => (m.userData.exhibit = i)),
-    );
-  const center = scene.children.length;
-  if (id === 4) {
-    table(0, 0.45, 1.8, 0.85, black);
-    box(0, 1.17, 0.45, 0.73, 0.52, 0.4, metal);
-    bar(0, 1.17, 0.62, 0, 1.17, 0.99, 0.19, black);
-  } else if (id === 5) {
-    table(0, 0.15, 3.1, 1.36);
-    for (let j = 0; j < 6; j++)
-      box(
-        j * 0.39 - 1,
-        0.88 + 0.063 * j,
-        0.1,
-        0.28,
-        0.12 + j * 0.125,
-        0.36,
-        j % 2 ? wall : oak,
-      );
-  } else if (id === 1) {
-    for (const s of [-1, 1]) {
-      table(2.75 * s, 1.6, 2, 0.66);
-      box(2.75 * s, 1.06, 1.9, 2, 0.57, 0.09, wall);
-    }
-  } else if (id === 6) {
-    shelf(-3.9, 2.5);
-    shelf(3.9, 2.5);
-  } else if (id === 7) {
-    for (const s of [-1, 1])
-      for (let k = 0; k < 4; k++) {
-        box(s * 4.49, 1, 1 + k * 0.72, 0.68, 2, 0.69, wall);
-        box(s * 4.13, 1.19, 1 + k * 0.72, 0.05, 0.11, 0.09, oak);
-        obs.push([s * 4.49, 1 + k * 0.72, 0.58, 0.55]);
+    for (let j = 0; j < 5; j++)
+      box(0, 3.86, j * 2 - 4, 10, 0.2, 0.16, lab || studio ? metal : wood);
+    if (lab || studio) {
+      for (const x of [-3, 0, 3])
+        box(x, 3.69, 0, 0.25, 0.06, 7, "#f5e8cf").material.emissive.set(
+          "#ffeacc",
+        );
+    } else {
+      for (let j = -1; j <= 1; j++) {
+        bar(j * 3, 3.9, -2, j * 3, 3.35, -2, 0.018, black);
+        shape(cylinder, j * 3, 3.3, -2, 0.39, 0.21, 0.39, black);
+        shape(
+          cylinder,
+          j * 3,
+          3.18,
+          -2,
+          0.35,
+          0.04,
+          0.35,
+          "#ffe5af",
+        ).material.emissive.set("#ffc675");
       }
-  } else if (id === 2) {
-    shelf(-3.9, 2.5);
-    shelf(3.9, 2.5);
-  }
-  if (id === 4 || id === 5)
-    scene.children.slice(center).forEach((m) => (m.userData.exhibit = 1));
-  if (id === 3)
-    for (const side of [-1, 1])
-      for (let j = 0; j < 3; j++) {
-        const rim = new T.Mesh(
-          new T.TorusGeometry(0.55, 0.055, 10, 32),
+    }
+    box(0, 1.29, 4.88, 1.62, 2.58, 0.1, wood);
+    ball(0.58, 1.15, 4.74, 0.064, oak);
+    panel(
+      0,
+      2.94,
+      -4.79,
+      3.65,
+      0.62,
+      [
+        "SYSTEMS LAB",
+        "DSSG",
+        "DOCUMENT ARCHIVE",
+        "CYCLE WORKSHOP",
+        "VISION STUDIO",
+        "BOLT",
+        "UBC   /   COMMONS",
+        "CRICKET PAVILION",
+      ][id],
+    );
+    const ranges: number[] = [];
+    const positions = [
+      [-3, -2],
+      [0, -3.55],
+      [3, -2],
+    ];
+    for (let i = 0; i < 3; i++) {
+      ranges.push(scene.children.length);
+      const [x, z] = positions[i],
+        p = items[i];
+      points.push(new T.Vector3(x, 2.52, z));
+      if (id === 3 && i === 1) {
+        for (const a of [-1, 1]) {
+          const wheel = new T.Mesh(
+            new T.TorusGeometry(0.64, 0.066, 12, 48),
+            mats.get(black),
+          );
+          wheel.position.set(a * 1.03, 0.72, z);
+          scene.add(wheel);
+          for (let j = 0; j < 12; j++)
+            bar(
+              a * 1.03,
+              0.72,
+              z,
+              a * 1.03 + 0.61 * Math.sin(j * 0.524),
+              0.72 + 0.61 * Math.cos(j * 0.524),
+              z,
+              0.009,
+              metal,
+            );
+        }
+        for (const [a, b, c, d] of [
+          [-1, 0.72, -0.45, 1.55],
+          [-1, 0.72, 0, 0.6],
+          [0, 0.6, -0.45, 1.55],
+          [0, 0.6, 0.74, 1.52],
+          [-0.45, 1.55, 0.74, 1.52],
+          [1, 0.72, 0.6, 1.96],
+        ])
+          bar(a, b, z, c, d, z, 0.052, "#d55d29");
+        box(-0.45, 1.61, z, 0.48, 0.1, 0.21, black);
+        box(0.61, 1.95, z, 0.09, 0.08, 0.68, black);
+        obs.push([x, z, 1.9, 0.46]);
+        continue;
+      }
+      if (id === 0 && i !== 1) {
+        obs.push([x, z, 0.93, 0.69]);
+        box(x, 1.05, z, 1.32, 2.1, 0.82, black);
+        for (let k = 0; k < 11; k++) {
+          box(x, 0.19 + k * 0.17, z + 0.42, 1.16, 0.136, 0.06, metal);
+          box(
+            x - 0.46,
+            0.19 + k * 0.17,
+            z + 0.46,
+            0.09,
+            0.033,
+            0.02,
+            k % 2 ? oak : "#89c799",
+          );
+        }
+        continue;
+      }
+      if (id === 2 && i !== 1) {
+        table(x, z, 2, 1);
+        for (let j = 0; j < 3; j++)
+          for (let k = 0; k < 6; k++)
+            box(
+              x + (j - 1) * 0.54,
+              0.885 + k * 0.069,
+              z,
+              0.48,
+              0.064,
+              0.67,
+              k % 3 ? ivory : wall,
+            ).rotation.y = 0.07 * k;
+        panel(x, 1.94, z - 0.38, 1.83, 0.52, p.name);
+        continue;
+      }
+      if (id === 1 && i === 1) {
+        panel(x, 1.93, z, 3.65, 2.05, p.name, p.image);
+        points[i].y = 3.14;
+        continue;
+      }
+      if (id === 5) {
+        box(x, 1.62, z, 2.46, 1.42, 0.14, wood);
+        panel(x, 1.62, z + 0.072, 2.24, 1.22, p.symbol || p.name);
+        for (const a of [-1, 1])
+          bar(x + a * 0.96, 0, z, x + a * 0.8, 1.3, z, 0.05, wood);
+        obs.push([x, z, 1.3, 0.37]);
+        continue;
+      }
+      table(x, z, 2.19, 1.04, id === 4 ? metal : oak);
+      box(x, 1.1, z, 0.11, 0.48, 0.13, black);
+      box(x, 1.67, z, 1.96, 1.19, 0.12, black);
+      panel(x, 1.67, z + 0.04, 1.87, 1.09, p.symbol || p.name, p.image);
+      box(x, 0.88, z + 0.34, 0.8, 0.047, 0.23, metal);
+    }
+    ranges.push(scene.children.length);
+    ranges
+      .slice(0, 3)
+      .forEach((start, i) =>
+        scene.children
+          .slice(start, ranges[i + 1])
+          .forEach((m) => (m.userData.exhibit = i)),
+      );
+    // Give each space an identifiable silhouette even before the exhibits open.
+    if (id === 0) {
+      for (const side of [-1, 1]) {
+        for (let k = 0; k < 3; k++) {
+          const x = side * 4.24,
+            z = 0.1 + k * 1.17;
+          box(x, 1.42, z, 0.89, 2.84, 1.05, black);
+          obs.push([x, z, 0.68, 0.78]);
+          for (let n = 0; n < 13; n++) {
+            box(x - side * 0.45, 0.3 + n * 0.184, z, 0.04, 0.132, 0.95, metal);
+            box(
+              x - side * 0.48,
+              0.3 + n * 0.184,
+              z - 0.34,
+              0.028,
+              0.036,
+              0.095,
+              "#85d9ae",
+            ).material.emissive.set("#429969");
+          }
+        }
+        for (let k = 0; k < 4; k++)
+          bar(
+            side * (2.9 + k * 0.14),
+            3.41,
+            -4.85,
+            side * (2.9 + k * 0.14),
+            3.41,
+            4.8,
+            0.057,
+            k % 2 ? metal : "#85533f",
+          );
+      }
+    } else if (id === 3) {
+      for (const side of [-1, 1]) {
+        box(2.95 * side, 1.8, -4.69, 2.17, 2.4, 0.13, wood);
+        for (let j = 0; j < 6; j++) {
+          const x = 2.95 * side - 0.77 + j * 0.3;
+          bar(x, 2.8, -4.55, x, 2.28 - 0.17 * (j % 3), -4.55, 0.037, metal);
+          box(
+            x,
+            2.25 - 0.17 * (j % 3),
+            -4.55,
+            0.105,
+            0.21,
+            0.1,
+            j % 2 ? "#98391d" : black,
+          );
+        }
+      }
+    } else if (studio) {
+      glow.intensity = 3;
+      for (const s of [-1, 1]) {
+        const x = s * 2;
+        bar(x, 0, -0.38, x, 2.6, -0.38, 0.032, metal);
+        for (let j = 0; j < 3; j++)
+          bar(
+            x,
+            0.45,
+            -0.38,
+            x + 0.43 * Math.sin(j * 2.1),
+            0.01,
+            -0.38 + 0.43 * Math.cos(j * 2.1),
+            0.022,
+            metal,
+          );
+        const soft = new T.Mesh(
+          new T.CylinderGeometry(0.48, 0.26, 0.33, 8),
           mats.get(black),
         );
-        rim.rotation.y = Math.PI / 2;
-        rim.position.set(side * 4.67, 1.65, j * 1.3);
-        rim.userData.exhibit = 1;
-        scene.add(rim);
+        soft.position.set(x, 2.3, -0.38);
+        soft.rotation.z = s * 1.22;
+        scene.add(soft);
+        const face = new T.Mesh(
+          new T.CircleGeometry(0.455, 8),
+          new T.MeshBasicMaterial({ color: 0xfff6d9, side: T.DoubleSide }),
+        );
+        face.rotation.y = -s * 1.22;
+        face.position.set(x - s * 0.21, 2.33, -0.33);
+        scene.add(face);
+        obs.push([x, -0.38, 0.48, 0.48]);
       }
-  if (id !== 7 && !lab && id !== 3) box(0, 0.008, 1.15, 4.7, 0.012, 4, wall);
-  for (const s of [-1, 1]) {
-    shape(cylinder, s * 4.35, 0.3, -4, 0.32, 0.6, 0.32, wood);
-    for (let i = 0; i < 8; i++)
-      shape(
-        orb,
-        s * 4.35 + 0.24 * Math.sin(i),
-        0.95 + 0.22 * Math.sin(i * 4),
-        -4 + 0.22 * Math.cos(i),
-        0.13,
-        0.63,
-        0.16,
-        "#405d3c",
-      ).rotation.z = Math.sin(i) * 0.65;
+    } else if (id === 5) {
+      for (const x of [-1, 0, 1]) {
+        box(x, 0.46, 1.27, 0.66, 0.14, 0.63, "#345446");
+        box(x, 0.77, 1.56, 0.66, 0.68, 0.11, "#345446").rotation.x = 0.16;
+        bar(x, 0, 1.27, x, 0.46, 1.27, 0.061, metal);
+        obs.push([x, 1.27, 0.47, 0.52]);
+      }
+    }
+    const center = scene.children.length;
+    if (id === 4) {
+      table(0, 0.45, 1.8, 0.85, black);
+      box(0, 1.17, 0.45, 0.73, 0.52, 0.4, metal);
+      bar(0, 1.17, 0.62, 0, 1.17, 0.99, 0.19, black);
+    } else if (id === 5) {
+      table(0, 0.15, 3.1, 1.36);
+      for (let j = 0; j < 6; j++)
+        box(
+          j * 0.39 - 1,
+          0.88 + 0.063 * j,
+          0.1,
+          0.28,
+          0.12 + j * 0.125,
+          0.36,
+          j % 2 ? wall : oak,
+        );
+    } else if (id === 1) {
+      for (const s of [-1, 1]) {
+        for (const z of [0.55, 1.95]) {
+          for (let j = 0; j < 3; j++) {
+            const x = (1.45 + j * 0.93) * s;
+            box(x, 0.48, z, 0.83, 0.22, 0.76, "#7e322c");
+            box(x, 0.82, z + 0.35, 0.83, 0.85, 0.2, "#7e322c").rotation.x =
+              0.13;
+            box(x, 0.2, z, 0.58, 0.4, 0.5, black);
+          }
+          obs.push([s * 2.4, z, 1.54, 0.64]);
+        }
+      }
+    } else if (id === 2) {
+      for (const side of [-1, 1]) {
+        box(2.7 * side, 1.38, -4.39, 2.9, 2.76, 0.65, wood);
+        for (let x = 0; x < 5; x++)
+          for (let y = 0; y < 8; y++) {
+            const u = side * 2.7 - 1.1 + x * 0.55,
+              v = 0.23 + y * 0.33;
+            box(u, v, -4.04, 0.52, 0.298, 0.12, oak);
+            box(u, v, -3.97, 0.23, 0.078, 0.018, ivory);
+          }
+      }
+      shelf(-3.9, 2.5);
+      shelf(3.9, 2.5);
+    }
+    if (id === 4 || id === 5)
+      scene.children.slice(center).forEach((m) => (m.userData.exhibit = 1));
+    if (id === 3)
+      for (const side of [-1, 1])
+        for (let j = 0; j < 3; j++) {
+          const rim = new T.Mesh(
+            new T.TorusGeometry(0.55, 0.055, 10, 32),
+            mats.get(black),
+          );
+          rim.rotation.y = Math.PI / 2;
+          rim.position.set(side * 4.67, 1.65, j * 1.3);
+          rim.userData.exhibit = 1;
+          scene.add(rim);
+        }
+    if (!lab && id !== 3) box(0, 0.008, 1.15, 4.7, 0.012, 4, wall);
+    for (const s of [-1, 1]) {
+      shape(cylinder, s * 4.35, 0.3, -4, 0.32, 0.6, 0.32, wood);
+      for (let i = 0; i < 8; i++)
+        shape(
+          orb,
+          s * 4.35 + 0.24 * Math.sin(i),
+          0.95 + 0.22 * Math.sin(i * 4),
+          -4 + 0.22 * Math.cos(i),
+          0.13,
+          0.63,
+          0.16,
+          "#405d3c",
+        ).rotation.z = Math.sin(i) * 0.65;
+    }
+    for (const c of [wood, oak]) {
+      const m = mats.get(c);
+      if (m) {
+        m.map = surfaces.get("oak_wood_planks");
+        m.color.set(c === wood ? "#c3b09b" : "#ffffff");
+      }
+    }
   }
   const pins = Array.from(host.querySelectorAll<HTMLButtonElement>(".object"));
   const dot = host.querySelector(".locator")!;
@@ -488,20 +591,35 @@ export function interior(
       "rect",
     );
     for (const [attr, value] of Object.entries({
-      x: 50 + (x - w) * 10,
-      y: 50 + (z - d) * 10,
-      width: w * 20,
-      height: d * 20,
+      x: 50 + (x - w) * scale,
+      y: 50 + (z - d) * scale,
+      width: w * scale * 2,
+      height: d * scale * 2,
     }))
       obstacle.setAttribute(attr, String(value));
     obstacle.setAttribute("fill", "#626d64");
     where.insertBefore(obstacle, where.children[1]);
   }
+  where.querySelectorAll("g").forEach((g, i) => {
+    const x = points[i].x * scale + 50,
+      z = points[i].z * scale + 50;
+    g.setAttribute(
+      "transform",
+      `translate(${x - [20, 50, 80][i]} ${z - (i === 1 ? 14 : 30)})`,
+    );
+    if (field) {
+      g.setAttribute(
+        "transform",
+        `translate(${x} ${z}) scale(.56) translate(${-[20, 50, 80][i]} ${-(i === 1 ? 14 : 30)})`,
+      );
+    }
+  });
   const pos = camera.position;
-  pos.set(0, 1.58, 3.55);
+  const start = field ? 15.6 : hall ? 6.95 : 3.55;
+  pos.set(0, 1.58 + rise(start), start);
   camera.rotation.order = "YXZ";
   let yaw = 0,
-    pitch = -0.06,
+    pitch = hall ? -0.155 : field ? -0.11 : -0.06,
     drag: number[] | null = null;
   const ray = new T.Raycaster();
   let press = new T.Vector2();
@@ -598,15 +716,22 @@ export function interior(
         key("KeyS", "ArrowDown") - key("KeyW", "ArrowUp"),
       )
         .normalize()
-        .multiplyScalar(dt * 3.3)
+        .multiplyScalar(dt * (field ? 6.5 : 3.3))
         .applyAxisAngle(new T.Vector3(0, 1, 0), yaw);
       const free = (x: number, z: number) =>
-        Math.abs(x) < 4.63 &&
-        Math.abs(z) < 4.61 &&
+        (field
+          ? Math.hypot(x, z) < 48.7
+          : hall
+            ? Math.abs(x) < 7.42 && Math.abs(z) < 7.53
+            : Math.abs(x) < 4.63 && Math.abs(z) < 4.61) &&
         !obs.some(([a, b, w, d]) => Math.abs(x - a) < w && Math.abs(z - b) < d);
       if (free(pos.x + step.x, pos.z)) pos.x += step.x;
       if (free(pos.x, pos.z + step.z)) pos.z += step.z;
-      if (pos.z > 4.42 && Math.abs(pos.x) < 0.86) {
+      pos.y = 1.58 + rise(pos.z);
+      if (
+        pos.z > (field ? 48.4 : hall ? 7.36 : 4.42) &&
+        Math.abs(pos.x) < (field ? 2.2 : 0.86)
+      ) {
         blur();
         exit();
         return;
@@ -630,7 +755,7 @@ export function interior(
     });
     dot.setAttribute(
       "transform",
-      `translate(${50 + pos.x * 10} ${50 + pos.z * 10}) rotate(${(-yaw * 180) / Math.PI})`,
+      `translate(${50 + pos.x * scale} ${50 + pos.z * scale}) rotate(${(-yaw * 180) / Math.PI})`,
     );
     where.setAttribute("aria-label", "Room map, exit on the bottom wall");
     renderer.render(scene, camera);
@@ -651,6 +776,7 @@ export function interior(
       }
     });
     maps.forEach((m) => m.dispose());
+    surfaces.dispose();
     light.shadow.dispose();
     renderer.dispose();
     canvas.remove();

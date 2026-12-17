@@ -1,3 +1,5 @@
+import { avenue } from "./avenue";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import * as T from "three";
 
 export function drive(
@@ -19,6 +21,22 @@ export function drive(
   const sun = new T.DirectionalLight(0xffebff, 2.2);
   sun.position.set(5, 10, 6);
   scene.add(sun);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  sun.position.set(16, 12, 4);
+  sun.castShadow = true;
+  Object.assign(sun.shadow.camera, {
+    left: -15,
+    right: 15,
+    top: 22,
+    bottom: -22,
+    far: 65,
+  });
+  sun.shadow.camera.updateProjectionMatrix();
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.normalBias = 0.035;
+  const streets = avenue(() => render());
+  scene.add(streets.group);
   const texture = document.createElement("canvas");
   texture.width = texture.height = 128;
   const ctx = texture.getContext("2d")!;
@@ -79,17 +97,36 @@ export function drive(
     d: number,
     color: string,
   ) {
-    const m = new T.Mesh(cube, new T.MeshBasicMaterial({ color }));
+    const m = new T.Mesh(
+      new RoundedBoxGeometry(w, h, d, 2, Math.min(0.125, h * 0.31)),
+      new T.MeshStandardMaterial({ color, roughness: 0.32, metalness: 0.24 }),
+    );
+    m.castShadow = true;
     m.position.set(x, y, z);
-    m.scale.set(w, h, d);
+
     car.add(m);
   }
   part(0, 0.36, 0, 1.95, 0.48, 1.06, "#995038");
   part(-0.09, 0.72, 0, 1, 0.42, 0.94, "#253436");
   part(-0.09, 0.95, 0, 0.84, 0.1, 1, "#c28b61");
   for (const side of [-1, 1]) {
-    for (const end of [-1, 1])
-      part(0.61 * end, 0.24, 0.51 * side, 0.44, 0.45, 0.18, "#08071c");
+    for (const end of [-1, 1]) {
+      const wheel = new T.Mesh(
+        new T.CylinderGeometry(0.24, 0.24, 0.19, 32),
+        new T.MeshStandardMaterial({ color: 0x181a19 }),
+      );
+      wheel.rotation.x = Math.PI / 2;
+      wheel.position.set(0.61 * end, 0.24, 0.51 * side);
+      wheel.castShadow = true;
+      car.add(wheel);
+      const rim = new T.Mesh(
+        new T.CylinderGeometry(0.145, 0.145, 0.2, 24),
+        new T.MeshStandardMaterial({ color: 0x91877d, metalness: 0.42 }),
+      );
+      rim.rotation.x = Math.PI / 2;
+      rim.position.copy(wheel.position);
+      car.add(rim);
+    }
     part(0.98, 0.45, 0.34 * side, 0.08, 0.22, 0.28, "#fffac0");
     part(-0.98, 0.42, 0.34 * side, 0.08, 0.18, 0.28, "#ff1763");
   }
@@ -271,31 +308,6 @@ export function drive(
         box(x, 0.02, i, 0.08, 0.03, 0.52, "#929dc5", true);
     if (following) {
       for (const side of [-1, 1]) {
-        for (let k = -19; k <= 19; k++) {
-          box(k, 0.026, side * 1.75, 0.91, 0.018, 0.055, "#ccc2a4", true);
-          if (k % 5 === 0) {
-            box(k, 1.6, side * 1.91, 0.07, 3.2, 0.07, dark);
-            box(k, 3.18, side * 1.62, 0.09, 0.08, 0.66, "#ffdfa2", true);
-          }
-          if (k % 5 === 2 || k % 5 === -2) {
-            box(k, 2.35, side * 7.4, 0.19, 4.7, 0.19, "#412846");
-            for (let l = 0; l < 8; l++) {
-              const r = (l * Math.PI) / 4;
-              for (let n = 0; n < 5; n++)
-                box(
-                  k + Math.cos(r) * n * 0.34,
-                  4.6 + Math.sin(n * 0.86) * 0.38,
-                  side * 7.4 + Math.sin(r) * n * 0.34,
-                  0.49,
-                  0.14,
-                  0.29,
-                  "#183147",
-                  false,
-                  -r,
-                );
-            }
-          }
-        }
         for (let j = -8; j < 15; j++) {
           const h = 3 + Math.abs(Math.cos(5 * j)) * 9;
           box(j * 3, h / 2 - 1, side * 11, 2.9, h, 2.6, "#626057");
@@ -319,21 +331,8 @@ export function drive(
       const x = narrow ? (i % 2) * 10 - 5 : (i % 4) * 10 - 15,
         z = narrow ? Math.floor(i / 2) * 9 - 13.5 : i < 4 ? -4.8 : 4.8;
       if (following) {
-        for (let j = -3; j <= 3; j++)
-          box(x + j, 0.38, Math.sign(z) * 2.03, 0.92, 0.1, 0.09, c, true);
-        box(x, 1.28, Math.sign(z) * 2.48, 1.5, 1.9, 0.22, dark);
-        for (const side of [-1, 1])
-          box(
-            x + side * 0.74,
-            1.28,
-            Math.sign(z) * 2.32,
-            0.06,
-            1.88,
-            0.08,
-            c,
-            true,
-          );
-        box(x, 2.22, Math.sign(z) * 2.32, 1.55, 0.08, 0.08, c, true);
+        pins[i] = new T.Vector3(x, 3, z);
+        return [x, z];
       }
       const h = [3.8, 4, 3.1, 2.3, 3, 2.8, 4, 2][i];
       box(x, 0.16, z, 7, 0.3, 5.7, roof);
@@ -484,6 +483,9 @@ export function drive(
       m.instanceColor!.needsUpdate = true;
       m.computeBoundingSphere();
     }
+    streets.group.visible = following;
+    if (following) landmarks.forEach((m) => (m.visible = false));
+    lights.forEach((m) => (m.visible = !following));
     car.visible = following;
     car.rotation.y = 0;
 
@@ -568,6 +570,11 @@ export function drive(
     lights.forEach((l) => l.material.dispose());
     scene.traverse((m) => {
       if (m instanceof T.Mesh) m.material.dispose();
+    });
+    streets.dispose();
+    sun.shadow.dispose();
+    car.traverse((o) => {
+      if (o instanceof T.Mesh) o.geometry.dispose();
     });
     renderer.dispose();
     renderer.domElement.remove();

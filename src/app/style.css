@@ -354,8 +354,6 @@ footer small:last-child {
   }
 }
 .dock,
-.shelf,
-.shelf button,
 .switcher,
 .thumbs {
   display: flex;
@@ -378,7 +376,6 @@ footer small:last-child {
   font-size: 12px;
   max-width: 170px;
 }
-.shelf button,
 .switcher button,
 .thumbs button {
   border-radius: 12px;
@@ -388,14 +385,12 @@ footer small:last-child {
   text-align: left;
   font-size: 13px;
 }
-.shelf img,
 .thumbs img {
   width: 68px;
   height: 48px;
   border-radius: 6px;
   object-fit: cover;
 }
-.shelf button:hover,
 .thumbs button[aria-pressed="true"],
 .switcher button[aria-pressed="true"] {
   border-color: var(--mint);
@@ -455,56 +450,12 @@ footer small:last-child {
   background: white;
   margin-bottom: 8px;
 }
-@media (max-width: 1160px) {
-  .shelf img {
-    width: 46px;
-    height: 40px;
-  }
-  .shelf button {
-    gap: 6px;
-    padding: 6px;
-  }
-  .dock .controls span {
-    max-width: 120px;
-  }
-}
 @media (max-width: 960px) {
-  .dock .controls span,
-  .shelf small {
+  .dock .controls span {
     display: none;
-  }
-  .shelf button {
-    font-size: 12px;
   }
 }
 @media (max-width: 790px) and (min-height: 541px) {
-  .dock {
-    flex-direction: column;
-    gap: 6px;
-    padding: 6px;
-  }
-  .shelf {
-    gap: 5px;
-    width: 100%;
-    justify-content: center;
-  }
-  .shelf button {
-    flex-direction: column;
-    flex: 1;
-    font-size: 11px;
-    gap: 2px;
-    padding: 4px;
-  }
-  .shelf img {
-    width: 100%;
-    height: 36px;
-  }
-  .shelf button {
-    min-width: 0;
-  }
-  .shelf button span {
-    white-space: nowrap;
-  }
   .controls button {
     height: 36px;
   }
@@ -531,9 +482,7 @@ footer small:last-child {
     right: 0;
     padding: 0;
   }
-  .shelf {
-    display: none;
-  }
+
   .dock .controls {
     background: #202521;
   }
@@ -820,5 +769,47 @@ footer small:last-child {
   }
   .roomTitle {
     max-width: 48%;
+  }
+}
+.city .dock {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  background: none;
+  border: none;
+  padding: 0;
+  z-index: 2;
+}
+.city .dock .controls {
+  background: #1d2822eb;
+  border: 1px solid #ffffff29;
+  padding: 6px 10px;
+  border-radius: 13px;
+}
+.city .dock .controls span {
+  max-width: none;
+}
+@media (max-width: 760px) {
+  .city .dock {
+    bottom: 6px;
+    right: 6px;
+  }
+  .city .dock .controls {
+    padding: 4px;
+  }
+  .city .dock .controls button {
+    width: 36px;
+    height: 36px;
+  }
+  .city .dock .controls div {
+    gap: 3px;
+  }
+}
+@media (max-height: 540px) {
+  .city .dock {
+    bottom: 42px;
+  }
+  .city .dock .controls {
+    position: static;
   }
 }

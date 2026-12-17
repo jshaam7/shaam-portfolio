@@ -19,8 +19,8 @@ const labels = [
   "Bike Share",
   "Deepfakes",
   "Datathon",
-  "UBC Campus",
-  "Cricket Stadium",
+  "UBC Lecture Hall",
+  "Cricket Ground",
 ];
 const colors = [
   "#b7ccca",
@@ -220,17 +220,6 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
         ))}
       </div>
       <div className="dock">
-        <div className="shelf" aria-label="Project gallery">
-          {exhibits.map((ex, i) => (
-            <button key={ex.name} onClick={() => open(13 + i)}>
-              <img src={"/" + ex.frames[0][0] + ".webp"} alt="" />
-              <span>
-                {ex.name}
-                <small>{ex.tool}</small>
-              </span>
-            </button>
-          ))}
-        </div>
         {!status && (
           <div className="controls">
             <span>

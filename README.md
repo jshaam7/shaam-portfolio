@@ -31,3 +31,7 @@ Street view starts on Sunset Drive. Drive forward or reverse with Up and Down. P
 Public activity credits are in the Community panel. The research reflection quotes a post by Lilit Vanyan (event display photo), and the final presentation collage is from the UBC Data Science Institute reshare. The screening poster links to the DSSG midterm on YouTube. Keep signed media URLs and browser exports out of version control.
 
 Inside each room, use WASD to move, arrow keys to turn and move, or the touch controls. Drag to look around. Click objects or press E near one to inspect it. The room map marks the exit in orange. Walk through it or choose Exit. Room geometry, collision boundaries and object picking live in src/app/walk.ts.
+
+Street façades and road surfaces are in src/app/avenue.ts. The cricket oval and tiered lecture theatre in src/app/venues.ts are original interpretations, not surveyed replicas. The gallery is accessible through Directory and the project rooms.
+
+The local WebP materials are optimized from Poly Haven CC0 assets. Sources include [grass](https://polyhaven.com/a/grass_ground), [oak](https://polyhaven.com/a/oak_wood_planks), [asphalt](https://polyhaven.com/a/asphalt_floor), [concrete](https://polyhaven.com/a/concrete_wall_004), [brick](https://polyhaven.com/a/factory_brick), [plaster](https://polyhaven.com/a/grey_plaster) and [the outdoor panorama](https://polyhaven.com/a/evening_meadow).
