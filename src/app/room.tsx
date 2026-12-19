@@ -1,6 +1,6 @@
 "use client";
 import { Credentials, Courses, tracks } from "./coursework";
-import { records } from "./cricket";
+import { Scorecard, records } from "./cricket";
 import { destinations, nextStop } from "./stops";
 import { Feed } from "./feed";
 import { useContext } from "react";
@@ -375,6 +375,9 @@ export default function Room({
               <img src={"/" + item.image + ".webp"} alt={item.name} />
             )}
             <p>{item.caption}</p>
+            {id === 7 && focus !== null && focus >= 3 && (
+              <Scorecard key={focus} index={focus - 3} />
+            )}
             {id === 6 &&
               focus !== null &&
               (focus === 3 ? <Credentials /> : <Courses index={focus} />)}

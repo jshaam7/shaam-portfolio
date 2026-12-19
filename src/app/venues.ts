@@ -260,7 +260,14 @@ export function venue(
     ]) {
       exhibit(i, x, 3.4, 4, () => {
         box(x, 1.9, 4, 4.5, 1.9, 0.18, green);
-        panel(x, 2, 4.12, 4.25, 1.3, "CRICHEROES   /   0" + (i - 2));
+        panel(
+          x,
+          2,
+          4.12,
+          4.25,
+          1.3,
+          i === 3 ? "31*   /   172.22 SR" : "104*   /   14 WICKETS",
+        );
         for (const side of [-1, 1])
           rod(x + side * 1.7, 0.63, 4, 1.26, 0.065, steel);
         obs.push([x, 4, 2.48, 0.32]);
