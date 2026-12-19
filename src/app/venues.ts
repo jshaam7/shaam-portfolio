@@ -254,6 +254,18 @@ export function venue(
       for (const x of [6.4, 9.6]) box(x, 0.24, -7, 0.12, 0.5, 0.5, white);
       obs.push([8, -7, 2.3, 0.62]);
     });
+    for (const [i, x] of [
+      [3, -15],
+      [4, 15],
+    ]) {
+      exhibit(i, x, 3.4, 4, () => {
+        box(x, 1.9, 4, 4.5, 1.9, 0.18, green);
+        panel(x, 2, 4.12, 4.25, 1.3, "CRICHEROES   /   0" + (i - 2));
+        for (const side of [-1, 1])
+          rod(x + side * 1.7, 0.63, 4, 1.26, 0.065, steel);
+        obs.push([x, 4, 2.48, 0.32]);
+      });
+    }
     return;
   }
   // Tiered lecture theatre with a central stair and two side aisles.

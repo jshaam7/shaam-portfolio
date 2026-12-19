@@ -7,7 +7,7 @@ export const profile = {
   cricket:
     "https://cricclubs.com/bcmcl/viewPlayer.do?playerId=4122235&clubId=10126",
   portrait: "",
-  site: "https://shaam-portfolio.vercel.app",
+  site: "https://shaampj.vercel.app",
   ministry: "", // TODO optional photo, canonical URL, approved public work
 };
 export const metrics = [

@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
 import { destinations, nextStop } from "./stops";
+import { Scorecards } from "./cricket";
 import { Feed, useFeed } from "./feed";
 import { Credentials, Courses, tracks } from "./coursework";
 import PortfolioView from "./portfolio-view";
@@ -84,10 +85,13 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
   const keys = useRef(new Set<string>());
   const [selected, select] = useState<number | null>(null);
   const [motion, setMotion] = useState(false);
-  useEffect(
-    () => setMotion(!matchMedia("(prefers-reduced-motion: reduce)").matches),
-    [],
-  );
+  useEffect(() => {
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setMotion(!media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
   const [visited, visit] = useState<number[]>([]);
   const [status, setStatus] = useState("Loading city…");
   const entry = selected === null ? null : stops[selected];
@@ -112,11 +116,33 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
       cleanup: (() => void) | undefined;
     if (!city) return;
     const host = stage.current!;
+    host.focus({ preventScroll: true });
     function blur() {
       keys.current.clear();
     }
     const steer = (e: KeyboardEvent) => {
       if (dialog.current?.open || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.type === "keydown" && !e.repeat) {
+        const index = Number(e.key) - 1;
+        if (destinations[index] !== undefined) {
+          e.preventDefault();
+          open(destinations[index]);
+          return;
+        }
+        if (e.code === "KeyM") {
+          e.preventDefault();
+          mode.current = !mode.current;
+          setFollow(mode.current);
+          return;
+        }
+        if (e.key === "Escape") {
+          if (mode.current) {
+            mode.current = false;
+            setFollow(false);
+          } else open(12);
+          return;
+        }
+      }
       if (e.code === "KeyF" && e.type === "keydown" && !e.repeat) {
         toggleWalk();
         return;
@@ -156,11 +182,12 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
   return (
     <Feed.Provider value={cards}>
       {!city && (
-        <div className="landing">
+        <main className="landing">
           <PortfolioView github={false} open={open} close={enterCity} />
-        </div>
+        </main>
       )}
       <main
+        role={city ? "main" : "presentation"}
         className={city ? "city" : "city behind"}
         data-motion={motion ? "on" : "off"}
       >
@@ -210,7 +237,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
           className={"stage " + (status ? "offline" : "")}
           tabIndex={0}
           role="group"
-          aria-label="Portfolio City. Drive with arrow keys or WASD, or choose a landmark."
+          aria-label="City. 1 Work, 2 GitHub, 3 Coursework, 4 Cricket. M switches map and street, F toggles walking. Move with WASD or arrows. Escape returns."
         >
           {follow && !status && (
             <div className="roadSteps">
@@ -324,7 +351,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
         </div>
         <div className="dock">
           {!follow && (
-            <span>Choose a destination or switch to Street view</span>
+            <span>1 Work · 2 GitHub · 3 UBC · 4 Cricket · M Street view</span>
           )}
           {follow && (
             <span>
@@ -471,6 +498,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                     <>
                       <h3>{labels[selected]}</h3>
                       <p>{beyond[2][2]}</p>
+                      <Scorecards />
                     </>
                   )}
                   {selected === 7 && (

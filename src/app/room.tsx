@@ -1,5 +1,6 @@
 "use client";
 import { Credentials, Courses, tracks } from "./coursework";
+import { records } from "./cricket";
 import { destinations, nextStop } from "./stops";
 import { Feed } from "./feed";
 import { useContext } from "react";
@@ -166,6 +167,7 @@ const rooms: Piece[][] = [
       caption: "Explore the AMS Cricket Club’s drop-ins and podcast.",
       href: "https://linktr.ee/Ubccricketclub",
     },
+    ...records,
   ],
 ];
 export default function Room({
@@ -192,6 +194,44 @@ export default function Room({
   const cards = useContext(Feed);
   const names = id === 1 ? cards.map((c) => c.slug).join("|") : "";
   const leave = useRef(exit);
+  useEffect(() => {
+    const old = document.activeElement as HTMLElement | null;
+    if (focus !== null)
+      host.current
+        ?.querySelector<HTMLButtonElement>(".inspect button")
+        ?.focus();
+    const shortcut = (event: KeyboardEvent) => {
+      if (event.altKey || event.metaKey || event.ctrlKey) return;
+      if (event.key === "Tab" && focus !== null) {
+        const choices = host.current?.querySelectorAll<HTMLElement>(
+          ".inspect button, .inspect a",
+        );
+        if (choices?.length) {
+          const first = choices[0],
+            last = choices[choices.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      }
+      if (event.key === "Escape" && focus !== null) {
+        event.preventDefault();
+        set(null);
+        return;
+      }
+      const i = Number(event.key) - 1;
+      if (pieces[i] && focus === null) set(i);
+    };
+    window.addEventListener("keydown", shortcut);
+    return () => {
+      window.removeEventListener("keydown", shortcut);
+      if (focus !== null && old?.isConnected) old.focus();
+    };
+  }, [focus, pieces]);
   useEffect(() => {
     let stopped = false,
       clean: (() => void) | undefined;
@@ -244,7 +284,7 @@ export default function Room({
           fill="#192420"
           stroke="#ddd4bf"
         />
-        {(id === 0
+        {(id === 0 || id === 7
           ? [20, 50, 80, 70, 45]
           : id === 6
             ? [20, 50, 80, 70]
@@ -315,7 +355,12 @@ export default function Room({
         ))}
       </div>
       {item && (
-        <div className="inspect">
+        <div
+          className="inspect"
+          role="dialog"
+          aria-modal="true"
+          aria-label={item.name}
+        >
           <div>
             <button
               className="close"
@@ -347,11 +392,13 @@ export default function Room({
             )}
             {item.href && (
               <a href={item.href} target="_blank" rel="noreferrer">
-                {item.href === video
-                  ? "▶ Watch on YouTube"
-                  : item.href.includes("linkedin.com")
-                    ? "Read on LinkedIn ↗"
-                    : "Visit page ↗"}
+                {item.href.includes("cricheroes.com")
+                  ? "View player statistics ↗"
+                  : item.href === video
+                    ? "▶ Watch on YouTube"
+                    : item.href.includes("linkedin.com")
+                      ? "Read on LinkedIn ↗"
+                      : "Visit page ↗"}
               </a>
             )}
             {item.action !== undefined && (

@@ -168,3 +168,117 @@
     gap: 4px;
   }
 }
+.intro {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 4%;
+}
+.intro h1 {
+  font-size: clamp(32px, 4.65vw, 57px);
+  line-height: 1.07;
+  letter-spacing: -0.055em;
+  margin: 18px 0;
+}
+.intro .availability {
+  color: var(--accent);
+  font-size: 12px;
+}
+.intro .specialty {
+  color: var(--ink);
+  font-weight: 800;
+  font-size: clamp(16px, 1.6vw, 20px);
+  margin: 0;
+}
+.intro .location {
+  font-size: 15px;
+  color: var(--secondary);
+  margin-top: 4px;
+}
+.intro p {
+  font-size: clamp(15px, 1.28vw, 18px);
+  max-width: 62ch;
+  line-height: 1.55;
+}
+.intro .actions {
+  margin-top: 22px;
+  gap: 16px;
+}
+.intro .actions a.btn {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.intro .actions a.btn:hover {
+  background: var(--hover);
+}
+.intro figcaption {
+  line-height: 1.55;
+}
+.scorecards {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+}
+.scorecards a {
+  display: grid;
+  gap: 6px;
+  background: var(--tint);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+.scorecards span {
+  color: var(--accent);
+}
+@media (max-width: 740px) {
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .intro h1 {
+    font-size: clamp(24px, 7.95vw, 42px);
+    margin: 10px 0;
+  }
+  .intro .availability {
+    font-size: 10px;
+  }
+  .intro .chips > * {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+  .intro .actions {
+    gap: 10px;
+    margin-top: 15px;
+  }
+  .intro figure img {
+    height: 58px;
+    width: 58px;
+  }
+  .intro figcaption {
+    font-size: 11px;
+    margin: 0;
+  }
+  .intro p {
+    font-size: 14px;
+    margin: 12px 0;
+  }
+  .intro .specialty {
+    font-size: 15px;
+  }
+  .intro .location {
+    font-size: 13px;
+  }
+  .city .dock > span {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .tool:hover .mark {
+    transform: none;
+  }
+}

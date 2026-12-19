@@ -1,6 +1,6 @@
 # Portfolio color system
 
-Copy [colors.css](public/colors.css) into the application stylesheet. Light mode is the default. Set `data-theme="dark"` on the document element for dark mode. The portfolio remembers the visitor’s selection on their device.
+Copy [colors.css](public/colors.css) into the application stylesheet. The portfolio defaults to the system color preference. Set `data-theme="dark"` on the document element for dark mode. The portfolio remembers the visitor’s selection on their device.
 
 | Purpose | Token | Light | Dark |
 |---|---|---|---|

@@ -5,16 +5,36 @@ import "./navigation.css";
 import { profile } from "../data/portfolio";
 const title = profile.name + " | Data Science & AI";
 const description =
-  "UBC B+MM student studying Statistics and Management. Explore my data science, analytics, AI and leadership work.";
+  "Vancouver-based UBC Statistics and Management student seeking a May–August 2027 co-op in data science, machine learning or AI engineering.";
+const image = {
+  url: profile.site + "/preview.png",
+  width: 1200,
+  height: 630,
+  alt: "Shaam Purushothaman Jayakumaran, UBC Statistics and Management · Data Science, ML and AI Engineering",
+};
 export const metadata = {
+  twitter: { card: "summary_large_image", title, description, images: [image] },
   title,
   description,
   alternates: { canonical: profile.site },
-  openGraph: { url: profile.site, title, description, type: "website" },
+  openGraph: {
+    url: profile.site,
+    title,
+    description,
+    type: "website",
+    images: [image],
+  },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(()=>{let t;try{t=localStorage.getItem("portfolio-theme")}catch{}document.documentElement.dataset.theme=t==="dark"||t==="light"?t:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"})()`,
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

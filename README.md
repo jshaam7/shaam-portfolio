@@ -1,8 +1,8 @@
 # Shaam’s portfolio
 
-[Visit the site](https://shaam-portfolio.vercel.app) · Next.js App Router, TypeScript and CSS
+[Visit the site](https://shaampj.vercel.app) · Next.js App Router, TypeScript and CSS
 
-Browse Shaam’s experience, technical skills and public repositories in the [portfolio](https://shaam-portfolio.vercel.app/), or visit the [3D city](https://shaam-portfolio.vercel.app/#city) to explore four interactive destinations.
+Browse Shaam’s experience, technical skills and public repositories in the [portfolio](https://shaampj.vercel.app/), or visit the [3D city](https://shaampj.vercel.app/#city) to explore four interactive destinations.
 
 ![Driving through the portfolio city](public/city-preview.webp)
 
@@ -24,7 +24,7 @@ To deploy, use `npx vercel login`, link the existing project with `npx vercel li
 - Review `git diff --cached` and all staged filenames. Keep credentials, environment files, build output and Vercel settings out of Git.
 - Treat every committed file as public. Check résumé text, metadata, embedded files and links for private details. Use only the public PDF. Keep employer descriptions general and exclude internal data, documents and results.
 - The site publishes a contact email and profile links. It uses mailto, locally hosted Manrope (SIL OFL) and public GitHub data and preview images. No application analytics, tracking scripts, contact database or API keys are required. Hosting providers and external sites may log requests.
-- Check live response headers with `curl -I https://shaam-portfolio.vercel.app`. Framing, referrer disclosure and device permissions are restricted in `next.config.ts`.
+- Check live response headers with `curl -I https://shaampj.vercel.app`. Framing, referrer disclosure and device permissions are restricted in `next.config.ts`.
 - Test mobile layout, keyboard navigation, reduced motion, city destinations and the deployed PDF after changes.
 Tap the mini-map to view the city from above. The city fills the viewport and longer panels scroll internally. Add verified LinkedIn links and licensed local photos to posts in src/data/portfolio.ts.
 
@@ -54,3 +54,8 @@ Work includes four corner stations and a central club presidency lectern. [Totem
 
 
 The Tech stack uses locally hosted [Devicon artwork](https://github.com/devicons/devicon) under its [MIT license](public/tech/LICENSE.txt). Brand marks belong to their owners. SQL, Power BI and Tableau are represented with inline illustrations. The public resumé is the owner-approved original. Review its contact information before replacing it.
+
+
+## Keyboard access
+
+Press 1–4 in the city to enter Work, GitHub, Coursework or Cricket. M switches between the map and street, and F switches between driving and walking. Use WASD or the arrow keys to move. In a room, use its exhibit numbers or press E near an object. Escape closes the current exhibit or room. The portfolio follows the OS color scheme until the visitor overrides it, and respects reduced motion. The city renderer loads only on entry.

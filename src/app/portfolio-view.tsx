@@ -22,12 +22,23 @@ export default function PortfolioView({
 }) {
   const [dark, setDark] = useState(false);
   useEffect(() => {
-    let value = document.documentElement.dataset.theme === "dark";
-    try {
-      value = localStorage.getItem("portfolio-theme") === "dark";
-    } catch {}
-    document.documentElement.dataset.theme = value ? "dark" : "light";
-    setDark(value);
+    const media = matchMedia("(prefers-color-scheme: dark)");
+    function sync() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem("portfolio-theme");
+      } catch {}
+      const dark = saved === "dark" || (saved !== "light" && media.matches);
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      setDark(dark);
+    }
+    sync();
+    media.addEventListener("change", sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      media.removeEventListener("change", sync);
+      window.removeEventListener("storage", sync);
+    };
   }, []);
   const [tab, setTab] = useState(github ? 2 : 0);
   return (
@@ -63,33 +74,55 @@ export default function PortfolioView({
         {tab === 0 ? (
           <div className="intro">
             <div>
-              <small>University of British Columbia · B+MM</small>
+              <small className="availability">
+                Seeking a Summer 2027 co-op · May–Aug
+              </small>
               <h1>
-                Hi, I’m Shaam<span>.</span>
+                Shaam Purushothaman
+                <br />
+                Jayakumaran<span>.</span>
               </h1>
+              <p className="specialty">
+                Data Science · Machine Learning · AI Engineering
+              </p>
+              <div className="location">Vancouver, BC</div>
               <p>
-                I study statistics and management at UBC. I build tools that
-                help people check data, compare models and make decisions.
+                I study Statistics and Management at UBC. I’ve fine-tuned
+                language models to match records, compared OCR engines and built
+                a Shiny app to validate synthetic survey data.
               </p>
               <div className="chips">
-                {["Python", "SQL", "R", "TensorFlow", "Tableau"].map((x) => (
-                  <button key={x} onClick={() => setTab(3)}>
-                    {x}
-                  </button>
+                {[
+                  "LoRA fine-tuning",
+                  "RAG pipelines",
+                  "OCR",
+                  "Neo4j",
+                  "PostgreSQL",
+                  "Docker",
+                  "LightGBM",
+                  "sentence-transformers",
+                  "R Shiny",
+                ].map((x) => (
+                  <span key={x}>{x}</span>
                 ))}
               </div>
               <div className="actions">
-                <button className="btn" onClick={() => setTab(2)}>
-                  Explore projects →
-                </button>
+                <a className="btn" href={"mailto:" + profile.email}>
+                  Email me ↗
+                </a>
+                <button onClick={() => setTab(2)}>Projects →</button>
                 <button onClick={() => open(9)}>About</button>
                 <button onClick={() => open(10)}>Community</button>
-                <button onClick={() => open(11)}>Contact</button>
               </div>
             </div>
             <figure>
               <div className="orbit">
-                <img src="/shaam.webp" alt={profile.name} />
+                <img
+                  src="/shaam.webp"
+                  alt="Shaam smiling in a blue blazer against a green and gold backdrop"
+                  width="100"
+                  height="100"
+                />
                 {[
                   "Data science",
                   "ML",
@@ -110,7 +143,9 @@ export default function PortfolioView({
                   </button>
                 ))}
               </div>
-              <figcaption>{profile.name}</figcaption>
+              <figcaption>
+                UBC · BSc Statistics + Master of Management
+              </figcaption>
             </figure>
           </div>
         ) : tab === 3 ? (
