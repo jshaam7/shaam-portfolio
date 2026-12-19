@@ -151,8 +151,7 @@ const rooms: Piece[][] = [
   [
     {
       name: "Career scorecard",
-      caption: "CricHeroes · Both profiles combined",
-      href: profile.cricket,
+      caption: "BCMCL and CricHeroes · December 2026",
     },
   ],
 ];

@@ -507,9 +507,6 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                       <Scorecards />
                     </>
                   )}
-                  {selected === 7 && (
-                    <a href={profile.cricket}>BCMCL player profile ↗</a>
-                  )}
                 </>
               )}
               {city && selected < 8 && reading && (

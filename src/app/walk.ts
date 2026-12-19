@@ -1,4 +1,4 @@
-import { career } from "./career";
+import { career, combined, boundaries } from "./career";
 import { life } from "./life";
 import { materials, venue } from "./venues";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
@@ -169,12 +169,12 @@ export function interior(
     ctx.textAlign = "center";
     ctx.font = word.length < 6 ? "bold 215px Georgia" : "bold 68px sans-serif";
     if (field) {
-      const { Batting: bat, Bowling: bowl } = career.stats;
+      const { Batting: bat } = career.stats;
       ctx.fillStyle = "#09232a";
       ctx.fillRect(0, 0, 1024, sheet.height);
       ctx.fillStyle = "#ffcf73";
       ctx.font = "bold 34px sans-serif";
-      ctx.fillText("CRICHEROES    /    CAREER", 512, 49);
+      ctx.fillText("BCMCL + CRICHEROES    /    PROFILE TOTALS", 512, 49);
       ctx.fillRect(32, 70, 960, 3);
       ctx.fillStyle = "#356064";
       ctx.fillRect(32, 242, 960, 2);
@@ -195,24 +195,24 @@ export function interior(
         });
       }
       row(
-        ["MATCHES", "RUNS", "HIGH", "WICKETS"],
+        ["RUNS", "HIGH", "WICKETS", "BOUNDARIES"],
         [
-          career.summary.Matches,
-          career.summary.Runs,
+          combined.Runs,
           bat["High score"],
-          career.summary.Wickets,
+          combined.Wickets,
+          boundaries.Fours + boundaries.Sixes,
         ],
         115,
         96,
       );
       row(
-        ["BAT AVG", "BAT SR", "BOWL AVG", "BOWL SR", "ECON"],
+        ["FOURS", "SIXES", "100s", "50s", "NOT OUT"],
         [
-          bat.Average,
-          bat["Strike rate"],
-          bowl.Average,
-          bowl["Strike rate"],
-          bowl.Economy,
+          boundaries.Fours,
+          boundaries.Sixes,
+          bat["100s"],
+          bat["50s"] + 1,
+          bat["Not out"] + 2,
         ],
         295,
         57,

@@ -132,7 +132,7 @@ export default function Page() {
           </div>
           <details>
             <summary style={{ cursor: "pointer" }}>
-              Cricket career · 104* high score · 14 wickets
+              Cricket career · 104* high score · 42 sixes
             </summary>
             <Scorecards />
           </details>

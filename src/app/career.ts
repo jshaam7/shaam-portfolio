@@ -1,7 +1,7 @@
 export const records = [
   {
     name: "CricHeroes · 31*",
-    summary: { Matches: 1, Runs: 31, Wickets: 0 },
+    summary: { Runs: 31, Wickets: 0 },
     stats: {
       Batting: {
         "High score": "31*",
@@ -40,7 +40,7 @@ export const records = [
   },
   {
     name: "CricHeroes · 104*",
-    summary: { Matches: 37, Runs: 375, Wickets: 14 },
+    summary: { Runs: 375, Wickets: 14 },
     stats: {
       Batting: {
         "High score": "104*",
@@ -89,7 +89,7 @@ export const records = [
 ];
 
 const [a, b] = records;
-const matches = a.summary.Matches + b.summary.Matches;
+
 const runs = a.summary.Runs + b.summary.Runs;
 const wickets = a.summary.Wickets + b.summary.Wickets;
 const [bat, other] = records.map((r) => r.stats.Batting);
@@ -110,7 +110,7 @@ const balls = records.reduce((sum, r) => {
 const conceded = bowl["Runs conceded"] + second["Runs conceded"];
 export const career = {
   name: "CricHeroes career",
-  summary: { Matches: matches, Runs: runs, Wickets: wickets },
+  summary: { Runs: runs, Wickets: wickets },
   stats: {
     Batting: {
       "High score": other["High score"],
@@ -147,4 +147,23 @@ export const career = {
     },
     Fielding: b.stats.Fielding!,
   },
+};
+
+// BCMCL format totals include the individual series. Never add those twice.
+export const league = {
+  Runs: 300 + 273,
+  Wickets: 10,
+};
+export const combined = {
+  Runs: runs + league.Runs,
+  Wickets: wickets + league.Wickets,
+};
+export const boundaries = {
+  Fours: career.stats.Batting.Fours + 39 + 19,
+  Sixes: career.stats.Batting.Sixes + 7 + 15,
+};
+export const battingRates = {
+  Average: (combined.Runs / (innings - unbeaten + 28 + 22 - 2)).toFixed(2),
+  "Strike rate": ((100 * combined.Runs) / (faced + 386 + 254)).toFixed(2),
+  "Not out": unbeaten + 2,
 };

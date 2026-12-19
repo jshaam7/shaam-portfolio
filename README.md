@@ -65,3 +65,5 @@ Press 1–4 in the city to enter Work, GitHub, Coursework or Cricket. M switches
 The cricket figures in `src/app/career.ts` combine two December 2026 CricHeroes snapshots, assuming separate matches. Balls faced are inferred per profile from runs and strike rate. Fielding covers only the 37-match profile.
 
 The hotel walkthrough comes from [the Java project](https://github.com/jshaam7/hotel-guest-management-system/blob/main/demo.mp4). The Unity preview arranges the [repository sprites](https://github.com/jshaam7/flappy-bird-game/tree/main/assets) in CSS. Illustrative Unsplash covers depict [electronics](https://images.unsplash.com/photo-1518770660439-4636190af475), [documents](https://images.unsplash.com/photo-1450101499163-c8848c66ca85), [analytics](https://images.unsplash.com/photo-1460925895917-afdab827c52f) and [collaboration](https://images.unsplash.com/photo-1521737711867-e3b97375f902).
+
+Combined highlights add BCMCL one-day and T20 totals to CricHeroes without match-level deduplication. The Early Morning series is a subset of T20. Bowling rates and fielding breakdowns are limited to the CricHeroes records with available data.
