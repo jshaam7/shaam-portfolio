@@ -1,3 +1,4 @@
+import { career } from "./career";
 import { life } from "./life";
 import { materials, venue } from "./venues";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
@@ -17,7 +18,12 @@ export function interior(
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   const scene = new T.Scene(),
-    camera = new T.PerspectiveCamera(68, 1, 0.035, 40);
+    camera = new T.PerspectiveCamera(
+      68,
+      1,
+      id === 7 ? 0.2 : 0.035,
+      id === 7 ? 150 : 40,
+    );
   const canvas = renderer.domElement;
   host.prepend(canvas);
   const wood = "#955f3b",
@@ -136,9 +142,11 @@ export function interior(
     hall = id === 6;
   const scale = field ? 0.97 : hall ? 6 : 10;
   const rise = (z: number) =>
-    hall
-      ? Math.min(7, Math.max(0, Math.floor((z + 2.69) / 1.38) + 1)) * 0.21
-      : 0;
+    field
+      ? Math.min(4, Math.max(0, z - 14) * 0.27)
+      : hall
+        ? Math.min(7, Math.max(0, Math.floor((z + 2.69) / 1.38) + 1)) * 0.21
+        : 0;
   function panel(
     x: number,
     y: number,
@@ -160,7 +168,56 @@ export function interior(
     ctx.fillStyle = ivory;
     ctx.textAlign = "center";
     ctx.font = word.length < 6 ? "bold 215px Georgia" : "bold 68px sans-serif";
-    if (word === "GitHub") {
+    if (field) {
+      const { Batting: bat, Bowling: bowl } = career.stats;
+      ctx.fillStyle = "#09232a";
+      ctx.fillRect(0, 0, 1024, sheet.height);
+      ctx.fillStyle = "#ffcf73";
+      ctx.font = "bold 34px sans-serif";
+      ctx.fillText("CRICHEROES    /    CAREER", 512, 49);
+      ctx.fillRect(32, 70, 960, 3);
+      ctx.fillStyle = "#356064";
+      ctx.fillRect(32, 242, 960, 2);
+      function row(
+        labels: string[],
+        values: (string | number)[],
+        y: number,
+        size: number,
+      ) {
+        labels.forEach((label, i) => {
+          const x = ((i + 0.5) * 1024) / labels.length;
+          ctx.fillStyle = "#ace2d6";
+          ctx.font = "bold 29px sans-serif";
+          ctx.fillText(label, x, y);
+          ctx.fillStyle = "#fff9e9";
+          ctx.font = "bold " + size + "px sans-serif";
+          ctx.fillText(String(values[i]), x, y + size + 5);
+        });
+      }
+      row(
+        ["MATCHES", "RUNS", "HIGH", "WICKETS"],
+        [
+          career.summary.Matches,
+          career.summary.Runs,
+          bat["High score"],
+          career.summary.Wickets,
+        ],
+        115,
+        96,
+      );
+      row(
+        ["BAT AVG", "BAT SR", "BOWL AVG", "BOWL SR", "ECON"],
+        [
+          bat.Average,
+          bat["Strike rate"],
+          bowl.Average,
+          bowl["Strike rate"],
+          bowl.Economy,
+        ],
+        295,
+        57,
+      );
+    } else if (word === "GitHub") {
       ctx.textAlign = "left";
       ctx.font = "bold 42px monospace";
       ctx.fillText(
@@ -203,7 +260,7 @@ export function interior(
     box(x, y, z, w + 0.11, h + 0.11, 0.1, black);
     const face = new T.Mesh(
       new T.PlaneGeometry(w, h),
-      new T.MeshBasicMaterial({ map: tex }),
+      new T.MeshBasicMaterial({ map: tex, fog: !field, toneMapped: !field }),
     );
     face.position.set(x, y, z + 0.056);
     scene.add(face);
@@ -714,11 +771,11 @@ export function interior(
     }
   });
   const pos = camera.position;
-  const start = field ? 15.6 : hall ? 6.95 : 3.55;
-  pos.set(field ? 4 : 0, 1.58 + rise(start), start);
+  const start = field ? 29 : hall ? 6.95 : 3.55;
+  pos.set(0, 1.58 + rise(start), start);
   camera.rotation.order = "YXZ";
-  let yaw = field ? 0.43 : 0,
-    pitch = hall ? -0.155 : field ? -0.11 : -0.06,
+  let yaw = 0,
+    pitch = hall ? -0.155 : field ? -0.08 : -0.06,
     drag: number[] | null = null;
   const ray = new T.Raycaster();
   let press = new T.Vector2();
@@ -762,7 +819,11 @@ export function interior(
   canvas.onlostpointercapture = () => (drag = null);
   function resize() {
     camera.aspect = host.clientWidth / host.clientHeight;
-    camera.fov = camera.aspect < 1 ? 84 : 67;
+    camera.fov = field
+      ? Math.max(40, (2 * Math.atan(0.32 / camera.aspect) * 180) / Math.PI)
+      : camera.aspect < 1
+        ? 84
+        : 67;
     camera.updateProjectionMatrix();
     renderer.setSize(host.clientWidth, host.clientHeight);
     dirty = true;

@@ -160,14 +160,25 @@ export default function PortfolioView({
             <div className="folio-grid">
               {(tab === 1 ? work : projects).map((entry, i) => (
                 <article key={entry.id}>
-                  {tab === 2 && i < 2 ? (
-                    <img
-                      alt={entry.title}
-                      src={i ? "/matrix.webp" : "/tableau.webp"}
-                    />
-                  ) : tab === 1 && i === 1 ? (
-                    <img alt="DSSG" src="/fellows.webp" />
-                  ) : null}
+                  <img
+                    loading="lazy"
+                    alt={
+                      entry.id === "research"
+                        ? "DSSG fellows"
+                        : entry.id === "bikes"
+                          ? "Bike-share dashboard"
+                          : entry.id === "images"
+                            ? "Classifier confusion matrix"
+                            : ""
+                    }
+                    src={
+                      "/" +
+                      (tab === 1
+                        ? ["code", "fellows", "documents"]
+                        : ["tableau", "matrix", "analysis"])[i] +
+                      ".webp"
+                    }
+                  />
                   <small>{entry.org}</small>
                   <h3>{entry.title}</h3>
                   <p>{entry.intro}</p>

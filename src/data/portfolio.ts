@@ -74,9 +74,9 @@ export const repos = {
     "Three approaches to converting document layouts to JSON.",
   ],
   "flappy-bird-game": [
-    "Arcade game scripts",
+    "Flappy Bird · Unity",
     "Unity · C#",
-    "Practice project covering player movement and game logic.",
+    "Flight controls, collision detection and randomized pipe heights.",
   ],
 };
 export type Repo = keyof typeof repos;
@@ -101,7 +101,7 @@ export const work: Entry[] = [
     detail: [
       "I fine-tuned language models to recognize when different records refer to the same thing. I also built a pipeline to generate and validate synthetic training data.",
     ],
-    tools: "",
+    tools: "Language models, entity matching, synthetic data",
     links: [],
   },
   {

@@ -357,3 +357,95 @@
     font-size: 16px;
   }
 }
+.ground .object,
+.ground .floorplan,
+.ground .walkhint,
+.ground .itemlist {
+  display: none !important;
+}
+.ground .roomTitle button + button {
+  margin-left: 12px;
+  font-size: 13px;
+}
+.bestLine {
+  font-weight: 750;
+  color: var(--accent);
+}
+.compare {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.compare label,
+.compare > div > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+.compare select {
+  background: var(--surface);
+  color: inherit;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px;
+}
+.compare > div > div span {
+  flex: 1;
+  background: var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.compare i {
+  display: block;
+  height: 8px;
+  background: var(--accent);
+  transition: width 0.28s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .compare i {
+    transition: none;
+  }
+}
+.hotelDemo {
+  width: 100%;
+  max-height: 48vh;
+  aspect-ratio: 1470/956;
+  border-radius: 10px;
+  background: #10202a;
+}
+.repo-grid .flight {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at bottom, #fff1cf, transparent 68%),
+    linear-gradient(#7dabe6, #bde5f8);
+}
+.repo-grid .flight:before,
+.repo-grid .flight:after {
+  content: "";
+  position: absolute;
+  left: 68%;
+  width: 48px;
+  height: 195px;
+  background: url("/Pipe.png") center/100% 100%;
+}
+.flight:before {
+  bottom: 77%;
+  transform: rotate(180deg);
+}
+.flight:after {
+  top: 76%;
+}
+.repo-grid .flight img {
+  position: absolute;
+  left: 30%;
+  top: 30%;
+  width: 50px;
+  height: 58px;
+  object-fit: contain;
+  transform: rotate(-12deg);
+}

@@ -1,4 +1,5 @@
 "use client";
+import { HotelDemo } from "./repositories";
 import { useState } from "react";
 import { exhibits, profile } from "../data/portfolio";
 export default function Gallery({
@@ -26,16 +27,20 @@ export default function Gallery({
           </button>
         ))}
       </div>
-      <a
-        className="viewer"
-        href={"/" + file + ".webp"}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={"Open full-size " + title}
-      >
-        <img src={"/" + file + ".webp"} alt={title} />
-        <span>Full size ↗</span>
-      </a>
+      {file === "hotel" ? (
+        <HotelDemo />
+      ) : (
+        <a
+          className="viewer"
+          href={"/" + file + ".webp"}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={"Open full-size " + title}
+        >
+          <img src={"/" + file + ".webp"} alt={title} />
+          <span>Full size ↗</span>
+        </a>
+      )}
       <div className="thumbs">
         {project.frames.map(([id, name]: readonly string[], i: number) => (
           <button key={id} aria-pressed={page === i} onClick={() => set(i)}>

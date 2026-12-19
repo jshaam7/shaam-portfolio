@@ -1,6 +1,6 @@
 "use client";
 import { Credentials, Courses, tracks } from "./coursework";
-import { Scorecard, records } from "./cricket";
+import { Scorecards } from "./cricket";
 import { destinations, nextStop } from "./stops";
 import { Feed } from "./feed";
 import { useContext } from "react";
@@ -20,7 +20,7 @@ const rooms: Piece[][] = [
     ...work.map((entry, i) => ({
       name: entry.title,
       caption: entry.org + " · " + [entry.intro, ...entry.detail].join(" "),
-      image: i === 1 ? "midterm" : undefined,
+      image: ["code", "midterm", "documents"][i],
       href: i === 1 ? video : undefined,
     })),
     {
@@ -30,6 +30,7 @@ const rooms: Piece[][] = [
     },
     {
       name: "President · UBC Data Science Club",
+      image: "team",
       caption: beyond[1][2],
       href: "https://www.ubcdsci.com/",
     },
@@ -148,26 +149,10 @@ const rooms: Piece[][] = [
   ],
   [
     {
-      name: "Player profile",
-      symbol: "🏏",
-      caption:
-        "Explore my competitive cricket record in the BC Mainland Cricket League.",
+      name: "Career scorecard",
+      caption: "CricHeroes · Both profiles combined",
       href: profile.cricket,
     },
-    {
-      name: "Match day",
-      image: "cricket",
-      caption:
-        beyond[2][2] + " Photo by Matthew Bowden · www.digitallyrefreshing.com",
-      action: 10,
-    },
-    {
-      name: "Campus cricket",
-      symbol: "UBC",
-      caption: "Explore the AMS Cricket Club’s drop-ins and podcast.",
-      href: "https://linktr.ee/Ubccricketclub",
-    },
-    ...records,
   ],
 ];
 export default function Room({
@@ -258,11 +243,17 @@ export default function Room({
     if (id === 1 && focus === 1) open(8);
   }, [id, focus, open]);
   return (
-    <div className={"walkroom" + (fallback ? " flat" : "")} ref={host}>
+    <div
+      className={
+        "walkroom" + (id === 7 ? " ground" : "") + (fallback ? " flat" : "")
+      }
+      ref={host}
+    >
       <div className="roomTitle">
         <small>
           0{destinations.indexOf(id) + 1} / {name}
         </small>
+        {id === 7 && <button onClick={() => set(0)}>Career scorecard</button>}
         <button onClick={read}>
           {id === 1
             ? "Explore projects"
@@ -284,11 +275,13 @@ export default function Room({
           fill="#192420"
           stroke="#ddd4bf"
         />
-        {(id === 0 || id === 7
-          ? [20, 50, 80, 70, 45]
-          : id === 6
-            ? [20, 50, 80, 70]
-            : [20, 50, 80]
+        {(id === 7
+          ? [20]
+          : id === 0
+            ? [20, 50, 80, 70, 45]
+            : id === 6
+              ? [20, 50, 80, 70]
+              : [20, 50, 80]
         ).map((x, i) => (
           <g
             key={x}
@@ -322,7 +315,16 @@ export default function Room({
       </svg>
       {pieces.map((p, i) => (
         <button className="object" key={p.name} onClick={() => set(i)}>
-          {i + 1} · {p.name}
+          {i + 1} ·{" "}
+          {id === 0
+            ? [
+                "AI Analyst",
+                "Data Science",
+                "AI Engineering",
+                "Senior RA",
+                "DSCI President",
+              ][i]
+            : p.name}
         </button>
       ))}
       <div className="walkbar">
@@ -350,7 +352,16 @@ export default function Room({
       <div className="itemlist">
         {pieces.map((p, i) => (
           <button key={p.name} onClick={() => set(i)}>
-            {i + 1} · {p.name}
+            {i + 1} ·{" "}
+            {id === 0
+              ? [
+                  "AI Analyst",
+                  "Data Science",
+                  "AI Engineering",
+                  "Senior RA",
+                  "DSCI President",
+                ][i]
+              : p.name}
           </button>
         ))}
       </div>
@@ -375,9 +386,7 @@ export default function Room({
               <img src={"/" + item.image + ".webp"} alt={item.name} />
             )}
             <p>{item.caption}</p>
-            {id === 7 && focus !== null && focus >= 3 && (
-              <Scorecard key={focus} index={focus - 3} />
-            )}
+            {id === 7 && <Scorecards />}
             {id === 6 &&
               focus !== null &&
               (focus === 3 ? <Credentials /> : <Courses index={focus} />)}
@@ -395,8 +404,8 @@ export default function Room({
             )}
             {item.href && (
               <a href={item.href} target="_blank" rel="noreferrer">
-                {item.href.includes("cricheroes.com")
-                  ? "View player statistics ↗"
+                {id === 7
+                  ? "BCMCL player profile ↗"
                   : item.href === video
                     ? "▶ Watch on YouTube"
                     : item.href.includes("linkedin.com")
@@ -408,7 +417,7 @@ export default function Room({
               <button onClick={() => open(item.action!)}>Explore more →</button>
             )}
             <button className="link" onClick={() => set(null)}>
-              Back to exhibits
+              {id === 7 ? "Back to the pitch" : "Back to exhibits"}
             </button>
           </div>
         </div>

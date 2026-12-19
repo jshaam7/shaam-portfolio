@@ -26,7 +26,18 @@ export default function Repositories() {
       <p aria-live="polite">{query && results.length + " matches"}</p>
       <div className="repo-grid">
         {results.map(({ slug, title, tech, description, image, updated }) =>
-          slug === "Synthetic-data-validation" ? (
+          slug === "hotel-guest-management-system" ? (
+            <article className="row" key={slug}>
+              <HotelDemo />
+              <b>{title}</b>
+              <span>
+                Check guests in and out, flag overstays and restore bookings
+                from JSON.
+              </span>
+              <a href={projectUrl(slug)}>View Java source ↗</a>
+              <small>{tech}</small>
+            </article>
+          ) : slug === "Synthetic-data-validation" ? (
             <article key={slug} className="row">
               <Preview slug={slug} tech={tech} />
               <b>{title}</b>
@@ -54,7 +65,11 @@ export default function Repositories() {
               <Preview slug={slug} image={image} tech={tech} />
               <b>{title}</b>
               <span>{slug} ↗</span>
-              <span>{description}</span>
+              <span>
+                {slug === "flappy-bird-game"
+                  ? "I used Unity’s 2D physics to control flight, spawn pipes at varying heights and end each run on collision."
+                  : description}
+              </span>
               <small>
                 {tech} {updated && " · " + updated.slice(0, 10)}
               </small>
@@ -73,7 +88,9 @@ const pictures: Record<string, string> = {
   "Synthetic-data-validation": "/midterm.webp",
   "cyclistic-bike-share-analysis": "/tableau.webp",
   "deepfake-detection-cnn-model": "/matrix.webp",
-  "hotel-guest-management-system": "/uml.webp",
+  "totem-networking-night": "/totem.webp",
+  "system-one-models-research": "/analysis.webp",
+  "citz-imb-ai": "/code.webp",
 };
 function Preview({
   slug,
@@ -86,6 +103,16 @@ function Preview({
 }) {
   const [failed, set] = useState("");
   const url = image && failed !== image ? image : pictures[slug];
+  if (slug === "flappy-bird-game")
+    return (
+      <div
+        role="img"
+        aria-label="Unity preview with a red bird between violet pipes"
+        className="repo-art flight"
+      >
+        <img src="/Bird.png" loading="lazy" alt="" />
+      </div>
+    );
   if (url && failed !== url)
     return (
       <img
@@ -109,5 +136,21 @@ function Preview({
     >
       {tech.split(" · ")[0] || "GitHub"}
     </div>
+  );
+}
+
+export function HotelDemo() {
+  return (
+    <video
+      className="hotelDemo"
+      aria-label="Hotel reception app walkthrough"
+      src="/hotel-demo.mp4"
+      controls
+      playsInline
+      preload="none"
+      poster="/hotel.webp"
+    >
+      <a href="/hotel-demo.mp4">Watch hotel demo</a>
+    </video>
   );
 }

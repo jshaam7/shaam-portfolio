@@ -59,3 +59,9 @@ The Tech stack uses locally hosted [Devicon artwork](https://github.com/devicons
 ## Keyboard access
 
 Press 1–4 in the city to enter Work, GitHub, Coursework or Cricket. M switches between the map and street, and F switches between driving and walking. Use WASD or the arrow keys to move. In a room, use its exhibit numbers or press E near an object. Escape closes the current exhibit or room. The portfolio follows the OS color scheme until the visitor overrides it, and respects reduced motion. The city renderer loads only on entry.
+
+### Portfolio media and statistics
+
+The cricket figures in `src/app/career.ts` combine two December 2026 CricHeroes snapshots, assuming separate matches. Balls faced are inferred per profile from runs and strike rate. Fielding covers only the 37-match profile.
+
+The hotel walkthrough comes from [the Java project](https://github.com/jshaam7/hotel-guest-management-system/blob/main/demo.mp4). The Unity preview arranges the [repository sprites](https://github.com/jshaam7/flappy-bird-game/tree/main/assets) in CSS. Illustrative Unsplash covers depict [electronics](https://images.unsplash.com/photo-1518770660439-4636190af475), [documents](https://images.unsplash.com/photo-1450101499163-c8848c66ca85), [analytics](https://images.unsplash.com/photo-1460925895917-afdab827c52f) and [collaboration](https://images.unsplash.com/photo-1521737711867-e3b97375f902).

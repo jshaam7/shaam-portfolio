@@ -1,5 +1,6 @@
 import City from "./city";
 
+import { Scorecards } from "./cricket";
 import { profile as p, skills, beyond, posts } from "../data/portfolio";
 function Social() {
   return (
@@ -87,6 +88,14 @@ export default function Page() {
           <a className="link" href={p.linkedin}>
             Find me on LinkedIn ↗
           </a>
+          <a
+            className="link"
+            href="https://www.instagram.com/jshaam7/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Instagram · @jshaam7 ↗
+          </a>
           <div className="stories">
             <article>
               <a href="https://www.youtube.com/watch?v=o6oWk0pg4yk">
@@ -121,6 +130,12 @@ export default function Page() {
               </article>
             ))}
           </div>
+          <details>
+            <summary style={{ cursor: "pointer" }}>
+              Cricket career · 104* high score · 14 wickets
+            </summary>
+            <Scorecards />
+          </details>
           <div className="stories">
             <article>
               <img

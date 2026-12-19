@@ -226,53 +226,26 @@ export function venue(
             );
       }
     }
-    box(0, 2.35, -50, 16, 4.7, 0.18, white);
+
     box(0, 2.4, 50, 13, 4.8, 0.25, green);
     for (let j = -8; j <= 8; j++) {
       rod(j * 0.34, 0.54, 48, 0.98, 0.055, white);
     }
-    exhibit(0, -8, 3.48, -7, () => {
-      panel(-8, 2, -7, 4.5, 2.1, "BCMCL    /    PLAYER");
-      for (const x of [-9.65, -6.35]) rod(x, 0.6, -7, 1.2, 0.08, steel);
-      obs.push([-8, -7, 2.43, 0.28]);
-    });
-    exhibit(1, 0, 1.47, 10, () => {
-      for (const z of [-10.06, 10.06]) {
-        for (const x of [-0.096, 0, 0.096])
-          rod(x, 0.39, z, 0.71, 0.019, "#d8aa62");
-        for (const x of [-0.048, 0.048])
-          rod(x, 0.755, z, 0.097, 0.013, "#bb8447").rotation.z = Math.PI / 2;
-        obs.push([0, z, 0.29, 0.19]);
-      }
-    });
-    exhibit(2, 8, 3.45, -7, () => {
-      box(8, 2.45, -7, 5, 0.16, 3, green).rotation.x = 0.12;
-      for (const x of [5.8, 10.2])
-        for (const z of [-8.1, -5.9]) rod(x, 1.2, z, 2.4, 0.05, white);
-      panel(8, 2.32, -5.6, 4.7, 0.54, "CAMPUS CRICKET");
-      box(8, 0.5, -7, 4, 0.13, 0.6, timber);
-      for (const x of [6.4, 9.6]) box(x, 0.24, -7, 0.12, 0.5, 0.5, white);
-      obs.push([8, -7, 2.3, 0.62]);
-    });
-    for (const [i, x] of [
-      [3, -15],
-      [4, 15],
-    ]) {
-      exhibit(i, x, 3.4, 4, () => {
-        box(x, 1.9, 4, 4.5, 1.9, 0.18, green);
-        panel(
-          x,
-          2,
-          4.12,
-          4.25,
-          1.3,
-          i === 3 ? "31*   /   172.22 SR" : "104*   /   14 WICKETS",
-        );
-        for (const side of [-1, 1])
-          rod(x + side * 1.7, 0.63, 4, 1.26, 0.065, steel);
-        obs.push([x, 4, 2.48, 0.32]);
-      });
+    for (const z of [-10.06, 10.06]) {
+      for (const x of [-0.096, 0, 0.096])
+        rod(x, 0.39, z, 0.71, 0.019, "#d8aa62");
+      for (const x of [-0.048, 0.048])
+        rod(x, 0.755, z, 0.097, 0.013, "#bb8447").rotation.z = Math.PI / 2;
+      obs.push([0, z, 0.29, 0.19]);
     }
+
+    exhibit(0, 0, 9, -46, () => {
+      for (const x of [-14, -7, 0, 7, 14]) box(x, 1.5, -46, 0.6, 3, 0.8, steel);
+      box(0, 9, -46.5, 36.8, 14.8, 0.9, steel);
+      box(0, 16.48, -46.5, 37, 0.16, 1.4, white);
+      panel(0, 9, -45.9, 36, 14, "Career");
+      obs.push([0, -46, 18.4, 0.65]);
+    });
     return;
   }
   // Tiered lecture theatre with a central stair and two side aisles.
