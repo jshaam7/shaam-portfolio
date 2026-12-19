@@ -11,18 +11,18 @@ type Open = (id: number, story?: boolean) => void;
 const entries = [...work, ...projects];
 const studies = [
   {
-    metric: "Entity matching",
-    label: "AI for service planning",
+    metric: "Application portfolio",
+    label: "AI for public service planning",
     photo: "code",
-    question: "Do two labels refer to the same service?",
-    choices: ["Similar wording", "Different wording"],
+    question: "What should happen to an existing application?",
+    choices: ["Keep or improve", "Consolidate or retire"],
     examples: [
-      "“Permit application” and “Permit renewal” share a keyword but describe different tasks. A false match could hide a separate service.",
-      "“Update mailing address” and “Change postal details” could describe the same task. An exact match would miss this pair.",
+      "An application may still support an essential service. I look at what it does and where it falls short to help distinguish a system worth keeping from one that needs targeted fixes.",
+      "Two applications can look similar and still meet different needs. Matching their records helps flag possible duplication for review before a team considers combining systems or retiring one.",
     ],
-    why: "I fine-tuned language models for record matching and generated synthetic examples to test match quality. These pairs illustrate the problem using fictional labels.",
+    why: "I use AI and data analysis to assess existing applications. I fine-tuned language models for record matching and used synthetic examples to evaluate them. I’m also researching how System 1 models could support this work.",
     result:
-      "My assessment pipeline helped teams decide which applications to modernize, combine or retire.",
+      "My assessment pipeline gives teams evidence to weigh which applications to keep, improve, consolidate or retire.",
   },
   {
     metric: "80% less",
@@ -208,9 +208,9 @@ const technical: Chapter[] = [
   research,
   [
     "AI",
-    "Matching records across government services",
-    "I fine-tuned language models to spot records referring to the same entity and built a pipeline for synthetic test data. The work supported decisions about which services to modernize.",
-    "Model evaluation · Entity matching",
+    "AI for application portfolio analysis",
+    "I use AI to assess existing government applications. I fine-tuned language models to match records, tested them with synthetic data and am researching how System 1 models could help.",
+    "BC Public Service · Model evaluation",
     "org/gov",
     0,
   ],
@@ -243,7 +243,14 @@ const advisory: Chapter[] = [
     "analysis",
     5,
   ],
-  research,
+  [
+    "Advisory",
+    "Which applications should stay?",
+    "I analyze the BC government’s application portfolio to help teams decide what to keep, improve, consolidate or retire. One question is whether similar applications actually serve the same need.",
+    "BC Public Service · Decision support",
+    "org/gov",
+    0,
+  ],
   leadership,
   closing,
 ];

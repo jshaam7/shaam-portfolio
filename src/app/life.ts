@@ -45,10 +45,21 @@ export function life(parent: T.Object3D, place: number) {
       const seat = pose === "seat",
         bat = pose === "bat",
         sport = place === 7;
+      const presenter = place === 1 && pose === "teach";
       const skin = skins[i % 5],
-        shirt = sport ? (bat ? navy : white) : shirts[i % 7],
+        shirt = presenter
+          ? 0x205899
+          : sport
+            ? bat
+              ? navy
+              : white
+            : shirts[i % 7],
         pants = sport ? white : navy;
-      const hip = seat ? 0.56 : 0.88 + 0.035 * Math.abs(step);
+      const hip = seat
+        ? place === 1
+          ? 0.64
+          : 0.56
+        : 0.88 + 0.035 * Math.abs(step);
       const p = (a: number, b: number, d: number): Point => [
         x + a * Math.cos(yaw) + d * Math.sin(yaw),
         y + b,
@@ -64,6 +75,23 @@ export function life(parent: T.Object3D, place: number) {
         0.135,
         sport ? navy : i % 3 ? 0x302320 : 0x573827,
       );
+      if (presenter) {
+        shape(p(0, 1.13, 0.17), p(0, 1.36, 0.17), 0.032, 0xf9f6ed, 0.065);
+        for (let j = -2; j <= 2; j++)
+          shape(
+            p(j * 0.05, 1.68, 0.085),
+            p(j * 0.05, 1.72, 0.08),
+            0.054,
+            0x221d21,
+          );
+        for (const side of [-1, 1])
+          shape(
+            p(0.045 * side, 1.59, 0.146),
+            p(0.045 * side, 1.6, 0.146),
+            0.011,
+            0x281911,
+          );
+      }
       if (sport)
         shape(
           p(0, hip + 0.755, lean + 0.07),
@@ -98,6 +126,12 @@ export function life(parent: T.Object3D, place: number) {
           elbow = p(0.23 * s, 0.87, 0.19);
           hand = p(0.11 * s + Math.sin(t * 4 + i) * 0.04, 0.85, 0.45);
         }
+        if (presenter && s === -1) {
+          elbow = p(-0.24, 1.07, 0.13);
+          hand = p(-0.12, 1.32, 0.27);
+          shape(p(-0.14, 1.24, 0.28), p(-0.08, 1.44, 0.24), 0.025, 0x121925);
+          shape(p(-0.08, 1.44, 0.24), p(-0.07, 1.47, 0.23), 0.046, 0x303948);
+        }
         if (pose === "teach" && s === 1) {
           elbow = p(0.46, 1.34, 0.08);
           hand = p(0.66, 1.52 + 0.22 * Math.sin(t * 2), 0.14);
@@ -128,7 +162,26 @@ export function life(parent: T.Object3D, place: number) {
         );
       }
     }
-    if (place === 6) {
+    if (place === 1) {
+      actor(2, -1.58, 0, -2.65, 0.4, 0, "teach");
+      for (const [i, x, z] of [
+        [0, -1.45, 0.55],
+        [3, -3.31, 0.55],
+        [4, 2.38, 0.55],
+        [6, -2.38, 1.95],
+        [1, 1.45, 1.95],
+        [8, 3.31, 1.95],
+      ])
+        actor(
+          i,
+          x,
+          0,
+          z,
+          Math.PI + Math.atan2(x + 1.58, z + 2.65) * 0.45,
+          0,
+          "seat",
+        );
+    } else if (place === 6) {
       actor(1, 0, 0, -6.22, 0, 0, "teach");
       for (let i = 0; i < 84; i++) {
         if ((i * 23 + Math.floor(i / 12) * 7) % 17 < 7) continue;

@@ -371,44 +371,8 @@
   font-weight: 750;
   color: var(--accent);
 }
-.compare {
-  border-top: 1px solid var(--border);
-  padding-top: 14px;
-  margin-top: 14px;
-  font-size: 13px;
-}
-.compare label,
-.compare > div > div {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 10px 0;
-  flex-wrap: wrap;
-}
-.compare select {
-  background: var(--surface);
-  color: inherit;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 7px;
-}
-.compare > div > div span {
-  flex: 1;
-  background: var(--border);
-  border-radius: 5px;
-  overflow: hidden;
-}
-.compare i {
-  display: block;
-  height: 8px;
-  background: var(--accent);
-  transition: width 0.28s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .compare i {
-    transition: none;
-  }
+.innings > dl + div:not(.disciplines) {
+  margin-top: 10px;
 }
 .hotelDemo {
   width: 100%;

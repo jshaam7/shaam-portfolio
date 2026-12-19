@@ -170,12 +170,18 @@ export function interior(
     ctx.font = word.length < 6 ? "bold 215px Georgia" : "bold 68px sans-serif";
     if (field) {
       const { Batting: bat } = career.stats;
-      ctx.fillStyle = "#09232a";
+      const sky = ctx.createLinearGradient(0, 0, 0, sheet.height);
+      sky.addColorStop(0, "#092139");
+      sky.addColorStop(1, "#095052");
+      ctx.fillStyle = sky;
       ctx.fillRect(0, 0, 1024, sheet.height);
       ctx.fillStyle = "#ffcf73";
-      ctx.font = "bold 34px sans-serif";
-      ctx.fillText("BCMCL + CRICHEROES    /    PROFILE TOTALS", 512, 49);
-      ctx.fillRect(32, 70, 960, 3);
+      ctx.font = "800 40px Arial";
+      ctx.fillText("CAREER TOTALS", 512, 49);
+      ctx.fillRect(34, 33, 265, 3);
+      ctx.fillRect(725, 33, 265, 3);
+      ctx.fillStyle = "#061e31";
+      ctx.fillRect(0, 242, 1024, sheet.height - 242);
       ctx.fillStyle = "#356064";
       ctx.fillRect(32, 242, 960, 2);
       function row(
@@ -186,11 +192,15 @@ export function interior(
       ) {
         labels.forEach((label, i) => {
           const x = ((i + 0.5) * 1024) / labels.length;
-          ctx.fillStyle = "#ace2d6";
+          if (i) {
+            ctx.fillStyle = "#396070";
+            ctx.fillRect((i * 1024) / labels.length, y - 20, 2, size + 30);
+          }
+          ctx.fillStyle = "#acf0dd";
           ctx.font = "bold 29px sans-serif";
           ctx.fillText(label, x, y);
-          ctx.fillStyle = "#fff9e9";
-          ctx.font = "bold " + size + "px sans-serif";
+          ctx.fillStyle = label === "HIGH" ? "#ffd16b" : "#fff9e9";
+          ctx.font = "bold " + size + "px Arial";
           ctx.fillText(String(values[i]), x, y + size + 5);
         });
       }
@@ -243,7 +253,12 @@ export function interior(
       const img = new Image();
       img.onload = () => {
         if (dead) return;
-        const k = Math.min(1024 / img.width, sheet.height / img.height);
+        const logo = file.startsWith("/org/");
+        if (logo)
+          ctx.fillStyle = file.endsWith("dsci.png") ? "#06134b" : "white";
+        const k =
+          Math.min(1024 / img.width, sheet.height / img.height) *
+          (logo ? 0.88 : 1);
         ctx.fillRect(0, 0, 1024, sheet.height);
         ctx.drawImage(
           img,
@@ -255,12 +270,16 @@ export function interior(
         tex.needsUpdate = true;
         dirty = true;
       };
-      img.src = "/" + file + ".webp";
+      img.src = file.startsWith("/") ? file : "/" + file + ".webp";
     }
     box(x, y, z, w + 0.11, h + 0.11, 0.1, black);
     const face = new T.Mesh(
       new T.PlaneGeometry(w, h),
-      new T.MeshBasicMaterial({ map: tex, fog: !field, toneMapped: !field }),
+      new T.MeshBasicMaterial({
+        map: tex,
+        fog: !field,
+        toneMapped: !field && !file?.startsWith("/org/"),
+      }),
     );
     face.position.set(x, y, z + 0.056);
     scene.add(face);
@@ -442,14 +461,14 @@ export function interior(
       }
       if (id === 0) {
         if (i === 4) {
-          points[i].y = 2.05;
+          points[i].y = 2.55;
           box(x, 0.54, z, 0.92, 1.08, 0.57, wood);
           box(x, 1.1, z, 1.08, 0.09, 0.69, metal);
           box(x, 0.73, z + 0.29, 0.84, 0.47, 0.025, "#183f79");
           panel(x, 0.74, z + 0.32, 0.68, 0.28, "DSCI");
           bar(x + 0.3, 1.1, z, x + 0.3, 1.4, z - 0.12, 0.018, black);
           ball(x + 0.3, 1.4, z - 0.12, 0.046, black);
-          panel(x, 1.65, z - 0.83, 1.58, 1.08, "UBC DATA SCIENCE CLUB");
+          panel(x, 1.83, z - 0.83, 1.03, 1.03, "DSCI", "/org/dsci.png");
           obs.push([x, z, 0.76, 0.57]);
           continue;
         }
@@ -457,7 +476,8 @@ export function interior(
         box(x, 1.6, z - 1.42, 3.72, 3.2, 0.12, accent);
         box(x, 0.015, z, 3.64, 0.025, 2.95, accent);
         table(x, z, 2.45, 1, oak);
-        points[i].y = 2.72;
+        points[i].y = i === 0 ? 3 : 2.72;
+        if (i === 0) panel(x, 2.32, z - 0.85, 1.72, 0.61, "BC", "/org/gov.png");
         if (i === 0) {
           for (const side of [-1, 1]) {
             const u = x + side * 0.58;
@@ -502,7 +522,7 @@ export function interior(
               j % 2 ? ivory : accent,
             );
           box(x + 0.49, 0.89, z, 0.78, 0.05, 0.49, black);
-          panel(x + 0.49, 1.16, z - 0.23, 0.76, 0.44, "R Shiny");
+          panel(x + 0.49, 1.16, z - 0.23, 0.76, 0.44, "UBC  /  DSI");
         } else if (i === 2) {
           box(x - 0.46, 1.07, z, 1, 0.39, 0.69, metal);
           box(x - 0.46, 1.3, z, 1.08, 0.1, 0.78, black);
@@ -517,8 +537,26 @@ export function interior(
               0.68,
               j % 2 ? ivory : oak,
             ).rotation.y = 0.09 * j;
-          panel(x, 1.95, z - 0.77, 2.25, 0.63, "OCR   /   EXTRACTION");
+          panel(
+            x + 0.69,
+            1.95,
+            z - 0.77,
+            1.22,
+            0.55,
+            "Extern",
+            "/org/extern.svg",
+          );
+          panel(
+            x - 0.69,
+            1.95,
+            z - 0.77,
+            1.22,
+            0.55,
+            "Outamation",
+            "/org/out.png",
+          );
         } else {
+          panel(x, 1.18, z - 0.84, 2.05, 0.23, "UBC  /  STUDENT HOUSING");
           panel(x, 1.98, z - 0.97, 2.6, 1.34, "Totem Park", "totem");
           for (let j = 0; j < 5; j++) {
             box(
@@ -675,6 +713,7 @@ export function interior(
           j % 2 ? wall : oak,
         );
     } else if (id === 1) {
+      obs.push([-1.58, -2.65, 0.37, 0.37]);
       for (const s of [-1, 1]) {
         for (const z of [0.55, 1.95]) {
           for (let j = 0; j < 3; j++) {
@@ -857,7 +896,7 @@ export function interior(
   window.addEventListener("keydown", down);
   window.addEventListener("keyup", up);
   window.addEventListener("blur", blur);
-  const actors = id === 6 || id === 7 ? life(scene, id) : null;
+  const actors = id === 1 || id === 6 || id === 7 ? life(scene, id) : null;
   let previous = 0,
     clock = 0;
   let last = 0,

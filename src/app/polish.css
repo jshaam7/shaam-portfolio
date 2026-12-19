@@ -12,7 +12,8 @@
   font-size: 17px;
 }
 .theme-toggle i {
-  width: 30px;
+  width: 34px;
+  transition: background-color 240ms ease;
   border-radius: 15px;
   background: var(--control);
   padding: 3px;
@@ -20,6 +21,10 @@
 .theme-toggle i:before {
   display: block;
   content: "";
+  transform: translateX(0);
+  transition:
+    transform 260ms cubic-bezier(0.22, 0.8, 0.3, 1),
+    background-color 200ms;
   width: 12px;
   height: 12px;
   background: white;
@@ -29,7 +34,7 @@
   background: var(--accent);
 }
 .theme-toggle[aria-checked="true"] i:before {
-  transform: translateX(12px);
+  transform: translateX(16px);
   background: var(--canvas);
 }
 .intro .headshot {
@@ -356,4 +361,9 @@ body .organization.org3 a {
   .intro .chips span {
     font-size: 11px;
   }
+}
+
+.theme-toggle span {
+  width: 1.1em;
+  text-align: center;
 }

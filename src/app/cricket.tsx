@@ -5,8 +5,7 @@ import {
   combined,
   league,
   boundaries,
-  battingRates,
-  records,
+  cricHeroesProfile,
   career as record,
 } from "./career";
 function Figures({ data }: { data: Record<string, number | string> }) {
@@ -52,20 +51,6 @@ function Scorecard() {
       "Assisted run outs": f["Assisted run outs"],
     },
   };
-  const [metric, change] = useState("High score");
-  const comparison = records
-    .slice()
-    .reverse()
-    .map((r) => ({
-      label: r.stats.Batting["High score"] + " profile",
-      value:
-        metric === "High score"
-          ? r.stats.Batting["High score"]
-          : metric === "Strike rate"
-            ? r.stats.Batting["Strike rate"]
-            : r.stats.Batting.Fours + r.stats.Batting.Sixes,
-    }));
-  const max = Math.max(...comparison.map((c) => parseFloat(String(c.value))));
   return (
     <section className="innings" aria-label={record.name}>
       <Figures data={{ ...record.summary, Boundaries: b.Fours + b.Sixes }} />
@@ -81,52 +66,18 @@ function Scorecard() {
         ))}
       </div>
       <div aria-live="polite">
-        <p className="bestLine">
-          {section === "Batting"
-            ? "104* · Unbeaten century"
-            : section === "Bowling"
-              ? "2/7 · Best bowling figures"
-              : "6 catches · 2 stumpings"}
-        </p>
         {Object.entries(categories).map(
           ([key, data]) => section === key && <Figures key={key} data={data} />,
         )}
       </div>
       <small>
-        {section === "Fielding"
-          ? "Fielding covers the 104* profile only."
-          : section === "Batting"
-            ? "* Not out · Balls faced inferred from profile strike rates."
+        {section === "Batting"
+          ? "* Not out · Balls faced inferred from strike rates."
+          : section === "Fielding"
+            ? "Fielding stats available for one account."
             : "Six legal balls per over."}{" "}
         · Dec 2026
       </small>
-      {section === "Batting" && (
-        <div className="compare">
-          <label>
-            Compare profiles{" "}
-            <select value={metric} onChange={(e) => change(e.target.value)}>
-              {["High score", "Strike rate", "Boundaries"].map((m) => (
-                <option key={m}>{m}</option>
-              ))}
-            </select>
-          </label>
-          <div aria-live="polite">
-            {comparison.map((c) => (
-              <div key={c.label}>
-                {c.label}
-                <span>
-                  <i
-                    style={{
-                      width: (100 * parseFloat(String(c.value))) / max + "%",
-                    }}
-                  />
-                </span>
-                <b>{c.value}</b>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
     </section>
   );
 }
@@ -162,7 +113,7 @@ function League({ overall }: { overall: boolean }) {
   return (
     <section
       className="innings"
-      aria-label={overall ? "Combined profile totals" : "BCMCL"}
+      aria-label={overall ? "Career totals" : "BCMCL"}
     >
       <Figures
         data={
@@ -172,28 +123,17 @@ function League({ overall }: { overall: boolean }) {
         }
       />
       {overall ? (
-        <>
-          <p className="bestLine">104* · Unbeaten century on CricHeroes</p>
-          <div>
-            <Figures
-              data={{
-                "High score": "104*",
-                ...boundaries,
-                Hundreds: 1,
-                Fifties: 2,
-                "Boundary runs": boundaries.Fours * 4 + boundaries.Sixes * 6,
-              }}
-            />
-          </div>
-          <details>
-            <summary>Combined batting rates</summary>
-            <Figures data={battingRates} />
-          </details>
-          <small>
-            Profile totals · Records may overlap. CricHeroes balls faced are
-            inferred from strike rates.
-          </small>
-        </>
+        <div>
+          <Figures
+            data={{
+              "High score": "104*",
+              ...boundaries,
+              Hundreds: 1,
+              Fifties: 2,
+              "Boundary runs": boundaries.Fours * 4 + boundaries.Sixes * 6,
+            }}
+          />
+        </div>
       ) : (
         <p className="bestLine">Meraloma · Top-order batter and all-rounder</p>
       )}
@@ -247,19 +187,17 @@ export function Scorecards() {
         <League key={source} overall={source === 0} />
       )}
       <a href={profile.cricket} target="_blank" rel="noreferrer">
-        BCMCL · League profile ↗
+        BCMCL profile ↗
       </a>
-      {records.map((r) => (
-        <a key={r.href} href={r.href} target="_blank" rel="noreferrer">
-          CricHeroes · {r.stats.Batting["High score"] + " profile"} ↗
-        </a>
-      ))}
+      <a href={cricHeroesProfile} target="_blank" rel="noreferrer">
+        CricHeroes profile ↗
+      </a>
       <a
-        href="https://linktr.ee/Ubccricketclub"
+        href="https://www.instagram.com/amsubccricketclub/"
         target="_blank"
         rel="noreferrer"
       >
-        AMS Cricket Club ↗
+        AMS Cricket Club · Instagram ↗
       </a>
     </div>
   );

@@ -97,9 +97,9 @@ export const work: Entry[] = [
     org: "Ministry of Citizens’ Services, BC Public Service Agency",
     date: "Sept 2026 – Present",
     intro:
-      "I built a pipeline to assess government applications and help teams decide which services to modernize, combine or retire.",
+      "I use AI and data analysis to assess the BC government’s application portfolio and help teams decide which applications to keep, improve, consolidate or retire.",
     detail: [
-      "I fine-tuned language models to recognize when different records refer to the same thing. I also built a pipeline to generate and validate synthetic training data.",
+      "I fine-tuned language models to recognize when different records refer to the same thing. I built a pipeline to generate and validate synthetic training data and am researching System 1 models.",
     ],
     tools: "Language models, entity matching, synthetic data",
     links: [],

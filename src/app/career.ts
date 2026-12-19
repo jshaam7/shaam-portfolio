@@ -1,4 +1,4 @@
-export const records = [
+const records = [
   {
     name: "CricHeroes · 31*",
     summary: { Runs: 31, Wickets: 0 },
@@ -162,8 +162,4 @@ export const boundaries = {
   Fours: career.stats.Batting.Fours + 39 + 19,
   Sixes: career.stats.Batting.Sixes + 7 + 15,
 };
-export const battingRates = {
-  Average: (combined.Runs / (innings - unbeaten + 28 + 22 - 2)).toFixed(2),
-  "Strike rate": ((100 * combined.Runs) / (faced + 386 + 254)).toFixed(2),
-  "Not out": unbeaten + 2,
-};
+export const cricHeroesProfile = b.href;
