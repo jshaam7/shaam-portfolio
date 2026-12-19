@@ -32,7 +32,7 @@ The gallery uses the public Cyclistic Tableau and R exports, deepfake notebook e
 
 Street view starts on Sunset Drive. Drive forward or reverse with Up and Down. Press F or Get out to park and walk. Drag to look, walk through a doorway or select its sign, and press F again outdoors to return to your parked car. City map restores overhead navigation. Choose any exhibit or use the case study button.
 
-Public activity credits are in the Community panel. The research reflection quotes a post by Lilit Vanyan (event display photo), and the final presentation collage is from the UBC Data Science Institute reshare. The screening poster links to the DSSG midterm on YouTube. Keep signed media URLs and browser exports out of version control.
+The DSSG case study links to the research reflection and midterm presentation. The recruiter tour uses a presentation photo from the UBC Data Science Institute reshare. The UBC Library portrait and club logo were supplied by Shaam. Keep signed media URLs and browser exports out of version control.
 
 Inside each room, use WASD to move, arrow keys to turn and move, or the touch controls. Drag to look around. Click objects or press E near one to inspect it. The room map marks the exit in orange. Walk through it or choose Exit. Room geometry, collision boundaries and object picking live in src/app/walk.ts.
 
@@ -62,8 +62,12 @@ Press 1–4 in the city to enter Work, GitHub, Coursework or Cricket. M switches
 
 ### Portfolio media and statistics
 
-The cricket figures in `src/app/career.ts` combine two December 2026 CricHeroes snapshots, assuming separate matches. Balls faced are inferred per profile from runs and strike rate. Fielding covers only the 37-match profile.
+The cricket figures in `src/app/career.ts` combine two December 2026 CricHeroes snapshots, assuming separate matches. Balls faced are inferred per profile from runs and strike rate. Fielding covers only the profile with the unbeaten century.
 
 The hotel walkthrough comes from [the Java project](https://github.com/jshaam7/hotel-guest-management-system/blob/main/demo.mp4). The Unity preview arranges the [repository sprites](https://github.com/jshaam7/flappy-bird-game/tree/main/assets) in CSS. Illustrative Unsplash covers depict [electronics](https://images.unsplash.com/photo-1518770660439-4636190af475), [documents](https://images.unsplash.com/photo-1450101499163-c8848c66ca85), [analytics](https://images.unsplash.com/photo-1460925895917-afdab827c52f) and [collaboration](https://images.unsplash.com/photo-1521737711867-e3b97375f902).
 
 Combined highlights add BCMCL one-day and T20 totals to CricHeroes without match-level deduplication. The Early Morning series is a subset of T20. Bowling rates and fielding breakdowns are limited to the CricHeroes records with available data.
+
+### Experience artwork
+
+Organization visuals live in `public/org`. The [BC Ministry page](https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/ministries/citizens-services) uses the provincial wordmark. The institute photo comes from [UBC DSI](https://dsi.ubc.ca/), the partner marks from [Extern](https://www.extern.com/) and [Outamation](https://outamation.com/), and the club artwork from Shaam. The [Dene House photograph](https://commons.wikimedia.org/wiki/File:Dene_Totem_Park.JPG) by Amateria1121 is resized and displayed cropped under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Organization graphics identify roles and do not imply endorsement.

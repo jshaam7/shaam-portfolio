@@ -1,12 +1,13 @@
 "use client";
-import { arcade, timeline } from "./stories";
+import { Organization } from "./identity";
+import { timeline } from "./stories";
 import { Credentials, Courses, tracks } from "./coursework";
 import { Scorecards } from "./cricket";
 import { destinations, nextStop } from "./stops";
 import { Feed } from "./feed";
 import { useContext } from "react";
 import { useState, useRef, useEffect } from "react";
-import { posts, profile, beyond, work } from "../data/portfolio";
+import { profile, beyond, work } from "../data/portfolio";
 type Piece = {
   name: string;
   image?: string;
@@ -21,17 +22,16 @@ const rooms: Piece[][] = [
     ...work.map((entry, i) => ({
       name: entry.title,
       caption: entry.org + " · " + [entry.intro, ...entry.detail].join(" "),
-      image: ["code", "midterm", "documents"][i],
+
       href: i === 1 ? video : undefined,
     })),
     {
       name: beyond[0][0],
       caption: beyond[0][1] + " · " + beyond[0][2],
-      image: "totem",
     },
     {
       name: "President · UBC Data Science Club",
-      image: "team",
+
       caption: beyond[1][2],
       href: "https://www.ubcdsci.com/",
     },
@@ -254,7 +254,7 @@ export default function Room({
           0{destinations.indexOf(id) + 1} / {name}
         </small>
         {id === 7 && <button onClick={() => set(0)}>Career scorecard</button>}
-        {id === 1 && <button onClick={() => open(arcade)}>Arcade · </button>}
+
         <button onClick={read}>
           {id === 1
             ? "Explore projects"
@@ -383,8 +383,12 @@ export default function Room({
             </button>
             <small>{name}</small>
             <h3>{item.name}</h3>
-            {item.image && (
-              <img src={"/" + item.image + ".webp"} alt={item.name} />
+            {id === 0 && focus !== null ? (
+              <Organization index={focus} />
+            ) : (
+              item.image && (
+                <img src={"/" + item.image + ".webp"} alt={item.name} />
+              )
             )}
             <p>{item.caption}</p>
             {id === 7 && <Scorecards />}
@@ -399,9 +403,6 @@ export default function Room({
               >
                 On the desk · NVIDIA DGX Spark ↗
               </a>
-            )}
-            {id === 0 && focus === 3 && (
-              <small>Totem Park Residence · Daderot, CC0</small>
             )}
             {item.href && (
               <a href={item.href} target="_blank" rel="noreferrer">

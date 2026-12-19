@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
-import { work, projects, profile, beyond } from "../data/portfolio";
+import { work, projects, profile, beyond, posts } from "../data/portfolio";
+import { Organization } from "./identity";
+import { tracks, Courses, Credentials } from "./coursework";
 import "./stories.css";
 export const tour = 20,
-  timeline = 21,
-  arcade = 22;
-export const features = ["Recruiter mode", "Career timeline", "Signal Run"];
+  timeline = 21;
+export const features = ["Recruiter mode", "Career timeline"];
 type Open = (id: number, story?: boolean) => void;
 const entries = [...work, ...projects];
 const studies = [
@@ -108,16 +109,20 @@ export function Study({ id, open }: { id: number; open: Open }) {
           <strong>{s.metric}</strong>
           {s.label}
         </div>
-        <img
-          src={"/" + s.photo + ".webp"}
-          alt={
-            id === 4
-              ? "Confusion matrix for 77 test images"
-              : id === 3
-                ? "Cyclistic dashboard"
-                : ""
-          }
-        />
+        {id < 3 ? (
+          <Organization index={id} />
+        ) : (
+          <img
+            src={"/" + s.photo + ".webp"}
+            alt={
+              id === 4
+                ? "Confusion matrix for 77 test images"
+                : id === 3
+                  ? "Cyclistic dashboard"
+                  : ""
+            }
+          />
+        )}
       </div>
       <p>{entries[id].tools}</p>
       <h3>{s.question}</h3>
@@ -143,11 +148,17 @@ export function Study({ id, open }: { id: number; open: Open }) {
       <small>Outcome</small>
       <p>{s.result}</p>
       <div className="storyButtons">
+        {id === 0 && (
+          <a href="https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/ministries/citizens-services">
+            Ministry website ↗
+          </a>
+        )}
         {id === 1 && (
           <a href="https://www.youtube.com/watch?v=o6oWk0pg4yk">
             Watch DSSG talk ↗
           </a>
         )}
+        {id === 1 && <a href={posts[0].url}>DSSG reflection ↗</a>}
         {(id === 3 || id === 4) && (
           <button onClick={() => open(id + 10)}>
             Explore original {id === 3 ? "charts" : "plots"} ↗
@@ -159,55 +170,90 @@ export function Study({ id, open }: { id: number; open: Open }) {
     </section>
   );
 }
-const chapters = [
+type Chapter = [string, string, string, string, string, number];
+const introduction: Chapter = [
+  "Profile",
+  "Shaam Purushothaman Jayakumaran",
+  "I study Statistics and Management at UBC. My favourite part of an analysis is turning it into something a team can use, whether that’s a tool, a test or a recommendation.",
+  "Vancouver · May–Aug 2027",
+  "shaam",
+  9,
+];
+const research: Chapter = [
+  "Research",
+  "80% less manual review",
+  "I analyzed 1.3M household records and automated survey matching with sentence embeddings. I built a Shiny app so researchers could check synthetic data themselves.",
+  "R Shiny · Statistical validation",
+  "fellows",
+  1,
+];
+const leadership: Chapter = [
+  "Leadership",
+  "Five advisors, 200+ residents",
+  "As a senior residence advisor, I coordinated emergency response and helped resolve conflicts. I learned to listen first, then give my team clear directions under pressure.",
+  "Team leadership · Conflict resolution",
+  "totem",
+  timeline,
+];
+const closing: Chapter = [
+  "Collaboration",
+  "Leading a club of 150+ members",
+  "As UBC Data Science Club president, I bring students and partners together through workshops and conferences. That means aligning speakers, student needs and an $8K opening budget.",
+  "Available for a Summer 2027 co-op",
+  "org/dsci",
+  11,
+];
+const technical: Chapter[] = [
+  introduction,
+  research,
   [
-    "Summer 2027",
-    "Data science & AI engineering",
-    "I study Statistics and Management at UBC and am seeking a May–August co-op. I’m based in Vancouver.",
-    "shaam",
-    timeline,
-  ],
-  [
-    "Applied AI",
-    "Matching records across services",
-    "I fine-tuned language models for entity matching and built a synthetic data pipeline to evaluate them.",
-    "code",
+    "AI",
+    "Matching records across government services",
+    "I fine-tuned language models to spot records referring to the same entity and built a pipeline for synthetic test data. The work supported decisions about which services to modernize.",
+    "Model evaluation · Entity matching",
+    "org/gov",
     0,
   ],
   [
-    "Research",
-    "80% less manual review",
-    "I automated survey matching at UBC and used Shiny to check whether synthetic data preserved statistical relationships.",
-    "midterm",
-    1,
+    "Evaluation",
+    "What 82% accuracy misses",
+    "My image classifier identified 63 of 77 test images correctly. Inspecting the confusion matrix showed eight missed alterations, a clear priority for further testing.",
+    "Python · TensorFlow · OpenCV",
+    "matrix",
+    4,
   ],
+  leadership,
+  closing,
+];
+const advisory: Chapter[] = [
+  introduction,
   [
-    "Product strategy",
-    "800K+ bike trips",
-    "I found different usage patterns for casual riders and members and recommended weekend offers and flexible plans.",
+    "Product",
+    "A weekend offer for casual riders",
+    "I compared 800K+ trips. Members tended to take short weekday rides, while casual rides often lasted over an hour. I proposed flexible plans and would test conversion before scaling.",
+    "Customer segmentation · Tableau",
     "tableau",
     3,
   ],
   [
-    "Leadership",
-    "150+ club members",
-    "I lead the UBC Data Science Club and led five residence advisors supporting over 200 residents.",
-    "totem",
-    10,
+    "Strategy",
+    "A finalist proposal at BOLT",
+    "I compared sales, volume and profit across five age bands and 15 product categories. I proposed a campaign for ages 20–35 and would measure purchases alongside reach.",
+    "16,000+ records · Python",
+    "analysis",
+    5,
   ],
-  [
-    "Contact",
-    "Let’s talk about your team",
-    "I’m available May–August 2027 for data science, machine learning and AI engineering roles.",
-    "shaam",
-    11,
-  ],
-] as const;
+  research,
+  leadership,
+  closing,
+];
 export function Recruiter({ open }: { open: Open }) {
-  const [time, set] = useState(0),
+  const [track, choose] = useState(0),
+    [time, set] = useState(0),
     [playing, play] = useState(false);
-  const index = Math.min(5, Math.floor(time / 10)),
-    [tag, title, body, photo, target] = chapters[index];
+  const chapters = track ? advisory : technical;
+  const index = Math.min(5, Math.floor(time / 10));
+  const [tag, title, body, skills, photo, target] = chapters[index];
   useEffect(() => {
     if (!playing) return;
     const timer = setInterval(() => {
@@ -223,33 +269,83 @@ export function Recruiter({ open }: { open: Open }) {
     set(i * 10);
   }
   return (
-    <section className="storyLab">
+    <section className="storyLab brief">
       <small>Recruiter mode · 60 seconds</small>
-      <h2>Shaam Purushothaman Jayakumaran</h2>
       <div className="storyButtons">
-        {chapters.map(([name], i) => (
+        {["Data & AI", "Product & consulting"].map((label, i) => (
           <button
-            key={name}
-            onClick={() => jump(i)}
-            aria-label={name}
-            aria-pressed={index === i}
+            key={label}
+            aria-pressed={track === i}
+            onClick={() => {
+              choose(i);
+              jump(0);
+            }}
           >
-            {i + 1}
+            {label}
           </button>
         ))}
       </div>
-      <progress value={time} max={60} aria-label="Tour progress" />
-      <div className="studyHero">
-        <div>
-          {tag}
-          <strong>{title}</strong>
+      <div className="chapter" key={track + "-" + index}>
+        {photo === "shaam" ? (
+          <div className="profileFrame">
+            <img
+              src="/speaking.webp"
+              alt="Shaam holding a microphone at UBC Library"
+            />
+          </div>
+        ) : (
+          <img
+            src={"/" + photo + (photo.startsWith("org/") ? ".png" : ".webp")}
+            alt=""
+            className={
+              ["org/gov", "matrix", "tableau", "org/dsci"].includes(photo)
+                ? "fit"
+                : ""
+            }
+          />
+        )}
+        <div aria-live="polite">
+          <small>
+            0{index + 1} / 06　{tag}
+          </small>
+          <h2>{title}</h2>
+          <p>{body}</p>
+          <b>{skills}</b>
+          <button
+            className="chapterLink"
+            onClick={() => open(target, target < 7)}
+          >
+            {index === 0
+              ? "About me"
+              : index === 4
+                ? "Career timeline"
+                : index === 5
+                  ? "Get in touch"
+                  : "Explore case study"}{" "}
+            →
+          </button>
         </div>
-        <img key={photo} src={"/" + photo + ".webp"} alt="" />
       </div>
-      <p aria-live="polite">{body}</p>
+      <div className="reel">
+        {chapters.map(([label], i) => (
+          <button
+            key={label}
+            aria-label={label}
+            aria-current={i === index ? "step" : undefined}
+            onClick={() => jump(i)}
+          >
+            <i
+              style={{
+                width: Math.min(100, Math.max(0, (time - i * 10) * 10)) + "%",
+              }}
+            />
+            {label}
+          </button>
+        ))}
+      </div>
       <div className="storyButtons">
         <button
-          aria-pressed="true"
+          className="playTour"
           onClick={() => {
             if (time === 60) set(0);
             play(!playing);
@@ -263,21 +359,22 @@ export function Recruiter({ open }: { open: Open }) {
                 ? "Resume"
                 : "Start tour"}
         </button>
-        <button disabled={!index} onClick={() => jump(index - 1)}>
-          Previous
+        <button
+          aria-label="Previous chapter"
+          disabled={!index}
+          onClick={() => jump(index - 1)}
+        >
+          ←
         </button>
-        {index < 5 && <button onClick={() => jump(index + 1)}>Next →</button>}
-        <button onClick={() => open(target, target < 6)}>
-          {index === 0
-            ? "Timeline"
-            : index === 4
-              ? "Community"
-              : index === 5
-                ? "Contact"
-                : "Explore case"}
+        <button
+          aria-label="Next chapter"
+          disabled={index === 5}
+          onClick={() => jump(index + 1)}
+        >
+          →
         </button>
         <a href="/resume.pdf">Resumé ↗</a>
-        <a href={"mailto:" + profile.email}>Email Shaam ↗</a>
+        <a href={"mailto:" + profile.email}>Email me ↗</a>
       </div>
     </section>
   );
@@ -290,175 +387,57 @@ export function Timeline({ open }: { open: Open }) {
       <small>Career timeline</small>
       <h2>From business analytics to applied AI</h2>
       <div className="storyButtons">
-        {["All", "Projects", "Work", "Leadership"].map((l, i) => (
-          <button aria-pressed={selected === i} key={l} onClick={() => pick(i)}>
-            {l}
-          </button>
-        ))}
-      </div>
-      <div className="milestones">
-        {selected === 3
-          ? beyond.slice(0, 2).map(([title, org, text]) => (
-              <button key={title} onClick={() => open(10)}>
-                <small>{org}</small>
-                <b>{title} ↗</b>
-                {text}
-              </button>
-            ))
-          : order
-              .filter(
-                (i) => selected === 0 || (selected === 2 ? i < 3 : i >= 3),
-              )
-              .map((i) => (
-                <button key={i} onClick={() => open(i, true)}>
-                  <small>{entries[i].date}</small>
-                  <b>{entries[i].title} ↗</b>
-                  {studies[i].metric} · {studies[i].label}
-                </button>
-              ))}
-      </div>
-      <div className="storyButtons">
-        <button onClick={() => open(6, true)}>UBC coursework</button>
-        <button onClick={() => open(tour)}>Recruiter mode</button>
-        <button onClick={() => open(arcade)}>Play Signal Run</button>
-      </div>
-    </section>
-  );
-}
-
-// Each five-by-five board starts at the top left and ends at the bottom right.
-const boards = [
-  { blocks: [2, 7, 11, 13, 18], samples: [4, 10, 22] },
-  { blocks: [1, 6, 8, 13, 17, 18, 19], samples: [4, 12, 20] },
-  { blocks: [5, 6, 8, 11, 18, 22], samples: [9, 15, 21] },
-];
-export function Arcade() {
-  const [level, choose] = useState(0),
-    [path, move] = useState([0]);
-  const board = boards[level],
-    pos = path[path.length - 1],
-    count = board.samples.filter((n) => path.includes(n)).length;
-  const won = pos === 24 && count === 3;
-  const steps = [-5, -1, 5, 1];
-  function step(d: number) {
-    const n = pos + d;
-    if (
-      won ||
-      n < 0 ||
-      n > 24 ||
-      board.blocks.includes(n) ||
-      Math.abs((n % 5) - (pos % 5)) > 1
-    )
-      return;
-    move([...path, n]);
-  }
-  return (
-    <section className="storyLab">
-      <small>Portfolio arcade · Original puzzle</small>
-      <h2>Signal Run</h2>
-      <p>
-        Collect three gold diamonds, then reach the green exit in as few moves
-        as possible. Tap a neighbouring tile or use the arrow keys inside the
-        board.
-      </p>
-      <div className="storyButtons">
-        {boards.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => {
-              choose(i);
-              move([0]);
-            }}
-            aria-pressed={level === i}
-          >
-            Level {i + 1}
-          </button>
-        ))}
-      </div>
-      <div
-        className="signal"
-        tabIndex={0}
-        role="group"
-        aria-label="Signal Run board"
-        onKeyDown={(e) => {
-          const i = ["ArrowUp", "ArrowLeft", "ArrowDown", "ArrowRight"].indexOf(
-            e.key,
-          );
-          if (i >= 0) {
-            e.preventDefault();
-            step(steps[i]);
-          }
-        }}
-      >
-        {Array.from({ length: 25 }, (_, i) => {
-          const type =
-            i === pos
-              ? "player"
-              : board.blocks.includes(i)
-                ? "wall"
-                : i === 24
-                  ? "exit"
-                  : path.includes(i)
-                    ? "trail"
-                    : board.samples.includes(i)
-                      ? "sample"
-                      : "empty";
-          return (
+        {["Career", "Projects", "Work", "Leadership", "Coursework"].map(
+          (l, i) => (
             <button
-              key={i}
-              tabIndex={-1}
-              aria-label={
-                type +
-                " row " +
-                (1 + Math.floor(i / 5)) +
-                " column " +
-                (1 + (i % 5))
-              }
-              data-tile={type}
-              onClick={() => {
-                if (steps.includes(i - pos)) step(i - pos);
-              }}
+              aria-pressed={selected === i}
+              key={l}
+              onClick={() => pick(i)}
             >
-              {
-                {
-                  player: "◉",
-                  wall: "",
-                  exit: "↗",
-                  sample: "◆",
-                  trail: "·",
-                  empty: "",
-                }[type]
-              }
+              {l}
             </button>
-          );
-        })}
-      </div>
-      <p role="status">
-        {won
-          ? "Route complete!"
-          : pos === 24
-            ? "Collect the remaining diamonds."
-            : ""}{" "}
-        {count}/3 diamonds · {path.length - 1} moves
-      </p>
-      <div className="storyButtons">
-        <button onClick={() => move([0])}>Restart</button>
-        <button
-          disabled={path.length < 2}
-          onClick={() => move(path.slice(0, -1))}
-        >
-          Undo
-        </button>
-        {won && (
-          <button
-            onClick={() => {
-              choose((level + 1) % boards.length);
-              move([0]);
-            }}
-          >
-            {level === 2 ? "Play again" : "Next level →"}
-          </button>
+          ),
         )}
+      </div>
+      {selected === 4 ? (
+        <div className="studyTracks">
+          <img src="/campus.webp" alt="UBC Vancouver clock tower" />
+          <h3>Statistics & Management · UBC</h3>
+          {tracks.map(({ name, caption }, i) => (
+            <details key={name}>
+              <summary>{name}</summary>
+              <p>{caption}</p>
+              <Courses index={i} />
+            </details>
+          ))}
+          <Credentials />
+        </div>
+      ) : (
+        <div className="milestones">
+          {selected === 3
+            ? beyond.slice(0, 2).map(([title, org, text], i) => (
+                <article key={title}>
+                  <Organization index={i + 3} />
+                  <small>{org}</small>
+                  <b>{title}</b>
+                  {text}
+                </article>
+              ))
+            : order
+                .filter(
+                  (i) => selected === 0 || (selected === 2 ? i < 3 : i >= 3),
+                )
+                .map((i) => (
+                  <button key={i} onClick={() => open(i, true)}>
+                    <small>{entries[i].date}</small>
+                    <b>{entries[i].title} ↗</b>
+                    {studies[i].metric} · {studies[i].label}
+                  </button>
+                ))}
+        </div>
+      )}
+      <div className="storyButtons">
+        <button onClick={() => open(tour)}>Recruiter mode</button>
       </div>
     </section>
   );

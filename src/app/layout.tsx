@@ -2,10 +2,11 @@ import "@fontsource-variable/manrope";
 import "./style.css";
 import "./theme.css";
 import "./navigation.css";
+import "./polish.css";
 import { profile } from "../data/portfolio";
-const title = profile.name + " | Data Science & AI";
+const title = profile.name + " | Data, AI & Product Strategy";
 const description =
-  "Vancouver-based UBC Statistics and Management student seeking a May–August 2027 co-op in data science, machine learning or AI engineering.";
+  "Vancouver-based UBC Statistics and Management student seeking a May–August 2027 co-op in data science, applied AI, product or technology consulting.";
 const image = {
   url: profile.site + "/preview.png",
   width: 1200,

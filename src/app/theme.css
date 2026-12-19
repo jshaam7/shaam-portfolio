@@ -16,7 +16,6 @@ dialog:not(.suite, .portfolio-dialog),
 .inspect > div,
 .folio article,
 .repo-grid a,
-.orbit button,
 .close,
 .switcher button,
 .thumbs button,
@@ -74,8 +73,7 @@ small,
   color: var(--accent);
 }
 .folio nav button[aria-pressed="true"],
-.repo-grid a:hover,
-.orbit button:hover {
+.repo-grid a:hover {
   border-color: var(--accent);
 }
 .chips > *,
@@ -111,7 +109,6 @@ small,
 .walkbar button:hover,
 .object:hover,
 .close:hover,
-.orbit button:hover,
 .folio article a:hover,
 .folio article button:hover,
 .link:hover,
@@ -130,22 +127,6 @@ small,
 .folio-body input::placeholder {
   color: var(--muted);
   opacity: 1;
-}
-.orbit {
-  background:
-    radial-gradient(circle, var(--tint), transparent 68%),
-    repeating-radial-gradient(
-      circle,
-      transparent 0 14%,
-      var(--border) 14.1% 14.4%,
-      transparent 14.6% 21.9%
-    );
-}
-.orbit:before {
-  border-color: var(--control);
-}
-.orbit img {
-  border-color: var(--surface);
 }
 .folio article,
 .repo-grid a {

@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
-import { destinations, nextStop } from "./stops";
+import { destinations } from "./stops";
 import { Scorecards } from "./cricket";
 import { Feed, useFeed } from "./feed";
 import { Credentials, Courses, tracks } from "./coursework";
@@ -9,12 +9,11 @@ import {
   Study,
   Recruiter,
   Timeline,
-  Arcade,
   features,
   tour,
   timeline,
-  arcade,
 } from "./stories";
+import { ThemeSwitch } from "./identity";
 import Room from "./room";
 import Gallery from "./gallery";
 import {
@@ -202,33 +201,32 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
         data-motion={motion ? "on" : "off"}
       >
         <header className="hud">
-          <button className="identity" onClick={() => open(9)}>
+          <button
+            aria-label="About Shaam"
+            className="identity"
+            onClick={() => open(9)}
+          >
             <img className="portrait" src="/shaam.webp" alt="" />
-            <span>
+            <span className="compactName">Shaam</span>
+            <span className="fullName">
               {profile.name}
               <small>UBC · Statistics + Management</small>
             </span>
           </button>
           <div className="quick">
-            {["Portfolio", "Projects", "About", "Community", "Contact"].map(
-              (l, i) => (
-                <button key={l} onClick={() => open(i ? i + 7 : 12)}>
-                  {l}
-                </button>
-              ),
-            )}
+            <button onClick={() => open(12)}>Portfolio</button>
+            <button onClick={() => open(8)}>Projects</button>
             <button onClick={() => open(tour)}>Recruiter mode</button>
-            <button onClick={() => open(timeline)}>Timeline</button>
-            <button onClick={() => open(arcade)}>Arcade</button>
+            <ThemeSwitch />
             <details className="cityMenu">
               <summary>Menu</summary>
               <div>
                 {[
                   ["Recruiter mode", tour],
                   ["Timeline", timeline],
-                  ["Arcade", arcade],
+                  ["About", 9],
                   ["Projects", 8],
-                  ["Community", 10],
+
                   ["Contact", 11],
                 ].map(([text, i]) => (
                   <button
@@ -244,7 +242,6 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                 <a href="/resume.pdf">Resumé ↗</a>
               </div>
             </details>
-            <a href="/resume.pdf">Resumé ↗</a>
           </div>
         </header>
         <div className="dash">
@@ -404,7 +401,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
               ? "suite"
               : selected === 8 || selected === 12
                 ? "portfolio-dialog"
-                : selected !== null && selected >= 13 && selected < tour
+                : selected !== null && selected >= 13 && selected <= tour
                   ? "showcase"
                   : ""
           }
@@ -413,9 +410,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
               ? features[selected - tour] ||
                 exhibits[selected - 13]?.name ||
                 labels[selected] ||
-                ["Projects", "About", "Community", "Contact", "Portfolio"][
-                  selected - 8
-                ]
+                ["Projects", "About", "", "Contact", "Portfolio"][selected - 8]
               : "City"
           }
           ref={dialog}
@@ -449,8 +444,6 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                 <Recruiter open={open} />
               ) : selected === timeline ? (
                 <Timeline open={open} />
-              ) : selected === arcade ? (
-                <Arcade />
               ) : selected >= 13 ? (
                 <Gallery
                   key={selected}
@@ -519,42 +512,6 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                   ← Return to exhibits
                 </button>
               )}
-              {city && selected < 8 && reading && (
-                <button
-                  className="link"
-                  onClick={() =>
-                    open(
-                      nextStop(selected < 3 ? 0 : selected < 6 ? 1 : selected),
-                    )
-                  }
-                >
-                  Next stop ·{" "}
-                  {
-                    labels[
-                      nextStop(selected < 3 ? 0 : selected < 6 ? 1 : selected)
-                    ]
-                  }{" "}
-                  →
-                </button>
-              )}
-              {city &&
-                selected !== 12 &&
-                selected !== 8 &&
-                (selected >= 8 || reading) && (
-                  <button className="link" onClick={() => open(12)}>
-                    Portfolio view →
-                  </button>
-                )}
-              {selected !== 12 &&
-                selected !== 8 &&
-                (selected >= 8 || reading) && (
-                  <button
-                    className="btn primary"
-                    onClick={() => dialog.current?.close()}
-                  >
-                    {city ? "Back to city" : "Back to portfolio"}
-                  </button>
-                )}
             </div>
           )}
         </dialog>
