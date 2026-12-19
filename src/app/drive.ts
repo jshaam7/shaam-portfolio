@@ -148,7 +148,7 @@ export function drive(
   }
   part(-0.6, 0.88, 0, 0.04, 0.035, 0.65, "#43352c");
   const crowd = life(streets.group, -1);
-  const traffic = [0x335458, 0xdfd5bb, 0x43506a].map((paint, i) => {
+  const traffic = [0x335458, 0xdfd5bb].map((paint, i) => {
     const vehicle = car.clone();
     const body = vehicle.children[0] as T.Mesh<
       T.BufferGeometry,
@@ -157,7 +157,7 @@ export function drive(
     body.material = body.material.clone();
     body.material.color.setHex(paint);
     vehicle.rotation.y = Math.PI;
-    vehicle.position.set(-7 + i * 18, 0, -0.92);
+    vehicle.position.set(-2 + i * 64, 0, -0.92);
     vehicle.scale.set(1, 0.94 + i * 0.08, 0.9);
     streets.group.add(vehicle);
     return vehicle;
@@ -188,7 +188,7 @@ export function drive(
   car.position.set(-17, 0, 0.68);
   const pins: T.Vector3[] = [];
   const street = new T.PerspectiveCamera(64, 1, 0.08, 120);
-  const haze = new T.FogExp2("#d6b897", 0.022);
+  const haze = new T.FogExp2("#d6b897", 0.044);
   let yaw = 0,
     drag: number | null = null;
   const canvas = renderer.domElement;
@@ -270,7 +270,15 @@ export function drive(
     });
     renderer.render(scene, eye);
   }
+  const trees = new T.InstancedMesh(
+    new T.IcosahedronGeometry(1, 1),
+    new T.MeshStandardMaterial({ roughness: 1 }),
+    24,
+  );
+  scene.add(trees);
   function build() {
+    trees.count = 0;
+    trees.visible = !mode.current;
     following = mode.current;
     yaw = 0;
     narrow = !following && host.clientWidth / host.clientHeight < 1.12;
@@ -292,32 +300,20 @@ export function drive(
     renderer.setSize(host.clientWidth, host.clientHeight);
     blocks.count = neon.count = 0;
     box(0, -2.35, 0, 180, 0.2, 180, "#111d42");
-    for (let k = 0; k < 340; k++) {
-      const a = Math.sin(k * 182.31) * 44,
-        b = Math.cos(k * 74.19) * 38;
-      box(
-        a,
-        -2.21,
-        b,
-        1 + Math.cos(k) * 0.7,
-        0.02,
-        0.055,
-        k % 2 ? "#354580" : "#225389",
-        true,
-      );
-    }
-    for (let j = -12; j <= 12; j++) {
-      const t = 2.5 + 3 * Math.cos(j * 8) ** 2;
-      for (const side of [-1, 1]) {
-        const a = side * (X + 6 + Math.sin(j) * 1.5),
-          b = j * 3.2;
-        box(a, t / 2 - 2, b, 2.7, t, 2.6, navy);
-        for (let q = 1; q < t; q += 0.8)
-          box(a, q - 2, b + 1.31, 2, 0.1, 0.03, "#918571", true);
-        box(j * 3, t / 2 - 2, side * (Z + 7), 2.5, t, 3, navy);
-        box(j * 3, t - 1.98, side * (Z + 7), 2.4, 0.05, 2.9, "#737066", true);
+    if (following)
+      for (let j = -12; j <= 12; j++) {
+        const t = 2.5 + 3 * Math.cos(j * 8) ** 2;
+        for (const side of [-1, 1]) {
+          const a = side * (X + 6 + Math.sin(j) * 1.5),
+            b = j * 3.2;
+          if (Math.abs(b) < 5) continue;
+          box(a, t / 2 - 2, b, 2.7, t, 2.6, navy);
+          for (let q = 1; q < t; q += 0.8)
+            box(a, q - 2, b + 1.31, 2, 0.1, 0.03, "#918571", true);
+          box(j * 3, t / 2 - 2, side * (Z + 7), 2.5, t, 3, navy);
+          box(j * 3, t - 1.98, side * (Z + 7), 2.4, 0.05, 2.9, "#737066", true);
+        }
       }
-    }
     box(0, -0.85, 0, X * 2, 1.6, Z * 2, dark);
     box(0, -0.6, 0, X * 2 + 0.04, 0.08, Z * 2 + 0.04, "#8e7660", true);
     box(0, -0.08, 0, X * 2, 0.16, Z * 2, "#494a48");
@@ -359,7 +355,20 @@ export function drive(
         box(x, 0.1, z, 8, 0.2, 5, "#647750");
         for (const dx of [-2, 0, 2]) {
           box(x + dx, 0.65, z, 0.2, 1, 0.2, roof);
-          box(x + dx, 1.4, z, 1.4, 1.5, 1.4, "#40583f", false, 0.65);
+          for (let layer = 0; layer < 2; layer++) {
+            dummy.position.set(
+              x + dx,
+              1.2 + layer * 0.63,
+              z + Math.sin(x + dx) * 0.7,
+            );
+            dummy.scale.setScalar(0.98 - layer * 0.24);
+            dummy.updateMatrix();
+            trees.setMatrixAt(trees.count, dummy.matrix);
+            trees.setColorAt(
+              trees.count++,
+              new T.Color(layer ? "#61865b" : "#40654b"),
+            );
+          }
         }
         return [x, z];
       }
@@ -512,6 +521,11 @@ export function drive(
       m.instanceColor!.needsUpdate = true;
       m.computeBoundingSphere();
     }
+    if (trees.count) {
+      trees.instanceMatrix.needsUpdate = true;
+      trees.instanceColor!.needsUpdate = true;
+      trees.computeBoundingSphere();
+    }
     streets.group.visible = following;
     if (following) landmarks.forEach((m) => (m.visible = false));
     lights.forEach(
@@ -526,12 +540,28 @@ export function drive(
   observer.observe(host);
   build();
   const velocity = new T.Vector2();
+  let step = "",
+    remaining = 0;
+  function advance(e: Event) {
+    step = (e as CustomEvent<string>).detail;
+    remaining =
+      step === "Up" || step === "Down" ? (walking ? 1.05 : 0.85) : 0.52;
+    velocity.set(0, 0);
+  }
+  host.addEventListener("streetstep", advance);
   let frame = 0,
     then = 0;
   function tick(now: number) {
     frame = requestAnimationFrame(tick);
     const dt = Math.min(0.045, (now - then) / 1000);
     then = now;
+    if (
+      keys.size ||
+      walking !== foot.current ||
+      !following ||
+      host.closest("main")?.querySelector("dialog[open]")
+    )
+      remaining = 0;
     if (following !== mode.current) {
       velocity.set(0, 0);
       build();
@@ -550,7 +580,7 @@ export function drive(
       velocity.set(0, 0);
       return;
     }
-    const idle = !keys.size && velocity.length() < 0.03;
+    const idle = remaining <= 0 && !keys.size && velocity.length() < 0.03;
     const moving = host.closest("main")?.dataset.motion === "on";
     if (idle && (!moving || now - previous < 33)) return;
     const elapsed = Math.min(0.1, (now - previous) / 1000);
@@ -571,24 +601,31 @@ export function drive(
         )
           continue;
         vehicle.position.x -= elapsed * 4.1;
-        if (vehicle.position.x < -27) vehicle.position.x += 54;
+        if (vehicle.position.x < -64) vehicle.position.x += 128;
       }
     }
     if (idle) {
       render();
       return;
     }
-    const key = (s: string) => Number(keys.has(s));
+    const key = (s: string) =>
+      Number(keys.has(s) || (remaining > 0 && step === s));
     const input = new T.Vector2(
       key("Right") - key("Left"),
       key("Down") - key("Up"),
     ).normalize();
     if (following) {
-      if (!walking && !drag && Math.abs(yaw) > 0.001 && keys.size)
+      if (
+        !walking &&
+        !drag &&
+        Math.abs(yaw) > 0.001 &&
+        (keys.size || remaining > 0)
+      )
         yaw *= Math.exp(-8 * dt);
       input.set(-input.y, input.x);
       if (walking) input.rotateAround(new T.Vector2(), yaw);
     }
+    remaining = Math.max(0, remaining - dt);
     velocity.lerp(
       input.multiplyScalar(walking ? 2.9 : 6),
       1 - Math.exp(-12 * dt),
@@ -625,8 +662,11 @@ export function drive(
   }
   frame = requestAnimationFrame(tick);
   return () => {
+    host.removeEventListener("streetstep", advance);
     cancelAnimationFrame(frame);
     observer.disconnect();
+    trees.geometry.dispose();
+    trees.dispose();
     blocks.dispose();
     neon.dispose();
     cube.dispose();

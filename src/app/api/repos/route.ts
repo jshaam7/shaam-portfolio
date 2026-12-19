@@ -133,10 +133,21 @@ export async function GET() {
       );
       if (!response.ok) throw Error();
       const batch: PublicRepo[] = await response.json();
-      list.push(...batch.filter((r) => r.private === false));
+      list.push(
+        ...batch.filter(
+          (r) =>
+            r.private === false &&
+            !["jshaam7", "shaam-portfolio", "consumption-wellbeing"].includes(
+              r.name.toLowerCase(),
+            ),
+        ),
+      );
       if (batch.length < 100) break;
     }
-    const cards = [];
+    const [title, tech, description] = repos["Synthetic-data-validation"];
+    const cards = [
+      { slug: "Synthetic-data-validation", title, tech, description },
+    ];
     for (let i = 0; i < list.length; i += 10)
       cards.push(...(await Promise.all(list.slice(i, i + 10).map(card))));
     return Response.json(cards, {

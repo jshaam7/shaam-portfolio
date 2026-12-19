@@ -335,4 +335,9 @@ export function venue(
   exhibit(2, 5.25, 3.62, -6.7, () =>
     panel(5.25, 2.33, -6.7, 2.6, 1.65, "PRODUCT  /  CONSULTING"),
   );
+  exhibit(3, 3.3, 1.92, -4.56, () => {
+    box(3.3, 0.52, -4.56, 1.85, 1.04, 0.52, timber);
+    panel(3.3, 1.21, -4.56, 2.12, 0.55, "HONOURS  /  CREDENTIALS");
+    obs.push([3.3, -4.56, 1.16, 0.49]);
+  });
 }

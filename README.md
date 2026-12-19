@@ -6,7 +6,7 @@ Browse Shaam’s experience, technical skills and public repositories in the [po
 
 ![Driving through the portfolio city](public/city-preview.webp)
 
-Drive with WASD, arrow keys or touch controls. Use F to get out and walk. Select a building sign or enter on foot. In Work, select a numbered station on the map to inspect each role. Escape closes a room.
+Choose Street view from the city map. Tap the on-screen arrows to move one step or hold to keep moving. Drive with WASD, arrow keys or touch controls. Use F to get out and walk. Select a building sign or enter on foot. In Work, select a numbered station on the map to inspect each role. Escape closes a room.
 
 Photos are optimized copies of [Vancouver UBC clock by PerryPlanet](https://commons.wikimedia.org/wiki/File:Vancouver_ubc_clock.jpg) (public domain) and [Cricket ball on grass by Matthew Bowden, www.digitallyrefreshing.com](https://commons.wikimedia.org/wiki/File:Cricket_ball_on_grass.jpg) (attribution). Club profiles are outbound links only.
 
@@ -42,7 +42,7 @@ The local WebP materials are optimized from Poly Haven CC0 assets. Sources inclu
 
 ## Public project feed
 
-The Projects and GitHub tabs and the GitHub room share `/api/repos`. The endpoint lists public repositories without a token and caches responses on Vercel for five minutes. Visible tabs check every five minutes and on return. Allow time for GitHub caching. No redeploy is needed for new repositories.
+The Projects tab and the GitHub room share `/api/repos`. The endpoint omits the profile, portfolio and consumption analysis repositories and includes the DSSG lab collaboration. It lists the remaining public repositories without a token and caches responses on Vercel for five minutes. Visible tabs check every five minutes and on return. Allow time for GitHub caching. No redeploy is needed for new repositories.
 
 Add a short introductory paragraph and a screenshot such as `![Preview](docs/preview.png)` to the default branch’s root README.md. The feed uses plain text and GitHub-hosted images. Forks, the profile and government repositories are excluded from automatic excerpts. Review screenshots and text before making a repository public. The filters cannot detect every sensitive detail.
 
@@ -51,3 +51,6 @@ Add a short introductory paragraph and a screenshot such as `![Preview](docs/pre
 [Color system and contrast tests](COLOR-SYSTEM.md) · [CSS tokens](public/colors.css)
 
 Work includes four corner stations and a central club presidency lectern. [Totem Park Residence by Daderot](https://commons.wikimedia.org/wiki/File:Totem_Park_Residence_-_University_of_British_Columbia_Vancouver_-_DSC07672.jpg) is a CC0 photograph converted to WebP. The desk includes a stylized [NVIDIA DGX Spark](https://docs.nvidia.com/dgx/dgx-spark/hardware.html). UBC Coursework links to the university calendar. Only selected completed academic courses are published.
+
+
+The Tech stack uses locally hosted [Devicon artwork](https://github.com/devicons/devicon) under its [MIT license](public/tech/LICENSE.txt). Brand marks belong to their owners. SQL, Power BI and Tableau are represented with inline illustrations. The public resumé is the owner-approved original. Review its contact information before replacing it.

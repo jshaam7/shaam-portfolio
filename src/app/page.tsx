@@ -24,7 +24,7 @@ function Footer() {
         </a>
         <Social />
         <a download href="/resume.pdf">
-          Download resume ↓
+          Download resumé ↓
         </a>
         <small>Last updated {p.updated}</small>
       </div>

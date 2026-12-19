@@ -1,5 +1,5 @@
 "use client";
-import { Courses, tracks } from "./coursework";
+import { Credentials, Courses, tracks } from "./coursework";
 import { destinations, nextStop } from "./stops";
 import { Feed } from "./feed";
 import { useContext } from "react";
@@ -42,7 +42,7 @@ const rooms: Piece[][] = [
     },
     {
       name: "GitHub",
-      caption: "Search all my public repositories by name, topic or tool.",
+      caption: "Explore selected projects and contributions.",
       action: 8,
     },
     {
@@ -138,7 +138,13 @@ const rooms: Piece[][] = [
         "Influencer outreach and Instagram Shopping were projected to increase impressions from 60K to 120K. This was a forecast.",
     },
   ],
-  tracks,
+  [
+    ...tracks,
+    {
+      name: "Honours & credentials",
+      caption: "Academic recognition and professional qualifications.",
+    },
+  ],
   [
     {
       name: "Player profile",
@@ -219,7 +225,7 @@ export default function Room({
         </small>
         <button onClick={read}>
           {id === 1
-            ? "Browse repositories"
+            ? "Explore projects"
             : id < 6
               ? "Work experience"
               : id === 6
@@ -238,7 +244,12 @@ export default function Room({
           fill="#192420"
           stroke="#ddd4bf"
         />
-        {(id === 0 ? [20, 50, 80, 70, 45] : [20, 50, 80]).map((x, i) => (
+        {(id === 0
+          ? [20, 50, 80, 70, 45]
+          : id === 6
+            ? [20, 50, 80, 70]
+            : [20, 50, 80]
+        ).map((x, i) => (
           <g
             key={x}
             role="button"
@@ -319,7 +330,9 @@ export default function Room({
               <img src={"/" + item.image + ".webp"} alt={item.name} />
             )}
             <p>{item.caption}</p>
-            {id === 6 && focus !== null && <Courses index={focus} />}
+            {id === 6 &&
+              focus !== null &&
+              (focus === 3 ? <Credentials /> : <Courses index={focus} />)}
             {id === 0 && focus === 0 && (
               <a
                 href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/"

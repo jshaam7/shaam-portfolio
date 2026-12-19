@@ -4,12 +4,13 @@ import {
   work,
   projects,
   beyond,
-  skills,
+  projectUrl,
   profile,
   repos,
 } from "../data/portfolio";
+import Stack from "./stack";
 import Repositories from "./repositories";
-const sections = ["Overview", "Experience", "Projects", "Tech stack", "GitHub"];
+const sections = ["Overview", "Experience", "Projects", "Tech stack"];
 export default function PortfolioView({
   github,
   open,
@@ -28,7 +29,7 @@ export default function PortfolioView({
     document.documentElement.dataset.theme = value ? "dark" : "light";
     setDark(value);
   }, []);
-  const [tab, setTab] = useState(github ? 4 : 0);
+  const [tab, setTab] = useState(github ? 2 : 0);
   return (
     <div className="folio">
       <div className="folio-top">
@@ -48,7 +49,7 @@ export default function PortfolioView({
         >
           {dark ? "☀ Light" : "☾ Dark"}
         </button>
-        <a href="/resume.pdf">Résumé ↗</a>
+        <a href="/resume.pdf">Resumé ↗</a>
         <a href={profile.linkedin}>LinkedIn ↗</a>
       </div>
       <nav aria-label="Portfolio sections">
@@ -112,33 +113,11 @@ export default function PortfolioView({
               <figcaption>{profile.name}</figcaption>
             </figure>
           </div>
-        ) : tab === 4 ? (
-          <>
-            <Repositories />
-            <button className="link" onClick={() => open(1)}>
-              Enter GitHub room →
-            </button>
-          </>
         ) : tab === 3 ? (
-          <>
-            <h2>Tech stack</h2>
-            {Object.entries({
-              ...skills,
-              "This portfolio": "TypeScript, Next.js, React, Three.js, Vercel",
-            }).map(([name, items]) => (
-              <div className="skillgroup" key={name}>
-                <b>{name}</b>
-                <div className="chips">
-                  {items.split(", ").map((x) => (
-                    <span key={x}>{x}</span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </>
+          <Stack />
         ) : (
           <>
-            <h2>{sections[tab]}</h2>
+            <h2>{tab === 2 ? "Featured projects" : sections[tab]}</h2>
             {tab === 1 && (
               <button className="course-link" onClick={() => open(6, true)}>
                 UBC · Selected coursework ↗
@@ -162,11 +141,15 @@ export default function PortfolioView({
                   {entry.links.map((k) => (
                     <a
                       key={k}
-                      href={profile.github + "/" + k}
+                      href={projectUrl(k)}
                       target="_blank"
                       rel="noreferrer"
                     >
-                      {repos[k][0]} ↗
+                      {repos[k][0]}
+                      {k === "Synthetic-data-validation"
+                        ? " (access required)"
+                        : ""}{" "}
+                      ↗
                     </a>
                   ))}
                   {entry.id === "research" && (

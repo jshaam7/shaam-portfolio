@@ -210,11 +210,11 @@ export function life(parent: T.Object3D, place: number) {
       }
       shape(ball, [ball[0], ball[1] + 0.02, ball[2]], 0.071, 0xbc1426);
     } else {
-      for (let i = 0; i < 12; i++) {
+      for (let i = 0; i < 18; i++) {
         const side = i % 2 ? 1 : -1;
         actor(
           i,
-          side * (((i * 4.17 + t * 1.22) % 50) - 25),
+          side * (((i * 7.11 + t * 1.22) % 128) - 64),
           0.12,
           side * 2.21,
           (side * Math.PI) / 2,

@@ -2,11 +2,18 @@
 import { useRef, useState, useEffect } from "react";
 import { destinations, nextStop } from "./stops";
 import { Feed, useFeed } from "./feed";
-import { Courses, tracks } from "./coursework";
+import { Credentials, Courses, tracks } from "./coursework";
 import PortfolioView from "./portfolio-view";
 import Room from "./room";
 import Gallery from "./gallery";
-import { exhibits, work, projects, profile, beyond } from "../data/portfolio";
+import {
+  projectUrl,
+  exhibits,
+  work,
+  projects,
+  profile,
+  beyond,
+} from "../data/portfolio";
 
 const stops = [
   work[0],
@@ -43,6 +50,12 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
   const [city, setCity] = useState(false);
   useEffect(() => {
     function sync() {
+      if (location.hash !== "#city") {
+        mode.current = false;
+        foot.current = false;
+        setFollow(false);
+        setWalking(false);
+      }
       setCity(location.hash === "#city");
     }
     sync();
@@ -53,7 +66,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
     location.hash = "city";
     setCity(true);
   }
-  const [follow, setFollow] = useState(true);
+  const [follow, setFollow] = useState(false);
   const [reading, read] = useState(false);
   const [walking, setWalking] = useState(false);
   const foot = useRef(false);
@@ -64,9 +77,10 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
     mode.current = true;
     setFollow(true);
   }
-  const mode = useRef(true);
+  const mode = useRef(false);
   const stage = useRef<HTMLDivElement>(null),
     dialog = useRef<HTMLDialogElement>(null);
+  const pressStart = useRef(0);
   const keys = useRef(new Set<string>());
   const [selected, select] = useState<number | null>(null);
   const [motion, setMotion] = useState(false);
@@ -159,20 +173,22 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
             </span>
           </button>
           <div className="quick">
-            {["Portfolio", "GitHub", "About", "Community", "Contact"].map(
+            {["Portfolio", "Projects", "About", "Community", "Contact"].map(
               (l, i) => (
                 <button key={l} onClick={() => open(i ? i + 7 : 12)}>
                   {l}
                 </button>
               ),
             )}
-            <a href="/resume.pdf">Resume ↗</a>
+            <a href="/resume.pdf">Resumé ↗</a>
           </div>
         </header>
         <div className="dash">
-          <button onClick={toggleWalk} title="F">
-            {walking ? "Return to car" : "Get out · F"}
-          </button>
+          {follow && (
+            <button onClick={toggleWalk} title="F">
+              {walking ? "Return to car" : "Get out · F"}
+            </button>
+          )}
           <button
             onClick={() => {
               mode.current = !mode.current;
@@ -182,9 +198,11 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
           >
             {follow ? "⊞ City map" : "◎ Street view"}
           </button>
-          <button onClick={() => setMotion(!motion)}>
-            {motion ? "Pause" : "Play"}
-          </button>
+          {follow && (
+            <button onClick={() => setMotion(!motion)}>
+              {motion ? "Pause" : "Play"}
+            </button>
+          )}
           <span>{visited.length} / 4 explored</span>
         </div>
         <div
@@ -194,6 +212,41 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
           role="group"
           aria-label="Portfolio City. Drive with arrow keys or WASD, or choose a landmark."
         >
+          {follow && !status && (
+            <div className="roadSteps">
+              {["Left", "Up", "Down", "Right"].map((direction, i) => (
+                <button
+                  key={direction}
+                  aria-label={
+                    [
+                      "Step left",
+                      "Advance along street",
+                      "Move back",
+                      "Step right",
+                    ][i]
+                  }
+                  onPointerDown={(e) => {
+                    pressStart.current = performance.now();
+                    e.currentTarget.setPointerCapture(e.pointerId);
+                    keys.current.add(direction);
+                  }}
+                  onLostPointerCapture={() => keys.current.delete(direction)}
+                  onClick={(e) => {
+                    keys.current.delete(direction);
+                    if (
+                      !e.detail ||
+                      performance.now() - pressStart.current < 220
+                    )
+                      stage.current?.dispatchEvent(
+                        new CustomEvent("streetstep", { detail: direction }),
+                      );
+                  }}
+                >
+                  {["‹", "⌃", "⌄", "›"][i]}
+                </button>
+              ))}
+            </div>
+          )}
           {status && <p>{status}</p>}
           {!status && follow && (
             <button
@@ -270,34 +323,15 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
           )}
         </div>
         <div className="dock">
-          {!status && (
-            <div className="controls">
-              <span>
-                {walking
-                  ? "Walk into a door · Drag to look"
-                  : "Arrows to drive · F to walk"}
-              </span>
-              <div>
-                {dirs.map((d, i) => (
-                  <button
-                    key={d}
-                    aria-label={(walking ? "Walk " : "Drive ") + d}
-                    onPointerDown={(e) => {
-                      e.currentTarget.setPointerCapture(e.pointerId);
-                      keys.current.add(d);
-                    }}
-                    onLostPointerCapture={() => keys.current.delete(d)}
-                    onKeyDown={(e) => {
-                      if ([" ", "Enter"].includes(e.key)) keys.current.add(d);
-                    }}
-                    onKeyUp={() => keys.current.delete(d)}
-                    onBlur={() => keys.current.delete(d)}
-                  >
-                    {["←", "↑", "↓", "→"][i]}
-                  </button>
-                ))}
-              </div>
-            </div>
+          {!follow && (
+            <span>Choose a destination or switch to Street view</span>
+          )}
+          {follow && (
+            <span>
+              {walking
+                ? "Walk to a door · Drag to look"
+                : "Tap to move · Hold to drive · WASD"}
+            </span>
           )}
         </div>
         <dialog
@@ -314,13 +348,9 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
             selected !== null
               ? exhibits[selected - 13]?.name ||
                 labels[selected] ||
-                [
-                  "GitHub projects",
-                  "About",
-                  "Community",
-                  "Contact",
-                  "Portfolio",
-                ][selected - 8]
+                ["Projects", "About", "Community", "Contact", "Portfolio"][
+                  selected - 8
+                ]
               : "City"
           }
           ref={dialog}
@@ -413,8 +443,12 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                     <p key={t}>{t}</p>
                   ))}
                   {entry.links.map((k) => (
-                    <a className="link" key={k} href={profile.github + "/" + k}>
-                      {k} ↗
+                    <a className="link" key={k} href={projectUrl(k)}>
+                      {k}
+                      {k === "Synthetic-data-validation"
+                        ? " (access required)"
+                        : ""}{" "}
+                      ↗
                     </a>
                   ))}
                   <p>{entry.tools}</p>
@@ -423,7 +457,8 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                 <>
                   {selected === 6 ? (
                     <>
-                      <small>UBC · Dean’s List 2024–25</small>
+                      <h3>Honours & credentials</h3>
+                      <Credentials />
                       <h2>Selected coursework</h2>
                       {tracks.map((track, i) => (
                         <section key={track.name}>

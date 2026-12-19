@@ -1,6 +1,7 @@
 import "@fontsource-variable/manrope";
 import "./style.css";
 import "./theme.css";
+import "./navigation.css";
 import { profile } from "../data/portfolio";
 const title = profile.name + " | Data Science & AI";
 const description =

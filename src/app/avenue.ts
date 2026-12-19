@@ -70,7 +70,7 @@ export function avenue(refresh: () => void) {
     c: string,
   ) => mesh(new T.CylinderGeometry(r, r * 1.07, h, 16), c, x, y, z);
   const lane = mesh(
-    new T.PlaneGeometry(40, 4),
+    new T.PlaneGeometry(132, 4),
     new T.MeshStandardMaterial({
       map: road,
       bumpMap: road,
@@ -94,7 +94,7 @@ export function avenue(refresh: () => void) {
     "CRICKET GROUND",
   ];
   for (const s of [-1, 1]) {
-    for (let i = -19; i <= 19; i += 2)
+    for (let i = -65; i <= 65; i += 2)
       box(i, 0.052, s * 2.39, 1.993, 0.116, 1.14, stone, 0.017);
     for (const x of [-10, 0, 10]) {
       for (let j = 0; j < 7; j++)

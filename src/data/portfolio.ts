@@ -22,12 +22,6 @@ export const repos = {
     "Python",
     "Matching survey variables across data dictionaries.",
   ],
-  "shaam-portfolio": [
-    "Portfolio city",
-    "Three.js · Next.js",
-    "The interactive city you’re exploring.",
-  ],
-  jshaam7: ["Profile README", "Markdown", "My GitHub profile."],
   "citz-imb-ai": ["citz-imb-ai", "Fork", "Public fork of an upstream project."],
   "cyclistic-bike-share-analysis": [
     "Cyclistic bike-share",
@@ -44,10 +38,10 @@ export const repos = {
     "Python",
     "Customer segmentation and digital outreach.",
   ],
-  "consumption-wellbeing": [
-    "Consumption and well-being",
-    "Research",
-    "Household spending and life satisfaction.",
+  "Synthetic-data-validation": [
+    "Synthetic data validation",
+    "DSSG · R Shiny",
+    "I contributed locally to the validation engine that compares synthetic and original survey data. Lilit pushed the code to the lab repository.",
   ],
   "system-one-models-research": [
     "System One models",
@@ -121,7 +115,7 @@ export const work: Entry[] = [
       "I used sentence-transformer embeddings and semantic reranking to match variables across surveys. I also built a Shiny app to compare synthetic and original data using regression coefficients, confidence intervals and weighted analyses.",
     ],
     tools: "R, LightGBM, R Shiny, sentence transformers",
-    links: ["consumption-wellbeing", "nlp-variable-matching"],
+    links: ["Synthetic-data-validation", "nlp-variable-matching"],
   },
   {
     id: "documents",
@@ -182,15 +176,15 @@ export const projects: Entry[] = [
     links: ["boltbyte"],
   },
 ];
+export const projectUrl = (slug: string) =>
+  slug === "Synthetic-data-validation"
+    ? "https://github.com/susmatlab/Synthetic-data-validation"
+    : profile.github + "/" + slug;
 export const skills = {
-  "Programming & analysis": "Python, R, SQL, Java, C#, Bash",
-  "Data & machine learning":
-    "Pandas, NumPy, scikit-learn, TensorFlow, PyTorch, Hugging Face, LightGBM, sentence-transformer embeddings",
-  "Platforms & delivery":
-    "PostgreSQL, Neo4j, Docker, Airflow, OpenShift, BigQuery",
-  "Visualization & product": "Tableau, R Shiny, Power BI, Figma, Jira",
-  "AI experimentation":
-    "Unsloth, LoRA, retrieval-augmented generation, OCR, NVIDIA DGX Spark",
+  "Analysis & reporting": "Python, SQL, R, Tableau, Power BI, PostgreSQL",
+  "Models & development":
+    "PyTorch, TensorFlow, scikit-learn, NumPy, Pandas, Java",
+  "Delivery & product": "Docker, Airflow, GitHub, Bash, Figma, Jira",
 };
 export const beyond = [
   [
