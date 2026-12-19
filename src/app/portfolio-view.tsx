@@ -47,8 +47,7 @@ export default function PortfolioView({
         <button onClick={close}>Explore 3D city →</button>
         <button
           className="theme-toggle"
-          aria-label="Dark mode"
-          aria-pressed={dark}
+          aria-label={dark ? "Light mode" : "Dark mode"}
           onClick={() => {
             const next = dark ? "light" : "dark";
             document.documentElement.dataset.theme = next;
