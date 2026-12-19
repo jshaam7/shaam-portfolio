@@ -1,4 +1,5 @@
 "use client";
+import { arcade, timeline } from "./stories";
 import { Credentials, Courses, tracks } from "./coursework";
 import { Scorecards } from "./cricket";
 import { destinations, nextStop } from "./stops";
@@ -166,7 +167,7 @@ export default function Room({
   id: number;
   name: string;
   color: string;
-  open: (i: number) => void;
+  open: (i: number, story?: boolean) => void;
   read: () => void;
   exit: () => void;
 }) {
@@ -254,6 +255,7 @@ export default function Room({
           0{destinations.indexOf(id) + 1} / {name}
         </small>
         {id === 7 && <button onClick={() => set(0)}>Career scorecard</button>}
+        {id === 1 && <button onClick={() => open(arcade)}>Arcade · </button>}
         <button onClick={read}>
           {id === 1
             ? "Explore projects"
@@ -412,6 +414,23 @@ export default function Room({
                       ? "Read on LinkedIn ↗"
                       : "Visit page ↗"}
               </a>
+            )}
+            {id === 0 && (
+              <button
+                className="link"
+                onClick={() => open(focus! < 3 ? focus! : timeline, true)}
+              >
+                {" "}
+                {focus! < 3 ? "Explore case study" : "Career timeline"} →
+              </button>
+            )}
+            {id === 1 && (
+              <button
+                className="link"
+                onClick={() => open(focus === 0 ? 3 : 4, true)}
+              >
+                Explore case study →
+              </button>
             )}
             {item.action !== undefined && (
               <button onClick={() => open(item.action!)}>Explore more →</button>

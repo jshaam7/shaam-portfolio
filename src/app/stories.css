@@ -1,0 +1,220 @@
+.storyLab {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.storyLab small {
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  font-weight: 800;
+}
+.storyLab p {
+  line-height: 1.55;
+  margin: 10px 0 17px;
+  color: var(--secondary);
+}
+.storyLab h3 {
+  font-size: 21px;
+  margin: 15px 0;
+}
+.studyHero {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  border-radius: 15px;
+  background: #112b37;
+  color: #b7e5da;
+  overflow: hidden;
+  font-size: 14px;
+}
+.studyHero div {
+  padding: clamp(12px, 3vw, 23px);
+}
+.studyHero strong {
+  display: block;
+  font-size: clamp(21px, 4vw, 32px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  color: white;
+  margin: 5px 0;
+}
+.storyLab .studyHero img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  border-radius: 0;
+  margin: 0;
+}
+.studyHero img[src*="matrix"],
+.studyHero img[src*="tableau"],
+.studyHero img[src*="midterm"] {
+  object-fit: contain;
+  background: white;
+}
+.storyButtons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.storyButtons button,
+.storyButtons a {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.storyButtons [aria-pressed="true"],
+.storyButtons button:hover,
+.storyButtons a:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.storyButtons button:disabled {
+  opacity: 0.5;
+}
+.storyLab progress {
+  display: block;
+  width: 100%;
+  height: 10px;
+  margin: 0 0 14px;
+  accent-color: var(--accent);
+}
+.insight {
+  padding: 16px;
+  background: var(--tint);
+  line-height: 1.55;
+  border-left: 3px solid var(--accent);
+  margin-bottom: 18px;
+}
+.milestones {
+  border-left: 2px solid var(--border);
+  margin: 18px 8px;
+  padding-left: 20px;
+}
+.milestones button {
+  display: block;
+  position: relative;
+  text-align: left;
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  background: var(--layer);
+  color: var(--ink);
+  border-radius: 12px;
+  font-size: 14px;
+}
+.milestones button:before {
+  content: "";
+  position: absolute;
+  left: -27px;
+  top: 21px;
+  background: var(--accent);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.milestones button:hover {
+  outline: 1px solid var(--accent);
+}
+.milestones b {
+  display: block;
+  margin: 4px 0;
+  font-size: 18px;
+}
+.signal {
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  width: min(100%, 340px, 42vh);
+  gap: 5px;
+  background: #101e2e;
+  padding: 10px;
+  border-radius: 16px;
+}
+.signal button {
+  aspect-ratio: 1;
+  border-radius: 7px;
+  background: #223950;
+  color: #ebf5ff;
+  padding: 0;
+  font-size: 22px;
+}
+.signal [data-tile="wall"] {
+  background: repeating-linear-gradient(
+    45deg,
+    #101e2e 0px 4px,
+    #37485a 4px 6px
+  );
+}
+.signal [data-tile="player"] {
+  background: #285adc;
+  color: white;
+}
+.signal [data-tile="exit"] {
+  background: #22735a;
+}
+.signal [data-tile="sample"] {
+  color: #ffce66;
+}
+.signal [data-tile="trail"] {
+  background: #344f72;
+}
+.signal:focus-visible {
+  outline: 3px solid var(--accent);
+}
+@media (max-width: 520px) {
+  .studyHero {
+    grid-template-columns: 1.6fr 1fr;
+  }
+  .storyButtons button,
+  .storyButtons a {
+    padding: 9px;
+  }
+  .storyLab .studyHero img {
+    height: 140px;
+  }
+}
+.cityMenu {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .hud .quick > button:not(:first-child),
+  .hud .quick > a {
+    display: none;
+  }
+  .cityMenu {
+    display: block;
+    position: relative;
+    z-index: 25;
+  }
+  .cityMenu summary {
+    cursor: pointer;
+    padding: 9px;
+    background: var(--accent);
+    color: var(--on-accent);
+    border-radius: 9px;
+  }
+  .cityMenu div {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 5px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 10px;
+    box-shadow: 0 8px 24px #0002;
+    border-radius: 12px;
+    width: 175px;
+    max-height: 70dvh;
+    overflow: auto;
+  }
+  .hud .quick .cityMenu button {
+    display: block;
+    padding: 11px;
+    width: 100%;
+    color: var(--ink);
+    text-align: left;
+  }
+}

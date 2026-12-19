@@ -8,6 +8,7 @@ import {
   profile,
   repos,
 } from "../data/portfolio";
+import { tour, timeline, arcade } from "./stories";
 import Stack from "./stack";
 import Repositories from "./repositories";
 const sections = ["Overview", "Experience", "Projects", "Tech stack"];
@@ -109,7 +110,9 @@ export default function PortfolioView({
                 <a className="btn" href={"mailto:" + profile.email}>
                   Email me ↗
                 </a>
-                <button onClick={() => setTab(2)}>Projects →</button>
+                <button onClick={() => open(tour)}>Recruiter mode · 60s</button>
+                <button onClick={() => open(timeline)}>Timeline</button>
+                <button onClick={() => open(arcade)}>Arcade</button>
                 <button onClick={() => open(9)}>About</button>
                 <button onClick={() => open(10)}>Community</button>
               </div>
@@ -153,9 +156,14 @@ export default function PortfolioView({
           <>
             <h2>{tab === 2 ? "Featured projects" : sections[tab]}</h2>
             {tab === 1 && (
-              <button className="course-link" onClick={() => open(6, true)}>
-                UBC · Selected coursework ↗
-              </button>
+              <>
+                <button className="course-link" onClick={() => open(timeline)}>
+                  Career timeline →
+                </button>
+                <button className="course-link" onClick={() => open(6, true)}>
+                  UBC · Selected coursework ↗
+                </button>
+              </>
             )}
             <div className="folio-grid">
               {(tab === 1 ? work : projects).map((entry, i) => (
@@ -203,7 +211,7 @@ export default function PortfolioView({
                     </a>
                   )}
                   <button onClick={() => open(tab === 1 ? i : i + 3, true)}>
-                    Read case study →
+                    Explore case study →
                   </button>
                 </article>
               ))}
@@ -232,6 +240,9 @@ export default function PortfolioView({
               <>
                 <button className="link" onClick={() => open(13)}>
                   Explore the project gallery →
+                </button>
+                <button className="link" onClick={() => open(arcade)}>
+                  Play Signal Run →
                 </button>
                 <Repositories />
               </>
