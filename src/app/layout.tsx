@@ -9,10 +9,10 @@ const title = profile.name + " | Data, AI & Product Strategy";
 const description =
   "Vancouver-based UBC Statistics and Management student seeking a May–August 2027 co-op in data science, applied AI, product or technology consulting.";
 const image = {
-  url: profile.site + "/preview.png",
-  width: 1200,
-  height: 630,
-  alt: "Shaam Purushothaman Jayakumaran, UBC Statistics and Management · Data Science, ML and AI Engineering",
+  url: profile.site + "/shaam-linkedin.png",
+  width: 2400,
+  height: 1254,
+  alt: "Shaam Purushothaman Jayakumaran, Portfolio · Data science, AI and product strategy",
 };
 export const metadata = {
   twitter: { card: "summary_large_image", title, description, images: [image] },

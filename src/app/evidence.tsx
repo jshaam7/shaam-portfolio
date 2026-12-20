@@ -57,16 +57,18 @@ export function PortfolioDecision() {
         fields.
       </p>
       <div className="decisions">
-        {([
-          [risk, setRisk, "Technical risk", "Supported", "End of support"],
+        {(
           [
-            essential,
-            setEssential,
-            "Service dependency",
-            "Alternative verified",
-            "Only accessible option",
-          ],
-        ] as const).map(([value, action, label, off, on]) => (
+            [risk, setRisk, "Technical risk", "Supported", "End of support"],
+            [
+              essential,
+              setEssential,
+              "Service dependency",
+              "Alternative verified",
+              "Only accessible option",
+            ],
+          ] as const
+        ).map(([value, action, label, off, on]) => (
           <fieldset key={String(label)}>
             <legend>{String(label)}</legend>
             {[off, on].map((name, i) => (
@@ -213,7 +215,7 @@ export function SoftwareCase({
       <small>{tools}</small>
       <h2>{name}</h2>
       <p>{summary}</p>
-      {event ? <Directory /> : <HotelDemo />}
+      <small>The decision</small>
       <h3>
         {event
           ? "Who can edit a profile?"
@@ -224,6 +226,7 @@ export function SoftwareCase({
           ? "Attendees need easy registration. Organizers need protected editing tools. I used signed HttpOnly sessions and tested authentication, session integrity and access controls across four automated tests."
           : "Reception staff need the same bookings when the app reopens. I used JSON to restore application state and event logging to trace changes across ten front desk user stories."}
       </p>
+      {event ? <Directory /> : <HotelDemo />}
       <div className="storyButtons">
         {event && (
           <a href="https://ubcnetworking.netlify.app/">

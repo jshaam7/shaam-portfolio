@@ -37,7 +37,7 @@ const studies = [
     metric: "80% less",
     label: "Manual survey review time",
     photo: "midterm",
-    question: "What makes two surveys comparable?",
+    question: "Two checks for comparability",
     choices: ["Match variables", "Validate synthetic data"],
     examples: [
       "Two surveys can ask about the same household expense in different words. I used sentence embeddings to find candidates and reranked them by meaning.",
@@ -65,7 +65,7 @@ const studies = [
     metric: "800K+ trips",
     label: "Standardized in R",
     photo: "cyclistic",
-    question: "Which rider would you design for?",
+    question: "Compare riding habits",
     choices: ["Casual rider", "Member"],
     examples: [
       "Casual rides often exceeded an hour. A weekend offer could appeal to riders who want longer, occasional trips.",
@@ -79,7 +79,7 @@ const studies = [
     metric: "82%",
     label: "Held-out accuracy · 63 of 77",
     photo: "matrix",
-    question: "Which mistakes does accuracy hide?",
+    question: "Inspect the classification errors",
     choices: ["Real images", "Altered images"],
     examples: [
       "37 of 43 real images were correctly classified. The model incorrectly flagged 6 as fake.",
@@ -93,7 +93,7 @@ const studies = [
     metric: "Finalist",
     label: "BOLT Datathon",
     photo: "analysis",
-    question: "How would you judge the outreach proposal?",
+    question: "Test the outreach proposal",
     choices: ["Audience", "Forecast"],
     examples: [
       "I compared sales, unit volume and profit across five age bands and 15 product categories to identify an audience for digital outreach.",
@@ -103,6 +103,14 @@ const studies = [
     result:
       "The proposal reached the datathon finals. The impression figures were projections.",
   },
+];
+const decisions = [
+  "Should two similar applications be combined, or do they serve different needs?",
+  "Can researchers use synthetic data without changing their conclusions?",
+  "Which extraction method handles long documents reliably?",
+  "Which riders should Cyclistic target for membership?",
+  "Which classification errors deserve a closer look?",
+  "Where should the team invest its marketing budget?",
 ];
 export function Study({ id, open }: { id: number; open: Open }) {
   const [choice, pick] = useState(0);
@@ -134,6 +142,10 @@ export function Study({ id, open }: { id: number; open: Open }) {
             }
           />
         )}
+      </div>
+      <div className="caseDecision">
+        <small>The decision</small>
+        <h3>{decisions[id]}</h3>
       </div>
       <p>{entries[id].tools}</p>
       {id === 0 ? (
@@ -408,7 +420,15 @@ export function Recruiter({
             0{index + 1} / 06　{tag}
           </small>
           <h2>{title}</h2>
-          <p>{body}</p>
+          <p>
+            {target === 11
+              ? [
+                  "As president of UBC’s Data Science Club, I connect 150+ members with industry speakers. I’d love to bring that same focus on clear communication to your next modelling or analytics project.",
+                  "Leading UBC’s Data Science Club means balancing the needs of 150+ members and industry partners. I’d love to help your team weigh trade-offs and decide which problems to tackle first.",
+                  "I bring students and industry partners together through UBC’s Data Science Club. I’d love to work with your team on reliable software that people can use and maintain.",
+                ][track]
+              : body}
+          </p>
           <b>{skills}</b>
           <button
             className="chapterLink"
@@ -423,6 +443,20 @@ export function Recruiter({
           </button>
         </div>
       </div>
+      <label className="chapterPicker">
+        <progress max={6} value={index + 1} aria-label="Tour progress" />
+        <select
+          aria-label="Jump to chapter"
+          value={index}
+          onChange={(e) => jump(Number(e.target.value))}
+        >
+          {chapters.map(([label], i) => (
+            <option key={label} value={i}>
+              {i + 1} / 6 · {label}
+            </option>
+          ))}
+        </select>
+      </label>
       <div className="reel">
         {chapters.map(([label], i) => (
           <button
@@ -477,6 +511,32 @@ export function Recruiter({
   );
 }
 const order = [5, 4, 3, 2, 1, 0];
+const milestones = [
+  [
+    "Technology strategy",
+    "I moved from comparing data to weighing the risks of changing services people depend on.",
+  ],
+  [
+    "Research tools",
+    "I turned statistical checks into an interface researchers could use on their own.",
+  ],
+  [
+    "Document engineering",
+    "I learned to trace extraction errors back to document layout and preprocessing.",
+  ],
+  [
+    "Product analytics",
+    "I connected riding habits to a membership offer and a way to test it.",
+  ],
+  [
+    "Machine learning",
+    "I learned how an accuracy score can hide the types of mistakes a model makes.",
+  ],
+  [
+    "Business analysis",
+    "A finalist pitch taught me to turn customer segments into a recommendation.",
+  ],
+];
 export function Timeline({ open }: { open: Open }) {
   const [selected, pick] = useState(0);
   return (
@@ -527,8 +587,9 @@ export function Timeline({ open }: { open: Open }) {
                 .map((i) => (
                   <button key={i} onClick={() => open(i, true)}>
                     <small>{entries[i].date}</small>
-                    <b>{entries[i].title} ↗</b>
-                    {studies[i].metric} · {studies[i].label}
+                    <b>{milestones[i][0]} ↗</b>
+                    {milestones[i][1]}
+                    <small>{entries[i].title}</small>
                   </button>
                 ))}
         </div>

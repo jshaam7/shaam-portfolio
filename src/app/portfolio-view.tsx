@@ -1,6 +1,6 @@
 "use client";
 import { EvidenceGraphic } from "./evidence";
-import { useRef, useEffect } from "react";
+
 import { GoogleCertificate } from "./coursework";
 import { dssg, work, projects, beyond, profile } from "../data/portfolio";
 import { ThemeSwitch, Organization } from "./identity";
@@ -32,6 +32,7 @@ export default function PortfolioView({
             {name}
           </button>
         ))}
+        <button onClick={() => open(9)}>About</button>
       </nav>
       <div className="folio-body" key={tab}>
         {tab === 0 ? (
@@ -46,33 +47,19 @@ export default function PortfolioView({
                 Jayakumaran<span>.</span>
               </h1>
               <p className="specialty">
-                Data science · Applied AI · Product &amp; consulting
+                I turn complex data into better decisions.
               </p>
               <p>
-                I turn data into decisions. I help the BC government assess
-                which applications to keep or improve. At UBC, I built tools to
-                check whether synthetic data preserves what researchers need to
-                measure.
+                I use AI and statistics to help the BC government assess which
+                applications to keep or improve. At UBC, I built tools to help
+                researchers decide when they can trust synthetic data.
               </p>
               <Impact open={open} />
-              <div className="chips" aria-label="Core skills">
-                {[
-                  "Python",
-                  "SQL",
-                  "Statistical modelling",
-                  "Machine learning",
-                  "Data visualization",
-                  "Stakeholder communication",
-                ].map((skill) => (
-                  <span key={skill}>{skill}</span>
-                ))}
-              </div>
               <div className="actions">
-                <a className="btn" href={"mailto:" + profile.email}>
-                  Email me ↗
-                </a>
-                <button onClick={() => open(tour)}>Recruiter mode · 60s</button>
-                <button onClick={() => open(9)}>About me</button>
+                <button className="btn" onClick={() => open(tour)}>
+                  Recruiter mode · 60s
+                </button>
+                <a href={"mailto:" + profile.email}>Email me ↗</a>
               </div>
             </div>
             <figure className="headshot">
@@ -111,7 +98,9 @@ export default function PortfolioView({
             {tab === 1 && (
               <h3 className="groupTitle">Professional experience</h3>
             )}
-            <div className="folio-grid">
+            <div
+              className={tab === 1 ? "folio-grid experienceList" : "folio-grid"}
+            >
               {(tab === 1 ? work : projects).map((entry, i) => (
                 <article key={entry.id}>
                   {tab === 1 ? (
@@ -129,6 +118,14 @@ export default function PortfolioView({
                   <time className="roleDate">{entry.date}</time>
                   <h3>{entry.title}</h3>
                   <p>{entry.intro}</p>
+                  {entry.id === "bc" && (
+                    <p className="govDetail">
+                      I compare application descriptions using text similarity
+                      and clustering, then flag potential overlaps for owners to
+                      review alongside cost, technical risk and service
+                      dependencies.
+                    </p>
+                  )}
                   <button onClick={() => open(tab === 1 ? i : i + 3, true)}>
                     Explore case study →
                   </button>
@@ -185,33 +182,8 @@ export default function PortfolioView({
 }
 
 function Impact({ open }: { open: (id: number, story: boolean) => void }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const nodes = ref.current!.querySelectorAll("strong");
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let start = 0,
-      frame = 0;
-    function tick(t: number) {
-      if (!start) start = t;
-      const k = 1 - (1 - Math.min(1, (t - start) / 650)) ** 3;
-      nodes[0].textContent = Math.round(80 * k) + "%";
-      nodes[1].textContent = (1.3 * k).toFixed(1) + "M";
-      nodes[2].textContent = Math.round(150 * k) + "+";
-      if (k < 1) frame = requestAnimationFrame(tick);
-    }
-    function run() {
-      frame = requestAnimationFrame(tick);
-    }
-    const intro = document.querySelector(".splash[open]");
-    if (intro) intro.addEventListener("close", run, { once: true });
-    else run();
-    return () => {
-      intro?.removeEventListener("close", run);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
   return (
-    <div className="impact" ref={ref}>
+    <div className="impact">
       {[
         ["80%", "less review time"],
         ["1.3M", "records analyzed"],

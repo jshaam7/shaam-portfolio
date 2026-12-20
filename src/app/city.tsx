@@ -557,8 +557,17 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
               )}
             </div>
           )}
+          {!follow && (
+            <button
+              className="mapMenu"
+              aria-expanded={picker}
+              onClick={() => showPicker(!picker)}
+            >
+              Destinations {picker ? "−" : "+"}
+            </button>
+          )}
           {(!follow || picker) && (
-            <div className="destinations">
+            <div className={"destinations" + (picker ? " expanded" : "")}>
               {destinations.map((id, i) => (
                 <div key={id}>
                   <button onClick={() => open(id)}>
@@ -583,7 +592,12 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
         </nav>
         <div className="dock">
           {!follow && (
-            <span>1 Work · 2 Projects · 3 UBC · 4 Cricket · M Street view</span>
+            <details>
+              <summary>Keyboard shortcuts</summary>
+              <span>
+                1 Work · 2 Projects · 3 UBC · 4 Cricket · M Street view
+              </span>
+            </details>
           )}
           {follow && (
             <span>

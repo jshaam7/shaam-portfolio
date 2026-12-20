@@ -546,3 +546,149 @@ body .credentials > a > img[src$="google.svg"] {
   background: transparent;
   border-radius: 0;
 }
+
+.intro .actions button.btn:first-of-type {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: transparent;
+}
+.intro .actions button.btn:hover {
+  filter: brightness(0.9);
+}
+.intro .actions a {
+  color: var(--accent);
+  font-weight: 700;
+}
+.folio .experienceList:has(article) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.experienceList article:first-child {
+  grid-column: 1/-1;
+  border-top: 3px solid var(--accent);
+}
+.experienceList .govDetail {
+  color: var(--secondary);
+}
+@media (min-width: 761px) {
+  .experienceList article:first-child {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    align-items: center;
+    column-gap: 4%;
+    padding: 28px;
+  }
+  .experienceList article:first-child .organization {
+    grid-column: 1;
+    grid-row: 1/7;
+    height: 100%;
+  }
+  .experienceList article:first-child > :not(.organization) {
+    grid-column: 2;
+    justify-self: start;
+    max-width: 70ch;
+  }
+}
+.caseDecision {
+  margin-top: 20px;
+}
+.storyLab .caseDecision h3 {
+  margin: 5px 0;
+  line-height: 1.3;
+}
+.chapterPicker,
+.city .wayfinder .mapMenu {
+  display: none;
+}
+@media (min-width: 741px) and (min-height: 560px) and (pointer: fine) {
+  .city .wayfinder.map {
+    bottom: 18px;
+  }
+  .city .wayfinder .mapMenu {
+    display: block;
+    padding: 0 18px;
+    border-radius: 12px;
+    grid-row: 2;
+  }
+  .map .destinations:not(.expanded) {
+    display: none;
+  }
+  .city .dock details {
+    pointer-events: auto;
+    cursor: pointer;
+    text-align: right;
+    max-width: 210px;
+  }
+  .city .dock summary {
+    padding: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .folio .experienceList:has(article) {
+    grid-template-columns: 100%;
+  }
+  .brief .reel {
+    display: none;
+  }
+  .chapterPicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-block: 8px;
+  }
+  .chapterPicker progress {
+    width: 0;
+    min-width: 0;
+    flex: 1;
+    accent-color: var(--accent);
+    height: 8px;
+  }
+  .chapterPicker select {
+    max-width: 76%;
+    min-height: 44px;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+  }
+  .brief .storyButtons:last-child {
+    grid-template-columns: 1.4fr 44px 44px 1fr 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .folio nav {
+    display: flex;
+    gap: 0;
+    justify-content: space-between;
+  }
+  .folio nav button {
+    padding-inline: 0;
+    font-size: clamp(10px, 2.85vw, 13px);
+  }
+}
+@media (max-width: 370px) {
+  .brief .storyButtons:last-child {
+    grid-template-columns: 1fr 44px 44px;
+  }
+}
+.city .wayfinder .mapMenu,
+.city .dock details {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  pointer-events: auto;
+}
+.city .dock details span {
+  display: block;
+  padding: 8px;
+}
+.city .wayfinder .mapMenu:hover,
+.city .dock summary:hover {
+  color: var(--accent);
+}
+@media (min-width: 741px) and (pointer: coarse) {
+  .city .dock details {display: none}
+}
