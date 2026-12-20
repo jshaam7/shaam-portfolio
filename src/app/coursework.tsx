@@ -99,7 +99,15 @@ export function Courses({ index }: { index: number }) {
 export function Credentials() {
   return (
     <div className="credentials">
-      <b>Dean’s List · UBC 2024–25</b>
+      <div>
+        <b>UBC Science Dean’s List · 2024–25</b>
+        <p>
+          For my BSc in Statistics, this honour recognizes a Winter Session
+          average of at least 80% while meeting UBC Science’s course load
+          requirements and passing every course.
+        </p>
+      </div>
+      <h4>Certifications</h4>
       <GoogleCertificate />
       <a
         href="https://profile.icdlasia.org/fcd55cd7-e801-4bfa-bb56-c66886f2899c#acc.Opwsz8GT"

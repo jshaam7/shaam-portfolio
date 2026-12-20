@@ -512,3 +512,37 @@
     top: 114px;
   }
 }
+
+.intro figcaption a {
+  display: inline-block;
+  color: var(--accent);
+  padding-block: 10px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.credentials > div p {
+  margin: 6px 0 0;
+  line-height: 1.55;
+}
+.credentials h4 {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin: 0;
+  font-size: 15px;
+}
+.credentials > a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  text-underline-offset: 3px;
+}
+body .credentials > a > img[src$="google.svg"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}

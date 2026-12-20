@@ -83,7 +83,13 @@ export default function PortfolioView({
                 alt="Shaam smiling with a microphone at a UBC Library lectern"
               />
               <figcaption>
-                UBC · BSc Statistics + Master of Management
+                <a
+                  href="https://www.sauder.ubc.ca/programs/dual-degrees/bachelor-and-master-management"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  UBC · BSc Statistics + Master of Management (B+MM) ↗
+                </a>
               </figcaption>
             </figure>
           </div>

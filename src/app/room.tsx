@@ -146,7 +146,7 @@ const rooms: Piece[][] = [
     ...tracks,
     {
       name: "Honours & credentials",
-      caption: "Academic recognition and professional qualifications.",
+      caption: "",
     },
   ],
   [
@@ -494,7 +494,7 @@ export default function Room({
                 <img src={"/" + item.image + ".webp"} alt={item.name} />
               )
             )}
-            <p>{item.caption}</p>
+            {item.caption && <p>{item.caption}</p>}
             {id === 0 && focus !== null && focus < 3 && (
               <WorkMonitor station={focus} />
             )}
@@ -522,10 +522,7 @@ export default function Room({
             {id === 6 &&
               focus !== null &&
               (focus === 3 ? (
-                <section className="labDemo">
-                  <small>University of British Columbia</small>
-                  <Credentials />
-                </section>
+                <Credentials />
               ) : (
                 <Lecture topic={focus} />
               ))}
