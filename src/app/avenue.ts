@@ -25,6 +25,16 @@ export function avenue(refresh: () => void) {
     envMap: maps.get("evening_meadow"),
     envMapIntensity: 0.66,
   });
+  const windows = glass.clone();
+  windows.emissive.set(0xffbd70);
+  const bulbs = new T.MeshStandardMaterial({
+    color: 0xfff1d4,
+    emissive: 0xffce86,
+  });
+  const flood = new T.MeshStandardMaterial({
+    color: 0xf9fffc,
+    emissive: 0xcffaff,
+  });
   const road = maps.get("asphalt_floor", 11, 1);
   const dark = "#2e3837",
     white = "#e3dbca";
@@ -83,9 +93,26 @@ export function avenue(refresh: () => void) {
   );
   lane.rotation.x = -Math.PI / 2;
   lane.castShadow = false;
+  // Soft, stretched pools under the lamps approximate the reflection without
+  // additional shadow maps or a reflection render pass.
+  const pool = document.createElement("canvas");
+  pool.width = pool.height = 96;
+  const c = pool.getContext("2d")!;
+  const radial = c.createRadialGradient(48, 48, 0, 48, 48, 48);
+  radial.addColorStop(0, "#ffcb83");
+  radial.addColorStop(0.42, "#ffbf6348");
+  radial.addColorStop(1, "#ffa95000");
+  c.fillStyle = radial;
+  c.fillRect(0, 0, 96, 96);
+  const reflection = new T.MeshBasicMaterial({
+    map: new T.CanvasTexture(pool),
+    transparent: true,
+    depthWrite: false,
+    blending: T.AdditiveBlending,
+  });
   const names = [
     "WORK",
-    "GitHub",
+    "PROJECTS",
     "DOCUMENT ARCHIVE",
     "CYCLE WORKSHOP",
     "VISION STUDIO",
@@ -100,7 +127,16 @@ export function avenue(refresh: () => void) {
       for (let j = 0; j < 7; j++)
         box(x, 0.014, j * 0.49 - 1.47, 1.12, 0.006, 0.22, white);
       pole(x - 1.5, 1.61, s * 1.87, 3.2, 0.037, dark);
-      box(x - 1.5, 3.18, s * 1.82, 0.18, 0.09, 0.56, white, 0.032);
+      box(x - 1.5, 3.18, s * 1.82, 0.18, 0.09, 0.56, bulbs, 0.032);
+      const patch = mesh(
+        new T.PlaneGeometry(5, 2.6),
+        reflection,
+        x - 1.5,
+        0.026,
+        s * 1.25,
+      );
+      patch.rotation.x = -Math.PI / 2;
+      patch.castShadow = false;
       pole(x + 1.36, 1.1, s * 2.65, 2.2, 0.099, "#604933");
       for (let j = 0; j < 12; j++) {
         const crown = mesh(
@@ -141,7 +177,7 @@ export function avenue(refresh: () => void) {
       box(x, h, s * 5.4, 8.43, 0.18, 5.26, i === 3 ? oak : dark, 0.04);
       for (const a of [-1, 1]) {
         const u = x + a * 2.4;
-        box(u, 1.43, s * 2.9, 2.7, 2.42, 0.1, glass);
+        box(u, 1.43, s * 2.9, 2.7, 2.42, 0.1, windows);
         for (let j = -1; j <= 1; j++)
           box(u + j * 1.35, 1.43, s * 2.79, 0.065, 2.55, 0.085, dark);
         box(u, 0.25, s * 2.77, 2.79, 0.22, 0.21, stone);
@@ -196,14 +232,14 @@ export function avenue(refresh: () => void) {
         for (let j = 0; j < 5; j++)
           box(x, 3 + j * 0.2, s * 2.78, 8, 0.05, 0.24, white);
       if (i === 6) {
-        box(x, 4.28, s * 2.87, 6.85, 1.19, 0.13, glass);
+        box(x, 4.28, s * 2.87, 6.85, 1.19, 0.13, windows);
         for (let n = -4; n <= 4; n++)
           box(x + n * 0.84, 4.28, s * 2.77, 0.075, 1.19, 0.1, white);
       }
       if (i === 7)
         for (const a of [-1, 1]) {
           pole(x + a * 3.4, 3.5, s * 3.2, 7, 0.08, dark);
-          box(x + a * 3.4, 7, s * 3.18, 1.8, 0.84, 0.13, white);
+          box(x + a * 3.4, 7, s * 3.18, 1.8, 0.84, 0.13, flood);
         }
       box(x, 1.3, s * 2.74, 1.65, 2.55, 0.2, dark, 0.04);
       for (const a of [-1, 1]) {
@@ -245,6 +281,14 @@ export function avenue(refresh: () => void) {
   }
   return {
     group,
+    setNight(amount: number) {
+      windows.emissiveIntensity = amount * 0.62;
+      windows.envMapIntensity = 0.66 - 0.53 * amount;
+      glass.envMapIntensity = 0.66 - 0.5 * amount;
+      bulbs.emissiveIntensity = amount * 2;
+      flood.emissiveIntensity = amount * 1.7;
+      reflection.opacity = amount * 0.47;
+    },
     dispose() {
       maps.dispose();
       group.traverse((m) => {

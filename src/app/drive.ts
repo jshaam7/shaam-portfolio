@@ -19,7 +19,8 @@ export function drive(
     cam = new T.OrthographicCamera(-20, 20, 12, -12, 0.1, 160);
   cam.position.set(6, 38, 48);
   cam.lookAt(0, 1, 0);
-  scene.add(new T.HemisphereLight(0xfff5e5, 0xafad9b, 1.8));
+  const ambient = new T.HemisphereLight(0xfff5e5, 0xafad9b, 1.8);
+  scene.add(ambient);
   const sun = new T.DirectionalLight(0xffebff, 2.2);
   sun.position.set(5, 10, 6);
   scene.add(sun);
@@ -209,6 +210,95 @@ export function drive(
   canvas.onlostpointercapture = () => {
     drag = null;
   };
+  const skyCanvas = document.createElement("canvas");
+  skyCanvas.width = 2;
+  skyCanvas.height = 128;
+  const sky = new T.CanvasTexture(skyCanvas);
+  sky.colorSpace = T.SRGBColorSpace;
+  const skyContext = skyCanvas.getContext("2d")!;
+  const night = () =>
+    document.documentElement.dataset.theme === "dark" ? 1 : 0;
+  let level = night();
+  function illuminate() {
+    const blend = (a: number, b: number) =>
+      new T.Color(a).lerp(new T.Color(b), level);
+    ambient.color.copy(blend(0xfffaf0, 0x91b9ff));
+    ambient.intensity = 1.95 - 0.94 * level;
+    sun.color.copy(blend(0xffeed6, 0x839fee));
+    sun.intensity = 2.22 - 1.48 * level;
+    haze.color.copy(blend(0xf7d9b0, 0x212746));
+    streets.setNight(level);
+    const gradient = skyContext.createLinearGradient(0, 0, 0, 128);
+    gradient.addColorStop(0, blend(0x80c6f6, 0x060c27).getStyle());
+    gradient.addColorStop(0.52, haze.color.getStyle());
+    gradient.addColorStop(1, haze.color.getStyle());
+    skyContext.fillStyle = gradient;
+    skyContext.fillRect(0, 0, 2, 128);
+    sky.needsUpdate = true;
+  }
+  illuminate();
+
+  const pathMaterial = new T.MeshBasicMaterial({
+    color: 0x4ee2ff,
+    transparent: true,
+    opacity: 0.85,
+  });
+  const streetPath = new T.Mesh(cube, pathMaterial);
+  const doorPath = new T.Mesh(cube, pathMaterial);
+  scene.add(streetPath, doorPath);
+  let destination = -1,
+    previousRoute = "";
+  function navigate(e: Event) {
+    const id = (e as CustomEvent<number>).detail;
+    destination = destinations.includes(id) ? id : -1;
+    previousRoute = "";
+    if (following) render();
+  }
+  host.addEventListener("navigate", navigate);
+  function route(x: number, z: number) {
+    streetPath.visible = doorPath.visible = following && destination !== -1;
+    if (!following) {
+      previousRoute = "";
+      return;
+    }
+    const distanceTo = (i: number) =>
+      Math.hypot(sites[i][0] - x, Math.sign(sites[i][1]) * 2 - z);
+    const id =
+      destination === -1
+        ? destinations.reduce((a, b) => (distanceTo(a) < distanceTo(b) ? a : b))
+        : destination;
+    const [door, side] = sites[id];
+    const dz = Math.sign(side) * 2 - z;
+    const dx = door - x;
+    if (streetPath.visible) {
+      streetPath.position.set(x + dx / 2, 0.054, z);
+      streetPath.scale.set(Math.abs(dx) + 0.12, 0.015, 0.12);
+      doorPath.position.set(door, 0.055, z + dz / 2);
+      doorPath.scale.set(0.12, 0.015, Math.abs(dz));
+    }
+    const distance = Math.round(distanceTo(id));
+    const near = Math.abs(dx) < 1.9 && (!walking || Math.abs(dz) < 2.9);
+    const bearing = walking ? yaw : 0;
+    const forward = dx * Math.cos(bearing) + dz * Math.sin(bearing);
+    const right = dz * Math.cos(bearing) - dx * Math.sin(bearing);
+    const direction =
+      Math.abs(forward) > Math.abs(right)
+        ? forward > 0
+          ? "Ahead"
+          : "Behind"
+        : right > 0
+          ? "Right"
+          : "Left";
+    const signature = [id, distance, near, direction].join("/");
+    if (signature !== previousRoute) {
+      previousRoute = signature;
+      host.dispatchEvent(
+        new CustomEvent("routeinfo", {
+          detail: { id, distance, near, direction },
+        }),
+      );
+    }
+  }
   function render() {
     const { x, z } = walking ? person : car.position;
     host
@@ -221,6 +311,8 @@ export function drive(
         `translate(${100 + car.position.x * 5} ${44 + car.position.z * 6})`,
       );
     const eye = following ? street : cam;
+    route(x, z);
+    scene.background = following ? sky : null;
     scene.fog = following ? haze : null;
     if (following) {
       street.aspect = host.clientWidth / host.clientHeight;
@@ -553,6 +645,19 @@ export function drive(
     then = 0;
   function tick(now: number) {
     frame = requestAnimationFrame(tick);
+    if (level !== night()) {
+      const elapsed = Math.min(0.06, (now - then) / 1000);
+      level =
+        host.closest("main")?.dataset.motion === "on"
+          ? T.MathUtils.clamp(
+              level + Math.sign(night() - level) * elapsed * 2.5,
+              0,
+              1,
+            )
+          : night();
+      illuminate();
+      render();
+    }
     const dt = Math.min(0.045, (now - then) / 1000);
     then = now;
     if (
@@ -662,6 +767,8 @@ export function drive(
   }
   frame = requestAnimationFrame(tick);
   return () => {
+    host.removeEventListener("navigate", navigate);
+    sky.dispose();
     host.removeEventListener("streetstep", advance);
     cancelAnimationFrame(frame);
     observer.disconnect();

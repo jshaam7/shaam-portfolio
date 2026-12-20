@@ -1,4 +1,5 @@
 "use client";
+import "./room-detail.css";
 import { Organization } from "./identity";
 import { timeline } from "./stories";
 import { Credentials, Courses, tracks } from "./coursework";
@@ -7,7 +8,7 @@ import { destinations, nextStop } from "./stops";
 import { Feed } from "./feed";
 import { useContext } from "react";
 import { useState, useRef, useEffect } from "react";
-import { profile, beyond, work } from "../data/portfolio";
+import { projectUrl, profile, beyond, work } from "../data/portfolio";
 type Piece = {
   name: string;
   image?: string;
@@ -44,7 +45,7 @@ const rooms: Piece[][] = [
       action: 13,
     },
     {
-      name: "GitHub",
+      name: "Project board",
       caption: "Explore selected projects and contributions.",
       action: 8,
     },
@@ -155,6 +156,89 @@ const rooms: Piece[][] = [
     },
   ],
 ];
+// Illustrative examples only. No workplace records or model outputs are used.
+const examples = [
+  [
+    "Two apps offer intake forms. Should they merge?",
+    "Same workflow",
+    "Different obligations",
+    "Compare migration cost and service continuity with both owners before proposing consolidation.",
+    "Keep distinct requirements visible. A shared form does not imply interchangeable services.",
+  ],
+  [
+    "Do two survey variables measure the same thing?",
+    "Same period",
+    "Week vs. year",
+    "Check units and wording, then compare estimates and confidence intervals.",
+    "Flag the mismatch for review. Similar wording alone can mask a different reporting period.",
+  ],
+  [
+    "How would you extract a field from a PDF?",
+    "Selectable text",
+    "Scanned page",
+    "Retrieve the relevant passage and check the extracted field against its source.",
+    "Preprocess the scan and use OCR before retrieval. Review the result against the page image.",
+  ],
+];
+function WorkMonitor({ station }: { station: number }) {
+  const [choice, pick] = useState<number | null>(null);
+  const [question, ...steps] = examples[station];
+  return (
+    <section className="labDemo">
+      <small>Illustrative scenario</small>
+      <h4>{question}</h4>
+      <div>
+        {steps.slice(0, 2).map((text, i) => (
+          <button
+            key={text}
+            aria-pressed={choice === i}
+            onClick={() => pick(i)}
+          >
+            {text}
+          </button>
+        ))}
+      </div>
+      <p aria-live="polite">
+        {choice === null
+          ? "Select a scenario to see my approach."
+          : steps[choice + 2]}
+      </p>
+    </section>
+  );
+}
+function Lecture({ topic }: { topic: number }) {
+  const [index, pick] = useState(0);
+  const slides = tracks[topic].courses;
+  const [code, title, example] = slides[index];
+  return (
+    <>
+      <section className="labDemo">
+        <div aria-live="polite">
+          <small>
+            Slide {index + 1} / {slides.length} · {code}
+          </small>
+          <h4>{title}</h4>
+          <p>{example}</p>
+        </div>
+        <div>
+          {slides.map(([label], i) => (
+            <button
+              key={label}
+              aria-pressed={index === i}
+              onClick={() => pick(i)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </section>
+      <details>
+        <summary>Course descriptions and links</summary>
+        <Courses index={topic} />
+      </details>
+    </>
+  );
+}
 export default function Room({
   id,
   name,
@@ -162,7 +246,11 @@ export default function Room({
   open,
   read,
   exit,
+  initialFocus = null,
+  onFocusChange,
 }: {
+  initialFocus?: number | null;
+  onFocusChange?: (n: number | null) => void;
   id: number;
   name: string;
   color: string;
@@ -170,7 +258,16 @@ export default function Room({
   read: () => void;
   exit: () => void;
 }) {
-  const [focus, set] = useState<number | null>(null);
+  const [focus, update] = useState<number | null>(() =>
+    initialFocus !== null && rooms[id][initialFocus] ? initialFocus : null,
+  );
+  const change = useRef(onFocusChange);
+  change.current = onFocusChange;
+  function set(n: number | null) {
+    update(n);
+    change.current?.(n);
+  }
+
   const pieces = rooms[id],
     item = focus === null ? null : pieces[focus];
   const host = useRef<HTMLDivElement>(null),
@@ -186,10 +283,11 @@ export default function Room({
         ?.querySelector<HTMLButtonElement>(".inspect button")
         ?.focus();
     const shortcut = (event: KeyboardEvent) => {
+      if (event.target instanceof HTMLSelectElement) return;
       if (event.altKey || event.metaKey || event.ctrlKey) return;
       if (event.key === "Tab" && focus !== null) {
         const choices = host.current?.querySelectorAll<HTMLElement>(
-          ".inspect button, .inspect a",
+          ".inspect button, .inspect a, .inspect summary",
         );
         if (choices?.length) {
           const first = choices[0],
@@ -239,9 +337,7 @@ export default function Room({
       clean?.();
     };
   }, [id, pieces, names]);
-  useEffect(() => {
-    if (id === 1 && focus === 1) open(8);
-  }, [id, focus, open]);
+
   return (
     <div
       className={
@@ -253,7 +349,6 @@ export default function Room({
         <small>
           0{destinations.indexOf(id) + 1} / {name}
         </small>
-        {id === 7 && <button onClick={() => set(0)}>Career scorecard</button>}
 
         <button onClick={read}>
           {id === 1
@@ -345,29 +440,38 @@ export default function Room({
         ))}
         <button onClick={() => open(nextStop(id))}>Next →</button>
       </div>
-      <div className="walkhint">
-        {id === 0
-          ? "Select a station on the map · Turn around for 3 and 4"
-          : "WASD to walk · Drag to look · E to inspect nearby objects"}
-      </div>
-      <div className="itemlist">
-        {pieces.map((p, i) => (
-          <button key={p.name} onClick={() => set(i)}>
-            {i + 1} ·{" "}
-            {id === 0
-              ? [
-                  "AI Analyst",
-                  "Data Science",
-                  "AI Engineering",
-                  "Senior RA",
-                  "DSCI President",
-                ][i]
-              : p.name}
-          </button>
-        ))}
-      </div>
+      {id === 7 ? (
+        <button className="visitStation" onClick={() => set(0)}>
+          Career scorecard · Series highlights ↗
+        </button>
+      ) : (
+        <div className="stationDock">
+          <select
+            aria-label="Inspect a station"
+            value=""
+            onChange={(e) => {
+              if (e.target.value) set(Number(e.target.value));
+            }}
+          >
+            <option value="" disabled>
+              {id === 6
+                ? "Browse lectures & honours"
+                : id === 1
+                  ? "Browse projects"
+                  : "Choose a workstation"}
+            </option>
+            {pieces.map((piece, i) => (
+              <option key={piece.name} value={i}>
+                {i + 1} · {piece.name}
+              </option>
+            ))}
+          </select>
+          {!fallback && <span>WASD to walk · Drag to look · E to inspect</span>}
+        </div>
+      )}
       {item && (
         <div
+          key={focus}
           className="inspect"
           role="dialog"
           aria-modal="true"
@@ -391,10 +495,40 @@ export default function Room({
               )
             )}
             <p>{item.caption}</p>
+            {id === 0 && focus !== null && focus < 3 && (
+              <WorkMonitor station={focus} />
+            )}
+            {id === 1 && focus === 1 && (
+              <section className="projectBoard">
+                <button onClick={() => open(8)}>
+                  Explore portfolio projects →
+                </button>
+                <div>
+                  {cards.map(({ title, slug, tech }) => (
+                    <a
+                      key={slug}
+                      href={projectUrl(slug)}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {title} ↗<small>{tech}</small>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {id === 7 && <Scorecards />}
             {id === 6 &&
               focus !== null &&
-              (focus === 3 ? <Credentials /> : <Courses index={focus} />)}
+              (focus === 3 ? (
+                <section className="labDemo">
+                  <small>University of British Columbia</small>
+                  <Credentials />
+                </section>
+              ) : (
+                <Lecture topic={focus} />
+              ))}
             {id === 0 && focus === 0 && (
               <a
                 href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/"
@@ -424,7 +558,7 @@ export default function Room({
                 {focus! < 3 ? "Explore case study" : "Career timeline"} →
               </button>
             )}
-            {id === 1 && (
+            {id === 1 && focus !== 1 && (
               <button
                 className="link"
                 onClick={() => open(focus === 0 ? 3 : 4, true)}
@@ -432,7 +566,7 @@ export default function Room({
                 Explore case study →
               </button>
             )}
-            {item.action !== undefined && (
+            {item.action !== undefined && item.action !== 8 && (
               <button onClick={() => open(item.action!)}>Explore more →</button>
             )}
             <button className="link" onClick={() => set(null)}>

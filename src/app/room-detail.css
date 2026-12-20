@@ -1,0 +1,140 @@
+.walkroom .stationDock,
+.walkroom .visitStation {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 88px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 94%;
+  width: max-content;
+  padding: 0 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--ink);
+  font-size: 14px;
+  min-height: 46px;
+}
+.walkroom .stationDock select {
+  font: inherit;
+  font-weight: 700;
+  color: var(--accent);
+  padding-inline: 6px;
+  background: var(--surface);
+  max-width: calc(100vw - 60px);
+  height: 44px;
+  cursor: pointer;
+  border: 0;
+}
+.walkroom .stationDock span {
+  font-size: 12px;
+}
+.walkroom .walkbar button,
+.walkroom .object {
+  min-width: 44px;
+  min-height: 44px;
+}
+.walkroom .object {
+  max-width: min(202px, 90%);
+  white-space: normal;
+  font-size: 14px;
+  text-wrap: balance;
+}
+.walkroom .walkbar {
+  padding: 6px;
+  gap: 5px;
+}
+.walkroom .inspect {
+  align-items: safe center;
+  overscroll-behavior: contain;
+}
+.walkroom .inspect > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.walkroom .inspect button,
+.walkroom summary {
+  min-height: 44px;
+  cursor: pointer;
+}
+.walkroom .inspect summary {
+  padding-block: 12px;
+  font-weight: 700;
+}
+.labDemo {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 16px 0;
+}
+.labDemo h4 {
+  font-size: 1.2rem;
+  margin: 8px 0 14px;
+}
+.labDemo > div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.labDemo > div[aria-live] {
+  display: block;
+}
+.labDemo button,
+.projectBoard button {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 12px;
+  color: var(--ink);
+}
+.labDemo button[aria-pressed="true"],
+.projectBoard button {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.projectBoard > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  margin: 1em 0;
+  gap: 10px;
+}
+.projectBoard a {
+  display: grid;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  gap: 5px;
+}
+@media (max-width: 760px), (max-height: 540px) {
+  .walkroom .stationDock span {
+    display: none;
+  }
+  .walkroom .stationDock,
+  .walkroom .visitStation {
+    bottom: 74px;
+    font-size: 14px;
+  }
+  .walkroom .walkbar {
+    gap: 2px;
+    padding: 4px;
+    bottom: 8px;
+  }
+  .walkroom .walkbar button {
+    padding: 0 5px;
+    font-size: 14px;
+  }
+  .walkroom .inspect > div {
+    padding: 16px;
+  }
+}
+@media (max-height: 460px) {
+  .walkroom .object {
+    display: none;
+  }
+  .walkroom .stationDock,
+  .walkroom .visitStation {
+    bottom: 65px;
+  }
+}

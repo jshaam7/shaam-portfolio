@@ -3,6 +3,7 @@ import "./style.css";
 import "./theme.css";
 import "./navigation.css";
 import "./polish.css";
+import "./refine.css";
 import { profile } from "../data/portfolio";
 const title = profile.name + " | Data, AI & Product Strategy";
 const description =

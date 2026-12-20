@@ -11,6 +11,7 @@ import {
 import { Organization } from "./identity";
 import { GoogleCertificate, tracks, Courses, Credentials } from "./coursework";
 import "./stories.css";
+import { EvidenceGraphic, PortfolioDecision, SurveyPreview } from "./evidence";
 export const tour = 20,
   timeline = 21;
 export const features = ["Recruiter mode", "Career timeline"];
@@ -119,6 +120,8 @@ export function Study({ id, open }: { id: number; open: Open }) {
         </div>
         {id < 3 ? (
           <Organization index={id} />
+        ) : id === 5 ? (
+          <EvidenceGraphic id={5} />
         ) : (
           <img
             src={"/" + s.photo + ".webp"}
@@ -133,27 +136,44 @@ export function Study({ id, open }: { id: number; open: Open }) {
         )}
       </div>
       <p>{entries[id].tools}</p>
-      <h3>{s.question}</h3>
-      <div className="storyButtons">
-        {s.choices.map((c, i) => (
-          <button key={c} aria-pressed={choice === i} onClick={() => pick(i)}>
-            {c}
-          </button>
-        ))}
-      </div>
-      <div aria-live="polite" className="insight">
-        {id === 4 && (
-          <progress
-            aria-label="Correct classifications"
-            value={choice ? 26 : 37}
-            max={choice ? 34 : 43}
-          />
-        )}
-        {s.examples[choice]}
-      </div>
-      <small>My approach</small>
+      {id === 0 ? (
+        <PortfolioDecision />
+      ) : (
+        <>
+          {" "}
+          <h3>{s.question}</h3>
+          <div className="storyButtons">
+            {s.choices.map((c, i) => (
+              <button
+                key={c}
+                aria-pressed={choice === i}
+                onClick={() => pick(i)}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+          <div aria-live="polite" className="insight">
+            {id === 4 && (
+              <progress
+                aria-label="Correct classifications"
+                value={choice ? 26 : 37}
+                max={choice ? 34 : 43}
+              />
+            )}
+            {s.examples[choice]}
+          </div>
+        </>
+      )}{" "}
+      {id === 1 && <SurveyPreview />} <small>My approach</small>
       <p>{s.why}</p>
-      <small>Outcome</small>
+      <small>
+        {id === 3
+          ? "Recommendation"
+          : id === 5
+            ? "Finalist proposal"
+            : "Outcome"}
+      </small>
       <p>{s.result}</p>
       <div className="storyButtons">
         {id === 3 && <GoogleCertificate />}
@@ -200,7 +220,7 @@ const leadership: Chapter = [
 const club: Chapter = [
   "Collaboration",
   "Leading a club of 150+ members",
-  "As UBC Data Science Club president, I bring students and partners together through workshops and conferences. That means aligning speakers, student needs and an $8K opening budget.",
+  "As UBC Data Science Club president, I bring students and industry partners together for workshops and conferences. Let’s talk about what your team needs this summer.",
   "Available for a Summer 2027 co-op",
   "org/dsci",
   11,
@@ -271,12 +291,59 @@ const advisory: Chapter[] = [
   leadership,
   club,
 ];
-export function Recruiter({ open }: { open: Open }) {
-  const [track, choose] = useState(0),
-    [time, set] = useState(0),
+const software: Chapter[] = [
+  [
+    "Portfolio",
+    "From source records to owner review",
+    "At the BC Public Service, I standardized application records and documented their sources. Reproducible notebooks surface possible overlaps for owners to verify before teams act.",
+    "Python · Data quality · Traceability",
+    "org/gov",
+    0,
+  ],
+  [
+    "Validation",
+    "Make comparisons repeatable",
+    "At UBC, I built a Shiny interface for comparing original and synthetic surveys. Researchers could check regression estimates, uncertainty and weighted results in one place.",
+    "R Shiny · Statistical validation",
+    "org/institute",
+    1,
+  ],
+  technical[3],
+  [
+    "Platform",
+    "Who can update a profile?",
+    "I built Career Connections for Totem Park. Serverless APIs support registration and search. I added signed sessions for organizers and four automated security tests.",
+    "React · TypeScript · Netlify",
+    "totem",
+    22,
+  ],
+  [
+    "Persistence",
+    "Restoring a front desk session",
+    "I designed a Java application around ten reception workflows. JSON restores guest and room state after a restart, and event logs trace changes.",
+    "Java · Object-oriented design · JSON",
+    "hotel",
+    23,
+  ],
+  club,
+];
+export function Recruiter({
+  open,
+  initial,
+  onChapter,
+}: {
+  open: Open;
+  initial: { track: number; step: number };
+  onChapter: (track: number, index: number) => void;
+}) {
+  const [track, choose] = useState(initial.track),
+    [time, set] = useState(initial.step * 10),
     [playing, play] = useState(false);
-  const chapters = track ? advisory : technical;
+  const chapters = [technical, advisory, software][track];
   const index = Math.min(5, Math.floor(time / 10));
+  useEffect(() => {
+    onChapter(track, index);
+  }, [track, index]);
   const [tag, title, body, skills, photo, target] = chapters[index];
   useEffect(() => {
     if (!playing) return;
@@ -296,7 +363,11 @@ export function Recruiter({ open }: { open: Open }) {
     <section className="storyLab brief">
       <small>Recruiter mode · 60 seconds</small>
       <div className="storyButtons">
-        {["Data & AI", "Product & consulting"].map((label, i) => (
+        {[
+          "Data & AI",
+          "Product & consulting",
+          "Software & data engineering",
+        ].map((label, i) => (
           <button
             key={label}
             aria-pressed={track === i}
@@ -310,23 +381,28 @@ export function Recruiter({ open }: { open: Open }) {
         ))}
       </div>
       <div className="chapter" key={track + "-" + index}>
-        <img
-          src={"/" + photo + (photo.startsWith("org/") ? ".png" : ".webp")}
-          alt={
-            photo === "org/institute"
-              ? "UBC Data Science Institute"
-              : photo === "org/out"
-                ? "Outamation"
-                : photo === "cyclistic"
-                  ? "Cyclistic Bike-Share"
-                  : ""
-          }
-          className={
-            photo.startsWith("org/") || ["matrix", "cyclistic"].includes(photo)
-              ? "fit"
-              : ""
-          }
-        />
+        {target === 4 || target === 5 ? (
+          <EvidenceGraphic id={target} />
+        ) : (
+          <img
+            src={"/" + photo + (photo.startsWith("org/") ? ".png" : ".webp")}
+            alt={
+              photo === "org/institute"
+                ? "UBC Data Science Institute"
+                : photo === "org/out"
+                  ? "Outamation"
+                  : photo === "cyclistic"
+                    ? "Cyclistic Bike-Share"
+                    : ""
+            }
+            className={
+              photo.startsWith("org/") ||
+              ["matrix", "cyclistic"].includes(photo)
+                ? "fit"
+                : ""
+            }
+          />
+        )}
         <div aria-live="polite">
           <small>
             0{index + 1} / 06　{tag}
@@ -377,7 +453,7 @@ export function Recruiter({ open }: { open: Open }) {
             : time === 60
               ? "Replay"
               : time
-                ? "Resume"
+                ? "Continue tour"
                 : "Start tour"}
         </button>
         <button
@@ -394,8 +470,8 @@ export function Recruiter({ open }: { open: Open }) {
         >
           →
         </button>
-        <a href="/resume.pdf">Resumé ↗</a>
-        <a href={"mailto:" + profile.email}>Email me ↗</a>
+        <a href="/resume.pdf">View PDF ↗</a>
+        <a href={"mailto:" + profile.email}>Email Shaam ↗</a>
       </div>
     </section>
   );

@@ -110,7 +110,8 @@ export function interior(
   light.shadow.mapSize.set(1024, 1024);
   light.shadow.bias = -0.00035;
   light.shadow.normalBias = 0.025;
-  scene.add(light, new T.HemisphereLight(0xfffaf0, 0xd4bda4, 1.75));
+  const ambient = new T.HemisphereLight(0xfffaf0, 0xd4bda4, 1.75);
+  scene.add(light, ambient);
   const glow = new T.PointLight(0xffdb9e, 12, 8);
   glow.position.set(0, 3.25, -1);
   scene.add(glow);
@@ -227,11 +228,11 @@ export function interior(
         295,
         57,
       );
-    } else if (word === "GitHub") {
+    } else if (word === "Project board") {
       ctx.textAlign = "left";
       ctx.font = "bold 42px monospace";
       ctx.fillText(
-        "GitHub   /   jshaam7    ·    " + names.length + " repos",
+        "Projects   /   jshaam7    ·    " + names.length + " repos",
         46,
         70,
         930,
@@ -400,7 +401,7 @@ export function interior(
       0.62,
       [
         "WORK",
-        "GITHUB   /   REPOSITORIES",
+        "PROJECTS   /   GITHUB",
         "DOCUMENT ARCHIVE",
         "CYCLE WORKSHOP",
         "VISION STUDIO",
@@ -789,6 +790,32 @@ export function interior(
       }
     }
   }
+  if (document.documentElement.dataset.theme === "dark") {
+    ambient.color.set(0xbbceff);
+    ambient.intensity = field ? 1.3 : 1.12;
+    light.color.set(0xb3cfff);
+    light.intensity = 1.2;
+    if (field) {
+      scene.backgroundIntensity = 0.13;
+      scene.environmentIntensity = 0.15;
+      scene.fog?.color.set(0x14233a);
+      for (const z of [-36, 36]) {
+        const flood = new T.PointLight(0xf5faff, 2200, 85);
+        flood.position.set(0, 26, z);
+        scene.add(flood);
+      }
+      for (const obj of scene.children) {
+        if (
+          obj instanceof T.Mesh &&
+          Math.abs(obj.position.y - 16) < 0.75 &&
+          Math.abs(obj.position.z + 35.82) < 0.01 &&
+          obj.scale.x < 1
+        ) {
+          obj.material = new T.MeshBasicMaterial({ color: 0xfff7db });
+        }
+      }
+    } else glow.intensity = 19;
+  }
   const pins = Array.from(host.querySelectorAll<HTMLButtonElement>(".object"));
   const dot = host.querySelector(".locator")!;
   const where = host.querySelector(".floorplan")!;
@@ -839,7 +866,9 @@ export function interior(
       ),
       camera,
     );
-    return ray.intersectObjects(scene.children, false)[0]?.object.userData
+    return ray
+      .intersectObjects(scene.children, false)
+      .find((hit) => !("isInstancedMesh" in hit.object))?.object.userData
       .exhibit;
   }
   canvas.onpointerup = (e) => {
@@ -887,11 +916,14 @@ export function interior(
       .map((v, i) => ({ i, d: Math.hypot(v.x - pos.x, v.z - pos.z) }))
       .sort((a, b) => a.d - b.d)[0];
   }
+  let activePin = -1;
   function down(e: KeyboardEvent) {
+    if (e.target instanceof HTMLSelectElement) return;
     if (host.querySelector(".inspect")) return;
     if (e.code === "KeyE") {
       const n = nearest();
-      if (n.d < 2.7) inspect(n.i);
+      if (activePin >= 0) inspect(activePin);
+      else if (n.d < 2.7) inspect(n.i);
     }
     if (/^(Key[WASDQZ]|Arrow)/.test(e.code)) {
       e.preventDefault();
@@ -967,16 +999,37 @@ export function interior(
     camera.rotation.set(pitch, yaw, 0);
     camera.updateMatrixWorld();
     const near = nearest();
+    // Prefer the closest station in view. Penalize off-axis labels at equal distances.
+    let best = Infinity;
+    activePin = -1;
     pins.forEach((pin, i) => {
       const v = points[i].clone();
       v.y = Math.min(v.y, pos.y + 0.42 * Math.hypot(v.x - pos.x, v.z - pos.z));
       v.project(camera);
-      pin.hidden =
-        v.z > 1 || v.z < 0 || Math.abs(v.x) > 0.83 || Math.abs(v.y) > 0.86;
-      pin.style.left = (v.x + 1) * 50 + "%";
-      pin.style.top = (1 - v.y) * 50 + "%";
+      pin.hidden = true;
+      if (
+        field ||
+        v.z > 1 ||
+        v.z < 0 ||
+        Math.abs(v.x) > 0.95 ||
+        Math.abs(v.y) > 0.92
+      )
+        return;
+      const score =
+        Math.hypot(points[i].x - pos.x, points[i].z - pos.z) +
+        Math.abs(v.x) * 3;
+      if (score >= best) return;
+      best = score;
+      activePin = i;
+      pin.style.left =
+        "clamp(min(108px, 50%), " +
+        (v.x + 1) * 50 +
+        "%, max(50%, 100% - 108px))";
+      pin.style.top =
+        "clamp(110px, " + (1 - v.y) * 50 + "%, max(110px, 100% - 156px))";
       pin.classList.toggle("near", near.i === i && near.d < 2.7);
     });
+    if (activePin >= 0) pins[activePin].hidden = false;
     dot.setAttribute(
       "transform",
       `translate(${50 + pos.x * scale} ${50 + pos.z * scale}) rotate(${(-yaw * 180) / Math.PI})`,

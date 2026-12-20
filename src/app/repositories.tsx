@@ -1,8 +1,8 @@
 "use client";
 import { Feed } from "./feed";
-import { useState, useContext } from "react";
+import { useRef, useState, useContext } from "react";
 import { repos, profile, projects, projectUrl } from "../data/portfolio";
-export default function Repositories() {
+export default function Repositories({ open }: { open: (id: number) => void }) {
   const [query, set] = useState("");
   const cards = useContext(Feed).filter(
     (c) => !projects.some((p) => p.links.some((k) => k === c.slug)),
@@ -31,14 +31,17 @@ export default function Repositories() {
               <HotelDemo />
               <b>{title}</b>
               <span>{repos["hotel-guest-management-system"][2]}</span>
+              <button onClick={() => open(23)}>Explore the design →</button>
               <a href={projectUrl(slug)}>View Java source ↗</a>
               <small>{tech}</small>
             </article>
           ) : slug === "totem-networking-night" ? (
             <article key={slug} className="row">
               <Preview slug={slug} tech={tech} />
+              <button onClick={() => open(1)}>Compare samples →</button>
               <b>{repos[slug][0]}</b>
               <span>{repos[slug][2]}</span>
+              <button onClick={() => open(22)}>Try the directory →</button>
               <a href="https://ubcnetworking.netlify.app/">
                 Visit Career Connections ↗
               </a>
@@ -48,6 +51,7 @@ export default function Repositories() {
           ) : slug === "Synthetic-data-validation" ? (
             <article key={slug} className="row">
               <Preview slug={slug} tech={tech} />
+              <button onClick={() => open(1)}>Compare samples →</button>
               <b>{title}</b>
               <span>{description}</span>
               <a
@@ -148,17 +152,40 @@ function Preview({
 }
 
 export function HotelDemo() {
+  const video = useRef<HTMLVideoElement>(null);
   return (
-    <video
-      className="hotelDemo"
-      aria-label="Hotel reception app walkthrough"
-      src="/hotel-demo.mp4"
-      controls
-      playsInline
-      preload="none"
-      poster="/hotel.webp"
-    >
-      <a href="/hotel-demo.mp4">Watch hotel demo</a>
-    </video>
+    <>
+      <video
+        ref={video}
+        className="hotelDemo"
+        aria-label="Hotel reception app walkthrough"
+        src="/hotel-demo.mp4"
+        controls
+        playsInline
+        preload="none"
+        poster="/hotel.webp"
+      >
+        <a href="/hotel-demo.mp4">Watch hotel demo</a>
+      </video>
+      <div className="chapters">
+        {[
+          ["Records", 18],
+          ["Check-in", 29],
+          ["Checkout", 74],
+        ].map(([text, t]) => (
+          <button
+            key={text}
+            onClick={() => {
+              if (video.current) {
+                video.current.currentTime = Number(t);
+                void video.current.play().catch(() => {});
+              }
+            }}
+          >
+            {text} · {Math.floor(Number(t) / 60)}:{Number(t) % 60}
+          </button>
+        ))}
+      </div>
+    </>
   );
 }

@@ -126,10 +126,28 @@ export function venue(
     green = "#214e3e";
   if (field) {
     const sky = maps.get("evening_meadow");
+    const night = document.documentElement.dataset.theme === "dark";
     scene.background = sky;
+    if (night) {
+      scene.backgroundIntensity = 0.085;
+      light.color.set(0xb4d5ff);
+      light.intensity = 1.25;
+      scene.traverse((obj) => {
+        if (obj instanceof T.HemisphereLight) {
+          obj.intensity = 0.85;
+          obj.color.set(0x92adf2);
+        }
+      });
+      const overhead = new T.SpotLight(0xe0f4ff, 1650, 65, 0.89, 0.65);
+      overhead.position.set(0, 24, 3);
+      scene.add(overhead, overhead.target);
+    }
+    const floodlights = night
+      ? new T.MeshBasicMaterial({ color: 0xf0fdff })
+      : white;
     scene.environment = sky;
-    scene.environmentIntensity = 0.32;
-    scene.fog = new T.FogExp2("#dddeda", 0.006);
+    scene.environmentIntensity = night ? 0.075 : 0.32;
+    scene.fog = new T.FogExp2(night ? "#111c42" : "#dddeda", 0.006);
     light.position.set(-21, 29, 12);
     Object.assign(light.shadow.camera, {
       left: -30,
@@ -218,11 +236,11 @@ export function venue(
             box(
               s * 33 + j * 0.64,
               16 + k * 0.65,
-              z + 0.18,
+              z - Math.sign(z) * 0.18,
               0.54,
               0.52,
               0.1,
-              white,
+              floodlights,
             );
       }
     }

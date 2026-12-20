@@ -1,0 +1,514 @@
+/* Overview and case studies */
+.intro {
+  gap: 3%;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+}
+.intro h1 {
+  letter-spacing: -0.047em;
+  margin: 14px 0;
+}
+.intro figcaption {
+  text-wrap: balance;
+  line-height: 1.45;
+}
+.intro .impact {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-block: 1px solid var(--border);
+  padding: 14px 0;
+  margin: 18px 0;
+  gap: 10px;
+}
+.impact button {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  font-size: clamp(12px, 1.08vw, 15px);
+  color: var(--secondary);
+  line-height: 1.36;
+}
+.impact strong {
+  font-size: clamp(25px, 2.5vw, 34px);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  letter-spacing: -0.04em;
+}
+.impact button:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.roleDate {
+  display: block;
+  color: var(--secondary);
+  font: 600 13px/1.6 monospace;
+  margin-top: 4px;
+}
+.groupTitle {
+  margin: 26px 0 14px;
+  font-size: 20px;
+}
+.leadership {
+  grid-column: 1/-1;
+  margin-bottom: 0;
+}
+.proof,
+.brief .chapter > .proof,
+.studyHero > .proof {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  background: #102c42;
+  color: #9fe3d4;
+  width: 100%;
+  height: clamp(156px, 18vh, 180px);
+  border-radius: 10px;
+  font-weight: 700;
+  overflow: hidden;
+  min-width: 0;
+}
+.proof span,
+.proof strong,
+.storyLab .proof strong {
+  color: inherit;
+  margin: 0;
+  padding: 0;
+}
+.proof span {
+  font: 600 12px monospace;
+  text-align: center;
+}
+.proof strong,
+.storyLab .proof strong {
+  font-size: 26px;
+  color: #fff;
+}
+.proof svg {
+  width: 140px;
+}
+.proof.matrixProof div {
+  display: grid;
+  grid-template-columns: repeat(11, 6px);
+  gap: 2px;
+}
+.matrixProof i {
+  width: 6px;
+  height: 6px;
+  background: #617789;
+  border-radius: 1px;
+}
+.matrixProof .hit {
+  background: #70e1c3;
+}
+.proof.boltProof {
+  background: #292957;
+  color: #ffc888;
+}
+.brief .chapter > .proof,
+.studyHero > .proof {
+  height: 100%;
+  border-radius: 0;
+  padding: 10px;
+}
+.experiment {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+}
+.experiment button,
+.experiment input,
+.chapters button {
+  color: var(--ink);
+  background: var(--surface);
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  min-height: 44px;
+  font: inherit;
+  font-size: 14px;
+}
+.experiment input {
+  width: 100%;
+  margin: 12px 0;
+}
+.experiment button[aria-pressed="true"],
+.chapters button:hover {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+.decisions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.decisions fieldset {
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.decisions legend {
+  font-size: 14px;
+  font-weight: bold;
+}
+.decisions button {
+  width: 100%;
+  margin-top: 6px;
+}
+.personRow,
+.miniSeries,
+.chapters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.miniSeries {
+  align-items: end;
+  flex-wrap: nowrap;
+}
+.miniSeries b {
+  font-size: 12px;
+  flex: 1;
+}
+.miniSeries span {
+  background: var(--accent);
+  color: var(--on-accent);
+  width: 12%;
+  text-align: center;
+  padding: 5px 0;
+  border-radius: 4px 4px 0 0;
+}
+.chapters button {
+  font-size: 12px;
+  padding: 6px;
+  flex: 1;
+}
+.brief .storyButtons .playTour {
+  width: 129px;
+}
+.brief .storyButtons button,
+.brief .storyButtons a,
+.chapterLink,
+.reel button,
+.folio-top > a,
+.intro .actions > * {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.reel button {
+  display: block;
+}
+.brief .storyButtons:last-child {
+  flex-wrap: wrap;
+}
+.brief .storyButtons:first-of-type button {
+  font-size: 13px;
+}
+.brief .chapter b {
+  display: block;
+}
+.brief .chapter h2 {
+  text-wrap: balance;
+}
+@media (max-width: 740px) {
+  .intro {
+    grid-template-columns: 100%;
+    min-height: 0;
+    align-content: start;
+    gap: 14px;
+  }
+  .intro .headshot {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .intro figcaption {
+    margin: 0;
+    max-width: 24ch;
+  }
+  .intro .availability {
+    font-size: 11px;
+    letter-spacing: 0.045em;
+  }
+  .intro h1 {
+    font-size: clamp(26px, 8.1vw, 42px);
+    margin: 10px 0;
+  }
+  .intro .impact {
+    gap: 8px;
+    margin: 14px 0;
+    padding: 10px 0;
+  }
+  .impact button {
+    font-size: 12px;
+  }
+  .landing .folio-top {
+    padding-block: 8px;
+  }
+  .landing .folio-top button,
+  .landing nav button {
+    min-height: 44px;
+  }
+  .intro .actions {
+    margin: 14px 0;
+    gap: 6px 12px;
+  }
+  .folio-body .intro .actions > * {
+    font-size: 13px;
+  }
+  .brief .storyButtons:first-of-type {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1.4fr;
+    clear: both;
+  }
+  .brief .storyButtons:first-of-type button {
+    font-size: 12px;
+    padding: 5px;
+    line-height: 1.2;
+  }
+  .brief .storyButtons:last-child {
+    display: grid;
+    grid-template-columns: 1.32fr 44px 44px 1fr 1fr;
+    gap: 4px;
+  }
+  .brief .storyButtons:last-child .playTour {
+    width: auto;
+    white-space: normal;
+  }
+  .brief .storyButtons:last-child a {
+    margin: 0;
+    text-align: center;
+  }
+  .brief .chapter {
+    grid-template-rows: 96px 328px;
+  }
+  .brief .chapter > img {
+    height: 96px;
+  }
+  .brief .chapter > .proof {
+    gap: 3px;
+    padding: 3px;
+  }
+  .brief .chapter > .proof strong {
+    font-size: 20px;
+  }
+  .brief .chapter > .proof svg {
+    width: 110px;
+  }
+  .brief .chapter > .proof span {
+    font-size: 11px;
+  }
+  .brief .matrixProof div {
+    grid-template-columns: repeat(11, 4px);
+    gap: 1px;
+  }
+  .brief .matrixProof i {
+    width: 4px;
+    height: 4px;
+  }
+  .storyLab .studyHero > .proof strong {
+    font-size: 19px;
+  }
+  .storyLab .studyHero > .proof svg {
+    width: 100%;
+  }
+  .brief .reel {
+    margin: 6px 0;
+  }
+}
+@media (max-width: 370px) {
+  .brief .storyButtons:last-child {
+    grid-template-columns: 1fr 44px 44px;
+  }
+  .brief .storyButtons:last-child a:last-child {
+    grid-column: span 2;
+  }
+  .brief .storyButtons:last-child > * {
+    font-size: 11px !important;
+    padding-inline: 1px !important;
+  }
+}
+/* Street navigation */
+.wayfinder {
+  position: absolute;
+  z-index: 4;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  width: min(96%, 640px);
+  pointer-events: none;
+}
+.wayfinder button,
+.wayfinder .destinations {
+  pointer-events: auto;
+}
+.destinations {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: min(100%, 400px);
+}
+.destinations > div,
+.routeActions,
+.destinations > button {
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 14px #0c22331a;
+}
+.destinations > div button:first-child {
+  flex: 1;
+  text-align: left;
+  padding: 0 8px;
+}
+.destinations > div button + button {
+  width: 44px;
+  font-size: 21px;
+  border-left: 1px solid var(--border);
+}
+.destinations button span {
+  font: 600 11px monospace;
+  color: var(--accent);
+}
+.wayfinder button,
+.city .dash button {
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.wayfinder button:hover,
+.routeActions button + button {
+  color: var(--accent);
+}
+.wayfinder small {
+  font-size: 11px;
+  letter-spacing: 0;
+  color: var(--ink);
+  background: var(--surface);
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+.wayfinder.street {
+  top: 146px;
+  bottom: auto;
+}
+.routeActions button,
+.destinations > button {
+  padding: 6px 12px;
+}
+.routeActions button + button {
+  border-left: 1px solid var(--border);
+}
+.city .marker {
+  font-size: 13px;
+  min-height: 44px;
+}
+.city .dash span {
+  font-size: 12px;
+}
+@media (min-width: 741px) and (min-height: 560px) {
+  .wayfinder.map {
+    bottom: 43px;
+  }
+  .map .destinations {
+    width: auto;
+    grid-template-columns: repeat(4, max-content);
+  }
+  .map .destinations > div button:first-child {
+    padding: 0 12px;
+  }
+  .map small {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  .city .dock {
+    display: none;
+  }
+  .city .dash {
+    top: 62px;
+  }
+  .city .wayfinder.street {
+    top: 124px;
+  }
+  .city .wayfinder.map {
+    bottom: max(9px, env(safe-area-inset-bottom));
+  }
+  .city .marker {
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  .city .roadSteps button {
+    width: 44px;
+    height: 44px;
+  }
+  .city .dash button {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+  .city .dash {
+    max-width: 98vw;
+    gap: 5px;
+    padding: 4px 6px;
+  }
+  .city .dash span {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  .city .radar {
+    max-width: 24vw;
+  }
+  .quick button,
+  .quick summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}
+@media (max-width: 365px) {
+  .city .dash span,
+  .destinations button span {
+    display: none;
+  }
+}
+@media (max-height: 640px) {
+  .map .destinations {
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+  }
+  .map .destinations > div {
+    flex-direction: column;
+  }
+  .map .destinations button span,
+  .wayfinder small,
+  .city .dock {
+    display: none;
+  }
+  .map .destinations > div button + button {
+    width: 100%;
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+  .city .map .destinations > div button:first-child {
+    font-size: 11px;
+    padding: 2px;
+  }
+  .city .wayfinder.street {
+    top: 114px;
+  }
+}

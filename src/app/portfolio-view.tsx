@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { EvidenceGraphic } from "./evidence";
+import { useRef, useEffect } from "react";
 import { GoogleCertificate } from "./coursework";
 import { dssg, work, projects, beyond, profile } from "../data/portfolio";
 import { ThemeSwitch, Organization } from "./identity";
@@ -8,15 +9,16 @@ import Stack from "./stack";
 import Repositories from "./repositories";
 const sections = ["Overview", "Experience", "Projects", "Tech stack"];
 export default function PortfolioView({
-  github,
+  tab,
+  setTab,
   open,
   close,
 }: {
-  github: boolean;
+  tab: number;
+  setTab: (i: number) => void;
   open: (id: number, story?: boolean) => void;
   close: () => void;
 }) {
-  const [tab, setTab] = useState(github ? 2 : 0);
   return (
     <div className="folio">
       <div className="folio-top">
@@ -47,10 +49,12 @@ export default function PortfolioView({
                 Data science · Applied AI · Product &amp; consulting
               </p>
               <p>
-                I build tools that help teams make decisions. At UBC, I cut
-                manual survey review time by 80% and built an app researchers
-                could use to check synthetic data.
+                I turn data into decisions. I help the BC government assess
+                which applications to keep or improve. At UBC, I built tools to
+                check whether synthetic data preserves what researchers need to
+                measure.
               </p>
+              <Impact open={open} />
               <div className="chips" aria-label="Core skills">
                 {[
                   "Python",
@@ -98,27 +102,25 @@ export default function PortfolioView({
                 </button>
               </>
             )}
+            {tab === 1 && (
+              <h3 className="groupTitle">Professional experience</h3>
+            )}
             <div className="folio-grid">
               {(tab === 1 ? work : projects).map((entry, i) => (
                 <article key={entry.id}>
                   {tab === 1 ? (
                     <Organization index={i} />
+                  ) : i !== 0 ? (
+                    <EvidenceGraphic id={i + 3} />
                   ) : (
                     <img
                       loading="lazy"
-                      src={
-                        ["/cyclistic.webp", "/matrix.webp", "/analysis.webp"][i]
-                      }
-                      alt={
-                        [
-                          "Cyclistic Bike-Share",
-                          "Classifier confusion matrix",
-                          "",
-                        ][i]
-                      }
+                      src="/cyclistic.webp"
+                      alt="Cyclistic Bike-Share"
                     />
                   )}
                   <small>{entry.org}</small>
+                  <time className="roleDate">{entry.date}</time>
                   <h3>{entry.title}</h3>
                   <p>{entry.intro}</p>
                   <button onClick={() => open(tab === 1 ? i : i + 3, true)}>
@@ -137,6 +139,9 @@ export default function PortfolioView({
                   )}
                 </article>
               ))}
+              {tab === 1 && (
+                <h3 className="groupTitle leadership">Campus leadership</h3>
+              )}
               {tab === 1 && (
                 <article>
                   <Organization index={3} />
@@ -163,12 +168,64 @@ export default function PortfolioView({
                 <button className="link" onClick={() => open(13)}>
                   Explore the project gallery →
                 </button>
-                <Repositories />
+                <Repositories open={(i) => open(i, i < 6)} />
               </>
             )}
           </>
         )}
       </div>
+    </div>
+  );
+}
+
+function Impact({ open }: { open: (id: number, story: boolean) => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const nodes = ref.current!.querySelectorAll("strong");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let start = 0,
+      frame = 0;
+    function tick(t: number) {
+      if (!start) start = t;
+      const k = 1 - (1 - Math.min(1, (t - start) / 650)) ** 3;
+      nodes[0].textContent = Math.round(80 * k) + "%";
+      nodes[1].textContent = (1.3 * k).toFixed(1) + "M";
+      nodes[2].textContent = Math.round(150 * k) + "+";
+      if (k < 1) frame = requestAnimationFrame(tick);
+    }
+    function run() {
+      frame = requestAnimationFrame(tick);
+    }
+    const intro = document.querySelector(".splash[open]");
+    if (intro) intro.addEventListener("close", run, { once: true });
+    else run();
+    return () => {
+      intro?.removeEventListener("close", run);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+  return (
+    <div className="impact" ref={ref}>
+      {[
+        ["80%", "less review time"],
+        ["1.3M", "records analyzed"],
+        ["150+", "club members"],
+      ].map(([stat, label], i) => (
+        <button
+          key={label}
+          aria-label={
+            stat +
+            " " +
+            label +
+            " · " +
+            (i === 2 ? "Leadership" : "DSSG case study")
+          }
+          onClick={() => open(i === 2 ? 24 : 1, true)}
+        >
+          <strong>{stat}</strong>
+          {label} ↗
+        </button>
+      ))}
     </div>
   );
 }

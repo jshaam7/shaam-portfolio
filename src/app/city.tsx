@@ -4,6 +4,8 @@ import { destinations } from "./stops";
 import { Scorecards } from "./cricket";
 import { Feed, useFeed } from "./feed";
 import { Credentials, Courses, tracks } from "./coursework";
+import { parsePath, tabs, roomPath, pathFor, tourPath } from "./paths";
+import { SoftwareCase } from "./evidence";
 import Portrait from "./portrait";
 import PortfolioView from "./portfolio-view";
 import {
@@ -36,7 +38,7 @@ const stops = [
 ];
 const labels = [
   "Work",
-  "GitHub",
+  "Projects",
   "Document AI",
   "Bike Share",
   "Deepfakes",
@@ -59,23 +61,32 @@ const dirs = ["Left", "Up", "Down", "Right"];
 export default function City({ panels }: { panels: React.ReactNode[] }) {
   const cards = useFeed();
   const [city, setCity] = useState(false);
-  useEffect(() => {
-    function sync() {
-      if (location.hash !== "#city") {
-        mode.current = false;
-        foot.current = false;
-        setFollow(false);
-        setWalking(false);
-      }
-      setCity(location.hash === "#city");
-    }
-    sync();
-    window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
-  }, []);
+  const [tab, setTab] = useState(0);
+  const [resume, setResume] = useState({
+    track: 0,
+    step: 0,
+    station: null as number | null,
+    version: 0,
+  });
+  const [guide, guideTo] = useState(-1);
+  const [info, showInfo] = useState<{
+    id: number;
+    near: boolean;
+    distance: number;
+    direction: string;
+  } | null>(null);
+  const [picker, showPicker] = useState(false);
+  const activeRoute = useRef(-1);
   function enterCity() {
-    location.hash = "city";
-    setCity(true);
+    navigate("/city");
+  }
+  function directions(id: number) {
+    activeRoute.current = id;
+    guideTo(id);
+    showPicker(false);
+    mode.current = true;
+    setFollow(true);
+    stage.current?.dispatchEvent(new CustomEvent("navigate", { detail: id }));
   }
   const [follow, setFollow] = useState(false);
   const [reading, read] = useState(false);
@@ -105,28 +116,150 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
   const [visited, visit] = useState<number[]>([]);
   const [status, setStatus] = useState("Loading city…");
   const entry = selected === null ? null : stops[selected];
+  function sync() {
+    const route = parsePath(),
+      state = history.state?.folio || {};
+    const inCity = route.city || !!state.city;
+    setTab(
+      state.tab ??
+        (route.id === null
+          ? route.tab
+          : (route.id >= 3 && route.id < 6) ||
+              route.id === 22 ||
+              route.id === 23
+            ? 2
+            : 0),
+    );
+    setCity(inCity);
+    if (!inCity) {
+      mode.current = false;
+      foot.current = false;
+      setFollow(false);
+      setWalking(false);
+      activeRoute.current = -1;
+      guideTo(-1);
+      showInfo(null);
+    }
+    showPicker(false);
+    keys.current.clear();
+    read(route.room === undefined);
+    select(route.id);
+    setResume((prev) => ({ ...route, version: prev.version + 1 }));
+    if (route.room !== undefined)
+      visit((v) => (v.includes(route.room!) ? v : [...v, route.room!]));
+    if (route.id === null) dialog.current?.close();
+    else dialog.current?.showModal();
+    requestAnimationFrame(() => {
+      const panel = dialog.current;
+      if (panel?.open) {
+        panel.scrollTop = state.top || 0;
+        if (route.room === undefined)
+          panel
+            .querySelector<HTMLElement>(".close")
+            ?.focus({ preventScroll: true });
+      }
+      const list = document.querySelector<HTMLElement>(".landing .folio-body");
+      if (list && state.scroll != null) list.scrollTop = state.scroll;
+      if (state.focus != null) {
+        const root = panel?.open
+          ? panel
+          : document.querySelector("main:not(.behind)");
+        root
+          ?.querySelectorAll<HTMLElement>("button,a,summary")
+          [state.focus]?.focus({ preventScroll: true });
+      }
+    });
+  }
+  function navigate(url: string, replace = false) {
+    const panel = dialog.current;
+    const root = panel?.open
+      ? panel
+      : document.querySelector("main:not(.behind)");
+    const focus = Array.from(
+      root?.querySelectorAll("button,a,summary") || [],
+    ).indexOf(document.activeElement!);
+    const scroll = document.querySelector(".landing .folio-body")?.scrollTop;
+    const existing = history.state?.folio || {};
+    if (!replace)
+      history.replaceState(
+        {
+          folio: {
+            ...existing,
+            scroll,
+            top: panel?.scrollTop,
+            focus,
+            tab: document.querySelector(".landing")
+              ? tabs.indexOf(location.pathname) >= 0
+                ? tabs.indexOf(location.pathname)
+                : (existing.tab ?? 0)
+              : existing.tab,
+          },
+        },
+        "",
+        location.href,
+      );
+    const page = tabs.includes(url) || url === "/city";
+    const context = page
+      ? {}
+      : {
+          back: !replace,
+          city: !!document.querySelector(".city:not(.behind)"),
+          tab: existing.tab ?? Math.max(0, tabs.indexOf(location.pathname)),
+          scroll,
+        };
+    history[replace ? "replaceState" : "pushState"](
+      { folio: context },
+      "",
+      url,
+    );
+    sync();
+  }
   function open(i: number, story = false) {
-    if (i === 12) {
-      dialog.current?.close();
-      location.hash = "portfolio";
-      setCity(false);
+    navigate(i === 12 ? tabs[0] : pathFor(i, story));
+  }
+  function dismiss() {
+    if (history.state?.folio?.back) history.back();
+    else navigate(city ? "/city" : tabs[tab], true);
+  }
+  function chapter(track: number, step: number) {
+    if (parsePath().id !== tour) return;
+    history.replaceState(
+      { folio: history.state?.folio },
+      "",
+      tourPath(track, step),
+    );
+  }
+  function inspect(n: number | null) {
+    const route = parsePath();
+    if (route.room === undefined || route.station === n) return;
+    if (n === null && history.state?.folio?.stationBack) {
+      history.back();
       return;
     }
-    if (!story && destinations.includes(i)) enterCity();
-    keys.current.clear();
-    read(story);
-    select(i);
-    if (!story && destinations.includes(i))
-      visit((v) => (v.includes(i) ? v : [...v, i]));
-    dialog.current?.showModal();
-    dialog.current?.scrollTo(0, 0);
+    const push = n !== null && route.station === null;
+    history[push ? "pushState" : "replaceState"](
+      {
+        folio: {
+          ...history.state?.folio,
+          stationBack: push || history.state?.folio?.stationBack,
+        },
+      },
+      "",
+      roomPath(route.room, n),
+    );
   }
+  useEffect(() => {
+    sync();
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
   useEffect(() => {
     let disposed = false,
       cleanup: (() => void) | undefined;
     if (!city) return;
     const host = stage.current!;
-    host.focus({ preventScroll: true });
+    const routeInfo = (e: Event) => showInfo((e as CustomEvent).detail);
+    host.addEventListener("routeinfo", routeInfo);
     function blur() {
       keys.current.clear();
     }
@@ -184,12 +317,17 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
         if (disposed) return;
         cleanup = drive(host, keys.current, colors, open, mode, foot);
         setStatus("");
+        if (activeRoute.current !== -1)
+          host.dispatchEvent(
+            new CustomEvent("navigate", { detail: activeRoute.current }),
+          );
       })
       .catch(() => {
         if (!disposed) setStatus("Select a destination to explore");
       });
     return () => {
       disposed = true;
+      host.removeEventListener("routeinfo", routeInfo);
       cleanup?.();
       window.removeEventListener("keydown", steer);
       window.removeEventListener("keyup", steer);
@@ -201,7 +339,12 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
       {!city && (
         <main className="landing">
           <Portrait />
-          <PortfolioView github={false} open={open} close={enterCity} />
+          <PortfolioView
+            tab={tab}
+            setTab={(i) => navigate(tabs[i])}
+            open={open}
+            close={enterCity}
+          />
         </main>
       )}
       <main
@@ -280,7 +423,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
           className={"stage " + (status ? "offline" : "")}
           tabIndex={0}
           role="group"
-          aria-label="City. 1 Work, 2 GitHub, 3 Coursework, 4 Cricket. M switches map and street, F toggles walking. Move with WASD or arrows. Escape returns."
+          aria-label="City. 1 Work, 2 Projects, 3 Coursework, 4 Cricket. M switches map and street, F toggles walking. Move with WASD or arrows. Escape returns."
         >
           {follow && !status && (
             <div className="roadSteps">
@@ -347,7 +490,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                           {
                             [
                               "Work",
-                              "GitHub",
+                              "Projects",
                               "OCR",
                               "Bike",
                               "CNN",
@@ -392,9 +535,55 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
               ),
           )}
         </div>
+        <nav
+          className={"wayfinder " + (follow ? "street" : "map")}
+          aria-label="Destinations"
+        >
+          {follow && (
+            <div className="routeActions">
+              <button
+                aria-expanded={picker}
+                onClick={() => showPicker(!picker)}
+              >
+                Destinations {picker ? "−" : "+"}
+              </button>
+              {info && (info.near || guide !== -1) && (
+                <button onClick={() => open(info.id)}>
+                  {info.near
+                    ? "Enter "
+                    : info.direction + " · " + info.distance + " units · "}
+                  {labels[info.id]} ↗
+                </button>
+              )}
+            </div>
+          )}
+          {(!follow || picker) && (
+            <div className="destinations">
+              {destinations.map((id, i) => (
+                <div key={id}>
+                  <button onClick={() => open(id)}>
+                    <span>{visited.includes(id) ? "✓" : "0" + (i + 1)}</span>{" "}
+                    {["Work", "Projects", "Coursework", "Cricket"][i]}
+                  </button>
+                  <button
+                    aria-label={"Navigate to " + labels[id]}
+                    title="Show route"
+                    onClick={() => directions(id)}
+                  >
+                    ↝
+                  </button>
+                </div>
+              ))}
+              {follow && guide !== -1 && (
+                <button onClick={() => directions(-1)}>Clear route</button>
+              )}
+            </div>
+          )}
+          {!follow && <small>Tap a destination to visit · ↝ Show route</small>}
+        </nav>
         <div className="dock">
           {!follow && (
-            <span>1 Work · 2 GitHub · 3 UBC · 4 Cricket · M Street view</span>
+            <span>1 Work · 2 Projects · 3 UBC · 4 Cricket · M Street view</span>
           )}
           {follow && (
             <span>
@@ -416,61 +605,58 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
           }
           aria-label={
             selected !== null
-              ? features[selected - tour] ||
+              ? ["Career Connections", "Hotel reception", "Leadership"][
+                  selected - 22
+                ] ||
+                features[selected - tour] ||
                 exhibits[selected - 13]?.name ||
                 labels[selected] ||
                 ["Projects", "About", "", "Contact", "Portfolio"][selected - 8]
               : "City"
           }
           ref={dialog}
-          onClose={(event) => {
-            if (!event.currentTarget.open) select(null);
+          onCancel={(e) => {
+            e.preventDefault();
+            dismiss();
           }}
           onClick={(e) => {
-            if (e.target === e.currentTarget) dialog.current?.close();
+            if (e.target === e.currentTarget) dismiss();
           }}
         >
           {selected !== null && (
             <div>
-              <button
-                className="close"
-                aria-label="Close"
-                onClick={() => dialog.current?.close()}
-              >
+              <button className="close" aria-label="Close" onClick={dismiss}>
                 ×
               </button>
               {selected < 8 && !reading ? (
                 <Room
-                  exit={() => dialog.current?.close()}
-                  key={selected}
+                  exit={() => navigate("/city", true)}
+                  initialFocus={resume.station}
+                  onFocusChange={inspect}
+                  key={selected + "-" + resume.version}
                   id={selected}
                   name={labels[selected]}
                   color={colors[selected]}
                   open={open}
-                  read={() => (selected === 1 ? open(8) : read(true))}
+                  read={() => (selected === 1 ? open(8) : open(selected, true))}
                 />
               ) : selected === tour ? (
-                <Recruiter open={open} />
+                <Recruiter
+                  key={resume.version}
+                  open={open}
+                  initial={resume}
+                  onChapter={chapter}
+                />
               ) : selected === timeline ? (
                 <Timeline open={open} />
+              ) : selected >= 22 ? (
+                <SoftwareCase id={selected} open={open} />
               ) : selected >= 13 ? (
                 <Gallery
                   key={selected}
                   index={selected - 13}
                   open={(i) => {
                     open(i, i < 6);
-                  }}
-                />
-              ) : selected === 12 || selected === 8 ? (
-                <PortfolioView
-                  key={selected}
-                  github={selected === 8}
-                  open={(id, story) => {
-                    open(id, story);
-                  }}
-                  close={() => {
-                    dialog.current?.close();
-                    enterCity();
                   }}
                 />
               ) : selected >= 8 ? (
