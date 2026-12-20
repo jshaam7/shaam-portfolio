@@ -73,10 +73,10 @@ export default function PortfolioView({
             </div>
             <figure className="headshot">
               <img
-                src="/reveal.webp"
-                width="800"
-                height="978"
-                alt="Shaam smiling in a blue blazer"
+                src="/speaking.webp"
+                width="920"
+                height="1209"
+                alt="Shaam smiling with a microphone at a UBC Library lectern"
               />
               <figcaption>
                 UBC · BSc Statistics + Master of Management

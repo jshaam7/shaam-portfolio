@@ -492,3 +492,7 @@ dialog.splash::backdrop {
     width: 70px;
   }
 }
+.splash.dispersing :is(header, footer) {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
