@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { work, projects, beyond, profile } from "../data/portfolio";
+import Portrait from "./portrait";
+import { dssg, work, projects, beyond, profile } from "../data/portfolio";
 import { ThemeSwitch, Organization } from "./identity";
 import { tour, timeline } from "./stories";
 import Stack from "./stack";
@@ -71,12 +72,7 @@ export default function PortfolioView({
               </div>
             </div>
             <figure className="headshot">
-              <img
-                src="/speaking.webp"
-                alt="Shaam smiling with a microphone at a UBC Library lectern"
-                width="920"
-                height="1209"
-              />
+              <Portrait />
               <figcaption>
                 UBC · BSc Statistics + Master of Management
               </figcaption>
@@ -123,6 +119,12 @@ export default function PortfolioView({
                   <button onClick={() => open(tab === 1 ? i : i + 3, true)}>
                     Explore case study →
                   </button>
+                  {entry.id === "research" && (
+                    <>
+                      {" "}
+                      <a href={dssg}>UBC DSSG 2026 ↗</a>
+                    </>
+                  )}
                 </article>
               ))}
               {tab === 1 && (

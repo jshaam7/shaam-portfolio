@@ -90,6 +90,7 @@ export type Entry = {
   tools: string;
   links: Repo[];
 };
+export const dssg = "https://dsi.ubc.ca/data-science-social-good/2026";
 export const work: Entry[] = [
   {
     id: "bc",
@@ -97,11 +98,12 @@ export const work: Entry[] = [
     org: "Ministry of Citizens’ Services, BC Public Service Agency",
     date: "Sept 2026 – Present",
     intro:
-      "I use AI and data analysis to assess the BC government’s application portfolio and help teams decide which applications to keep, improve, consolidate or retire.",
+      "I help the BC government assess where applications overlap and what a change would mean for the people who rely on them.",
     detail: [
-      "I fine-tuned language models to recognize when different records refer to the same thing. I built a pipeline to generate and validate synthetic training data and am researching System 1 models.",
+      "I prepared records for owner review, tested text similarity and clustering, and helped design a framework that weighs technical risk alongside business value, cost and service dependencies.",
     ],
-    tools: "Language models, entity matching, synthetic data",
+    tools:
+      "Python, TF-IDF, semantic similarity, clustering, business value assessment",
     links: [],
   },
   {

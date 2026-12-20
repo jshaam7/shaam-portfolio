@@ -1,6 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
-import { work, projects, profile, beyond, posts } from "../data/portfolio";
+import {
+  dssg,
+  work,
+  projects,
+  profile,
+  beyond,
+  posts,
+} from "../data/portfolio";
 import { Organization } from "./identity";
 import { tracks, Courses, Credentials } from "./coursework";
 import "./stories.css";
@@ -12,17 +19,18 @@ const entries = [...work, ...projects];
 const studies = [
   {
     metric: "Application portfolio",
-    label: "AI for public service planning",
+    label: "BC Public Service · Business value assessment",
     photo: "code",
-    question: "What should happen to an existing application?",
-    choices: ["Keep or improve", "Consolidate or retire"],
+    question: "What would you check before recommending a change?",
+    choices: ["Similar applications", "Few users", "Aging technology"],
     examples: [
-      "An application may still support an essential service. I look at what it does and where it falls short to help distinguish a system worth keeping from one that needs targeted fixes.",
-      "Two applications can look similar and still meet different needs. Matching their records helps flag possible duplication for review before a team considers combining systems or retiring one.",
+      "Two tools have similar descriptions. I’d ask their owners to compare the tasks people complete in each. If one handles an exception the other can’t, a merger needs a plan for that gap.",
+      "A small team may run a critical service. I’d verify the usage period and ask what stops working if the tool disappears. Missing activity data leaves that question open.",
+      "An older application can still deliver considerable value. I’d weigh the risk of keeping it against migration costs, dependencies and the disruption a replacement could cause.",
     ],
-    why: "I use AI and data analysis to assess existing applications. I fine-tuned language models for record matching and used synthetic examples to evaluate them. I’m also researching how System 1 models could support this work.",
+    why: "I standardized portfolio records and traced fields back to their sources. In reproducible notebooks, I compared keyword and semantic similarity and grouped related capabilities. Gaps in descriptions made some matches hard to interpret, so I turned them into questions for application owners.",
     result:
-      "My assessment pipeline gives teams evidence to weigh which applications to keep, improve, consolidate or retire.",
+      "I built a review workbook and helped draft a business value assessment framework. It separates technical risk from service value and highlights the evidence teams need before recommending a fix, consolidation or retirement.",
   },
   {
     metric: "80% less",
@@ -158,6 +166,7 @@ export function Study({ id, open }: { id: number; open: Open }) {
             Watch DSSG talk ↗
           </a>
         )}
+        {id === 1 && <a href={dssg}>UBC DSSG 2026 ↗</a>}
         {id === 1 && <a href={posts[0].url}>DSSG reflection ↗</a>}
         {(id === 3 || id === 4) && (
           <button onClick={() => open(id + 10)}>
@@ -171,14 +180,6 @@ export function Study({ id, open }: { id: number; open: Open }) {
   );
 }
 type Chapter = [string, string, string, string, string, number];
-const introduction: Chapter = [
-  "Profile",
-  "Shaam Purushothaman Jayakumaran",
-  "I study Statistics and Management at UBC. My favourite part of an analysis is turning it into something a team can use, whether that’s a tool, a test or a recommendation.",
-  "Vancouver · May–Aug 2027",
-  "shaam",
-  9,
-];
 const research: Chapter = [
   "Research",
   "80% less manual review",
@@ -195,7 +196,7 @@ const leadership: Chapter = [
   "totem",
   timeline,
 ];
-const closing: Chapter = [
+const club: Chapter = [
   "Collaboration",
   "Leading a club of 150+ members",
   "As UBC Data Science Club president, I bring students and partners together through workshops and conferences. That means aligning speakers, student needs and an $8K opening budget.",
@@ -204,16 +205,25 @@ const closing: Chapter = [
   11,
 ];
 const technical: Chapter[] = [
-  introduction,
-  research,
   [
     "AI",
-    "AI for application portfolio analysis",
-    "I use AI to assess existing government applications. I fine-tuned language models to match records, tested them with synthetic data and am researching how System 1 models could help.",
-    "BC Public Service · Model evaluation",
+    "Which applications might overlap?",
+    "At the BC Public Service, I compared keyword and semantic matches across application records. I traced uncertain matches to gaps in the data and built a workbook for owners to check the evidence.",
+    "BC government · Python · Text analysis",
     "org/gov",
     0,
   ],
+  research,
+  [
+    "Extraction",
+    "Finding fields in long documents",
+    "At Outamation, I compared three OCR tools on mortgage documents over 200 pages long. I paired image preprocessing with retrieval so the pipeline could find and extract individual fields.",
+    "OCR · Retrieval-augmented generation",
+    "code",
+    2,
+  ],
+  leadership,
+  club,
   [
     "Evaluation",
     "What 82% accuracy misses",
@@ -222,11 +232,26 @@ const technical: Chapter[] = [
     "matrix",
     4,
   ],
-  leadership,
-  closing,
 ];
 const advisory: Chapter[] = [
-  introduction,
+  [
+    "Advisory",
+    "Would you retire a tool with few users?",
+    "At the BC Public Service, I helped design a framework for assessing application value. I separated technical risk from service impact so teams could weigh migration costs against what users might lose.",
+    "BC government · Portfolio strategy",
+    "org/gov",
+    0,
+  ],
+  [
+    "Research",
+    "Giving researchers a way to check the data",
+    "At UBC, I cut manual survey review time by 80%. I also built a Shiny app so researchers could check whether synthetic data preserved the relationships they cared about.",
+    "UBC Data Science Institute · Product design",
+    "fellows",
+    1,
+  ],
+  leadership,
+  club,
   [
     "Product",
     "A weekend offer for casual riders",
@@ -243,16 +268,6 @@ const advisory: Chapter[] = [
     "analysis",
     5,
   ],
-  [
-    "Advisory",
-    "Which applications should stay?",
-    "I analyze the BC government’s application portfolio to help teams decide what to keep, improve, consolidate or retire. One question is whether similar applications actually serve the same need.",
-    "BC Public Service · Decision support",
-    "org/gov",
-    0,
-  ],
-  leadership,
-  closing,
 ];
 export function Recruiter({ open }: { open: Open }) {
   const [track, choose] = useState(0),
@@ -293,24 +308,15 @@ export function Recruiter({ open }: { open: Open }) {
         ))}
       </div>
       <div className="chapter" key={track + "-" + index}>
-        {photo === "shaam" ? (
-          <div className="profileFrame">
-            <img
-              src="/speaking.webp"
-              alt="Shaam holding a microphone at UBC Library"
-            />
-          </div>
-        ) : (
-          <img
-            src={"/" + photo + (photo.startsWith("org/") ? ".png" : ".webp")}
-            alt=""
-            className={
-              ["org/gov", "matrix", "tableau", "org/dsci"].includes(photo)
-                ? "fit"
-                : ""
-            }
-          />
-        )}
+        <img
+          src={"/" + photo + (photo.startsWith("org/") ? ".png" : ".webp")}
+          alt=""
+          className={
+            ["org/gov", "matrix", "tableau", "org/dsci"].includes(photo)
+              ? "fit"
+              : ""
+          }
+        />
         <div aria-live="polite">
           <small>
             0{index + 1} / 06　{tag}
@@ -322,13 +328,11 @@ export function Recruiter({ open }: { open: Open }) {
             className="chapterLink"
             onClick={() => open(target, target < 7)}
           >
-            {index === 0
-              ? "About me"
-              : index === 4
-                ? "Career timeline"
-                : index === 5
-                  ? "Get in touch"
-                  : "Explore case study"}{" "}
+            {target === timeline
+              ? "Career timeline"
+              : target === 11
+                ? "Get in touch"
+                : "Explore case study"}{" "}
             →
           </button>
         </div>
