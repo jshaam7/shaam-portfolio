@@ -1,9 +1,11 @@
+import "@fontsource-variable/montserrat";
 import "@fontsource-variable/manrope";
 import "./style.css";
 import "./theme.css";
 import "./navigation.css";
 import "./polish.css";
 import "./refine.css";
+import "./finish.css";
 import { profile } from "../data/portfolio";
 const title = profile.name + " | Data, AI & Product Strategy";
 const description =

@@ -22,7 +22,9 @@ export default function PortfolioView({
   return (
     <div className="folio">
       <div className="folio-top">
-        <button onClick={close}>Explore 3D city →</button>
+        <button onClick={close}>
+          <span className="fullLabel">Explore </span>3D city →
+        </button>
         <ThemeSwitch />{" "}
         <a
           target="_blank"
@@ -30,7 +32,7 @@ export default function PortfolioView({
           href="/resume.pdf"
           title="Opens in a new tab"
         >
-          Resumé ↗
+          Résumé ↗
         </a>
         <a
           target="_blank"
@@ -44,7 +46,10 @@ export default function PortfolioView({
       <nav aria-label="Portfolio sections">
         {sections.map((name, i) => (
           <button key={name} aria-pressed={tab === i} onClick={() => setTab(i)}>
-            {name}
+            <span className="fullLabel">{name}</span>
+            <span className="shortLabel">
+              {["Home", "Work", "Projects", "Stack"][i]}
+            </span>
           </button>
         ))}
         <button onClick={() => open(9)}>About</button>
@@ -74,7 +79,9 @@ export default function PortfolioView({
                 <button className="btn" onClick={() => open(tour)}>
                   Recruiter mode · 60s
                 </button>
-                <a href={"mailto:" + profile.email}>Email me ↗</a>
+                <button className="link" onClick={() => open(11)}>
+                  Get in touch
+                </button>
               </div>
             </div>
             <figure className="headshot">

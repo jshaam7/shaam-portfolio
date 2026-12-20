@@ -203,6 +203,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
       ? {}
       : {
           back: !replace,
+          fromTour: parsePath().id === tour,
           city: !!document.querySelector(".city:not(.behind)"),
           tab: existing.tab ?? Math.max(0, tabs.indexOf(location.pathname)),
           scroll,
@@ -728,15 +729,27 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                   )}
                 </>
               )}
-              {city && selected < 8 && reading && (
-                <button
-                  className="link"
-                  onClick={() =>
-                    open(selected < 3 ? 0 : selected < 6 ? 1 : selected)
-                  }
-                >
-                  ← Return to exhibits
+              {history.state?.folio?.fromTour ? (
+                <button className="link backAction" onClick={dismiss}>
+                  ← Back to tour
                 </button>
+              ) : !city && selected !== tour ? (
+                <button className="link backAction" onClick={dismiss}>
+                  ← Back
+                </button>
+              ) : (
+                city &&
+                selected < 8 &&
+                reading && (
+                  <button
+                    className="link"
+                    onClick={() =>
+                      open(selected < 3 ? 0 : selected < 6 ? 1 : selected)
+                    }
+                  >
+                    ← Return to exhibits
+                  </button>
+                )
               )}
             </div>
           )}

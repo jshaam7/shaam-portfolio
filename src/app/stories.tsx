@@ -1,13 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import {
-  dssg,
-  work,
-  projects,
-  profile,
-  beyond,
-  posts,
-} from "../data/portfolio";
+import { dssg, work, projects, beyond, posts } from "../data/portfolio";
 import { Organization } from "./identity";
 import { GoogleCertificate, tracks, Courses, Credentials } from "./coursework";
 import "./stories.css";
@@ -31,7 +24,7 @@ const studies = [
     ],
     why: "I standardized portfolio records and traced fields back to their sources. In reproducible notebooks, I compared keyword and semantic similarity and grouped related capabilities. Gaps in descriptions made some matches hard to interpret, so I turned them into questions for application owners.",
     result:
-      "I built a review workbook and helped draft a business value assessment framework. It separates technical risk from service value and highlights the evidence teams need before recommending a fix, consolidation or retirement.",
+      "I helped draft a business value assessment framework. It separates technical risk from service value and highlights the evidence teams need before recommending a fix, consolidation or retirement.",
   },
   {
     metric: "80% less",
@@ -104,6 +97,22 @@ const studies = [
       "The proposal reached the datathon finals. The impression figures were projections.",
   },
 ];
+const challenges = [
+  "Similar descriptions can hide critical differences between public services.",
+  "Survey questions change across datasets, making household comparisons difficult.",
+  "A single misread scan can hide a key field in a long mortgage application.",
+  "Cyclistic needed a reason for casual riders to switch to an annual plan.",
+  "One accuracy score can hide how often a model flags genuine photos.",
+  "A limited budget meant choosing a customer segment and a channel together.",
+];
+const contributions = [
+  "I built a review workbook that lets application owners check potential overlaps against source records.",
+  "I automated survey matching and built a Shiny app to compare original and synthetic data.",
+  "I compared three OCR engines and built a pipeline to retrieve relevant passages and extract fields.",
+  "I standardized more than 800,000 trips in R and compared member and casual rides in Tableau.",
+  "I trained a convolutional network to distinguish authentic and manipulated images.",
+  "I compared sales and profit across five age groups and 15 product categories.",
+];
 const decisions = [
   "Should two similar applications be combined, or do they serve different needs?",
   "Can researchers use synthetic data without changing their conclusions?",
@@ -143,11 +152,14 @@ export function Study({ id, open }: { id: number; open: Open }) {
           />
         )}
       </div>
+      <small>The challenge</small>
+      <p>{challenges[id]}</p>
+      <small>My contribution</small>
+      <p>{contributions[id]}</p>
       <div className="caseDecision">
         <small>The decision</small>
         <h3>{decisions[id]}</h3>
       </div>
-      <p>{entries[id].tools}</p>
       {id === 0 ? (
         <PortfolioDecision />
       ) : (
@@ -177,16 +189,14 @@ export function Study({ id, open }: { id: number; open: Open }) {
           </div>
         </>
       )}{" "}
-      {id === 1 && <SurveyPreview />} <small>My approach</small>
-      <p>{s.why}</p>
-      <small>
-        {id === 3
-          ? "Recommendation"
-          : id === 5
-            ? "Finalist proposal"
-            : "Outcome"}
-      </small>
+      {id === 1 && <SurveyPreview />}
+      <small>The outcome</small>
       <p>{s.result}</p>
+      <details className="caseNotes">
+        <summary>Technical details</summary>
+        <p>{s.why}</p>
+        <b>{entries[id].tools}</b>
+      </details>
       <div className="storyButtons">
         {id === 3 && <GoogleCertificate />}
         {id === 0 && (
@@ -268,7 +278,7 @@ const club: Chapter = [
 const technical: Chapter[] = [
   [
     "AI",
-    "Which applications might overlap?",
+    "I use AI to flag possible overlap.",
     "At the BC Public Service, I compared keyword and semantic matches across application records. I traced uncertain matches to gaps in the data and built a workbook for owners to check the evidence.",
     "BC government · Python · Text analysis",
     "org/gov",
@@ -297,7 +307,7 @@ const technical: Chapter[] = [
 const advisory: Chapter[] = [
   [
     "Advisory",
-    "Would you retire a tool with few users?",
+    "I weigh service value against risk.",
     "At the BC Public Service, I helped design a framework for assessing application value. I separated technical risk from service impact so teams could weigh migration costs against what users might lose.",
     "BC government · Portfolio strategy",
     "org/gov",
@@ -334,7 +344,7 @@ const advisory: Chapter[] = [
 const software: Chapter[] = [
   [
     "Portfolio",
-    "From source records to owner review",
+    "I build systems people can audit.",
     "At the BC Public Service, I standardized application records and documented their sources. Reproducible notebooks surface possible overlaps for owners to verify before teams act.",
     "Python · Data quality · Traceability",
     "org/gov",
@@ -410,13 +420,17 @@ export function Recruiter({
         ].map((label, i) => (
           <button
             key={label}
+            aria-label={label}
             aria-pressed={track === i}
             onClick={() => {
               choose(i);
               jump(0);
             }}
           >
-            {label}
+            <span className="trackLong">{label}</span>
+            <span className="trackShort">
+              {["Data & AI", "Product & consulting", "Software"][i]}
+            </span>
           </button>
         ))}
       </div>
@@ -515,7 +529,7 @@ export function Recruiter({
             : time === 60
               ? "Replay"
               : time
-                ? "Continue tour"
+                ? "Play"
                 : "Start tour"}
         </button>
         <button
@@ -533,14 +547,18 @@ export function Recruiter({
           →
         </button>
         <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href="/resume.pdf"
-          title="Opens in a new tab"
+          href={
+            [
+              "/shaam-data-ai.pdf",
+              "/shaam-consulting.pdf",
+              "/shaam-software.pdf",
+            ][track]
+          }
+          download
+          title="Download this track’s résumé"
         >
-          View PDF ↗
+          Résumé ↓
         </a>
-        <a href={"mailto:" + profile.email}>Email Shaam ↗</a>
       </div>
     </section>
   );

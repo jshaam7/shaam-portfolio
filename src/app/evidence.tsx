@@ -216,23 +216,43 @@ export function SoftwareCase({
     );
   const event = id === 22,
     slug = event ? "totem-networking-night" : "hotel-guest-management-system";
-  const [name, tools, summary] = repos[slug];
+  const [name, tools] = repos[slug];
   return (
     <section className="storyLab">
-      <small>{tools}</small>
       <h2>{name}</h2>
-      <p>{summary}</p>
-      <small>The decision</small>
-      <h3>
-        {event
-          ? "Who can edit a profile?"
-          : "What happens when reception closes?"}
-      </h3>
+      <small>The challenge</small>
       <p>
         {event
-          ? "Attendees need easy registration. Organizers need protected editing tools. I used signed HttpOnly sessions and tested authentication, session integrity and access controls across four automated tests."
-          : "Reception staff need the same bookings when the app reopens. I used JSON to restore application state and event logging to trace changes across ten front desk user stories."}
+          ? "Attendees need to find people quickly while organizers need control over profile changes."
+          : "Reception staff need to pick up where the previous shift left off."}
       </p>
+      <small>My contribution</small>
+      <p>
+        {event
+          ? "I built registration, searchable profiles, bookmarks and an organizer dashboard."
+          : "I built a Java desktop app for guest records, room availability and billing."}
+      </p>
+      <small>The decision</small>
+      <p>
+        {event
+          ? "I separated attendee browsing from editing and protected organizer actions with signed sessions."
+          : "I saved bookings between sessions and logged changes so staff could trace updates."}
+      </p>
+      <small>The outcome</small>
+      <p>
+        {event
+          ? "Attendees can shortlist contacts. Four automated tests check authentication and access controls."
+          : "The app covers ten front desk user stories and restores bookings when it reopens."}
+      </p>
+      <details className="caseNotes">
+        <summary>Technical details</summary>
+        <p>
+          {tools} ·{" "}
+          {event
+            ? "Serverless APIs, persistent storage and HttpOnly session cookies"
+            : "JSON serialization and event logging"}
+        </p>
+      </details>
       {event ? <Directory /> : <HotelDemo />}
       <div className="storyButtons">
         {event && (

@@ -1,0 +1,215 @@
+.landing,
+.city.behind dialog,
+dialog.splash,
+.landing small,
+.city.behind dialog small,
+.splash footer small {
+  font-family: "Montserrat Variable", sans-serif;
+}
+.splash canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.splash footer {
+  z-index: 2;
+}
+.splash .nameBackdrop {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 9dvh;
+  background: #060607;
+  color: #ac9481;
+  font:
+    820 min(9.2vw, 17dvh)/0.94 "Montserrat Variable",
+    sans-serif;
+  letter-spacing: -0.066em;
+}
+.splash .nameBackdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse min(27vw, 29vh) 46% at 50% 46%,
+    #060607eb,
+    transparent
+  );
+}
+html[data-theme="light"] .splash .nameBackdrop {
+  background: #f9f6ef;
+  color: #926445;
+}
+html[data-theme="light"] .nameBackdrop::after {
+  background: radial-gradient(
+    ellipse min(27vw, 29vh) 46% at 50% 46%,
+    #f9f6efe8,
+    transparent
+  );
+}
+.splash.dispersing .nameBackdrop {
+  transition: opacity 0.65s ease-in-out;
+}
+.splash footer small {
+  font-size: clamp(10px, 2.65vw, 12px);
+  letter-spacing: 0.07em;
+}
+.caseNotes {
+  margin: 18px 0;
+  border-block: 1px solid var(--border);
+  padding-bottom: 6px;
+}
+.caseNotes summary,
+.backAction {
+  cursor: pointer;
+  font-weight: 700;
+  padding-block: 14px;
+}
+.caseNotes b {
+  font-size: 14px;
+}
+.shortLabel {
+  display: none;
+}
+.mapSize {
+  position: absolute;
+  left: 18px;
+  top: 144px;
+  z-index: 4;
+  min-height: 44px;
+  width: 122px;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+}
+.walkroom .floorplan.enlarged {
+  width: min(340px, 84vw, 52dvh);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  box-shadow: 0 6px 32px #0006;
+}
+@media (max-width: 760px) {
+  .mapSize {
+    left: 6px;
+    top: 84px;
+    width: 74px;
+    font-size: 12px;
+  }
+  .brief .storyButtons:last-child {
+    display: grid;
+    grid-template-columns: 1fr 44px 44px 1fr;
+    gap: 4px;
+  }
+  .brief .storyButtons:last-child a:last-child {
+    grid-column: auto;
+    white-space: nowrap;
+    padding-inline: 2px;
+  }
+  .brief .storyButtons:first-of-type button {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .intro .headshot img {
+    width: clamp(92px, 29vw, 136px);
+    height: auto;
+  }
+  .folio nav button {
+    min-height: 44px;
+  }
+  .brief .chapter {
+    grid-template-rows: 96px minmax(328px, auto);
+    height: auto;
+  }
+}
+@media (max-width: 520px) {
+  .shortLabel {
+    display: inline;
+  }
+  .fullLabel {
+    display: none;
+  }
+  .folio nav button {
+    font-size: clamp(12px, 3.5vw, 15px);
+  }
+  .intro h1 {
+    font-size: 7.5vw;
+  }
+  .splash .nameBackdrop {
+    line-height: 1.08;
+  }
+}
+@media (max-height: 480px) {
+  .mapSize {
+    top: 80px;
+    left: 6px;
+    width: 74px;
+    font-size: 12px;
+  }
+}
+.trackShort {
+  display: none;
+}
+.landing .intro figcaption {
+  font-family: inherit;
+}
+@media (max-width: 520px) {
+  .trackLong {
+    display: none;
+  }
+  .trackShort {
+    display: inline;
+  }
+  .brief .storyButtons:first-of-type {
+    grid-template-columns: 1fr 1.4fr 1fr;
+    gap: 4px;
+  }
+  .brief .storyButtons:first-of-type button {
+    padding: 4px 1px;
+    overflow-wrap: normal;
+  }
+  .brief .chapter > div:not(.proof) {
+    max-height: none;
+    overflow: visible;
+  }
+  .splash .nameBackdrop {
+    padding-bottom: 21dvh;
+  }
+  .splash .nameBackdrop::after {
+    opacity: 0.55;
+  }
+  .landing .folio-top {
+    gap: 5px;
+    flex-wrap: nowrap;
+  }
+  .landing .folio-top a {
+    white-space: nowrap;
+    font-size: 12px;
+  }
+}
+@media (max-width: 370px) {
+  .brief > small {
+    display: block;
+    clear: both;
+  }
+  .brief .chapter h2 {
+    font-size: 19px;
+  }
+  .brief .chapter p {
+    font-size: 14px;
+  }
+  .brief .chapter {
+    grid-template-rows: 70px minmax(300px, auto);
+  }
+  .brief .chapter > img {
+    height: 70px;
+  }
+}
+.brief button .trackLong,
+.brief button .trackShort,
+.splash .nameBackdrop span {
+  color: inherit;
+}

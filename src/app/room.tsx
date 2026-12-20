@@ -267,7 +267,9 @@ export default function Room({
   const cards = useContext(Feed);
   const change = useRef(onFocusChange);
   change.current = onFocusChange;
+  const [expanded, expand] = useState(false);
   function set(n: number | null) {
+    expand(false);
     update(n);
     change.current?.(n);
   }
@@ -303,6 +305,11 @@ export default function Room({
           }
         }
       }
+      if (event.key === "Escape" && expanded) {
+        event.preventDefault();
+        expand(false);
+        return;
+      }
       if (event.key === "Escape" && focus !== null) {
         event.preventDefault();
         set(null);
@@ -316,7 +323,7 @@ export default function Room({
       window.removeEventListener("keydown", shortcut);
       if (focus !== null && old?.isConnected) old.focus();
     };
-  }, [focus, pieces]);
+  }, [focus, pieces, expanded]);
   useEffect(() => {
     let stopped = false,
       clean: (() => void) | undefined;
@@ -362,7 +369,20 @@ export default function Room({
           ↗
         </button>
       </div>
-      <svg className="floorplan" viewBox="0 0 100 100" role="group">
+      {id !== 7 && !fallback && (
+        <button
+          className="mapSize"
+          aria-expanded={expanded}
+          onClick={() => expand(!expanded)}
+        >
+          {expanded ? "Close map" : "Map +"}
+        </button>
+      )}
+      <svg
+        className={expanded ? "floorplan enlarged" : "floorplan"}
+        viewBox="0 0 100 100"
+        role="group"
+      >
         <rect
           x="2"
           y="2"

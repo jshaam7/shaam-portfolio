@@ -40,7 +40,9 @@ export default function Portrait() {
     let busy = false,
       slow = 0,
       stopped = false;
-    const revealButton = dialog.querySelector<HTMLButtonElement>("footer button")!;
+    const backdrop = dialog.querySelector("header")!;
+    const revealButton =
+      dialog.querySelector<HTMLButtonElement>("footer button")!;
     const appearance = new MutationObserver(resize);
     appearance.observe(document.documentElement, {
       attributes: true,
@@ -85,6 +87,9 @@ export default function Portrait() {
       x += (px - x) * ease;
       y += (py - y) * ease;
       hover += (Number(active) - hover) * ease;
+      if (hover > 0.005) {
+        backdrop.style.maskImage = `radial-gradient(circle ${Math.min(width * 0.25, 144)}px at ${x}px ${y}px, rgba(0,0,0,${1 - hover}) 60%, black)`;
+      } else if (backdrop.style.maskImage) backdrop.style.maskImage = "";
       const input: PortraitFrame = {
         width,
         height,
@@ -212,18 +217,9 @@ export default function Portrait() {
       aria-label="Shaam’s interactive portfolio introduction"
     >
       <ThemeSwitch />
-      <header>Shaam Purushothaman Jayakumaran</header>
-      <div className="introType">
-        <span>
-          Data science<span className="fieldDivider"> · </span>
-          <br />
-          Applied AI
-        </span>
-        <span>
-          Product <br />
-          strategy
-        </span>
-      </div>
+      <header className="nameBackdrop">
+        <span>Shaam</span> <span>Purushothaman</span> <span>Jayakumaran</span>
+      </header>
       <footer>
         <small>Move or drag to peek through the pixels</small>
         <button>

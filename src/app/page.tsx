@@ -1,45 +1,30 @@
 import City from "./city";
 
 import { profile as p } from "../data/portfolio";
-function Social() {
-  return (
-    <div className="social">
-      <a
-        target="_blank"
-        rel="noopener noreferrer"
-        href={p.github}
-        title="Opens in a new tab"
-      >
-        GitHub ↗
-      </a>
-      <a
-        target="_blank"
-        rel="noopener noreferrer"
-        href={p.linkedin}
-        title="Opens in a new tab"
-      >
-        LinkedIn ↗
-      </a>
-    </div>
-  );
-}
 function Footer() {
   return (
     <footer id="contact">
       <div className="wrap">
         <small>Contact</small>
-        <h2>Get in touch</h2>
+        <h2>Let’s build something meaningful.</h2>
         <p>
-          Have a co-op opportunity or a project in mind? I’d love to hear about
-          it.
+          I’m looking for Summer 2027 opportunities where I can combine
+          analytical thinking, technical execution and business strategy.
         </p>
-        <a className="email" href={"mailto:" + p.email}>
-          {p.email} ↗
-        </a>
-        <Social />
-        <a download href="/resume.pdf">
-          Download resumé ↓
-        </a>
+        <div className="storyButtons">
+          <a href={"mailto:" + p.email}>Email me ↗</a>
+          <a
+            href={p.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Opens in a new tab"
+          >
+            LinkedIn ↗
+          </a>
+          <a download href="/resume.pdf">
+            Download résumé ↓
+          </a>
+        </div>
       </div>
     </footer>
   );
@@ -86,9 +71,16 @@ export default function Page() {
               </ol>
             </div>
           </div>
+          <h3>How I lead</h3>
           <p>
-            Outside work, I play competitive cricket with Meraloma and lead the
-            UBC Data Science Club.
+            As president of UBC’s Data Science Club, I bring industry speakers
+            and 150+ members together for workshops. In residence, I led five
+            advisors supporting 200+ students through everyday concerns and
+            emergencies.
+          </p>
+          <p>
+            Playing competitive cricket with Meraloma taught me when to take the
+            lead and when to give a teammate room to make the call.
           </p>
           <a
             target="_blank"
