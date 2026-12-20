@@ -39,7 +39,7 @@ const rooms: Piece[][] = [
   [
     {
       name: "Cyclistic",
-      image: "tableau",
+      image: "cyclistic",
       caption: "Explore my bike-share dashboard and trip analysis.",
       action: 13,
     },

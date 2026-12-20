@@ -1,110 +1,191 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useEffect } from "react";
 
 export default function Portrait() {
-  const photo = useRef<HTMLImageElement>(null),
-    layer = useRef<HTMLCanvasElement>(null);
-  const [clear, setClear] = useState(false);
+  const modal = useRef<HTMLDialogElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    if (clear) return;
-    const img = photo.current!,
-      canvas = layer.current!,
-      ctx = canvas.getContext("2d");
+    if (location.hash || location.search) return;
+    const dialog = modal.current!,
+      layer = canvas.current!;
+    const ctx = layer.getContext("2d");
     if (!ctx) return;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const sample = document.createElement("canvas");
-    const cols = 48,
-      rows = 59,
-      step = 12;
-    sample.width = cols;
-    sample.height = rows;
-    const tiny = sample.getContext("2d");
-    if (!tiny) return;
+    const img = new Image();
     let frame = 0,
-      x = -500,
-      y = -500;
-    const tiles: { x: number; y: number; color: string; lift: number }[] = [];
-    function draw() {
-      let moving = false;
-      ctx!.clearRect(0, 0, canvas.width, canvas.height);
-      for (const tile of tiles) {
-        const dx = tile.x - x,
-          dy = tile.y - y,
-          d = Math.hypot(dx, dy);
-        const target = Math.max(0, Math.min(1, (170 - d) / 85));
-        tile.lift += (target - tile.lift) * (reduced.matches ? 1 : 0.22);
-        if (Math.abs(target - tile.lift) > 0.005) moving = true;
-        const t = tile.lift;
-        if (t > 0.995) continue;
-        const offset = reduced.matches ? 0 : (38 * t) / (d || 1);
-        const size = step * (1 - t * 0.65);
-        const left = tile.x + dx * offset - size / 2,
-          top = tile.y + dy * offset - size / 2;
-        ctx!.globalAlpha = 0.92 * (1 - t);
-        ctx!.fillStyle = "#091831";
-        ctx!.fillRect(left, top + 1 + 5 * t, size, size);
-        ctx!.fillStyle = tile.color;
-        ctx!.fillRect(left, top, size - 0.6, size - 0.6);
+      w = 0,
+      h = 0,
+      px = -999,
+      py = -999,
+      x = px,
+      y = py,
+      opacity = 0,
+      active = false;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const particles: { u: number; v: number; z: number; light: number }[] = [];
+    const colors = Array.from(
+      { length: 64 },
+      (_, i) =>
+        `rgb(${Math.min(255, 50 + 5.7 * i)},${Math.round(8 + 2.55 * i)},${Math.round(i * 0.57)})`,
+    );
+    function paint() {
+      frame = 0;
+      const c = ctx!;
+      const speed = reduced.matches ? 1 : 0.23;
+      x += (px - x) * speed;
+      y += (py - y) * speed;
+      opacity += ((active ? 1 : 0) - opacity) * speed;
+      c.clearRect(0, 0, w, h);
+      c.fillStyle = "#060607";
+      c.fillRect(0, 0, w, h);
+      const size = Math.min(w * 1.05, (h - 150) * 0.76, 710);
+      const unit = size / 152;
+      const tilt = reduced.matches ? 0 : opacity * (x / w - 0.5) * 0.58;
+      const tiltY = reduced.matches ? 0 : opacity * (y / h - 0.5) * 0.32;
+      const radius = Math.min(w * 0.26, 145);
+      for (const p of particles) {
+        let a = w / 2 + size * (p.u * Math.cos(tilt) + tilt * p.z),
+          b = h * 0.455 + size * (p.v + tiltY * p.z);
+        const dx = a - x,
+          dy = b - y,
+          d2 = dx * dx + dy * dy;
+        if (!reduced.matches && d2 < radius * radius * 2.56) {
+          const force =
+            opacity * (1 - Math.sqrt(d2) / (radius * 1.6)) ** 2 * 2.8;
+          a += dx * force;
+          b += dy * force;
+        }
+        const side = unit * (0.42 + (0.46 * p.light) / 63);
+        c.fillStyle = colors[p.light];
+        c.fillRect(a, b, side, side);
       }
-      frame = moving ? requestAnimationFrame(draw) : 0;
+      if (opacity > 0.005) {
+        c.globalCompositeOperation = "destination-out";
+        const g = c.createRadialGradient(x, y, 0, x, y, radius);
+        g.addColorStop(0, `rgba(0,0,0,${opacity})`);
+        g.addColorStop(0.63, `rgba(0,0,0,${opacity * 0.94})`);
+        g.addColorStop(1, "transparent");
+        c.fillStyle = g;
+        c.fillRect(0, 0, w, h);
+        c.globalCompositeOperation = "source-over";
+      }
+      if (
+        Math.abs(px - x) + Math.abs(py - y) > 0.2 ||
+        Math.abs(Number(active) - opacity) > 0.005
+      )
+        queue();
     }
     function queue() {
-      if (!frame) frame = requestAnimationFrame(draw);
+      if (!frame) frame = requestAnimationFrame(paint);
     }
-    function init() {
-      if (tiles.length || !img.naturalWidth) return;
-      tiny!.drawImage(img, 0, 0, cols, rows);
-      const pixels = tiny!.getImageData(0, 0, cols, rows).data;
-      for (let i = 0; i < cols * rows; i++) {
-        const k = i * 4;
-        tiles.push({
-          x: ((i % cols) + 0.5) * step,
-          y: (Math.floor(i / cols) + 0.5) * step,
-          color: `rgb(${pixels[k]},${pixels[k + 1]},${pixels[k + 2]})`,
-          lift: 0,
-        });
-      }
+    function resize() {
+      w = layer.clientWidth;
+      h = layer.clientHeight;
+      const ratio = Math.min(devicePixelRatio, 2);
+      layer.width = w * ratio;
+      layer.height = h * ratio;
+      ctx!.setTransform(ratio, 0, 0, ratio, 0, 0);
       queue();
     }
     function move(e: PointerEvent) {
-      const r = canvas.getBoundingClientRect();
-      x = ((e.clientX - r.left) * canvas.width) / r.width;
-      y = ((e.clientY - r.top) * canvas.height) / r.height;
+      px = e.clientX;
+      py = e.clientY;
+      if (!active) {
+        x = px;
+        y = py;
+      }
+      active = true;
       queue();
     }
     function leave() {
-      x = y = -500;
+      active = false;
       queue();
     }
-    init();
-    img.addEventListener("load", init);
-    canvas.addEventListener("pointermove", move);
-    canvas.addEventListener("pointerleave", leave);
-    return () => {
+    function stop() {
       cancelAnimationFrame(frame);
-      img.removeEventListener("load", init);
-      canvas.removeEventListener("pointermove", move);
-      canvas.removeEventListener("pointerleave", leave);
+      window.removeEventListener("resize", resize);
+      layer.removeEventListener("pointermove", move);
+      layer.removeEventListener("pointerdown", move);
+      layer.removeEventListener("pointerleave", leave);
+      dialog.removeEventListener("close", stop);
+    }
+    img.onload = () => {
+      if (
+        location.hash ||
+        window.scrollY > 0 ||
+        document.querySelector("dialog[open]")
+      )
+        return;
+      const sample = document.createElement("canvas");
+      sample.width = 152;
+      sample.height = 186;
+      const s = sample.getContext("2d");
+      if (!s) return;
+      s.drawImage(img, 0, 0, 152, 186);
+      const data = s.getImageData(0, 0, 152, 186).data;
+      for (let row = 0; row < 186; row++)
+        for (let col = 0; col < 152; col++) {
+          const k = 4 * (row * 152 + col),
+            r = data[k],
+            g = data[k + 1],
+            b = data[k + 2];
+          const u = col / 152 - 0.5,
+            v = (row - 93) / 152;
+          if (
+            col > 149 ||
+            (r > 157 &&
+              r > b &&
+              r - b < 64 &&
+              (row < 100 || Math.abs(u) > 0.175))
+          )
+            continue;
+          const lum = (r * 0.35 + g * 0.5 + b * 0.15) / 255;
+          const face = Math.max(
+            0,
+            1 - ((u - 0.015) / 0.24) ** 2 - ((v + 0.23) / 0.36) ** 2,
+          );
+          const z = 0.14 * Math.sqrt(face) + 0.065 * lum - 0.25 * u * u;
+          // Scatter the lower edge so the portrait dissolves into the background.
+          const fade = Math.max(0, (row - 148) / 38);
+          if (Math.random() < fade * fade) continue;
+          const scatter = fade * fade * 0.11;
+          particles.push({
+            u: u + scatter * (Math.random() - 0.5),
+            v: v + scatter * (Math.random() - 0.5),
+            z,
+            light: Math.min(
+              63,
+              Math.round(9 + 58 * lum + 4 * face + Math.random() * 5),
+            ),
+          });
+        }
+      dialog.showModal();
+      resize();
+      window.addEventListener("resize", resize);
+      layer.addEventListener("pointermove", move);
+      layer.addEventListener("pointerdown", move);
+      layer.addEventListener("pointerleave", leave);
+      dialog.addEventListener("close", stop);
     };
-  }, [clear]);
+    img.src = "/reveal.webp";
+    return () => {
+      img.onload = null;
+      stop();
+      dialog.close();
+    };
+  }, []);
   return (
-    <button
-      className="pixelPortrait"
-      onClick={() => setClear((v) => !v)}
-      aria-label={clear ? "Show pixels" : "Reveal portrait"}
+    <dialog
+      className="splash"
+      ref={modal}
+      aria-label="Shaam’s interactive portfolio introduction"
     >
-      <img
-        ref={photo}
-        src="/reveal.webp"
-        width="800"
-        height="978"
-        alt="Shaam smiling in a blue blazer"
-      />
-      {!clear && (
-        <canvas ref={layer} width="576" height="708" aria-hidden="true" />
-      )}
-      <span>
-        {clear ? "Pixels" : "Reveal"} {clear ? "▦" : "↗"}
-      </span>
-    </button>
+      <canvas ref={canvas} aria-hidden="true" />
+      <header>Shaam Purushothaman Jayakumaran</header>
+      <footer>
+        <small>Move or drag to peek through the pixels</small>
+        <button onClick={() => modal.current?.close()}>
+          Reveal portfolio <span aria-hidden="true">↗</span>
+        </button>
+      </footer>
+    </dialog>
   );
 }

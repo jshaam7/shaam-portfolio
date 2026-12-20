@@ -9,7 +9,7 @@ import {
   posts,
 } from "../data/portfolio";
 import { Organization } from "./identity";
-import { tracks, Courses, Credentials } from "./coursework";
+import { GoogleCertificate, tracks, Courses, Credentials } from "./coursework";
 import "./stories.css";
 export const tour = 20,
   timeline = 21;
@@ -63,7 +63,7 @@ const studies = [
   {
     metric: "800K+ trips",
     label: "Standardized in R",
-    photo: "tableau",
+    photo: "cyclistic",
     question: "Which rider would you design for?",
     choices: ["Casual rider", "Member"],
     examples: [
@@ -126,7 +126,7 @@ export function Study({ id, open }: { id: number; open: Open }) {
               id === 4
                 ? "Confusion matrix for 77 test images"
                 : id === 3
-                  ? "Cyclistic dashboard"
+                  ? "Cyclistic Bike-Share"
                   : ""
             }
           />
@@ -156,6 +156,7 @@ export function Study({ id, open }: { id: number; open: Open }) {
       <small>Outcome</small>
       <p>{s.result}</p>
       <div className="storyButtons">
+        {id === 3 && <GoogleCertificate />}
         {id === 0 && (
           <a href="https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/ministries/citizens-services">
             Ministry website ↗
@@ -185,7 +186,7 @@ const research: Chapter = [
   "80% less manual review",
   "I analyzed 1.3M household records and automated survey matching with sentence embeddings. I built a Shiny app so researchers could check synthetic data themselves.",
   "R Shiny · Statistical validation",
-  "fellows",
+  "org/institute",
   1,
 ];
 const leadership: Chapter = [
@@ -215,16 +216,6 @@ const technical: Chapter[] = [
   ],
   research,
   [
-    "Extraction",
-    "Finding fields in long documents",
-    "At Outamation, I compared three OCR tools on mortgage documents over 200 pages long. I paired image preprocessing with retrieval so the pipeline could find and extract individual fields.",
-    "OCR · Retrieval-augmented generation",
-    "code",
-    2,
-  ],
-  leadership,
-  club,
-  [
     "Evaluation",
     "What 82% accuracy misses",
     "My image classifier identified 63 of 77 test images correctly. Inspecting the confusion matrix showed eight missed alterations, a clear priority for further testing.",
@@ -232,6 +223,16 @@ const technical: Chapter[] = [
     "matrix",
     4,
   ],
+  [
+    "Extraction",
+    "Finding fields in long documents",
+    "At Outamation, I compared three OCR tools on mortgage documents over 200 pages long. I paired image preprocessing with retrieval so the pipeline could find and extract individual fields.",
+    "OCR · Retrieval-augmented generation",
+    "org/out",
+    2,
+  ],
+  leadership,
+  club,
 ];
 const advisory: Chapter[] = [
   [
@@ -247,17 +248,16 @@ const advisory: Chapter[] = [
     "Giving researchers a way to check the data",
     "At UBC, I cut manual survey review time by 80%. I also built a Shiny app so researchers could check whether synthetic data preserved the relationships they cared about.",
     "UBC Data Science Institute · Product design",
-    "fellows",
+    "org/institute",
     1,
   ],
-  leadership,
-  club,
+
   [
     "Product",
     "A weekend offer for casual riders",
     "I compared 800K+ trips. Members tended to take short weekday rides, while casual rides often lasted over an hour. I proposed flexible plans and would test conversion before scaling.",
-    "Customer segmentation · Tableau",
-    "tableau",
+    "Google Data Analytics Certificate · Tableau",
+    "cyclistic",
     3,
   ],
   [
@@ -268,6 +268,8 @@ const advisory: Chapter[] = [
     "analysis",
     5,
   ],
+  leadership,
+  club,
 ];
 export function Recruiter({ open }: { open: Open }) {
   const [track, choose] = useState(0),
@@ -310,9 +312,17 @@ export function Recruiter({ open }: { open: Open }) {
       <div className="chapter" key={track + "-" + index}>
         <img
           src={"/" + photo + (photo.startsWith("org/") ? ".png" : ".webp")}
-          alt=""
+          alt={
+            photo === "org/institute"
+              ? "UBC Data Science Institute"
+              : photo === "org/out"
+                ? "Outamation"
+                : photo === "cyclistic"
+                  ? "Cyclistic Bike-Share"
+                  : ""
+          }
           className={
-            ["org/gov", "matrix", "tableau", "org/dsci"].includes(photo)
+            photo.startsWith("org/") || ["matrix", "cyclistic"].includes(photo)
               ? "fit"
               : ""
           }

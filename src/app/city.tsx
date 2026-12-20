@@ -4,6 +4,7 @@ import { destinations } from "./stops";
 import { Scorecards } from "./cricket";
 import { Feed, useFeed } from "./feed";
 import { Credentials, Courses, tracks } from "./coursework";
+import Portrait from "./portrait";
 import PortfolioView from "./portfolio-view";
 import {
   Study,
@@ -130,7 +131,14 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
       keys.current.clear();
     }
     const steer = (e: KeyboardEvent) => {
-      if (dialog.current?.open || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (
+        document.querySelector(".splash[open]") ||
+        dialog.current?.open ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.altKey
+      )
+        return;
       if (e.type === "keydown" && !e.repeat) {
         const index = Number(e.key) - 1;
         if (destinations[index] !== undefined) {
@@ -192,6 +200,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
     <Feed.Provider value={cards}>
       {!city && (
         <main className="landing">
+          <Portrait />
           <PortfolioView github={false} open={open} close={enterCity} />
         </main>
       )}

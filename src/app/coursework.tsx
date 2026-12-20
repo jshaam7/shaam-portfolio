@@ -100,13 +100,7 @@ export function Credentials() {
   return (
     <div className="credentials">
       <b>Dean’s List · UBC 2024–25</b>
-      <a
-        href="https://www.coursera.org/account/accomplishments/professional-cert/EVO50B6RWPOP"
-        target="_blank"
-        rel="noreferrer"
-      >
-        Google Data Analytics Professional Certificate ↗
-      </a>
+      <GoogleCertificate />
       <a
         href="https://profile.icdlasia.org/fcd55cd7-e801-4bfa-bb56-c66886f2899c#acc.Opwsz8GT"
         target="_blank"
@@ -115,5 +109,24 @@ export function Credentials() {
         International Certification in Digital Literacy ↗
       </a>
     </div>
+  );
+}
+
+export function GoogleCertificate() {
+  return (
+    <a
+      href="https://www.coursera.org/account/accomplishments/professional-cert/EVO50B6RWPOP"
+      target="_blank"
+      rel="noreferrer"
+    >
+      <img
+        src="/org/google.svg"
+        alt=""
+        width="18"
+        height="18"
+        style={{ verticalAlign: "middle" }}
+      />{" "}
+      Google Data Analytics Professional Certificate ↗
+    </a>
   );
 }

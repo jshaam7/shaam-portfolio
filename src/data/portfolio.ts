@@ -49,14 +49,14 @@ export const repos = {
     "Evaluation designs for classification and entity matching with Jev and Laya.",
   ],
   "totem-networking-night": [
-    "Totem Park networking night",
-    "TypeScript",
-    "A filterable event directory prototype with demo profiles.",
+    "Career Connections · Totem Park Networking Night",
+    "React · TypeScript · Netlify",
+    "I built registration, searchable profiles and bookmarks with serverless APIs and persistent storage. I added an organizer dashboard and four automated tests for authentication and access controls.",
   ],
   "hotel-guest-management-system": [
     "Hotel guest management",
     "Java",
-    "Guest records, rooms and bookings. Video walkthrough in the repository.",
+    "I built a Java desktop app around 10 front desk user stories, covering guest records, room availability and billing. JSON storage preserves bookings between sessions, and an event log tracks changes.",
   ],
   "mortgage-pdf-field-extraction": [
     "Mortgage field extraction",
@@ -157,7 +157,7 @@ export const projects: Entry[] = [
     org: "Image classification",
     date: "Feb – Mar 2025",
     intro:
-      "I trained a convolutional neural network to distinguish real images from altered ones. It reached 82% accuracy on a held-out test set.",
+      "I built a pipeline from OpenCV image preprocessing to training and evaluating a TensorFlow convolutional network. It classified 82% of held-out images correctly.",
     detail: [
       "I preprocessed images in OpenCV and used convolutional layers, max pooling and dropout.",
     ],

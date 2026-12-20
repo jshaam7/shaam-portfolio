@@ -1,7 +1,7 @@
 "use client";
 import { Feed } from "./feed";
 import { useState, useContext } from "react";
-import { profile, projects, projectUrl } from "../data/portfolio";
+import { repos, profile, projects, projectUrl } from "../data/portfolio";
 export default function Repositories() {
   const [query, set] = useState("");
   const cards = useContext(Feed).filter(
@@ -30,11 +30,19 @@ export default function Repositories() {
             <article className="row" key={slug}>
               <HotelDemo />
               <b>{title}</b>
-              <span>
-                Check guests in and out, flag overstays and restore bookings
-                from JSON.
-              </span>
+              <span>{repos["hotel-guest-management-system"][2]}</span>
               <a href={projectUrl(slug)}>View Java source ↗</a>
+              <small>{tech}</small>
+            </article>
+          ) : slug === "totem-networking-night" ? (
+            <article key={slug} className="row">
+              <Preview slug={slug} tech={tech} />
+              <b>{repos[slug][0]}</b>
+              <span>{repos[slug][2]}</span>
+              <a href="https://ubcnetworking.netlify.app/">
+                Visit Career Connections ↗
+              </a>
+              <a href={projectUrl(slug)}>View source ↗</a>
               <small>{tech}</small>
             </article>
           ) : slug === "Synthetic-data-validation" ? (
@@ -86,7 +94,7 @@ export default function Repositories() {
 
 const pictures: Record<string, string> = {
   "Synthetic-data-validation": "/midterm.webp",
-  "cyclistic-bike-share-analysis": "/tableau.webp",
+  "cyclistic-bike-share-analysis": "/cyclistic.webp",
   "deepfake-detection-cnn-model": "/matrix.webp",
   "totem-networking-night": "/totem.webp",
   "system-one-models-research": "/analysis.webp",

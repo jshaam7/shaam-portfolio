@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import Portrait from "./portrait";
+import { GoogleCertificate } from "./coursework";
 import { dssg, work, projects, beyond, profile } from "../data/portfolio";
 import { ThemeSwitch, Organization } from "./identity";
 import { tour, timeline } from "./stories";
@@ -72,7 +72,12 @@ export default function PortfolioView({
               </div>
             </div>
             <figure className="headshot">
-              <Portrait />
+              <img
+                src="/reveal.webp"
+                width="800"
+                height="978"
+                alt="Shaam smiling in a blue blazer"
+              />
               <figcaption>
                 UBC · BSc Statistics + Master of Management
               </figcaption>
@@ -102,11 +107,11 @@ export default function PortfolioView({
                     <img
                       loading="lazy"
                       src={
-                        ["/tableau.webp", "/matrix.webp", "/analysis.webp"][i]
+                        ["/cyclistic.webp", "/matrix.webp", "/analysis.webp"][i]
                       }
                       alt={
                         [
-                          "Bike-share dashboard",
+                          "Cyclistic Bike-Share",
                           "Classifier confusion matrix",
                           "",
                         ][i]
@@ -119,6 +124,11 @@ export default function PortfolioView({
                   <button onClick={() => open(tab === 1 ? i : i + 3, true)}>
                     Explore case study →
                   </button>
+                  {entry.id === "bikes" && (
+                    <p>
+                      <GoogleCertificate />
+                    </p>
+                  )}
                   {entry.id === "research" && (
                     <>
                       {" "}
