@@ -32,7 +32,14 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
               <b>{title}</b>
               <span>{repos["hotel-guest-management-system"][2]}</span>
               <button onClick={() => open(23)}>Explore the design →</button>
-              <a href={projectUrl(slug)}>View Java source ↗</a>
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href={projectUrl(slug)}
+                title="Opens in a new tab"
+              >
+                View Java source ↗
+              </a>
               <small>{tech}</small>
             </article>
           ) : slug === "totem-networking-night" ? (
@@ -42,10 +49,22 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
               <b>{repos[slug][0]}</b>
               <span>{repos[slug][2]}</span>
               <button onClick={() => open(22)}>Try the directory →</button>
-              <a href="https://ubcnetworking.netlify.app/">
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://ubcnetworking.netlify.app/"
+                title="Opens in a new tab"
+              >
                 Visit Career Connections ↗
               </a>
-              <a href={projectUrl(slug)}>View source ↗</a>
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href={projectUrl(slug)}
+                title="Opens in a new tab"
+              >
+                View source ↗
+              </a>
               <small>{tech}</small>
             </article>
           ) : slug === "Synthetic-data-validation" ? (
@@ -58,10 +77,16 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
                 href="https://www.youtube.com/watch?v=o6oWk0pg4yk"
                 target="_blank"
                 rel="noreferrer"
+                title="Opens in a new tab"
               >
                 Watch DSSG presentation ↗
               </a>
-              <a href={projectUrl(slug)} target="_blank" rel="noreferrer">
+              <a
+                href={projectUrl(slug)}
+                target="_blank"
+                rel="noreferrer"
+                title="Opens in a new tab"
+              >
                 Lab repository · access required ↗
               </a>
               <small>{tech}</small>
@@ -73,6 +98,7 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
               href={projectUrl(slug)}
               target="_blank"
               rel="noreferrer"
+              title="Opens in a new tab"
             >
               <Preview slug={slug} image={image} tech={tech} />
               <b>{title}</b>
@@ -89,7 +115,13 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
           ),
         )}
       </div>
-      <a href={profile.github + "?tab=repositories"} className="link">
+      <a
+        target="_blank"
+        rel="noopener noreferrer"
+        href={profile.github + "?tab=repositories"}
+        className="link"
+        title="Opens in a new tab"
+      >
         View on GitHub ↗
       </a>
     </section>
@@ -165,7 +197,14 @@ export function HotelDemo() {
         preload="none"
         poster="/hotel.webp"
       >
-        <a href="/hotel-demo.mp4">Watch hotel demo</a>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="/hotel-demo.mp4"
+          title="Opens in a new tab"
+        >
+          Watch hotel demo
+        </a>
       </video>
       <div className="chapters">
         {[

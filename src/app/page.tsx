@@ -4,8 +4,22 @@ import { profile as p } from "../data/portfolio";
 function Social() {
   return (
     <div className="social">
-      <a href={p.github}>GitHub ↗</a>
-      <a href={p.linkedin}>LinkedIn ↗</a>
+      <a
+        target="_blank"
+        rel="noopener noreferrer"
+        href={p.github}
+        title="Opens in a new tab"
+      >
+        GitHub ↗
+      </a>
+      <a
+        target="_blank"
+        rel="noopener noreferrer"
+        href={p.linkedin}
+        title="Opens in a new tab"
+      >
+        LinkedIn ↗
+      </a>
     </div>
   );
 }
@@ -76,7 +90,13 @@ export default function Page() {
             Outside work, I play competitive cricket with Meraloma and lead the
             UBC Data Science Club.
           </p>
-          <a className="link" href="https://www.instagram.com/jshaam7/">
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link"
+            href="https://www.instagram.com/jshaam7/"
+            title="Opens in a new tab"
+          >
             Instagram · @jshaam7 ↗
           </a>
         </section>,

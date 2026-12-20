@@ -36,6 +36,7 @@ export default function Gallery({
           target="_blank"
           rel="noreferrer"
           aria-label={"Open full-size " + title}
+          title="Opens in a new tab"
         >
           <img src={"/" + file + ".webp"} alt={title} />
           <span>Full size ↗</span>
@@ -54,11 +55,23 @@ export default function Gallery({
         <p>{body}</p>
       </div>
       <div className="switcher">
-        <a href={profile.github + "/" + project.repo}>View source ↗</a>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href={profile.github + "/" + project.repo}
+          title="Opens in a new tab"
+        >
+          View source ↗
+        </a>
         {project.stop !== null ? (
           <button onClick={() => open(project.stop!)}>Read case study →</button>
         ) : (
-          <a href={profile.github + "/" + project.repo + "/blob/main/demo.mp4"}>
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href={profile.github + "/" + project.repo + "/blob/main/demo.mp4"}
+            title="Opens in a new tab"
+          >
             Video demo ↗
           </a>
         )}

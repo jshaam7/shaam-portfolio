@@ -87,6 +87,7 @@ export function Courses({ index }: { index: number }) {
             }
             target="_blank"
             rel="noreferrer"
+            title="Opens in a new tab"
           >
             {title} ↗
           </a>
@@ -113,7 +114,9 @@ export function Credentials() {
         href="https://profile.icdlasia.org/fcd55cd7-e801-4bfa-bb56-c66886f2899c#acc.Opwsz8GT"
         target="_blank"
         rel="noreferrer"
+        title="Opens in a new tab"
       >
+        <img src="/org/icdl.png" alt="ICDL" width="34" height="18" />{" "}
         International Certification in Digital Literacy ↗
       </a>
     </div>
@@ -126,6 +129,7 @@ export function GoogleCertificate() {
       href="https://www.coursera.org/account/accomplishments/professional-cert/EVO50B6RWPOP"
       target="_blank"
       rel="noreferrer"
+      title="Opens in a new tab"
     >
       <img
         src="/org/google.svg"

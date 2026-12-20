@@ -23,8 +23,23 @@ export default function PortfolioView({
     <div className="folio">
       <div className="folio-top">
         <button onClick={close}>Explore 3D city →</button>
-        <ThemeSwitch /> <a href="/resume.pdf">Resumé ↗</a>
-        <a href={profile.linkedin}>LinkedIn ↗</a>
+        <ThemeSwitch />{" "}
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="/resume.pdf"
+          title="Opens in a new tab"
+        >
+          Resumé ↗
+        </a>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href={profile.linkedin}
+          title="Opens in a new tab"
+        >
+          LinkedIn ↗
+        </a>
       </div>
       <nav aria-label="Portfolio sections">
         {sections.map((name, i) => (
@@ -74,6 +89,7 @@ export default function PortfolioView({
                   href="https://www.sauder.ubc.ca/programs/dual-degrees/bachelor-and-master-management"
                   target="_blank"
                   rel="noreferrer"
+                  title="Opens in a new tab"
                 >
                   UBC · BSc Statistics + Master of Management (B+MM) ↗
                 </a>
@@ -137,7 +153,14 @@ export default function PortfolioView({
                   {entry.id === "research" && (
                     <>
                       {" "}
-                      <a href={dssg}>UBC DSSG 2026 ↗</a>
+                      <a
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href={dssg}
+                        title="Opens in a new tab"
+                      >
+                        UBC DSSG 2026 ↗
+                      </a>
                     </>
                   )}
                 </article>
@@ -151,7 +174,12 @@ export default function PortfolioView({
                   <small>{beyond[0][1]}</small>
                   <h3>{beyond[0][0]}</h3>
                   <p>{beyond[0][2]}</p>
-                  <a href="https://shcs.ubc.ca/about/">
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href="https://shcs.ubc.ca/about/"
+                    title="Opens in a new tab"
+                  >
                     UBC Student Housing ↗
                   </a>{" "}
                 </article>
@@ -162,7 +190,14 @@ export default function PortfolioView({
                   <small>{beyond[1][1]}</small>
                   <h3>President</h3>
                   <p>{beyond[1][2]}</p>
-                  <a href="https://www.ubcdsci.com/">Club website ↗</a>
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href="https://www.ubcdsci.com/"
+                    title="Opens in a new tab"
+                  >
+                    Club website ↗
+                  </a>
                 </article>
               )}
             </div>

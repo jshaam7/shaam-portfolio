@@ -190,17 +190,45 @@ export function Study({ id, open }: { id: number; open: Open }) {
       <div className="storyButtons">
         {id === 3 && <GoogleCertificate />}
         {id === 0 && (
-          <a href="https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/ministries/citizens-services">
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/ministries/citizens-services"
+            title="Opens in a new tab"
+          >
             Ministry website ↗
           </a>
         )}
         {id === 1 && (
-          <a href="https://www.youtube.com/watch?v=o6oWk0pg4yk">
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://www.youtube.com/watch?v=o6oWk0pg4yk"
+            title="Opens in a new tab"
+          >
             Watch DSSG talk ↗
           </a>
         )}
-        {id === 1 && <a href={dssg}>UBC DSSG 2026 ↗</a>}
-        {id === 1 && <a href={posts[0].url}>DSSG reflection ↗</a>}
+        {id === 1 && (
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href={dssg}
+            title="Opens in a new tab"
+          >
+            UBC DSSG 2026 ↗
+          </a>
+        )}
+        {id === 1 && (
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href={posts[0].url}
+            title="Opens in a new tab"
+          >
+            DSSG reflection ↗
+          </a>
+        )}
         {(id === 3 || id === 4) && (
           <button onClick={() => open(id + 10)}>
             Explore original {id === 3 ? "charts" : "plots"} ↗
@@ -504,7 +532,14 @@ export function Recruiter({
         >
           →
         </button>
-        <a href="/resume.pdf">View PDF ↗</a>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="/resume.pdf"
+          title="Opens in a new tab"
+        >
+          View PDF ↗
+        </a>
         <a href={"mailto:" + profile.email}>Email Shaam ↗</a>
       </div>
     </section>

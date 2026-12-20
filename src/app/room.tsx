@@ -1,6 +1,6 @@
 "use client";
 import "./room-detail.css";
-import { Organization } from "./identity";
+import { Organization, ThemeSwitch } from "./identity";
 import { timeline } from "./stories";
 import { Credentials, Courses, tracks } from "./coursework";
 import { Scorecards } from "./cricket";
@@ -282,7 +282,7 @@ export default function Room({
     const old = document.activeElement as HTMLElement | null;
     if (focus !== null)
       host.current
-        ?.querySelector<HTMLButtonElement>(".inspect button")
+        ?.querySelector<HTMLButtonElement>(".inspect .close")
         ?.focus();
     const shortcut = (event: KeyboardEvent) => {
       if (event.target instanceof HTMLSelectElement && focus === null) return;
@@ -411,7 +411,11 @@ export default function Room({
         <path className="locator" d="M0 -7 L5 5 L0 3 L-5 5Z" fill="white" />
       </svg>
       {pieces.map((p, i) => (
-        <button className="object" key={p.name} onClick={() => set(i)}>
+        <button
+          className={id === 6 ? "object lecturePin" : "object"}
+          key={p.name}
+          onClick={() => set(i)}
+        >
           {i + 1} ·{" "}
           {id === 0
             ? [
@@ -445,6 +449,20 @@ export default function Room({
         <button className="visitStation" onClick={() => set(0)}>
           Career scorecard · Series highlights ↗
         </button>
+      ) : id === 6 ? (
+        <nav className="lectureMenu" aria-label="Choose a classroom exhibit">
+          {[
+            "AI engineering",
+            "Data science",
+            "Product & consulting",
+            "Honours",
+          ].map((label, i) => (
+            <button key={label} onClick={() => set(i)}>
+              <span>{i + 1}</span>
+              {label}
+            </button>
+          ))}
+        </nav>
       ) : (
         <div className="stationDock">
           <select
@@ -455,11 +473,7 @@ export default function Room({
             }}
           >
             <option value="" disabled>
-              {id === 6
-                ? "Browse lectures & honours"
-                : id === 1
-                  ? "Choose an exhibit"
-                  : "Choose a workstation"}
+              {id === 1 ? "Choose an exhibit" : "Choose a workstation"}
             </option>
             {pieces.map((piece, i) => (
               <option key={piece.name} value={i}>
@@ -479,13 +493,16 @@ export default function Room({
           aria-label={item.name}
         >
           <div>
-            <button
-              className="close"
-              aria-label="Close exhibit"
-              onClick={() => set(null)}
-            >
-              ×
-            </button>
+            <div className="panelTools">
+              <ThemeSwitch />
+              <button
+                className="close"
+                aria-label="Close exhibit"
+                onClick={() => set(null)}
+              >
+                ×
+              </button>
+            </div>
             <small>{name}</small>
             <h3>{item.name}</h3>
             {id === 0 && focus !== null ? (
@@ -511,6 +528,7 @@ export default function Room({
                         href={projectUrl(slug)}
                         target="_blank"
                         rel="noreferrer"
+                        title="Opens in a new tab"
                       >
                         {title} ↗<small>{tech}</small>
                       </a>
@@ -537,12 +555,18 @@ export default function Room({
                 href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/"
                 target="_blank"
                 rel="noreferrer"
+                title="Opens in a new tab"
               >
                 On the desk · NVIDIA DGX Spark ↗
               </a>
             )}
             {item.href && (
-              <a href={item.href} target="_blank" rel="noreferrer">
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+                title="Opens in a new tab"
+              >
                 {id === 7
                   ? "BCMCL player profile ↗"
                   : item.href === video

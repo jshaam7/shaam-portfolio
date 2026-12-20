@@ -60,6 +60,13 @@ function sculpt(compact: boolean, lite: boolean) {
         const scatter = loose
           ? 0.025 + random() ** 3 * 0.23
           : 0.003 + hair * 0.006;
+        const feature = (x: number, y: number, w: number, h: number) =>
+          Math.exp(-(((Math.abs(nx) - x) / w) ** 2 + ((v - y) / h) ** 2));
+        const brow = feature(0.39, -0.222, 0.28, 0.012),
+          eyes = feature(0.39, -0.2, 0.21, 0.015),
+          mouth = feature(0, -0.078 - 0.009 * nx * nx, 0.41, 0.008);
+        const cheek = feature(0.55, -0.155, 0.29, 0.036);
+        const face = head && nz > 0 && !loose;
         const ridge = head
           ? Math.exp(-((nx / 0.17) ** 2) - ((v + 0.15) / 0.043) ** 2) *
             Math.max(0, nz) *
@@ -70,9 +77,15 @@ function sculpt(compact: boolean, lite: boolean) {
           v +
           wave * 0.64 +
           scatter * Math.sin(phase) +
-          (head ? u * 0.12 : -0.035 * Math.cos(angle * 2 + v * 10));
+          (head ? 0 : -0.035 * Math.cos(angle * 2 + v * 10));
         const z =
-          nz * (mix(2) + wave) + mix(3) + ridge + scatter * (random() - 0.5);
+          nz * (mix(2) + wave) +
+          mix(3) +
+          ridge +
+          (face
+            ? 0.014 * brow - 0.02 * eyes + 0.016 * cheek + 0.008 * mouth
+            : 0) +
+          scatter * (random() - 0.5);
         points.push({
           u,
           y,
@@ -81,10 +94,55 @@ function sculpt(compact: boolean, lite: boolean) {
           nz,
           phase,
           loose,
-          glow: 0.4 + random() * 0.6,
+          glow:
+            (0.4 + random() * 0.6) *
+            (face
+              ? 1 +
+                1.2 * brow -
+                0.86 * eyes +
+                0.62 * cheek +
+                1.2 * mouth +
+                ridge * 20
+              : 1),
           drift: loose ? 0.026 + random() * 0.052 : 0.004 + random() * 0.009,
         });
       }
+    }
+  }
+  // Short arcs of brighter particles trace the brows, lids, ears and smile.
+  for (const side of [-1, 1]) {
+    const count = lite ? 18 : compact ? 28 : 44;
+    for (let i = 0; i < count; i++) {
+      const t = (i + random()) / count;
+      const arc = Math.sin(t * Math.PI);
+      function edge(x: number, y: number, z: number, brightness: number) {
+        points.push({
+          u: x * side + 0.005 * (random() - 0.5),
+          y: y + 0.006 * (random() - 0.5),
+          z,
+          nx: x * side * 4,
+          nz: 0.94,
+          phase: random() * Math.PI * 2,
+          loose: false,
+          glow: brightness * (0.76 + random() * 0.46),
+          drift: 0.0025,
+        });
+      }
+      edge(
+        0.024 + 0.094 * t,
+        -0.222 - 0.014 * arc + 0.004 * t,
+        0.201 - 0.054 * t * t,
+        1.26,
+      );
+      edge(0.033 + 0.07 * t, -0.198 - 0.01 * arc, 0.192 - 0.035 * t * t, 1.15);
+      edge(0.056 * t, -0.077 - 0.008 * t * t, 0.196 - 0.014 * t, 1.02);
+      edge(
+        0.011 + 0.012 * t * t,
+        -0.195 + 0.069 * t,
+        0.204 + 0.035 * arc,
+        1.03,
+      );
+      edge(0.165 + 0.02 * arc, -0.209 + 0.087 * t, 0.015, 1.35);
     }
   }
   return points;
@@ -95,6 +153,7 @@ export interface PortraitFrame {
   height: number;
   ratio: number;
   now: number;
+  light: boolean;
   still: boolean;
   lite: boolean;
   x: number;
@@ -108,6 +167,17 @@ export function renderer(canvas: HTMLCanvasElement | OffscreenCanvas) {
   if (!c) throw new Error("Canvas unavailable");
   let points: ReturnType<typeof sculpt>;
   let density = -1;
+  const paper = Array.from(
+    { length: 48 },
+    (_, i) =>
+      "rgb(" +
+      Math.round(220 - i * 2) +
+      "," +
+      Math.round(140 - i * 2.6) +
+      "," +
+      Math.round(88 - i * 1.8) +
+      ")",
+  );
   const palette = Array.from(
     { length: 48 },
     (_, i) =>
@@ -119,6 +189,7 @@ export function renderer(canvas: HTMLCanvasElement | OffscreenCanvas) {
     height,
     ratio,
     now,
+    light: daylight,
     still,
     lite,
     x,
@@ -141,14 +212,14 @@ export function renderer(canvas: HTMLCanvasElement | OffscreenCanvas) {
     c.setTransform(ratio, 0, 0, ratio, 0, 0);
     const t = still ? 0 : now * 0.001;
     const size = Math.min(width * 0.9, Math.max(90, height - 165) * 0.79, 730);
-    const yaw =
-      0.62 +
-      (still
-        ? 0
-        : 0.39 * Math.sin(0.64 * t) + hover * (x / width - 0.5) * 0.87);
+    const yaw = still
+      ? 0
+      : 0.15 * Math.sin(0.64 * Math.max(0, t - 1.6)) +
+        hover * (x / width - 0.5) * 0.87;
     const pitch = still
       ? 0
-      : 0.06 * Math.sin(0.88 * t) + hover * (y / height - 0.5) * 0.37;
+      : 0.025 * Math.sin(0.88 * Math.max(0, t - 1.6)) +
+        hover * (y / height - 0.5) * 0.37;
     const sy = Math.sin(yaw),
       cy = Math.cos(yaw),
       sp = Math.sin(pitch),
@@ -158,7 +229,7 @@ export function renderer(canvas: HTMLCanvasElement | OffscreenCanvas) {
       cy0 = height * 0.46 + size * 0.012 * Math.sin(t * 1.25);
     c.clearRect(0, 0, width, height);
     c.globalAlpha = 1 - progress * progress * (3 - 2 * progress);
-    c.fillStyle = "#060607";
+    c.fillStyle = daylight ? "#f9f6ef" : "#060607";
     c.fillRect(0, 0, width, height);
     c.globalAlpha = 1 - progress ** 2;
     for (const p of points) {
@@ -181,7 +252,10 @@ export function renderer(canvas: HTMLCanvasElement | OffscreenCanvas) {
         b += dy * force;
       }
       if (progress) {
-        const q = Math.max(0, (progress - 0.19 * (1 - p.glow)) / 0.9);
+        const q = Math.max(
+          0,
+          (progress - 0.19 * (1 - Math.min(1, p.glow))) / 0.9,
+        );
         const distance = q * q * Math.max(width, height) * (0.51 + p.glow);
         const direction =
           Math.atan2(b - cy0, a - cx) + 0.64 * Math.sin(p.phase) + q * 0.45;
@@ -208,7 +282,7 @@ export function renderer(canvas: HTMLCanvasElement | OffscreenCanvas) {
         (b < height * 0.095 || b > height - Math.max(110, height * 0.14))
       )
         continue;
-      c.fillStyle = palette[light];
+      c.fillStyle = (daylight ? paper : palette)[light];
       c.fillRect(a, b, side, side);
     }
     c.globalAlpha = 1;

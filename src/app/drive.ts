@@ -632,6 +632,7 @@ export function drive(
   observer.observe(host);
   build();
   const velocity = new T.Vector2();
+  let steering = 0;
   let step = "",
     remaining = 0;
   function advance(e: Event) {
@@ -685,7 +686,12 @@ export function drive(
       velocity.set(0, 0);
       return;
     }
-    const idle = remaining <= 0 && !keys.size && velocity.length() < 0.03;
+    if (!following) steering = 0;
+    const idle =
+      Math.abs(steering) < 0.001 &&
+      remaining <= 0 &&
+      !keys.size &&
+      velocity.length() < 0.03;
     const moving = host.closest("main")?.dataset.motion === "on";
     if (idle && (!moving || now - previous < 33)) return;
     const elapsed = Math.min(0.1, (now - previous) / 1000);
@@ -729,12 +735,20 @@ export function drive(
         yaw *= Math.exp(-8 * dt);
       input.set(-input.y, input.x);
       if (walking) input.rotateAround(new T.Vector2(), yaw);
+      else {
+        // The street is a narrow lane. Steer the nose and move along its axis in either gear.
+        const turn = key("Right") - key("Left");
+        steering += (turn * 0.32 - steering) * (1 - Math.exp(-10 * dt));
+        const throttle = key("Up") - key("Down");
+        input.set(throttle * Math.cos(steering), throttle * Math.sin(steering));
+      }
     }
     remaining = Math.max(0, remaining - dt);
     velocity.lerp(
       input.multiplyScalar(walking ? 2.9 : 6),
       1 - Math.exp(-12 * dt),
     );
+    if (following && !walking) velocity.y = velocity.x * Math.tan(steering);
     const p = walking ? person : car.position;
     const limit = walking ? 2.14 : 1.22;
     const clear = (x: number, z: number) =>
@@ -749,7 +763,10 @@ export function drive(
     );
     if (clear(x, p.z)) p.x = x;
     if (clear(p.x, z)) p.z = z;
-    if (!walking) car.rotation.y = -velocity.y * 0.055;
+    if (!walking) {
+      if (!following) steering = 0;
+      car.rotation.y = -steering;
+    }
     if (walking) {
       const hit = sites.findIndex(
         ([a, b], i) =>

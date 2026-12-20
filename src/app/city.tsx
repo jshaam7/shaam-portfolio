@@ -391,7 +391,14 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                     {text}
                   </button>
                 ))}
-                <a href="/resume.pdf">Resumé ↗</a>
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="/resume.pdf"
+                  title="Opens in a new tab"
+                >
+                  Resumé ↗
+                </a>
               </div>
             </details>
           </div>
@@ -432,10 +439,10 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                   key={direction}
                   aria-label={
                     [
-                      "Step left",
+                      walking ? "Step left" : "Steer left",
                       "Advance along street",
                       "Move back",
-                      "Step right",
+                      walking ? "Step right" : "Steer right",
                     ][i]
                   }
                   onPointerDown={(e) => {
@@ -639,9 +646,12 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
         >
           {selected !== null && (
             <div>
-              <button className="close" aria-label="Close" onClick={dismiss}>
-                ×
-              </button>
+              <div className="panelTools">
+                <ThemeSwitch />
+                <button className="close" aria-label="Close" onClick={dismiss}>
+                  ×
+                </button>
+              </div>
               {selected < 8 && !reading ? (
                 <Room
                   exit={() => navigate("/city", true)}
@@ -679,7 +689,14 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                 <>
                   <Study key={selected} id={selected} open={open} />
                   {entry.links.map((k) => (
-                    <a className="link" key={k} href={projectUrl(k)}>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link"
+                      key={k}
+                      href={projectUrl(k)}
+                      title="Opens in a new tab"
+                    >
                       {k}
                       {k === "Synthetic-data-validation"
                         ? " (access required)"

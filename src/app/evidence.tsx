@@ -201,7 +201,14 @@ export function SoftwareCase({
         <h2>Leading a club of 150+ members</h2>
         <img width="110" src="/org/dsci.png" alt="UBC Data Science Club" />
         <p>{beyond[1][2]}</p>
-        <a href="https://www.ubcdsci.com/">Visit the club ↗</a>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://www.ubcdsci.com/"
+          title="Opens in a new tab"
+        >
+          Visit the club ↗
+        </a>
         <div className="storyButtons">
           <button onClick={() => open(21)}>Career timeline →</button>
         </div>
@@ -229,11 +236,23 @@ export function SoftwareCase({
       {event ? <Directory /> : <HotelDemo />}
       <div className="storyButtons">
         {event && (
-          <a href="https://ubcnetworking.netlify.app/">
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://ubcnetworking.netlify.app/"
+            title="Opens in a new tab"
+          >
             Visit Career Connections ↗
           </a>
         )}
-        <a href={projectUrl(slug)}>View source ↗</a>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href={projectUrl(slug)}
+          title="Opens in a new tab"
+        >
+          View source ↗
+        </a>
       </div>
     </section>
   );

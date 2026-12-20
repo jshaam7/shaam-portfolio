@@ -73,6 +73,7 @@ export function Organization({ index }: { index: number }) {
           href="https://commons.wikimedia.org/wiki/File:Dene_Totem_Park.JPG"
           target="_blank"
           rel="noreferrer"
+          title="Opens in a new tab"
         >
           Amateria1121 · CC BY 3.0 ↗
         </a>

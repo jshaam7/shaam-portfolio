@@ -186,16 +186,27 @@ export function Scorecards() {
       ) : (
         <League key={source} overall={source === 0} />
       )}
-      <a href={profile.cricket} target="_blank" rel="noreferrer">
+      <a
+        href={profile.cricket}
+        target="_blank"
+        rel="noreferrer"
+        title="Opens in a new tab"
+      >
         BCMCL profile ↗
       </a>
-      <a href={cricHeroesProfile} target="_blank" rel="noreferrer">
+      <a
+        href={cricHeroesProfile}
+        target="_blank"
+        rel="noreferrer"
+        title="Opens in a new tab"
+      >
         CricHeroes profile ↗
       </a>
       <a
         href="https://www.instagram.com/amsubccricketclub/"
         target="_blank"
         rel="noreferrer"
+        title="Opens in a new tab"
       >
         AMS Cricket Club · Instagram ↗
       </a>

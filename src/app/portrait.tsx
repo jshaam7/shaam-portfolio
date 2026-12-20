@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { ThemeSwitch } from "./identity";
 import { renderer, type PortraitFrame } from "./portrait-scene";
 
 export default function Portrait() {
@@ -39,7 +40,13 @@ export default function Portrait() {
     let busy = false,
       slow = 0,
       stopped = false;
-    const revealButton = dialog.querySelector("button")!;
+    const revealButton = dialog.querySelector<HTMLButtonElement>("footer button")!;
+    const appearance = new MutationObserver(resize);
+    appearance.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+    const born = performance.now();
     // A transferred canvas cannot be reused on remount or after a worker error.
     function makeLayer() {
       const node = document.createElement("canvas");
@@ -82,7 +89,8 @@ export default function Portrait() {
         width,
         height,
         ratio: Math.min(devicePixelRatio, lite ? 1 : 1.5),
-        now,
+        now: now - born,
+        light: document.documentElement.dataset.theme === "light",
         still,
         lite,
         x,
@@ -136,6 +144,7 @@ export default function Portrait() {
     }
     function stop() {
       stopped = true;
+      appearance.disconnect();
       worker?.terminate();
       cancelAnimationFrame(frame);
       layer.remove();
@@ -165,6 +174,7 @@ export default function Portrait() {
     }
     dialog.classList.remove("dispersing");
     dialog.showModal();
+    revealButton.focus({ preventScroll: true });
     dialog.addEventListener("close", stop);
     window.addEventListener("resize", resize);
     reduced.addEventListener("change", queue);
@@ -201,7 +211,19 @@ export default function Portrait() {
       ref={modal}
       aria-label="Shaam’s interactive portfolio introduction"
     >
+      <ThemeSwitch />
       <header>Shaam Purushothaman Jayakumaran</header>
+      <div className="introType">
+        <span>
+          Data science<span className="fieldDivider"> · </span>
+          <br />
+          Applied AI
+        </span>
+        <span>
+          Product <br />
+          strategy
+        </span>
+      </div>
       <footer>
         <small>Move or drag to peek through the pixels</small>
         <button>
