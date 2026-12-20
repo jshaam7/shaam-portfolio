@@ -140,7 +140,7 @@ const people = [
   ["Sam", "Product", "Research"],
   ["Kai", "Engineering", "React"],
 ];
-function Directory() {
+export function Directory() {
   const [query, set] = useState(""),
     [saved, save] = useState<string[]>([]),
     [only, toggle] = useState(false);

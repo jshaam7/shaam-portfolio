@@ -1,3 +1,4 @@
+import { films, selectedFilm } from "./programme";
 import { career, combined, boundaries } from "./career";
 import { life } from "./life";
 import { materials, venue } from "./venues";
@@ -11,7 +12,6 @@ export function interior(
   keys: Set<string>,
   inspect: (i: number) => void,
   exit: () => void,
-  names: string[],
 ) {
   const renderer = new T.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(1.7, devicePixelRatio));
@@ -148,6 +148,8 @@ export function interior(
       : hall
         ? Math.min(7, Math.max(0, Math.floor((z + 2.69) / 1.38) + 1)) * 0.21
         : 0;
+  let refreshScreen: (() => void) | undefined;
+  let lightSweep: ((progress: number) => void) | undefined;
   function panel(
     x: number,
     y: number,
@@ -228,27 +230,32 @@ export function interior(
         295,
         57,
       );
-    } else if (word === "Project board") {
-      ctx.textAlign = "left";
-      ctx.font = "bold 42px monospace";
-      ctx.fillText(
-        "Projects   /   jshaam7    ·    " + names.length + " repos",
-        46,
-        70,
-        930,
-      );
-      ctx.font = "25px monospace";
-      names.slice(0, 14).forEach((slug, i) => {
-        ctx.fillStyle = i % 2 ? "#e5c091" : "#b9dbc7";
-        ctx.fillText(
-          i === 13 && names.length > 14
-            ? "Browse all " + names.length + " →"
-            : slug,
-          46 + Math.floor(i / 7) * 480,
-          144 + (i % 7) * 61,
-          440,
-        );
-      });
+    } else if (word === "Project theatre") {
+      const backdrop = ctx.createLinearGradient(0, 0, 1024, sheet.height);
+      backdrop.addColorStop(0, "#101d3e");
+      backdrop.addColorStop(1, "#054a52");
+      ctx.fillStyle = backdrop;
+      ctx.fillRect(0, 0, 1024, sheet.height);
+      ctx.fillStyle = "#ffcc78";
+      ctx.beginPath();
+      ctx.moveTo(476, 80);
+      ctx.lineTo(476, 202);
+      ctx.lineTo(580, 141);
+      ctx.fill();
+      refreshScreen = () => {
+        const film = selectedFilm();
+        ctx.fillStyle = backdrop;
+        ctx.fillRect(0, 218, 1024, sheet.height - 218);
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 86px Arial";
+        ctx.fillText(films[film][0], 512, 332, 920);
+        ctx.fillStyle = "#a4f4e2";
+        ctx.font = "bold 43px Arial";
+        ctx.fillText("DEMO 0" + (film + 1) + "   /   05", 512, 433);
+        tex.needsUpdate = true;
+        dirty = true;
+      };
+      refreshScreen();
     } else ctx.fillText(word, 512, sheet.height / 2 + 20, 930);
     if (file) {
       const img = new Image();
@@ -288,6 +295,19 @@ export function interior(
     );
     face.position.set(x, y, z + 0.056);
     scene.add(face);
+    if (field && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const streak = new T.Mesh(
+        new T.PlaneGeometry(w * 0.18, h * 0.014),
+        new T.MeshBasicMaterial({ color: 0xffdb86, transparent: true }),
+      );
+      streak.position.set(x, y + h * 0.49, z + 0.061);
+      scene.add(streak);
+      lightSweep = (progress) => {
+        streak.position.x = x + w * 0.41 * (2 * progress - 1);
+        streak.material.opacity = Math.sin(progress * Math.PI);
+        streak.visible = progress < 1;
+      };
+    }
   }
   const points: T.Vector3[] = [];
   function shelf(x: number, z: number) {
@@ -945,13 +965,20 @@ export function interior(
     clock = 0;
   let last = 0,
     frame = 0;
+  let viewing = false;
+  let sweepStart: number | undefined;
   function tick(now: number) {
     frame = requestAnimationFrame(tick);
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     if (host.querySelector(".inspect")) {
+      viewing = true;
       keys.clear();
       return;
+    }
+    if (viewing) {
+      viewing = false;
+      refreshScreen?.();
     }
     const key = (...codes: string[]) => Number(codes.some((k) => keys.has(k)));
     if (keys.size) {
@@ -992,6 +1019,13 @@ export function interior(
       clock += Math.min(0.1, (now - previous) / 1000);
       actors.draw(clock);
       previous = now;
+      dirty = true;
+    }
+    if (lightSweep) {
+      sweepStart ??= now;
+      const progress = Math.min(1, (now - sweepStart) / 1250);
+      lightSweep(progress);
+      if (progress === 1) lightSweep = undefined;
       dirty = true;
     }
     if (!dirty) return;

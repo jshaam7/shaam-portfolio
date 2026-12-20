@@ -7,6 +7,8 @@ import { Scorecards } from "./cricket";
 import { destinations, nextStop } from "./stops";
 import { Feed } from "./feed";
 import { useContext } from "react";
+import { Theatre, Exercise } from "./exhibits";
+
 import { useState, useRef, useEffect } from "react";
 import { projectUrl, profile, beyond, work } from "../data/portfolio";
 type Piece = {
@@ -45,8 +47,8 @@ const rooms: Piece[][] = [
       action: 13,
     },
     {
-      name: "Project board",
-      caption: "Explore selected projects and contributions.",
+      name: "Project theatre",
+      caption: "",
       action: 8,
     },
     {
@@ -231,6 +233,7 @@ function Lecture({ topic }: { topic: number }) {
             </button>
           ))}
         </div>
+        <Exercise key={code} course={topic * 3 + index} />
       </section>
       <details>
         <summary>Course descriptions and links</summary>
@@ -261,6 +264,7 @@ export default function Room({
   const [focus, update] = useState<number | null>(() =>
     initialFocus !== null && rooms[id][initialFocus] ? initialFocus : null,
   );
+  const cards = useContext(Feed);
   const change = useRef(onFocusChange);
   change.current = onFocusChange;
   function set(n: number | null) {
@@ -273,8 +277,6 @@ export default function Room({
   const host = useRef<HTMLDivElement>(null),
     keys = useRef(new Set<string>());
   const [fallback, setFallback] = useState(false);
-  const cards = useContext(Feed);
-  const names = id === 1 ? cards.map((c) => c.slug).join("|") : "";
   const leave = useRef(exit);
   useEffect(() => {
     const old = document.activeElement as HTMLElement | null;
@@ -283,11 +285,11 @@ export default function Room({
         ?.querySelector<HTMLButtonElement>(".inspect button")
         ?.focus();
     const shortcut = (event: KeyboardEvent) => {
-      if (event.target instanceof HTMLSelectElement) return;
+      if (event.target instanceof HTMLSelectElement && focus === null) return;
       if (event.altKey || event.metaKey || event.ctrlKey) return;
       if (event.key === "Tab" && focus !== null) {
         const choices = host.current?.querySelectorAll<HTMLElement>(
-          ".inspect button, .inspect a, .inspect summary",
+          ".inspect button, .inspect a, .inspect summary, .inspect select, .inspect input, .inspect video",
         );
         if (choices?.length) {
           const first = choices[0],
@@ -328,7 +330,6 @@ export default function Room({
             keys.current,
             set,
             leave.current,
-            names.split("|"),
           );
       })
       .catch(() => setFallback(true));
@@ -336,7 +337,7 @@ export default function Room({
       stopped = true;
       clean?.();
     };
-  }, [id, pieces, names]);
+  }, [id, pieces]);
 
   return (
     <div
@@ -457,7 +458,7 @@ export default function Room({
               {id === 6
                 ? "Browse lectures & honours"
                 : id === 1
-                  ? "Browse projects"
+                  ? "Choose an exhibit"
                   : "Choose a workstation"}
             </option>
             {pieces.map((piece, i) => (
@@ -499,33 +500,38 @@ export default function Room({
               <WorkMonitor station={focus} />
             )}
             {id === 1 && focus === 1 && (
-              <section className="projectBoard">
-                <button onClick={() => open(8)}>
-                  Explore portfolio projects →
-                </button>
-                <div>
-                  {cards.map(({ title, slug, tech }) => (
-                    <a
-                      key={slug}
-                      href={projectUrl(slug)}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {title} ↗<small>{tech}</small>
-                    </a>
-                  ))}
-                </div>
-              </section>
+              <>
+                <Theatre open={open} />
+                <details className="projectBoard">
+                  <summary>All repositories ({cards.length})</summary>
+                  <div>
+                    {cards.map(({ slug, title, tech }) => (
+                      <a
+                        key={slug}
+                        href={projectUrl(slug)}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {title} ↗<small>{tech}</small>
+                      </a>
+                    ))}
+                  </div>
+                </details>
+              </>
             )}
-
-            {id === 7 && <Scorecards />}
+            {id === 7 && (
+              <>
+                <Scorecards />
+                <p className="pitchNote">
+                  Cricket taught me to adjust my role to the team. Sometimes
+                  that means attacking the next ball. Other times it means
+                  taking a single and giving my partner the strike.
+                </p>
+              </>
+            )}
             {id === 6 &&
               focus !== null &&
-              (focus === 3 ? (
-                <Credentials />
-              ) : (
-                <Lecture topic={focus} />
-              ))}
+              (focus === 3 ? <Credentials /> : <Lecture topic={focus} />)}
             {id === 0 && focus === 0 && (
               <a
                 href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/"

@@ -138,3 +138,79 @@
     bottom: 65px;
   }
 }
+.showcase label,
+.exercise small {
+  font-weight: 700;
+}
+.showcase select {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  background: var(--tint);
+  color: var(--ink);
+  margin: 8px 0 18px;
+  border: 1px solid var(--border);
+  min-height: 46px;
+  font: inherit;
+  padding: 8px;
+}
+.showcase h4 {
+  font-size: 1.15rem;
+  margin: 0 0 12px;
+}
+.exercise,
+.pitchNote {
+  margin-top: 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.switchDemo {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.showcase .switchDemo button {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 12px;
+}
+.showcase .switchDemo button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.demoResult {
+  background: var(--tint);
+  padding: 16px;
+  margin: 14px 0;
+  border-radius: 12px;
+  line-height: 1.5;
+}
+.demoResult strong,
+.demoResult meter {
+  display: block;
+  margin-bottom: 10px;
+  width: 100%;
+}
+.predictions {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 4px;
+  max-width: 210px;
+  margin: 14px 0;
+}
+.predictions i {
+  aspect-ratio: 1;
+  border: 1px solid var(--secondary);
+  border-radius: 3px;
+}
+.predictions .correct {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.showcase video {
+  width: 100%;
+  max-height: 36vh;
+}
+.showcase .personRow {
+  flex-wrap: wrap;
+}
