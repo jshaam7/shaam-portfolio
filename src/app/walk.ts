@@ -257,8 +257,12 @@ export function interior(
         if (logo)
           ctx.fillStyle = file.endsWith("dsci.png") ? "#06134b" : "white";
         const k =
-          Math.min(1024 / img.width, sheet.height / img.height) *
-          (logo ? 0.88 : 1);
+          // The Institute wordmark occupies the middle 36% of a square canvas.
+          Math.min(
+            1024 / img.width,
+            sheet.height /
+              (img.height * (file.endsWith("institute.png") ? 0.4 : 1)),
+          ) * (logo ? 0.88 : 1);
         ctx.fillRect(0, 0, 1024, sheet.height);
         ctx.drawImage(
           img,
@@ -522,7 +526,15 @@ export function interior(
               j % 2 ? ivory : accent,
             );
           box(x + 0.49, 0.89, z, 0.78, 0.05, 0.49, black);
-          panel(x + 0.49, 1.16, z - 0.23, 0.76, 0.44, "UBC  /  DSI");
+          panel(
+            x + 0.49,
+            1.16,
+            z - 0.23,
+            0.76,
+            0.44,
+            "UBC  /  DSI",
+            "/org/institute.png",
+          );
         } else if (i === 2) {
           box(x - 0.46, 1.07, z, 1, 0.39, 0.69, metal);
           box(x - 0.46, 1.3, z, 1.08, 0.1, 0.78, black);

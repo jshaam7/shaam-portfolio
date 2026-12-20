@@ -55,7 +55,7 @@ export function ThemeSwitch() {
 
 const visuals = [
   ["gov.png", "Government of British Columbia"],
-  ["dsi.jpg", "UBC Data Science Institute team at work"],
+  ["institute.png", "UBC Data Science Institute"],
   ["extern.svg", "Extern"],
   ["housing.webp", "Dene House at Totem Park, UBC"],
   ["dsci.png", "UBC Data Science Club"],
