@@ -56,7 +56,7 @@ function sculpt(compact: boolean, lite: boolean) {
         const fade = Math.max(0, (v - 0.22) / 0.27);
         if (random() < fade ** 1.65 || (!head && v < 0.026 && nz > 0.62))
           continue;
-        const loose = random() < 0.075 + fade * 0.32;
+        const loose = random() < 0.045 + fade * 0.24;
         const scatter = loose
           ? 0.025 + random() ** 3 * 0.23
           : 0.003 + hair * 0.006;
@@ -147,7 +147,7 @@ export function renderer(canvas: HTMLCanvasElement | OffscreenCanvas) {
     }
     c.setTransform(ratio, 0, 0, ratio, 0, 0);
     const t = still ? 0 : now * 0.001;
-    const size = Math.min(width, Math.max(90, height - 165) * 0.79, 730);
+    const size = Math.min(width, Math.max(90, height - 165) * 0.68, 730);
     const yaw = still
       ? 0
       : 0.15 * Math.sin(0.64 * Math.max(0, t - 1.6)) +
@@ -162,7 +162,7 @@ export function renderer(canvas: HTMLCanvasElement | OffscreenCanvas) {
       cp = Math.cos(pitch);
     const radius = Math.min(width * 0.25, 144);
     const cx = width * 0.5,
-      cy0 = height * 0.46 + size * 0.012 * Math.sin(t * 1.25);
+      cy0 = height * 0.485 + size * 0.012 * Math.sin(t * 1.25);
     c.clearRect(0, 0, width, height);
     c.globalAlpha = 1 - progress ** 2;
     for (const p of points) {

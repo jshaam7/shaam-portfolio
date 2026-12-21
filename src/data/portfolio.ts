@@ -97,8 +97,7 @@ export const work: Entry[] = [
     title: "AI Analyst Co-op Intern",
     org: "Ministry of Citizens’ Services, BC Public Service Agency",
     date: "Sept 2026 – Present",
-    intro:
-      "I help the BC government assess where applications overlap and what a change would mean for the people who rely on them.",
+    intro: "I flag overlapping applications and help teams weigh technical risk against service value.",
     detail: [
       "I prepared records for owner review, tested text similarity and clustering, and helped design a framework that weighs technical risk alongside business value, cost and service dependencies.",
     ],
@@ -111,8 +110,7 @@ export const work: Entry[] = [
     title: "Data Science Co-op Intern",
     org: "UBC Data Science Institute",
     date: "May 2026 – Aug 2026",
-    intro:
-      "I analyzed 1.3M household records to study how spending relates to self-reported life satisfaction. Automating survey variable matching cut manual review time by 80%.",
+    intro: "I automated survey matching at UBC, cutting manual review time by 80%.",
     detail: [
       "I used sentence-transformer embeddings and semantic reranking to match variables across surveys. I also built a Shiny app to compare synthetic and original data using regression coefficients, confidence intervals and weighted analyses.",
     ],
@@ -124,8 +122,7 @@ export const work: Entry[] = [
     title: "AI & Data Engineering Extern",
     org: "Extern.com / Outamation",
     date: "December 2025 – Present",
-    intro:
-      "Finding individual fields in 200+ page mortgage applications meant working across long documents and scans. I built a retrieval-augmented generation pipeline to extract structured information.",
+    intro: "I built a tool to extract key fields from mortgage files over 200 pages long.",
     detail: [
       "I compared PaddleOCR, EasyOCR and Tesseract. PaddleOCR gave the most complete extraction in this comparison, and image preprocessing resolved recognition issues.",
     ],
@@ -143,8 +140,7 @@ export const projects: Entry[] = [
     title: "Cyclistic bike-share",
     org: "Membership strategy",
     date: "Nov – Dec 2025",
-    intro:
-      "How could Cyclistic convert casual riders? I standardized 800K+ trips and built a dashboard comparing riding habits.",
+    intro: "I compared 800K+ bike trips and proposed flexible memberships for casual riders.",
     detail: [
       "Members rode mainly on weekdays and averaged under 20 minutes. Casual rides often exceeded an hour. I recommended weekend offers and flexible plans.",
     ],
@@ -156,8 +152,7 @@ export const projects: Entry[] = [
     title: "Deepfake detection",
     org: "Image classification",
     date: "Feb – Mar 2025",
-    intro:
-      "I built a pipeline from OpenCV image preprocessing to training and evaluating a TensorFlow convolutional network. It classified 82% of held-out images correctly.",
+    intro: "My image classifier correctly identified 63 of 77 test images.",
     detail: [
       "I preprocessed images in OpenCV and used convolutional layers, max pooling and dropout.",
     ],
@@ -169,8 +164,7 @@ export const projects: Entry[] = [
     title: "BOLT Datathon finalist",
     org: "Business analytics",
     date: "Sept 2023",
-    intro:
-      "To target digital outreach, I compared sales, units and profit across 16,000+ customer records, five age bands and 15 product categories.",
+    intro: "I analyzed 16,000+ customer records to recommend a campaign for ages 20–35.",
     detail: [
       "I proposed influencer outreach and Instagram Shopping for ages 20–35. The projected increase from 60K to 120K impressions was a forecast.",
     ],
@@ -192,12 +186,12 @@ export const beyond = [
   [
     "Senior Residence Advisor",
     "UBC Student Housing and Community Services",
-    "I led five Residence Advisors supporting 200+ residents. Coordinating emergency response and resolving conflicts taught me to listen carefully and give clear directions under pressure.",
+    "I led five advisors supporting 200+ residents through emergencies and conflicts.",
   ],
   [
     "President",
     "UBC Data Science Club",
-    "Elected to lead a club of 150+ members with an $8K opening budget, I bring students and industry together through technical workshops, partnerships and conferences.",
+    "I connect 150+ members with industry speakers.",
   ],
   [
     "Competitive cricket",

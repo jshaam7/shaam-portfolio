@@ -18,35 +18,65 @@ dialog.splash,
   inset: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding-bottom: 9dvh;
+  justify-content: flex-start;
+  align-items: center;
+  padding-top: clamp(36px, 7dvh, 90px);
   background: #060607;
-  color: #ac9481;
+  color: #edd9c6;
   font:
-    820 min(9.2vw, 17dvh)/0.94 "Montserrat Variable",
+    800 min(20vw, 20dvh)/0.93 "Montserrat Variable",
     sans-serif;
-  letter-spacing: -0.066em;
-}
-.splash .nameBackdrop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse min(27vw, 29vh) 46% at 50% 46%,
-    #060607eb,
-    transparent
-  );
+  letter-spacing: -0.055em;
 }
 html[data-theme="light"] .splash .nameBackdrop {
   background: #f9f6ef;
-  color: #926445;
+  color: #66371e;
 }
-html[data-theme="light"] .nameBackdrop::after {
-  background: radial-gradient(
-    ellipse min(27vw, 29vh) 46% at 50% 46%,
-    #f9f6efe8,
-    transparent
-  );
+.splash footer div {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.splash footer a {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #ffe1c9;
+  font-weight: 650;
+  font-size: 15px;
+}
+html[data-theme="light"] .splash footer a {
+  color: #66371e;
+}
+.splash footer button {
+  box-shadow: none;
+  padding: 14px 22px;
+}
+.splash footer small {
+  font-weight: 600;
+  text-shadow: none;
+  text-transform: none;
+}
+@media (max-width: 600px) and (min-height: 540px) {
+  .splash .nameBackdrop {
+    padding-top: 15dvh;
+  }
+  .splash footer {
+    bottom: 8dvh;
+  }
+}
+@media (max-height: 520px) {
+  .splash .nameBackdrop {
+    padding-top: 6px;
+  }
+  .splash footer {
+    gap: 3px;
+    bottom: 6px;
+  }
+  .splash footer button {
+    padding-block: 10px;
+  }
 }
 .splash.dispersing .nameBackdrop {
   transition: opacity 0.65s ease-in-out;
@@ -138,9 +168,6 @@ html[data-theme="light"] .nameBackdrop::after {
   .intro h1 {
     font-size: 7.5vw;
   }
-  .splash .nameBackdrop {
-    line-height: 1.08;
-  }
 }
 @media (max-height: 480px) {
   .mapSize {
@@ -174,12 +201,6 @@ html[data-theme="light"] .nameBackdrop::after {
   .brief .chapter > div:not(.proof) {
     max-height: none;
     overflow: visible;
-  }
-  .splash .nameBackdrop {
-    padding-bottom: 21dvh;
-  }
-  .splash .nameBackdrop::after {
-    opacity: 0.55;
   }
   .landing .folio-top {
     gap: 5px;

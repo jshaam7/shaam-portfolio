@@ -20,6 +20,7 @@
   gap: 10px;
 }
 .impact button {
+  align-content: start;
   display: grid;
   gap: 4px;
   text-align: left;
@@ -565,9 +566,6 @@ body .credentials > a > img[src$="google.svg"] {
 .experienceList article:first-child {
   grid-column: 1/-1;
   border-top: 3px solid var(--accent);
-}
-.experienceList .govDetail {
-  color: var(--secondary);
 }
 @media (min-width: 761px) {
   .experienceList article:first-child {

@@ -84,25 +84,22 @@ export default function PortfolioView({
           <div className="intro">
             <div>
               <small className="availability">
-                Available for co-op · May–Aug 2027 · Vancouver
+                Vancouver · May–Aug 2027 co-op
               </small>
               <h1>
                 Shaam Purushothaman
                 <br />
-                Jayakumaran<span>.</span>
+                Jayakumaran
               </h1>
-              <p className="specialty">
-                I turn complex data into better decisions.
-              </p>
+              <p className="specialty">AI Analyst at the BC Public Service</p>
               <p>
-                I use AI and statistics to help the BC government assess which
-                applications to keep or improve. At UBC, I built tools to help
-                researchers decide when they can trust synthetic data.
+                I use AI and statistics to help government teams decide which
+                applications to keep, combine or retire.
               </p>
               <Impact open={open} />
               <div className="actions">
                 <button className="btn" onClick={() => open(tour)}>
-                  Recruiter mode · 60s
+                  60s recruiter tour
                 </button>
                 <button className="link" onClick={() => open(11)}>
                   Get in touch
@@ -166,16 +163,8 @@ export default function PortfolioView({
                   <time className="roleDate">{entry.date}</time>
                   <h3>{entry.title}</h3>
                   <p>{entry.intro}</p>
-                  {entry.id === "bc" && (
-                    <p className="govDetail">
-                      I compare application descriptions using text similarity
-                      and clustering, then flag potential overlaps for owners to
-                      review alongside cost, technical risk and service
-                      dependencies.
-                    </p>
-                  )}
                   <button onClick={() => open(tab === 1 ? i : i + 3, true)}>
-                    Explore case study →
+                    Case study →
                   </button>
                   {entry.id === "bikes" && (
                     <p>
@@ -263,7 +252,7 @@ function Impact({ open }: { open: (id: number, story: boolean) => void }) {
     <div className="impact">
       {[
         ["80%", "less review time"],
-        ["1.3M", "records analyzed"],
+        ["1.3M", "survey records"],
         ["150+", "club members"],
       ].map(([stat, label], i) => (
         <button
@@ -278,7 +267,7 @@ function Impact({ open }: { open: (id: number, story: boolean) => void }) {
           onClick={() => open(i === 2 ? 24 : 1, true)}
         >
           <strong>{stat}</strong>
-          {label} ↗
+          {label} ↗
         </button>
       ))}
     </div>

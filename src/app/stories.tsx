@@ -254,7 +254,7 @@ type Chapter = [string, string, string, string, string, number];
 const research: Chapter = [
   "Research",
   "80% less manual review",
-  "I analyzed 1.3M household records and automated survey matching with sentence embeddings. I built a Shiny app so researchers could check synthetic data themselves.",
+  "I automated survey matching with embeddings and built a Shiny app to validate synthetic data.",
   "R Shiny · Statistical validation",
   "org/institute",
   1,
@@ -262,7 +262,7 @@ const research: Chapter = [
 const leadership: Chapter = [
   "Leadership",
   "Five advisors, 200+ residents",
-  "As a senior residence advisor, I coordinated emergency response and helped resolve conflicts. I learned to listen first, then give my team clear directions under pressure.",
+  "I led the residence team through emergencies and helped students resolve conflicts.",
   "Team leadership · Conflict resolution",
   "totem",
   timeline,
@@ -270,7 +270,7 @@ const leadership: Chapter = [
 const club: Chapter = [
   "Collaboration",
   "Leading a club of 150+ members",
-  "As UBC Data Science Club president, I bring students and industry partners together for workshops and conferences. Let’s talk about what your team needs this summer.",
+  "As UBC Data Science Club president, I bring students and industry speakers together for technical workshops.",
   "Available for a Summer 2027 co-op",
   "org/dsci",
   11,
@@ -278,8 +278,8 @@ const club: Chapter = [
 const technical: Chapter[] = [
   [
     "AI",
-    "I use AI to flag possible overlap.",
-    "At the BC Public Service, I compared keyword and semantic matches across application records. I traced uncertain matches to gaps in the data and built a workbook for owners to check the evidence.",
+    "Finding duplicate applications",
+    "I compared keywords and meaning across application descriptions, then flagged uncertain matches for owners to review.",
     "BC government · Python · Text analysis",
     "org/gov",
     0,
@@ -288,7 +288,7 @@ const technical: Chapter[] = [
   [
     "Evaluation",
     "What 82% accuracy misses",
-    "My image classifier identified 63 of 77 test images correctly. Inspecting the confusion matrix showed eight missed alterations, a clear priority for further testing.",
+    "My classifier got 63 of 77 images right but missed eight alterations. That’s where I’d focus the next test.",
     "Python · TensorFlow · OpenCV",
     "matrix",
     4,
@@ -296,7 +296,7 @@ const technical: Chapter[] = [
   [
     "Extraction",
     "Finding fields in long documents",
-    "At Outamation, I compared three OCR tools on mortgage documents over 200 pages long. I paired image preprocessing with retrieval so the pipeline could find and extract individual fields.",
+    "I tested three OCR tools to extract fields from 200-page mortgage files at Outamation.",
     "OCR · Retrieval-augmented generation",
     "org/out",
     2,
@@ -307,16 +307,16 @@ const technical: Chapter[] = [
 const advisory: Chapter[] = [
   [
     "Advisory",
-    "I weigh service value against risk.",
-    "At the BC Public Service, I helped design a framework for assessing application value. I separated technical risk from service impact so teams could weigh migration costs against what users might lose.",
+    "Which applications should stay?",
+    "I helped BC teams compare migration costs with the impact of losing a service.",
     "BC government · Portfolio strategy",
     "org/gov",
     0,
   ],
   [
     "Research",
-    "Giving researchers a way to check the data",
-    "At UBC, I cut manual survey review time by 80%. I also built a Shiny app so researchers could check whether synthetic data preserved the relationships they cared about.",
+    "Can researchers trust the data?",
+    "My Shiny app lets UBC researchers check whether synthetic data changes their findings.",
     "UBC Data Science Institute · Product design",
     "org/institute",
     1,
@@ -325,7 +325,7 @@ const advisory: Chapter[] = [
   [
     "Product",
     "A weekend offer for casual riders",
-    "I compared 800K+ trips. Members tended to take short weekday rides, while casual rides often lasted over an hour. I proposed flexible plans and would test conversion before scaling.",
+    "Across 800K+ trips, casual riders took longer rides. I proposed testing a flexible weekend plan.",
     "Google Data Analytics Certificate · Tableau",
     "cyclistic",
     3,
@@ -333,7 +333,7 @@ const advisory: Chapter[] = [
   [
     "Strategy",
     "A finalist proposal at BOLT",
-    "I compared sales, volume and profit across five age bands and 15 product categories. I proposed a campaign for ages 20–35 and would measure purchases alongside reach.",
+    "I compared sales and profit across 15 product categories and proposed targeting customers aged 20–35.",
     "16,000+ records · Python",
     "analysis",
     5,
@@ -344,8 +344,8 @@ const advisory: Chapter[] = [
 const software: Chapter[] = [
   [
     "Portfolio",
-    "I build systems people can audit.",
-    "At the BC Public Service, I standardized application records and documented their sources. Reproducible notebooks surface possible overlaps for owners to verify before teams act.",
+    "Tracing application data",
+    "I traced BC application records to their sources so owners could verify potential overlaps.",
     "Python · Data quality · Traceability",
     "org/gov",
     0,
@@ -353,7 +353,7 @@ const software: Chapter[] = [
   [
     "Validation",
     "Make comparisons repeatable",
-    "At UBC, I built a Shiny interface for comparing original and synthetic surveys. Researchers could check regression estimates, uncertainty and weighted results in one place.",
+    "I built a Shiny interface to compare regression estimates across original and synthetic surveys.",
     "R Shiny · Statistical validation",
     "org/institute",
     1,
@@ -362,7 +362,7 @@ const software: Chapter[] = [
   [
     "Platform",
     "Who can update a profile?",
-    "I built Career Connections for Totem Park. Serverless APIs support registration and search. I added signed sessions for organizers and four automated security tests.",
+    "I protected organizer edits with signed sessions and wrote four access tests for Career Connections.",
     "React · TypeScript · Netlify",
     "totem",
     22,
@@ -370,7 +370,7 @@ const software: Chapter[] = [
   [
     "Persistence",
     "Restoring a front desk session",
-    "I designed a Java application around ten reception workflows. JSON restores guest and room state after a restart, and event logs trace changes.",
+    "My Java app restores bookings after a restart and logs changes across ten reception workflows.",
     "Java · Object-oriented design · JSON",
     "hotel",
     23,
@@ -462,15 +462,7 @@ export function Recruiter({
             0{index + 1} / 06　{tag}
           </small>
           <h2>{title}</h2>
-          <p>
-            {target === 11
-              ? [
-                  "As president of UBC’s Data Science Club, I connect 150+ members with industry speakers. I’d love to bring that same focus on clear communication to your next modelling or analytics project.",
-                  "Leading UBC’s Data Science Club means balancing the needs of 150+ members and industry partners. I’d love to help your team weigh trade-offs and decide which problems to tackle first.",
-                  "I bring students and industry partners together through UBC’s Data Science Club. I’d love to work with your team on reliable software that people can use and maintain.",
-                ][track]
-              : body}
-          </p>
+          <p>{body}</p>
           <b>{skills}</b>
           <button
             className="chapterLink"

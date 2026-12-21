@@ -140,6 +140,15 @@ export default function Portrait() {
       dialog.classList.add("dispersing");
       leave();
     }
+    let touchStart = 0;
+    function swipe(e: PointerEvent) {
+      if (e.pointerType !== "touch" || e.target !== layer) return;
+      if (e.type === "pointerdown") touchStart = e.clientY;
+      else if (touchStart - e.clientY > 70) reveal();
+    }
+    function scrollIn(e: WheelEvent) {
+      if (!e.ctrlKey && e.deltaY > 6) reveal();
+    }
     function visibility() {
       if (document.hidden) {
         cancelAnimationFrame(frame);
@@ -160,6 +169,9 @@ export default function Portrait() {
       dialog.removeEventListener("pointermove", move);
       dialog.removeEventListener("pointerdown", move);
       dialog.removeEventListener("pointerout", leave);
+      dialog.removeEventListener("pointerdown", swipe);
+      dialog.removeEventListener("pointerup", swipe);
+      dialog.removeEventListener("wheel", scrollIn);
       revealButton.removeEventListener("click", reveal);
       dialog.removeEventListener("close", stop);
     }
@@ -180,7 +192,7 @@ export default function Portrait() {
     }
     dialog.classList.remove("dispersing");
     dialog.showModal();
-    revealButton.focus({ preventScroll: true });
+    dialog.focus({ preventScroll: true });
     dialog.addEventListener("close", stop);
     window.addEventListener("resize", resize);
     reduced.addEventListener("change", queue);
@@ -188,6 +200,9 @@ export default function Portrait() {
     dialog.addEventListener("pointermove", move);
     dialog.addEventListener("pointerdown", move);
     dialog.addEventListener("pointerout", leave);
+    dialog.addEventListener("pointerdown", swipe);
+    dialog.addEventListener("pointerup", swipe);
+    dialog.addEventListener("wheel", scrollIn, { passive: true });
     revealButton.addEventListener("click", reveal);
     if (layer.transferControlToOffscreen && typeof Worker !== "undefined") {
       try {
@@ -219,13 +234,23 @@ export default function Portrait() {
     >
       <ThemeSwitch />
       <header className="nameBackdrop">
-        <span>Shaam</span> <span>Purushothaman</span> <span>Jayakumaran</span>
+        <span>Shaam</span>
       </header>
       <footer>
-        <small>Move or drag to peek through the pixels</small>
-        <button>
-          Reveal portfolio <span aria-hidden="true">↗</span>
-        </button>
+        <small>AI Analyst · BC Public Service</small>
+        <div>
+          <button>
+            View portfolio <span aria-hidden="true">↓</span>
+          </button>
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Opens in a new tab"
+          >
+            Résumé ↗
+          </a>
+        </div>
       </footer>
     </dialog>
   );

@@ -5,11 +5,10 @@ function Footer() {
   return (
     <footer className="contact">
       <div className="wrap">
-        <small>Contact</small>
-        <h2>Let’s build something meaningful.</h2>
+        <h2>Get in touch</h2>
         <p>
-          I’m looking for Summer 2027 opportunities where I can combine
-          analytical thinking, technical execution and business strategy.
+          Available May–August 2027 for co-ops in data science, AI, product or
+          consulting.
         </p>
         <div className="storyButtons">
           <a href={"mailto:" + p.email}>Email me ↗</a>
@@ -35,49 +34,29 @@ export default function Page() {
       panels={[
         null,
         <section key="about">
-          <small>About</small>
-          <h2>How I work</h2>
+          <h2>About me</h2>
           <div className="two">
             <div>
-              <b>University of British Columbia · B+MM</b>
+              <h3>UBC · Statistics and Management</h3>
               <p>
                 BSc Statistics + Master of Management
                 <br />
-                Expected December 2028 · Dean’s List 2024–2025
+                Expected December 2028 · Dean’s List 2024–25
               </p>
               <p>
-                Statistics taught me to question what a comparison can show.
-                Management makes me ask who will use it. At UBC, that meant
-                going beyond analyzing household surveys and building an app
-                researchers could use to check synthetic data themselves.
+                At UBC, I built an app that lets researchers check whether
+                synthetic data changes their conclusions.
               </p>
             </div>
             <div>
-              <h3>How I approach a problem</h3>
-              <ol>
-                {[
-                  "Clarify the decision someone needs to make.",
-                  "Understand the data, its limits and who’s affected.",
-                  "Build and compare practical approaches.",
-                  "Test the results and explain their limits.",
-                  "Give the team something they can use.",
-                ].map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ol>
+              <h3>How I lead</h3>
+              <p>
+                In residence, I learned to listen before giving directions in an
+                emergency. Playing cricket for Meraloma taught me when to let a
+                teammate make the call.
+              </p>
             </div>
           </div>
-          <h3>How I lead</h3>
-          <p>
-            As president of UBC’s Data Science Club, I bring industry speakers
-            and 150+ members together for workshops. In residence, I led five
-            advisors supporting 200+ students through everyday concerns and
-            emergencies.
-          </p>
-          <p>
-            Playing competitive cricket with Meraloma taught me when to take the
-            lead and when to give a teammate room to make the call.
-          </p>
           <a
             target="_blank"
             rel="noopener noreferrer"
