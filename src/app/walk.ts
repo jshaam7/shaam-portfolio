@@ -872,7 +872,7 @@ export function interior(
   const start = field ? 29 : hall ? 6.95 : 3.55;
   pos.set(0, 1.58 + rise(start), start);
   camera.rotation.order = "YXZ";
-  let yaw = 0,
+  let yaw = id === 0 ? Math.atan2(-points[0].x, start - points[0].z) : 0,
     pitch = hall ? -0.155 : field ? -0.08 : -0.06,
     drag: number[] | null = null;
   const ray = new T.Raycaster();

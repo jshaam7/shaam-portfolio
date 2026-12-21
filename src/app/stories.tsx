@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { dssg, work, projects, beyond, posts } from "../data/portfolio";
 import { Organization } from "./identity";
 import { GoogleCertificate, tracks, Courses, Credentials } from "./coursework";
@@ -12,9 +12,6 @@ type Open = (id: number, story?: boolean) => void;
 const entries = [...work, ...projects];
 const studies = [
   {
-    metric: "Application portfolio",
-    label: "BC Public Service · Business value assessment",
-    photo: "code",
     question: "What would you check before recommending a change?",
     choices: ["Similar applications", "Few users", "Aging technology"],
     examples: [
@@ -24,12 +21,9 @@ const studies = [
     ],
     why: "I standardized portfolio records and traced fields back to their sources. In reproducible notebooks, I compared keyword and semantic similarity and grouped related capabilities. Gaps in descriptions made some matches hard to interpret, so I turned them into questions for application owners.",
     result:
-      "I helped draft a business value assessment framework. It separates technical risk from service value and highlights the evidence teams need before recommending a fix, consolidation or retirement.",
+      "I helped design a framework to weigh the risks of retiring software against the value it delivers to the public.",
   },
   {
-    metric: "80% less",
-    label: "Manual survey review time",
-    photo: "midterm",
     question: "Two checks for comparability",
     choices: ["Match variables", "Validate synthetic data"],
     examples: [
@@ -38,12 +32,9 @@ const studies = [
     ],
     why: "I separated the question of which variables correspond from whether the synthetic data preserved the relationships under study.",
     result:
-      "I analyzed 1.3M household records. Automating variable matching cut manual review time by 80%.",
+      "My survey matching tool cut manual review time by 80%. I analyzed 1.3 million household records.",
   },
   {
-    metric: "200+ pages",
-    label: "Mortgage document length",
-    photo: "documents",
     question: "Where can extraction fail?",
     choices: ["Scanned text", "Field context"],
     examples: [
@@ -55,9 +46,6 @@ const studies = [
       "PaddleOCR gave the most complete extraction in my comparison. The pipeline turned long documents into structured fields.",
   },
   {
-    metric: "800K+ trips",
-    label: "Standardized in R",
-    photo: "cyclistic",
     question: "Compare riding habits",
     choices: ["Casual rider", "Member"],
     examples: [
@@ -69,9 +57,6 @@ const studies = [
       "I recommended weekend offers and flexible plans. A follow-up test could measure how many casual riders become members.",
   },
   {
-    metric: "82%",
-    label: "Held-out accuracy · 63 of 77",
-    photo: "matrix",
     question: "Inspect the classification errors",
     choices: ["Real images", "Altered images"],
     examples: [
@@ -83,9 +68,6 @@ const studies = [
       "The model classified 63 of 77 test images correctly. I’d prioritize missed alterations in the next evaluation.",
   },
   {
-    metric: "Finalist",
-    label: "BOLT Datathon",
-    photo: "analysis",
     question: "Test the outreach proposal",
     choices: ["Audience", "Forecast"],
     examples: [
@@ -94,104 +76,69 @@ const studies = [
     ],
     why: "I used Python to analyze 16,000+ customer records and proposed influencer outreach and Instagram Shopping for ages 20–35.",
     result:
-      "The proposal reached the datathon finals. The impression figures were projections.",
+      "My campaign proposal for shoppers aged 20–35 reached the BOLT finals.",
   },
 ];
-const challenges = [
-  "Similar descriptions can hide critical differences between public services.",
-  "Survey questions change across datasets, making household comparisons difficult.",
-  "A single misread scan can hide a key field in a long mortgage application.",
-  "Cyclistic needed a reason for casual riders to switch to an annual plan.",
-  "One accuracy score can hide how often a model flags genuine photos.",
-  "A limited budget meant choosing a customer segment and a channel together.",
-];
 const contributions = [
-  "I built a review workbook that lets application owners check potential overlaps against source records.",
-  "I automated survey matching and built a Shiny app to compare original and synthetic data.",
+  "I built a workbook for application owners to verify potential overlaps against the original records.",
+  "I also built a Shiny app so researchers could check whether synthetic data changed their conclusions.",
   "I compared three OCR engines and built a pipeline to retrieve relevant passages and extract fields.",
   "I standardized more than 800,000 trips in R and compared member and casual rides in Tableau.",
   "I trained a convolutional network to distinguish authentic and manipulated images.",
   "I compared sales and profit across five age groups and 15 product categories.",
 ];
-const decisions = [
-  "Should two similar applications be combined, or do they serve different needs?",
-  "Can researchers use synthetic data without changing their conclusions?",
-  "Which extraction method handles long documents reliably?",
-  "Which riders should Cyclistic target for membership?",
-  "Which classification errors deserve a closer look?",
-  "Where should the team invest its marketing budget?",
+const demos = [
+  "Try a fictional application review",
+  "Compare survey samples",
+  "Compare extraction methods",
+  "Explore rider habits",
+  "Inspect classification errors",
+  "Explore the campaign proposal",
 ];
 export function Study({ id, open }: { id: number; open: Open }) {
   const [choice, pick] = useState(0);
   const s = studies[id];
   return (
-    <section className="storyLab">
+    <section className="storyLab caseStudy">
       <small>
-        {entries[id].date} · {entries[id].org}
+        {id === 0 ? "BC Public Service" : entries[id].org} · {entries[id].date}
       </small>
       <h2>{entries[id].title}</h2>
-      <div className="studyHero">
-        <div>
-          <strong>{s.metric}</strong>
-          {s.label}
-        </div>
-        {id < 3 ? (
-          <Organization index={id} />
-        ) : id === 5 ? (
-          <EvidenceGraphic id={5} />
-        ) : (
-          <img
-            src={"/" + s.photo + ".webp"}
-            alt={
-              id === 4
-                ? "Confusion matrix for 77 test images"
-                : id === 3
-                  ? "Cyclistic Bike-Share"
-                  : ""
-            }
-          />
-        )}
-      </div>
-      <small>The challenge</small>
-      <p>{challenges[id]}</p>
-      <small>My contribution</small>
+      <p className="outcome">{s.result}</p>
       <p>{contributions[id]}</p>
-      <div className="caseDecision">
-        <small>The decision</small>
-        <h3>{decisions[id]}</h3>
-      </div>
-      {id === 0 ? (
-        <PortfolioDecision />
-      ) : (
-        <>
-          {" "}
-          <h3>{s.question}</h3>
-          <div className="storyButtons">
-            {s.choices.map((c, i) => (
-              <button
-                key={c}
-                aria-pressed={choice === i}
-                onClick={() => pick(i)}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-          <div aria-live="polite" className="insight">
-            {id === 4 && (
-              <progress
-                aria-label="Correct classifications"
-                value={choice ? 26 : 37}
-                max={choice ? 34 : 43}
-              />
-            )}
-            {s.examples[choice]}
-          </div>
-        </>
-      )}{" "}
-      {id === 1 && <SurveyPreview />}
-      <small>The outcome</small>
-      <p>{s.result}</p>
+      <details className="caseNotes">
+        <summary>{demos[id]}</summary>
+        {id === 0 ? (
+          <PortfolioDecision />
+        ) : (
+          <>
+            {" "}
+            <h3>{s.question}</h3>
+            <div className="storyButtons">
+              {s.choices.map((c, i) => (
+                <button
+                  key={c}
+                  aria-pressed={choice === i}
+                  onClick={() => pick(i)}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
+            <div aria-live="polite" className="insight">
+              {id === 4 && (
+                <progress
+                  aria-label="Correct classifications"
+                  value={choice ? 26 : 37}
+                  max={choice ? 34 : 43}
+                />
+              )}
+              {s.examples[choice]}
+            </div>
+          </>
+        )}{" "}
+        {id === 1 && <SurveyPreview />}
+      </details>
       <details className="caseNotes">
         <summary>Technical details</summary>
         <p>{s.why}</p>
@@ -244,8 +191,6 @@ export function Study({ id, open }: { id: number; open: Open }) {
             Explore original {id === 3 ? "charts" : "plots"} ↗
           </button>
         )}
-        <button onClick={() => open((id + 1) % 6, true)}>Next case →</button>
-        <button onClick={() => open(timeline)}>Timeline</button>
       </div>
     </section>
   );
@@ -389,6 +334,7 @@ export function Recruiter({
   const [track, choose] = useState(initial.track),
     [time, set] = useState(initial.step * 10),
     [playing, play] = useState(false);
+  const swipe = useRef<[number, number] | null>(null);
   const chapters = [technical, advisory, software][track];
   const index = Math.min(5, Math.floor(time / 10));
   useEffect(() => {
@@ -411,8 +357,12 @@ export function Recruiter({
   }
   return (
     <section className="storyLab brief">
-      <small>Recruiter mode · 60 seconds</small>
-      <div className="storyButtons">
+      <small>60-second overview</small>
+      <div
+        className="tourTracks"
+        role="group"
+        aria-label="Choose a career path"
+      >
         {[
           "Data & AI",
           "Product & consulting",
@@ -434,7 +384,32 @@ export function Recruiter({
           </button>
         ))}
       </div>
-      <div className="chapter" key={track + "-" + index}>
+      <div
+        className="chapter"
+        key={track + "-" + index}
+        onTouchStart={(e) => {
+          const t = e.touches[0];
+          swipe.current =
+            e.touches.length === 1 ? [t.clientX, t.clientY] : null;
+        }}
+        onTouchCancel={() => {
+          swipe.current = null;
+        }}
+        onTouchEnd={(e) => {
+          const start = swipe.current;
+          swipe.current = null;
+          if (!start) return;
+          const t = e.changedTouches[0],
+            dx = t.clientX - start[0];
+          if (
+            Math.abs(dx) < 50 ||
+            Math.abs(dx) < Math.abs(t.clientY - start[1]) * 1.5
+          )
+            return;
+          const next = index - Math.sign(dx);
+          if (next >= 0 && next < chapters.length) jump(next);
+        }}
+      >
         {target === 4 || target === 5 ? (
           <EvidenceGraphic id={target} />
         ) : (
@@ -459,7 +434,7 @@ export function Recruiter({
         )}
         <div aria-live="polite">
           <small>
-            0{index + 1} / 06　{tag}
+            {index + 1} of {chapters.length} · {tag}
           </small>
           <h2>{title}</h2>
           <p>{body}</p>
@@ -472,43 +447,27 @@ export function Recruiter({
               ? "Career timeline"
               : target === 11
                 ? "Get in touch"
-                : "Explore case study"}{" "}
+                : "View details"}{" "}
             →
           </button>
         </div>
       </div>
-      <label className="chapterPicker">
-        <progress max={6} value={index + 1} aria-label="Tour progress" />
-        <select
-          aria-label="Jump to chapter"
-          value={index}
-          onChange={(e) => jump(Number(e.target.value))}
+      <div className="tourControls">
+        <button
+          aria-label="Previous chapter"
+          disabled={!index}
+          onClick={() => jump(index - 1)}
         >
-          {chapters.map(([label], i) => (
-            <option key={label} value={i}>
-              {i + 1} / 6 · {label}
-            </option>
-          ))}
-        </select>
-      </label>
-      <div className="reel">
-        {chapters.map(([label], i) => (
-          <button
-            key={label}
-            aria-label={label}
-            aria-current={i === index ? "step" : undefined}
-            onClick={() => jump(i)}
-          >
-            <i
-              style={{
-                width: Math.min(100, Math.max(0, (time - i * 10) * 10)) + "%",
-              }}
-            />
-            {label}
-          </button>
-        ))}
-      </div>
-      <div className="storyButtons">
+          ← Back
+        </button>
+        <button
+          className="advance"
+          aria-label="Next chapter"
+          disabled={index === chapters.length - 1}
+          onClick={() => jump(index + 1)}
+        >
+          Next →
+        </button>
         <button
           className="playTour"
           onClick={() => {
@@ -522,21 +481,7 @@ export function Recruiter({
               ? "Replay"
               : time
                 ? "Play"
-                : "Start tour"}
-        </button>
-        <button
-          aria-label="Previous chapter"
-          disabled={!index}
-          onClick={() => jump(index - 1)}
-        >
-          ←
-        </button>
-        <button
-          aria-label="Next chapter"
-          disabled={index === 5}
-          onClick={() => jump(index + 1)}
-        >
-          →
+                : "Autoplay"}
         </button>
         <a
           href={

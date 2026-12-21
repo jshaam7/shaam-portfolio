@@ -31,7 +31,10 @@ export default function PortfolioView({
         <button onClick={close}>
           <span className="fullLabel">Explore </span>3D city →
         </button>
-        <ThemeSwitch />{" "}
+        <ThemeSwitch />
+        <button className="contactLink" onClick={() => open(11)}>
+          Contact
+        </button>
         <a
           target="_blank"
           rel="noopener noreferrer"
@@ -93,16 +96,15 @@ export default function PortfolioView({
               </h1>
               <p className="specialty">AI Analyst at the BC Public Service</p>
               <p>
-                I use AI and statistics to help government teams decide which
-                applications to keep, combine or retire.
+                I use data and AI to help government teams decide which software
+                to keep, combine or retire.
               </p>
-              <Impact open={open} />
               <div className="actions">
-                <button className="btn" onClick={() => open(tour)}>
-                  60s recruiter tour
+                <button className="btn" onClick={() => setTab(1)}>
+                  View my work ↓
                 </button>
-                <button className="link" onClick={() => open(11)}>
-                  Get in touch
+                <button className="link" onClick={() => open(tour)}>
+                  60-second overview →
                 </button>
               </div>
             </div>
@@ -120,14 +122,12 @@ export default function PortfolioView({
                   rel="noreferrer"
                   title="Opens in a new tab"
                 >
-                  UBC · BSc Statistics + Master of Management (B+MM) ↗
+                  UBC · Statistics + Management (B+MM) ↗
                 </a>
               </figcaption>
             </figure>
           </div>
-          <button className="nextSection" onClick={() => setTab(1)}>
-            View experience ↓
-          </button>
+          <Impact open={open} />
         </section>
         {[1, 2].map((tab) => (
           <section key={tab} data-section={tab} aria-label={sections[tab]}>
@@ -143,9 +143,7 @@ export default function PortfolioView({
               </>
             )}
 
-            <div
-              className={tab === 1 ? "folio-grid experienceList" : "folio-grid"}
-            >
+            <div className={tab === 1 ? "workRows" : "folio-grid projectRows"}>
               {(tab === 1 ? work : projects).map((entry, i) => (
                 <article key={entry.id}>
                   {tab === 1 ? (
@@ -164,7 +162,7 @@ export default function PortfolioView({
                   <h3>{entry.title}</h3>
                   <p>{entry.intro}</p>
                   <button onClick={() => open(tab === 1 ? i : i + 3, true)}>
-                    Case study →
+                    View details →
                   </button>
                   {entry.id === "bikes" && (
                     <p>
@@ -251,9 +249,9 @@ function Impact({ open }: { open: (id: number, story: boolean) => void }) {
   return (
     <div className="impact">
       {[
-        ["80%", "less review time"],
-        ["1.3M", "survey records"],
-        ["150+", "club members"],
+        ["80%", "less time reviewing surveys"],
+        ["1.3M", "household records analyzed"],
+        ["150+", "members in the club I lead"],
       ].map(([stat, label], i) => (
         <button
           key={label}
@@ -267,7 +265,7 @@ function Impact({ open }: { open: (id: number, story: boolean) => void }) {
           onClick={() => open(i === 2 ? 24 : 1, true)}
         >
           <strong>{stat}</strong>
-          {label} ↗
+          <span>{label}</span>
         </button>
       ))}
     </div>

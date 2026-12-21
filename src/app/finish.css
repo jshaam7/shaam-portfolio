@@ -129,20 +129,6 @@ html[data-theme="light"] .splash footer a {
     width: 74px;
     font-size: 12px;
   }
-  .brief .storyButtons:last-child {
-    display: grid;
-    grid-template-columns: 1fr 44px 44px 1fr;
-    gap: 4px;
-  }
-  .brief .storyButtons:last-child a:last-child {
-    grid-column: auto;
-    white-space: nowrap;
-    padding-inline: 2px;
-  }
-  .brief .storyButtons:first-of-type button {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
   .intro .headshot img {
     width: clamp(92px, 29vw, 136px);
     height: auto;
@@ -189,14 +175,6 @@ html[data-theme="light"] .splash footer a {
   }
   .trackShort {
     display: inline;
-  }
-  .brief .storyButtons:first-of-type {
-    grid-template-columns: 1fr 1.4fr 1fr;
-    gap: 4px;
-  }
-  .brief .storyButtons:first-of-type button {
-    padding: 4px 1px;
-    overflow-wrap: normal;
   }
   .brief .chapter > div:not(.proof) {
     max-height: none;
@@ -256,18 +234,12 @@ html[data-theme="light"] .splash footer a {
   flex: 1;
   min-height: auto;
 }
-.nextSection,
 .archive summary {
   color: var(--accent);
   font-weight: 700;
   min-height: 44px;
   padding: 12px 0;
   cursor: pointer;
-}
-.nextSection {
-  align-self: center;
-  font-size: 14px;
-  margin-top: 12px;
 }
 .archive {
   border-top: 1px solid var(--border);
@@ -323,13 +295,7 @@ html[data-theme="light"] .splash footer a {
 .folio-body .course-link {
   min-height: 44px;
 }
-.experienceList {
-  margin-top: 16px;
-}
 @media (max-width: 760px) {
-  .experienceList .organization:not(.org3) {
-    height: 106px;
-  }
   .folio-body .course-link {
     font-size: 14px;
     margin-right: 12px;

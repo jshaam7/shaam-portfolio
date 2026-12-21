@@ -16,40 +16,6 @@
   font-size: 21px;
   margin: 15px 0;
 }
-.studyHero {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  align-items: center;
-  border-radius: 15px;
-  background: #112b37;
-  color: #b7e5da;
-  overflow: hidden;
-  font-size: 14px;
-}
-.studyHero div {
-  padding: clamp(12px, 3vw, 23px);
-}
-.studyHero strong {
-  display: block;
-  font-size: clamp(21px, 4vw, 32px);
-  line-height: 1.12;
-  letter-spacing: -0.04em;
-  color: white;
-  margin: 5px 0;
-}
-.storyLab .studyHero img {
-  width: 100%;
-  height: 165px;
-  object-fit: cover;
-  border-radius: 0;
-  margin: 0;
-}
-.studyHero img[src*="matrix"],
-.studyHero img[src*="tableau"],
-.studyHero img[src*="midterm"] {
-  object-fit: contain;
-  background: white;
-}
 .storyButtons {
   display: flex;
   gap: 6px;
@@ -125,15 +91,9 @@
   font-size: 18px;
 }
 @media (max-width: 520px) {
-  .studyHero {
-    grid-template-columns: 1.6fr 1fr;
-  }
   .storyButtons button,
   .storyButtons a {
     padding: 9px;
-  }
-  .storyLab .studyHero img {
-    height: 140px;
   }
 }
 .cityMenu {

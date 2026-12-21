@@ -6,6 +6,7 @@ import "./navigation.css";
 import "./polish.css";
 import "./refine.css";
 import "./finish.css";
+import "./editorial.css";
 import { profile } from "../data/portfolio";
 const title = profile.name + " | Data, AI & Product Strategy";
 const description =

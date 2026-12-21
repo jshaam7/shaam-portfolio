@@ -11,14 +11,6 @@
   text-wrap: balance;
   line-height: 1.45;
 }
-.intro .impact {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-block: 1px solid var(--border);
-  padding: 14px 0;
-  margin: 18px 0;
-  gap: 10px;
-}
 .impact button {
   align-content: start;
   display: grid;
@@ -53,8 +45,7 @@
   margin-bottom: 0;
 }
 .proof,
-.brief .chapter > .proof,
-.studyHero > .proof {
+.brief .chapter > .proof {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -106,8 +97,7 @@
   background: #292957;
   color: #ffc888;
 }
-.brief .chapter > .proof,
-.studyHero > .proof {
+.brief .chapter > .proof {
   height: 100%;
   border-radius: 0;
   padding: 10px;
@@ -191,28 +181,13 @@
   padding: 6px;
   flex: 1;
 }
-.brief .storyButtons .playTour {
-  width: 129px;
-}
-.brief .storyButtons button,
-.brief .storyButtons a,
 .chapterLink,
-.reel button,
 .folio-top > a,
 .intro .actions > * {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-}
-.reel button {
-  display: block;
-}
-.brief .storyButtons:last-child {
-  flex-wrap: wrap;
-}
-.brief .storyButtons:first-of-type button {
-  font-size: 13px;
 }
 .brief .chapter b {
   display: block;
@@ -244,11 +219,6 @@
     font-size: clamp(26px, 8.1vw, 42px);
     margin: 10px 0;
   }
-  .intro .impact {
-    gap: 8px;
-    margin: 14px 0;
-    padding: 10px 0;
-  }
   .impact button {
     font-size: 12px;
   }
@@ -265,29 +235,6 @@
   }
   .folio-body .intro .actions > * {
     font-size: 13px;
-  }
-  .brief .storyButtons:first-of-type {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr 1.4fr;
-    clear: both;
-  }
-  .brief .storyButtons:first-of-type button {
-    font-size: 12px;
-    padding: 5px;
-    line-height: 1.2;
-  }
-  .brief .storyButtons:last-child {
-    display: grid;
-    grid-template-columns: 1.32fr 44px 44px 1fr 1fr;
-    gap: 4px;
-  }
-  .brief .storyButtons:last-child .playTour {
-    width: auto;
-    white-space: normal;
-  }
-  .brief .storyButtons:last-child a {
-    margin: 0;
-    text-align: center;
   }
   .brief .chapter {
     grid-template-rows: 96px 328px;
@@ -315,27 +262,6 @@
   .brief .matrixProof i {
     width: 4px;
     height: 4px;
-  }
-  .storyLab .studyHero > .proof strong {
-    font-size: 19px;
-  }
-  .storyLab .studyHero > .proof svg {
-    width: 100%;
-  }
-  .brief .reel {
-    margin: 6px 0;
-  }
-}
-@media (max-width: 370px) {
-  .brief .storyButtons:last-child {
-    grid-template-columns: 1fr 44px 44px;
-  }
-  .brief .storyButtons:last-child a:last-child {
-    grid-column: span 2;
-  }
-  .brief .storyButtons:last-child > * {
-    font-size: 11px !important;
-    padding-inline: 1px !important;
   }
 }
 /* Street navigation */
@@ -560,40 +486,6 @@ body .credentials > a > img[src$="google.svg"] {
   color: var(--accent);
   font-weight: 700;
 }
-.folio .experienceList:has(article) {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.experienceList article:first-child {
-  grid-column: 1/-1;
-  border-top: 3px solid var(--accent);
-}
-@media (min-width: 761px) {
-  .experienceList article:first-child {
-    display: grid;
-    grid-template-columns: 30% 1fr;
-    align-items: center;
-    column-gap: 4%;
-    padding: 28px;
-  }
-  .experienceList article:first-child .organization {
-    grid-column: 1;
-    grid-row: 1/7;
-    height: 100%;
-  }
-  .experienceList article:first-child > :not(.organization) {
-    grid-column: 2;
-    justify-self: start;
-    max-width: 70ch;
-  }
-}
-.caseDecision {
-  margin-top: 20px;
-}
-.storyLab .caseDecision h3 {
-  margin: 5px 0;
-  line-height: 1.3;
-}
-.chapterPicker,
 .city .wayfinder .mapMenu {
   display: none;
 }
@@ -620,41 +512,6 @@ body .credentials > a > img[src$="google.svg"] {
     padding: 10px;
   }
 }
-@media (max-width: 760px) {
-  .folio .experienceList:has(article) {
-    grid-template-columns: 100%;
-  }
-  .brief .reel {
-    display: none;
-  }
-  .chapterPicker {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-block: 8px;
-  }
-  .chapterPicker progress {
-    width: 0;
-    min-width: 0;
-    flex: 1;
-    accent-color: var(--accent);
-    height: 8px;
-  }
-  .chapterPicker select {
-    max-width: 76%;
-    min-height: 44px;
-    padding: 6px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--surface);
-    color: var(--ink);
-    font: inherit;
-    font-size: 14px;
-  }
-  .brief .storyButtons:last-child {
-    grid-template-columns: 1.4fr 44px 44px 1fr 1fr;
-  }
-}
 @media (max-width: 520px) {
   .folio nav {
     display: flex;
@@ -664,11 +521,6 @@ body .credentials > a > img[src$="google.svg"] {
   .folio nav button {
     padding-inline: 0;
     font-size: clamp(10px, 2.85vw, 13px);
-  }
-}
-@media (max-width: 370px) {
-  .brief .storyButtons:last-child {
-    grid-template-columns: 1fr 44px 44px;
   }
 }
 .city .wayfinder .mapMenu,

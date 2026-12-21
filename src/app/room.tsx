@@ -19,12 +19,19 @@ type Piece = {
   action?: number;
   symbol?: string;
 };
+const employers = [
+  "BC Government",
+  "UBC Data Science Institute",
+  "Extern + Outamation",
+  "UBC Housing",
+  "UBC Data Science Club",
+];
 const video = "https://www.youtube.com/watch?v=o6oWk0pg4yk";
 const rooms: Piece[][] = [
   [
     ...work.map((entry, i) => ({
       name: entry.title,
-      caption: entry.org + " · " + [entry.intro, ...entry.detail].join(" "),
+      caption: entry.intro,
 
       href: i === 1 ? video : undefined,
     })),
@@ -436,20 +443,11 @@ export default function Room({
           key={p.name}
           onClick={() => set(i)}
         >
-          {i + 1} ·{" "}
-          {id === 0
-            ? [
-                "AI Analyst",
-                "Data Science",
-                "AI Engineering",
-                "Senior RA",
-                "DSCI President",
-              ][i]
-            : p.name}
+          {i + 1} · {id === 0 ? employers[i] : p.name}
         </button>
       ))}
       <div className="walkbar">
-        <button onClick={exit}>Exit</button>
+        <button onClick={exit}>City</button>
         {["ArrowLeft", "KeyW", "KeyS", "ArrowRight"].map((k, i) => (
           <button
             key={k}
@@ -463,7 +461,9 @@ export default function Room({
             {["↶", "↑", "↓", "↷"][i]}
           </button>
         ))}
-        <button onClick={() => open(nextStop(id))}>Next →</button>
+        <button onClick={() => open(nextStop(id))} className="nextRoom">
+          {["Projects", "UBC", "Cricket", "Work"][destinations.indexOf(id)]} →
+        </button>
       </div>
       {id === 7 ? (
         <button className="visitStation" onClick={() => set(0)}>
@@ -493,11 +493,11 @@ export default function Room({
             }}
           >
             <option value="" disabled>
-              {id === 1 ? "Choose an exhibit" : "Choose a workstation"}
+              {id === 1 ? "Choose an exhibit" : "Choose an employer"}
             </option>
             {pieces.map((piece, i) => (
               <option key={piece.name} value={i}>
-                {i + 1} · {piece.name}
+                {i + 1} · {id === 0 ? employers[i] : piece.name}
               </option>
             ))}
           </select>
@@ -534,7 +534,10 @@ export default function Room({
             )}
             {item.caption && <p>{item.caption}</p>}
             {id === 0 && focus !== null && focus < 3 && (
-              <WorkMonitor station={focus} />
+              <details className="caseNotes">
+                <summary>Try an example</summary>
+                <WorkMonitor station={focus} />
+              </details>
             )}
             {id === 1 && focus === 1 && (
               <>
@@ -614,7 +617,9 @@ export default function Room({
               </button>
             )}
             {item.action !== undefined && item.action !== 8 && (
-              <button onClick={() => open(item.action!)}>Explore more →</button>
+              <button onClick={() => open(item.action!)}>
+                {focus === 0 ? "View dashboard" : "View plots"} →
+              </button>
             )}
             <button className="link" onClick={() => set(null)}>
               {id === 7 ? "Back to the pitch" : "Back to exhibits"}

@@ -72,8 +72,7 @@
 .folio .course-link {
   margin-right: 16px;
 }
-.organization,
-.storyLab .studyHero .organization {
+.organization {
   position: relative;
   display: flex;
   width: 100%;
@@ -88,8 +87,7 @@
 .organization.org4 {
   background: linear-gradient(135deg, #004691, #070b50);
 }
-body .organization img,
-body .storyLab .studyHero .organization img {
+body .organization img {
   width: 100%;
   height: 100%;
   max-height: none;
@@ -114,8 +112,7 @@ body .organization.org2 img + img {
   border-left: 1px solid #dce1ea;
   height: 44%;
 }
-body .organization.org1 img,
-body .storyLab .studyHero .organization.org1 img {
+body .organization.org1 img {
   width: min(78%, 248px);
   object-fit: cover;
   aspect-ratio: 1;
@@ -222,47 +219,6 @@ body .organization.org3 a {
   padding: 4px 0;
   font-weight: 700;
 }
-.reel {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 7px;
-  margin: 18px 0;
-}
-.reel button {
-  position: relative;
-  color: var(--secondary);
-  padding: 12px 0 2px;
-  font-size: 12px;
-  font-weight: 700;
-}
-.reel button:before,
-.reel i {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 4px;
-  border-radius: 5px;
-  background: var(--border);
-  width: 100%;
-}
-.reel i,
-.storyButtons .playTour {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-.reel [aria-current] {
-  color: var(--accent);
-}
-.reel [aria-current]:before {
-  background: var(--control);
-}
-.brief .storyButtons:first-of-type {
-  margin-right: 40px;
-}
-.brief .storyButtons a:first-of-type {
-  margin-left: auto;
-}
 @media (max-width: 740px) {
   .intro .headshot {
     justify-self: start;
@@ -294,21 +250,6 @@ body .organization.org3 a {
   }
   .chapter img[src*="dsci"] {
     padding: 0;
-  }
-  .reel {
-    grid-template-columns: repeat(3, 1fr);
-    margin: 12px 0;
-  }
-  .brief .storyButtons {
-    gap: 5px;
-  }
-  .brief .storyButtons button,
-  .brief .storyButtons a {
-    font-size: 12px;
-    padding: 8px;
-  }
-  .brief .storyButtons:first-of-type {
-    margin-right: 0;
   }
   dialog.showcase:has(.brief) > div {
     padding: 18px;
@@ -495,18 +436,6 @@ dialog.splash::backdrop {
 }
 .splash footer button:hover {
   background: #ffad69;
-}
-.brief .storyButtons .playTour {
-  width: 100px;
-  white-space: nowrap;
-}
-@media (max-width: 740px) {
-  .brief .storyButtons:last-child > :is(a, button) {
-    padding-inline: 5px;
-  }
-  .brief .storyButtons .playTour {
-    width: 70px;
-  }
 }
 .splash.dispersing :is(header, footer) {
   opacity: 0;

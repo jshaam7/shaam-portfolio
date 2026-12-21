@@ -1,0 +1,607 @@
+/* Keep the reading surface quiet. Copper marks actions and current positions. */
+.landing .folio-top button:not(.theme-toggle) {
+  color: var(--accent);
+  background: none;
+  padding-inline: 0;
+  font-weight: 650;
+}
+.landing .folio-top .contactLink {
+  margin: 0;
+}
+.landing .folio-top :is(a, button):hover,
+.folio-body button.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.landing .folio-top {
+  padding-block: 12px;
+}
+.landing nav button {
+  font-weight: 600;
+}
+.landing :is(small, .roleDate),
+.storyLab > small,
+.brief .chapter small,
+.inspect > div > small {
+  font:
+    550 14px/1.45 "Montserrat Variable",
+    sans-serif;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--secondary);
+}
+.landing h2,
+.storyLab h2 {
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.folio .intro h1 {
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  font-size: clamp(36px, 4.8vw, 60px);
+}
+.folio .intro .availability {
+  color: var(--accent);
+  font-weight: 600;
+}
+.folio .intro .specialty {
+  font-weight: 600;
+  margin-top: 24px;
+}
+.folio .intro p:not(.specialty) {
+  max-width: 46ch;
+}
+.folio .intro .headshot img {
+  box-shadow: none;
+  border: 0;
+  border-radius: 3px;
+  width: min(30vw, 38dvh, 360px);
+}
+.folio .intro figcaption {
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.folio .intro figcaption a {
+  color: var(--secondary);
+  text-underline-offset: 3px;
+}
+.folio .intro .actions .btn {
+  border: 0;
+  border-radius: 6px;
+  padding: 14px 20px;
+}
+.folio .intro .actions button {
+  min-height: 44px;
+  font-weight: 650;
+}
+.folio .impact {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  gap: 24px;
+  margin: 24px 0 8px;
+  padding-top: 20px;
+}
+.folio .impact button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  min-height: 44px;
+  font-weight: 500;
+}
+.impact button span {
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.folio .impact strong {
+  font-size: clamp(30px, 3.5vw, 48px);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  font-weight: 650;
+}
+.workRows {
+  margin-top: 8px;
+}
+.folio .workRows article {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 28px;
+  padding: 24px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
+}
+.folio .workRows article:first-child {
+  border-top: 2px solid var(--accent);
+}
+.workRows article .organization {
+  grid-column: 1;
+  grid-row: 1/4;
+  height: 88px;
+  border-radius: 5px;
+}
+.workRows .organization.org4 img {
+  height: 76px;
+  width: 76px;
+}
+.workRows .organization.org3 a {
+  font-size: 9px;
+  padding: 3px;
+  right: 2px;
+  bottom: 2px;
+}
+.workRows article :is(h3, p, small) {
+  grid-column: 2;
+}
+.folio .workRows article h3 {
+  font-size: clamp(18px, 2vw, 23px);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.folio .workRows article:first-child h3 {
+  font-size: clamp(22px, 2.35vw, 30px);
+}
+.workRows article p {
+  max-width: 62ch;
+  line-height: 1.55;
+}
+.workRows article time {
+  grid-column: 3;
+  grid-row: 1;
+  text-align: right;
+}
+.workRows article > button,
+.workRows article > a {
+  grid-column: 3;
+  justify-self: end;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+.workRows article > button {
+  grid-row: 2/4;
+}
+.workRows article:has(> a) > button {
+  grid-row: 2;
+}
+.workRows article > a {
+  grid-row: 3;
+}
+.folio .workRows .leadership {
+  margin: 32px 0 14px;
+}
+.folio .projectRows {
+  gap: 24px;
+}
+.folio .projectRows article {
+  border: 0;
+  background: none;
+  padding: 0;
+  gap: 8px;
+}
+.folio .projectRows article > small {
+  margin-top: 8px;
+}
+.folio .projectRows article h3 {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.projectRows article p {
+  line-height: 1.55;
+}
+.folio .projectRows article > button {
+  min-height: 44px;
+  margin: 0;
+}
+.storyLab.caseStudy > small,
+.storyLab.brief > small {
+  display: block;
+  max-width: calc(100% - 108px);
+  min-height: 40px;
+}
+.storyLab.caseStudy > h2 {
+  margin: 12px 0;
+  font-size: clamp(25px, 3.5vw, 36px);
+}
+.storyLab.caseStudy .outcome {
+  color: var(--ink);
+  font-size: clamp(17px, 1.6vw, 21px);
+  font-weight: 550;
+  line-height: 1.45;
+  max-width: 56ch;
+  border-left: 3px solid var(--accent);
+  padding-left: 16px;
+  margin: 20px 0;
+}
+.storyLab.caseStudy > p {
+  max-width: 65ch;
+}
+.caseStudy .caseNotes {
+  margin: 0;
+  padding: 0;
+  border-bottom: 0;
+}
+.caseNotes summary {
+  color: var(--accent);
+  font-weight: 600;
+}
+.caseStudy > .storyButtons {
+  border-top: 1px solid var(--border);
+  margin: 0;
+  padding-top: 12px;
+}
+.caseStudy > .storyButtons a {
+  border: 0;
+  padding: 8px 0;
+  margin-right: 12px;
+  color: var(--accent);
+  background: none;
+}
+.caseStudy > .storyButtons a:hover {
+  text-decoration: underline;
+}
+.tourTracks,
+.tourControls {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.tourTracks {
+  border-bottom: 1px solid var(--border);
+  margin: 8px 0 16px;
+}
+.tourTracks button,
+.tourControls > * {
+  min-height: 44px;
+  line-height: 1.35;
+  color: var(--secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+.tourTracks button {
+  border-bottom: 2px solid transparent;
+}
+.tourTracks button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.tourControls {
+  margin-top: 12px;
+}
+.tourControls .advance {
+  padding: 0 18px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 6px;
+}
+.tourControls button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.tourControls a {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+}
+.tourControls button:not(:disabled):hover,
+.tourControls a:hover {
+  text-decoration: underline;
+}
+.storyLab.brief .chapter {
+  background: var(--canvas);
+  color: var(--ink);
+  border-radius: 6px;
+  touch-action: pan-y pinch-zoom;
+  grid-template-rows: minmax(360px, auto);
+}
+.storyLab.brief .chapter p {
+  color: var(--secondary);
+}
+.storyLab.brief .chapter :is(small, b, .chapterLink) {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+.storyLab.brief .chapter h2 {
+  font-weight: 650;
+  line-height: 1.14;
+}
+.storyLab.brief .chapter .chapterLink {
+  min-height: 44px;
+}
+.storyLab.brief .chapter img.fit {
+  padding: 8%;
+  background: white;
+}
+.walkroom .walkbar .nextRoom {
+  color: var(--accent);
+  font-weight: 700;
+}
+.walkroom .walkbar button {
+  border-radius: 6px;
+}
+.walkroom .walkbar,
+.walkroom .stationDock,
+.walkroom .visitStation {
+  border-radius: 10px;
+}
+.walkroom .inspect .organization {
+  height: 100px;
+}
+@media (max-width: 900px) {
+  .folio .impact button {
+    display: grid;
+    gap: 6px;
+  }
+  .folio .workRows article {
+    grid-template-columns: 108px 1fr auto;
+    column-gap: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .folio .intro h1 {
+    font-size: clamp(24px, 7.5vw, 48px);
+  }
+  .folio .intro .specialty {
+    margin-top: 12px;
+  }
+  .folio .intro .headshot img {
+    width: clamp(88px, 28vw, 126px);
+  }
+  .folio .intro .actions {
+    gap: 12px;
+    margin: 8px 0;
+  }
+  .folio .intro .actions .btn {
+    padding: 10px 12px;
+  }
+  .folio .impact {
+    gap: 12px;
+    padding-top: 16px;
+    margin-top: 16px;
+  }
+  .folio .impact button {
+    font-size: 13px;
+  }
+  .folio .impact strong {
+    font-size: clamp(25px, 7vw, 34px);
+  }
+
+  .folio .workRows article {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 4px 14px;
+    padding-block: 18px;
+  }
+  .workRows article .organization {
+    height: 62px;
+    grid-row: 1/3;
+  }
+  .workRows .organization.org4 img {
+    height: 54px;
+    width: 54px;
+  }
+  .workRows article small,
+  .workRows article time {
+    font-size: 12px;
+  }
+  .workRows article time {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: left;
+  }
+  .workRows article :is(h3, p) {
+    grid-column: 1/-1;
+  }
+  .folio .workRows article h3 {
+    margin-top: 6px;
+  }
+  .folio .workRows article > button,
+  .folio .workRows article > a {
+    grid-column: 1/-1;
+    grid-row: auto;
+    justify-self: start;
+    min-height: 44px;
+  }
+  .folio .workRows article:has(> a) > button {
+    grid-row: auto;
+  }
+  .tourTracks {
+    gap: 10px;
+    justify-content: space-between;
+  }
+  .tourTracks button {
+    font-size: 13px;
+  }
+  .tourControls {
+    gap: 10px;
+    justify-content: space-between;
+  }
+  .tourControls > * {
+    font-size: 13px;
+  }
+  .tourControls a {
+    margin: 0;
+  }
+  .tourControls .advance {
+    padding-inline: 12px;
+  }
+  .storyLab.brief .chapter {
+    grid-template-columns: 1fr;
+    grid-template-rows: 96px minmax(264px, auto);
+  }
+  .storyLab.brief .chapter img.fit {
+    padding: 8px;
+  }
+  .storyLab.brief .chapter > img {
+    min-height: 0;
+    height: 96px;
+  }
+  .storyLab.brief .chapter > div:not(.proof) {
+    padding: 16px;
+    overflow: visible;
+  }
+  .storyLab.brief .chapter h2 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 370px) {
+  .walkroom .walkbar {
+    gap: 0;
+    padding: 2px;
+  }
+  .walkroom .walkbar button {
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+  .tourTracks button,
+  .tourControls > * {
+    font-size: 12px;
+  }
+  .tourControls {
+    gap: 6px;
+  }
+  .tourControls .advance {
+    padding-inline: 7px;
+  }
+  .folio .intro .actions {
+    gap: 8px;
+  }
+  .folio .intro .actions button {
+    font-size: 12px;
+  }
+}
+.landing .workRows article,
+.landing .projectRows article {
+  box-shadow: none;
+}
+.storyLab.caseStudy > .storyButtons:empty {
+  display: none;
+}
+.storyLab.caseStudy > .storyButtons > a:first-child,
+.storyLab.caseStudy > .storyButtons > a {
+  background: none;
+  color: var(--accent);
+  padding: 8px 0;
+  box-shadow: none;
+  border: none;
+}
+.storyLab.caseStudy > .storyButtons > a:hover {
+  text-decoration: underline;
+}
+.storyLab.brief .tourTracks button {
+  word-break: normal;
+  overflow-wrap: normal;
+  line-height: 1.25;
+}
+.storyLab.brief .tourTracks button:last-child {
+  white-space: nowrap;
+}
+.storyLab.brief .tourTracks button:hover {
+  color: var(--accent);
+}
+@media (max-width: 760px) {
+  .landing .folio-body > [data-section="0"] {
+    min-height: auto;
+    padding-bottom: 22px;
+  }
+  .landing .folio-body .intro {
+    flex: none;
+    gap: 24px;
+  }
+  .landing .folio-top .contactLink {
+    display: none;
+  }
+  .folio .impact {
+    padding-top: 24px;
+  }
+  .folio .workRows article:has(> a) > button {
+    grid-column: 1;
+    white-space: nowrap;
+  }
+  .folio .workRows article:has(> button) > a {
+    grid-column: 2;
+    justify-self: end;
+  }
+  .storyLab.brief .tourTracks {
+    clear: both;
+  }
+  .storyLab.brief .chapter p {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .storyLab.brief .chapter .chapterLink {
+    margin-top: 8px;
+  }
+  .storyLab.brief .chapter b {
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  .landing .folio-body .intro {
+    gap: 14px;
+  }
+  .folio .impact {
+    padding-top: 16px;
+  }
+  .storyLab.brief > small {
+    clear: none;
+    font-size: 13px;
+  }
+  dialog.showcase:has(.brief) > div {
+    padding: 12px;
+  }
+  .storyLab.brief .tourTracks {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    margin: 4px 0 8px;
+  }
+  .storyLab.brief .tourTracks button:first-child {
+    white-space: nowrap;
+  }
+  .storyLab.brief .chapter {
+    grid-template-rows: 96px minmax(236px, auto);
+  }
+  .storyLab.brief .chapter > img {
+    height: 96px;
+  }
+  .storyLab.brief .chapter > div:not(.proof) {
+    padding: 12px;
+  }
+  .storyLab.brief .chapter h2 {
+    font-size: 19px;
+    margin: 6px 0;
+  }
+  .storyLab.brief .chapter p {
+    font-size: 14px;
+    margin: 6px 0;
+  }
+  .tourControls {
+    margin-top: 4px;
+  }
+  .folio .workRows article:has(> a) > button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) {
+  .storyLab.brief .chapter > .matrixProof {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-content: center;
+    justify-items: center;
+    column-gap: 16px;
+    height: 96px;
+  }
+  .storyLab.brief .matrixProof > div {
+    grid-area: 1 / 2 / 4 / 3;
+  }
+}
