@@ -94,7 +94,7 @@ export default function PortfolioView({
                 <br />
                 Jayakumaran
               </h1>
-              <p className="specialty">AI Analyst at the BC Public Service</p>
+              <p className="specialty">AI Analyst Co-op at the BC Public Service</p>
               <p>
                 I use data and AI to help government teams decide which software
                 to keep, combine or retire.
