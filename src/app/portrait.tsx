@@ -9,6 +9,7 @@ export default function Portrait() {
       location.pathname !== "/" ||
       location.hash ||
       location.search ||
+      history.state?.folio?.scroll != null ||
       window.scrollY > 0 ||
       document.querySelector("dialog[open]")
     )

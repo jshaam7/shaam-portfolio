@@ -7,14 +7,20 @@ import { ThemeSwitch, Organization } from "./identity";
 import { tour, timeline } from "./stories";
 import Stack from "./stack";
 import Repositories from "./repositories";
-const sections = ["Overview", "Experience", "Projects", "Tech stack"];
+const sections = ["Overview", "Experience", "Projects", "Tech stack", "About"];
 export default function PortfolioView({
   tab,
   setTab,
+  about,
+  contact,
+  onSection,
   open,
   close,
 }: {
   tab: number;
+  about: React.ReactNode;
+  contact: React.ReactNode;
+  onSection: (i: number) => void;
   setTab: (i: number) => void;
   open: (id: number, story?: boolean) => void;
   close: () => void;
@@ -48,14 +54,33 @@ export default function PortfolioView({
           <button key={name} aria-pressed={tab === i} onClick={() => setTab(i)}>
             <span className="fullLabel">{name}</span>
             <span className="shortLabel">
-              {["Home", "Work", "Projects", "Stack"][i]}
+              {["Home", "Work", "Projects", "Stack", "About"][i]}
             </span>
           </button>
         ))}
-        <button onClick={() => open(9)}>About</button>
       </nav>
-      <div className="folio-body" key={tab}>
-        {tab === 0 ? (
+      <div
+        className="folio-body"
+        tabIndex={0}
+        role="region"
+        aria-label="Portfolio"
+        onScroll={({ currentTarget: list }) => {
+          const edge = list.scrollTop + Math.min(120, list.clientHeight * 0.2);
+          let current = 0;
+          for (const section of list.querySelectorAll<HTMLElement>(
+            "[data-section]",
+          )) {
+            if (section.offsetTop > edge) break;
+            current = Number(section.dataset.section);
+          }
+          onSection(
+            list.scrollTop + list.clientHeight >= list.scrollHeight - 2
+              ? sections.length - 1
+              : current,
+          );
+        }}
+      >
+        <section data-section="0" aria-label="Overview">
           <div className="intro">
             <div>
               <small className="availability">
@@ -103,10 +128,12 @@ export default function PortfolioView({
               </figcaption>
             </figure>
           </div>
-        ) : tab === 3 ? (
-          <Stack />
-        ) : (
-          <>
+          <button className="nextSection" onClick={() => setTab(1)}>
+            View experience ↓
+          </button>
+        </section>
+        {[1, 2].map((tab) => (
+          <section key={tab} data-section={tab} aria-label={sections[tab]}>
             <h2>{tab === 2 ? "Featured projects" : sections[tab]}</h2>
             {tab === 1 && (
               <>
@@ -114,13 +141,11 @@ export default function PortfolioView({
                   Career timeline →
                 </button>
                 <button className="course-link" onClick={() => open(6, true)}>
-                  UBC · Selected coursework ↗
+                  UBC coursework →
                 </button>
               </>
             )}
-            {tab === 1 && (
-              <h3 className="groupTitle">Professional experience</h3>
-            )}
+
             <div
               className={tab === 1 ? "folio-grid experienceList" : "folio-grid"}
             >
@@ -213,11 +238,21 @@ export default function PortfolioView({
                 <button className="link" onClick={() => open(13)}>
                   Explore the project gallery →
                 </button>
-                <Repositories open={(i) => open(i, i < 6)} />
+                <details className="archive">
+                  <summary>More projects and demos</summary>
+                  <Repositories open={(i) => open(i, i < 6)} />
+                </details>
               </>
             )}
-          </>
-        )}
+          </section>
+        ))}
+        <div data-section="3">
+          <Stack />
+        </div>
+        <div data-section="4" className="aboutFlow">
+          {about}
+          {contact}
+        </div>
       </div>
     </div>
   );

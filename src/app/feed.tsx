@@ -17,8 +17,10 @@ export function useFeed() {
   const [cards, set] = useState(snapshot);
   useEffect(() => {
     const controller = new AbortController();
+    let pending = false;
     async function refresh() {
-      if (document.hidden) return;
+      if (document.hidden || pending) return;
+      pending = true;
       try {
         const response = await fetch("/api/repos", {
           signal: controller.signal,
@@ -31,6 +33,8 @@ export function useFeed() {
           );
       } catch {
         /* Keep the most recent successful feed. */
+      } finally {
+        pending = false;
       }
     }
     refresh();

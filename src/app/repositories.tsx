@@ -17,13 +17,17 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
     <section>
       <input
         type="search"
-        style={{ padding: 12, width: "100%", fontSize: 16, borderRadius: 8 }}
         aria-label="Search other projects"
         placeholder="Search other projects by name, topic or tool"
         value={query}
         onChange={(e) => set(e.target.value)}
       />
-      <p aria-live="polite">{query && results.length + " matches"}</p>
+      <p aria-live="polite">
+        {query &&
+          (results.length
+            ? results.length + (results.length === 1 ? " match" : " matches")
+            : "No matches. Try a project name or a tool such as Java.")}
+      </p>
       <div className="repo-grid">
         {results.map(({ slug, title, tech, description, image, updated }) =>
           slug === "hotel-guest-management-system" ? (
@@ -45,7 +49,6 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
           ) : slug === "totem-networking-night" ? (
             <article key={slug} className="row">
               <Preview slug={slug} tech={tech} />
-              <button onClick={() => open(1)}>Compare samples →</button>
               <b>{repos[slug][0]}</b>
               <span>{repos[slug][2]}</span>
               <button onClick={() => open(22)}>Try the directory →</button>

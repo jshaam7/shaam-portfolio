@@ -159,7 +159,12 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
             ?.focus({ preventScroll: true });
       }
       const list = document.querySelector<HTMLElement>(".landing .folio-body");
-      if (list && state.scroll != null) list.scrollTop = state.scroll;
+      if (list && !panel?.open) {
+        const section = list.querySelector<HTMLElement>(
+          `[data-section="${route.tab}"]`,
+        );
+        list.scrollTop = state.scroll ?? section?.offsetTop ?? 0;
+      }
       if (state.focus != null) {
         const root = panel?.open
           ? panel
@@ -188,11 +193,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
             scroll,
             top: panel?.scrollTop,
             focus,
-            tab: document.querySelector(".landing")
-              ? tabs.indexOf(location.pathname) >= 0
-                ? tabs.indexOf(location.pathname)
-                : (existing.tab ?? 0)
-              : existing.tab,
+            tab: existing.tab ?? parsePath().tab,
           },
         },
         "",
@@ -205,7 +206,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
           back: !replace,
           fromTour: parsePath().id === tour,
           city: !!document.querySelector(".city:not(.behind)"),
-          tab: existing.tab ?? Math.max(0, tabs.indexOf(location.pathname)),
+          tab: existing.tab ?? parsePath().tab,
           scroll,
         };
     history[replace ? "replaceState" : "pushState"](
@@ -342,7 +343,14 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
           <Portrait />
           <PortfolioView
             tab={tab}
+            about={panels[1]}
+            contact={panels[3]}
             setTab={(i) => navigate(tabs[i])}
+            onSection={(i) => {
+              if (selected !== null || i === tab) return;
+              setTab(i);
+              history.replaceState({ folio: { tab: i } }, "", tabs[i]);
+            }}
             open={open}
             close={enterCity}
           />

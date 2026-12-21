@@ -3,7 +3,7 @@ import City from "./city";
 import { profile as p } from "../data/portfolio";
 function Footer() {
   return (
-    <footer id="contact">
+    <footer className="contact">
       <div className="wrap">
         <small>Contact</small>
         <h2>Let’s build something meaningful.</h2>
@@ -50,10 +50,6 @@ export default function Page() {
                 Management makes me ask who will use it. At UBC, that meant
                 going beyond analyzing household surveys and building an app
                 researchers could use to check synthetic data themselves.
-              </p>
-              <p>
-                I’m looking for co-ops and internships in data science,
-                analytics, AI/ML, product and technology consulting.
               </p>
             </div>
             <div>

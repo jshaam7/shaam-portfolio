@@ -1,7 +1,13 @@
 import { destinations } from "./stops";
 
 export const rooms = ["work", "projects", "coursework", "cricket"];
-export const tabs = ["/#portfolio", "/experience", "/projects", "/tech-stack"];
+export const tabs = [
+  "/#portfolio",
+  "/experience",
+  "/projects",
+  "/tech-stack",
+  "/#about",
+];
 export const tracks = ["data-ai", "consulting", "software"];
 const stories = [
   "/work/bc-government",
@@ -72,7 +78,7 @@ export function parsePath() {
     room,
     station,
     id: id === -1 || id === 8 ? null : id,
-    tab: Math.max(0, tabs.indexOf(path)),
+    tab: Math.max(0, tabs.indexOf(path === "/" ? path + location.hash : path)),
     track: Math.max(0, tracks.indexOf(part)),
     step: /^[1-6]$/.test(n) ? Number(n) - 1 : 0,
   };
