@@ -237,7 +237,7 @@ export default function Portrait() {
         <span>Shaam</span>
       </header>
       <footer>
-        <small>AI Analyst · BC Public Service</small>
+        <small>AI Analyst Co-op · BC Public Service</small>
         <div>
           <button>
             View portfolio <span aria-hidden="true">↓</span>
