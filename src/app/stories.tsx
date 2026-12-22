@@ -1,105 +1,126 @@
 "use client";
-import { imageGroups, imageTest } from "../data/classification";
+import { imageGroups } from "../data/classification";
 import { useEffect, useState, useRef } from "react";
-import { dssg, work, projects, beyond, posts } from "../data/portfolio";
+import {
+  bcMinistryUrl,
+  dssg,
+  work,
+  projects,
+  beyond,
+  posts,
+} from "../data/portfolio";
 import { Organization } from "./identity";
 import { GoogleCertificate, tracks, Courses, Credentials } from "./coursework";
 import "./stories.css";
 import { EvidenceGraphic, PortfolioDecision, SurveyPreview } from "./evidence";
+
 export const tour = 20,
   timeline = 21;
 export const features = ["Recruiter mode", "Career timeline"];
 type Open = (id: number, story?: boolean) => void;
 const entries = [...work, ...projects];
-const studies = [
+
+const studyDemos: {
+  choices?: string[];
+  examples?: string[];
+}[] = [
+  {},
   {
-    why: "I cleaned application records, compared keywords and grouped descriptions by meaning. Owners could check each match against the original records.",
-    result:
-      "I helped BC teams weigh the cost of replacing software against the risk of disrupting public services.",
+    choices: ["Survey matching", "Synthetic validation"],
+    examples: [
+      "Sentence-transformer embeddings plus reranking match survey questions across dictionaries, cutting manual review time by 80%.",
+      "An R Shiny validation app compares statistical estimates and relationships across synthetic vs original data on 1.3M household records.",
+    ],
   },
   {
-    choices: ["Survey questions", "Synthetic data"],
+    choices: ["RAG extraction", "OCR benchmark"],
     examples: [
-      "I used sentence embeddings to find survey questions that asked the same thing in different words.",
-      "Two datasets can have the same average spending but tell different stories about spending and life satisfaction.",
+      "Built a LlamaIndex and PyMuPDF RAG pipeline extracting structured fields from 200+ page mortgage applications.",
+      "Compared PaddleOCR, EasyOCR, and Tesseract on scanned mortgage pages — PaddleOCR produced the most complete text.",
     ],
-    why: "I compared regression estimates, confidence intervals and weighted results to see whether the findings held up.",
-    result: "My matching tool cut manual survey review time by 80%.",
-  },
-  {
-    choices: ["Scanned text", "Field context"],
-    examples: [
-      "I cleaned up scans before testing PaddleOCR, EasyOCR and Tesseract.",
-      "A mortgage file can contain dozens of dates. My tool finds the relevant passage before choosing a date.",
-    ],
-    why: "I checked the scanned text first, then the search results. That helped me trace missing fields to the right step.",
-    result:
-      "I built a tool that pulls key fields from mortgage files over 200 pages long.",
   },
   {
     choices: ["Casual rider", "Member"],
     examples: [
-      "Casual rides often lasted over an hour.",
-      "Members rode mostly on weekdays and averaged under 20 minutes per trip.",
+      "Casual rides often lasted over an hour and peaked on weekends.",
+      "Annual members rode mainly on weekdays and averaged under 20 minutes per trip.",
     ],
-    why: "I cleaned the trip records in R and used Tableau to compare ride length by day and membership type.",
-    result:
-      "I proposed a weekend plan for casual riders, who took longer trips than members.",
   },
   {
     choices: ["Real images", "Altered images"],
     examples: [
-      `${imageGroups[0].correct} of ${imageGroups[0].total} real images were correctly classified. The model flagged the rest as altered.`,
-      `The model detected ${imageGroups[1].correct} of ${imageGroups[1].total} altered images.`,
+      `${imageGroups[0].correct} of ${imageGroups[0].total} real images were correctly classified; 6 real images were flagged as altered.`,
+      `The model detected ${imageGroups[1].correct} of ${imageGroups[1].total} altered images and missed 8 alterations.`,
     ],
-    why: "I prepared images in OpenCV and trained a convolutional neural network with max pooling and dropout.",
-    result: `My model correctly classified ${imageTest.correct} of ${imageTest.total} test images.`,
   },
   {
     choices: ["Audience", "Forecast"],
     examples: [
-      "I compared sales, units sold and profit across five age groups to choose an audience.",
-      "I projected a rise from 60,000 to 120,000 impressions. I’d test purchases against a control group.",
+      "Compared sales, units sold, and profit across five age groups and 15 product categories to target ages 20–35.",
+      "Projected a rise from 60,000 to 120,000 impressions with a holdout control group plan to test conversions.",
     ],
-    why: "I used Python to compare 15 product categories and proposed Instagram Shopping and influencer partnerships.",
-    result:
-      "My campaign proposal for shoppers aged 20–35 reached the BOLT finals.",
   },
 ];
-const contributions = [
-  "I built a workbook that lets teams check whether two apps do the same job.",
-  "I analyzed 1.3 million household records and built an app to check whether synthetic data changed the findings.",
-  "Of the three tools I tested, PaddleOCR gave the most complete results from scans.",
-  "I compared ride times across more than 800,000 trips.",
-  "It missed eight altered images and flagged six real ones.",
-  "I analyzed 16,000+ customer records to choose the audience.",
-];
+
 const demos = [
   "Try a sample decision",
-  "Compare survey samples",
-  "How I handled scans and dates",
+  "Inspect matching & validation",
+  "Compare RAG & OCR steps",
   "Compare ride lengths",
   "Inspect classification errors",
   "Audience and forecast",
 ];
+
 export function Study({ id, open }: { id: number; open: Open }) {
   const [choice, pick] = useState(0);
-  const s = studies[id];
+  const entry = entries[id];
+  const s = studyDemos[id];
+
   return (
     <section className="storyLab caseStudy">
       <small>
-        {id === 0 ? "BC Public Service" : entries[id].org} · {entries[id].date}
+        {entry.org} · {entry.date}
       </small>
-      <h2>{entries[id].title}</h2>
-      <p className="outcome">{s.result}</p>
-      <p>{contributions[id]}</p>
+      <h2>{entry.title}</h2>
+
+      <dl className="caseSummary modalSummary">
+        <div>
+          <dt>Problem</dt>
+          <dd>{entry.problem}</dd>
+        </div>
+        <div>
+          <dt>What I built</dt>
+          <dd>{entry.built}</dd>
+        </div>
+        <div>
+          <dt>Result</dt>
+          <dd>{entry.result}</dd>
+        </div>
+        <div>
+          <dt>Tools</dt>
+          <dd>{entry.tools}</dd>
+        </div>
+      </dl>
+
+      {entry.access === "restricted" && (
+        <p className="accessNote">
+          <strong>Access restricted</strong> — internal government code and data
+          cannot be published publicly.
+        </p>
+      )}
+      {entry.access === "partial" && (
+        <p className="accessNote">
+          <strong>Partial access</strong> — NLP variable-matching code is public
+          on GitHub; the DSSG lab validation repository requires access.
+        </p>
+      )}
+
       <details className="caseNotes">
         <summary>{demos[id]}</summary>
         {id === 0 ? (
           <PortfolioDecision />
         ) : (
           <>
-            {" "}
             <div className="storyButtons" role="group" aria-label={demos[id]}>
               {s.choices?.map((c, i) => (
                 <button
@@ -122,21 +143,17 @@ export function Study({ id, open }: { id: number; open: Open }) {
               {s.examples?.[choice]}
             </div>
           </>
-        )}{" "}
+        )}
         {id === 1 && <SurveyPreview />}
       </details>
-      <details className="caseNotes">
-        <summary>Technical details</summary>
-        <p>{s.why}</p>
-        <b>{entries[id].tools}</b>
-      </details>
+
       <div className="storyButtons">
         {id === 3 && <GoogleCertificate />}
         {id === 0 && (
           <a
             target="_blank"
             rel="noopener noreferrer"
-            href="https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/ministries/citizens-services"
+            href={bcMinistryUrl}
             title="Opens in a new tab"
           >
             Ministry website ↗
@@ -181,90 +198,95 @@ export function Study({ id, open }: { id: number; open: Open }) {
     </section>
   );
 }
+
 type Chapter = [string, string, string, string, string, number];
+
 const research: Chapter = [
   "Research",
-  "80% less manual review",
-  "I automated survey matching with embeddings and built a Shiny app to validate synthetic data.",
-  "R Shiny · Statistical validation",
+  "80% less manual review across 1.3M records",
+  "Modeled 1.3M household records in R (LightGBM + statistics), automated survey variable matching with sentence transformers and reranking, and shipped an R Shiny validation app.",
+  "R · LightGBM · R Shiny · Sentence Transformers",
   "org/institute",
   1,
 ];
+
 const leadership: Chapter = [
   "Leadership",
-  "Five advisors, 200+ residents",
-  "I led the residence team through emergencies and helped students resolve conflicts.",
-  "Team leadership · Conflict resolution",
+  "Team of 5 supporting 200+ residents",
+  "As Senior Residence Advisor, I led five residence advisors through emergencies and student conflicts.",
+  "Team leadership · Crisis response",
   "totem",
   timeline,
 ];
+
 const club: Chapter = [
   "Collaboration",
-  "Leading a club of 150+ members",
-  "As UBC Data Science Club president, I bring students and industry speakers together for technical workshops.",
-  "Available for a Summer 2027 co-op",
+  "150+ members & $8K club budget",
+  "As President of the UBC Data Science Club, I organize technical workshops and connect students with industry speakers.",
+  "Available for a May–Aug 2027 co-op",
   "org/dsci",
   11,
 ];
+
 const technical: Chapter[] = [
   [
-    "AI",
-    "Finding apps with similar roles",
-    "I used Python to find apps with similar descriptions and asked owners to check the matches.",
-    "BC government · Python · Text analysis",
+    "Applied AI",
+    "71.9% → 100% entity resolution & 2,112 apps",
+    "Built a Python/PostgreSQL/Neo4j/Docker assessment pipeline for 2,112 BC government apps and LoRA fine-tuned Qwen3.5-2B (71.9% → 100%) and a 27B model (99.48%) on NVIDIA DGX Spark.",
+    "Python · LoRA · PostgreSQL · Neo4j · Docker",
     "org/gov",
     0,
   ],
   research,
   [
+    "Extraction",
+    "RAG & OCR over 200+ page mortgage files",
+    "Built a LlamaIndex + PyMuPDF RAG pipeline at Extern / Outamation and compared PaddleOCR, EasyOCR, and Tesseract (PaddleOCR most complete).",
+    "LlamaIndex · PyMuPDF · PaddleOCR · RAG",
+    "org/out",
+    2,
+  ],
+  [
     "Evaluation",
-    "What 82% accuracy misses",
-    "The model missed eight altered images and flagged six real ones.",
+    "Auditing CNN errors (63 of 77 test images)",
+    "Trained a TensorFlow/OpenCV CNN baseline and analyzed false negatives (8 missed edits) vs false positives (6 real photos flagged).",
     "Python · TensorFlow · OpenCV",
     "matrix",
     4,
   ],
-  [
-    "Extraction",
-    "Finding fields in long documents",
-    "I tested three OCR tools to extract fields from 200-page mortgage files at Outamation.",
-    "OCR · Retrieval-augmented generation",
-    "org/out",
-    2,
-  ],
   leadership,
   club,
 ];
+
 const advisory: Chapter[] = [
   [
-    "Advisory",
-    "Which applications should stay?",
-    "I helped BC teams compare migration costs with the impact of losing a service.",
-    "BC government · Portfolio strategy",
+    "Portfolio strategy",
+    "Evaluating 2,112 government applications",
+    "Built a data and graph assessment pipeline helping BC Ministry of Citizens’ Services teams make modernization, consolidation, and retirement decisions.",
+    "BC Ministry of Citizens’ Services · Strategy",
     "org/gov",
     0,
   ],
   [
-    "Research",
-    "Can researchers trust the data?",
-    "My Shiny app lets UBC researchers check whether synthetic data changes their findings.",
-    "UBC Data Science Institute · Product design",
+    "Research product",
+    "Can researchers trust synthetic survey data?",
+    "Shipped an R Shiny validation app over 1.3M household records so researchers can check whether synthetic data preserves statistical findings.",
+    "UBC Data Science Institute · R Shiny",
     "org/institute",
     1,
   ],
-
   [
-    "Product",
+    "Product analytics",
     "A weekend offer for casual riders",
-    "Casual riders took longer trips. I used 800,000+ rides to make the case for a flexible plan.",
-    "Google Data Analytics Certificate · Tableau",
+    "Analyzed 800,000+ bike-share trips in R and Tableau to propose a flexible weekend plan for casual riders.",
+    "R · Tableau · Google Data Analytics Certificate",
     "cyclistic",
     3,
   ],
   [
     "Strategy",
-    "A finalist proposal at BOLT",
-    "I compared profits across 15 product categories and recommended a campaign for shoppers aged 20–35.",
+    "BOLT Datathon finalist proposal",
+    "Compared profit across 15 product categories and 16,000+ customer records to recommend a targeted campaign for ages 20–35.",
     "16,000+ records · Python",
     "analysis",
     5,
@@ -272,42 +294,44 @@ const advisory: Chapter[] = [
   leadership,
   club,
 ];
+
 const software: Chapter[] = [
   [
-    "Portfolio",
-    "Tracing application data",
-    "I linked each potential match to its source so BC teams could check the evidence.",
-    "Python · Data quality · Traceability",
+    "Pipelines & LLMs",
+    "2,112 apps & 1,000 synthetic records",
+    "Built a containerized Python, PostgreSQL, and Neo4j pipeline plus a synthetic generation pipeline (170 sources → 1,000 records, 5/5 validation checks).",
+    "Python · PostgreSQL · Neo4j · Docker · LoRA",
     "org/gov",
     0,
   ],
   [
     "Validation",
-    "Comparing survey results",
-    "I built a Shiny app to compare regression estimates from original and synthetic surveys.",
-    "R Shiny · Statistical validation",
+    "R Shiny synthetic data evaluation app",
+    "Built statistical validation workflows in R comparing synthetic vs original survey estimates across 1.3M records.",
+    "R · LightGBM · R Shiny",
     "org/institute",
     1,
   ],
-  technical[3],
+  technical[2],
   [
-    "Platform",
-    "Who can update a profile?",
-    "I protected organizer edits with signed sessions and wrote four access tests for Career Connections.",
+    "Web platform",
+    "Career Connections event directory",
+    "Built a searchable React and TypeScript directory with organizer controls and permission tests for Totem Park Networking Night.",
     "React · TypeScript · Netlify",
     "totem",
     22,
   ],
   [
     "Persistence",
-    "Keeping bookings across shifts",
-    "My Java app restores bookings after a restart and logs changes for the next shift.",
+    "Hotel guest management in Java",
+    "Built a Java desktop app with JSON persistence and event logging across front-desk shifts.",
     "Java · Object-oriented design · JSON",
     "hotel",
     23,
   ],
   club,
 ];
+
 export function Recruiter({
   open,
   initial,
@@ -406,9 +430,11 @@ export function Recruiter({
                 ? "UBC Data Science Institute"
                 : photo === "org/out"
                   ? "Outamation"
-                  : photo === "cyclistic"
-                    ? "Cyclistic Bike-Share"
-                    : ""
+                  : photo === "org/gov"
+                    ? "Government of British Columbia"
+                    : photo === "cyclistic"
+                      ? "Cyclistic Bike-Share"
+                      : ""
             }
             className={
               photo.startsWith("org/") ||
@@ -480,39 +506,41 @@ export function Recruiter({
           download
           title="Download this track’s résumé"
         >
-          Résumé ↓
+          Track PDF ↓
         </a>
       </div>
     </section>
   );
 }
+
 const order = [5, 4, 3, 2, 1, 0];
 const milestones = [
   [
-    "Technology strategy",
-    "I moved from comparing data to weighing the risks of changing services people depend on.",
+    "Applied AI & ML engineering",
+    "Evaluated 2,112 government applications and LoRA fine-tuned Qwen3.5-2B (71.9% → 100%) and a 27B model (99.48%) on NVIDIA DGX Spark.",
   ],
   [
-    "Research tools",
-    "I turned statistical checks into an interface researchers could use on their own.",
+    "Data science & statistical validation",
+    "Modeled 1.3M household records in R, cut manual variable review time by 80%, and built an R Shiny synthetic data validation app.",
   ],
   [
-    "Document engineering",
-    "I learned to trace extraction errors back to document layout and preprocessing.",
+    "Document AI & RAG engineering",
+    "Built a LlamaIndex + PyMuPDF RAG pipeline over 200+ page mortgage files and benchmarked three OCR engines.",
   ],
   [
     "Product analytics",
-    "I connected riding habits to a membership offer and a way to test it.",
+    "Analyzed 800,000+ bike-share trips in R and Tableau to propose a flexible weekend membership plan.",
   ],
   [
-    "Machine learning",
-    "I learned how an accuracy score can hide the types of mistakes a model makes.",
+    "Computer vision evaluation",
+    "Audited false negatives and false positives on a TensorFlow/OpenCV CNN baseline (63 of 77 test images).",
   ],
   [
-    "Business analysis",
-    "A finalist pitch taught me to turn customer segments into a recommendation.",
+    "Business analytics",
+    "Segmented 16,000+ retail customer records across 15 product categories for a BOLT Datathon finalist proposal.",
   ],
 ];
+
 export function Timeline({ open }: { open: Open }) {
   const [selected, pick] = useState(0);
   return (

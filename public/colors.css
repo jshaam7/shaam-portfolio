@@ -1,38 +1,76 @@
 :root {
   color-scheme: light;
-  --canvas: #f8f8fa;
+  /* Hallmark Console (paper colourway — light) */
+  --canvas: #f7f6f2;
   --surface: #ffffff;
-  --layer: #f0eee7;
-  --border: #d9d6ca;
-  --control: #687875;
-  --ink: #1c211f;
-  --secondary: #414742;
-  --muted: #5c605b;
-  --accent: #b3370c;
-  --hover: #862509;
+  --layer: #eeede7;
+  --border: #d7d5cc;
+  --control: #5f6672;
+  --ink: #171a20;
+  --secondary: #3a404c;
+  --muted: #525966;
+  --accent: #9a4708;
+  --hover: #733404;
   --on-accent: #ffffff;
-  --tint: #b3370c10;
-  --chart-1: #326695;
-  --chart-2: #af581d;
-  --chart-3: #147868;
-  --chart-4: #895386;
+  --tint: #9a470812;
+  --cool: #1e56a0;
+  --cool-soft: #1e56a012;
+  --ok: #1b6b46;
+  --chart-1: #24578a;
+  --chart-2: #9a4708;
+  --chart-3: #176b5a;
+  --chart-4: #764473;
+  --mark-bg: #ffffff;
+
+  /* Shared typography, radius, spacing, and motion tokens */
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --radius-card: 12px;
+  --radius-media: 8px;
+  --radius-control: 8px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-base: 240ms;
 }
+
 [data-theme="dark"] {
   color-scheme: dark;
-  --canvas: #0e0e10;
-  --surface: #1e1e21;
-  --layer: #29292e;
-  --border: #37373c;
-  --control: #94949d;
-  --ink: #ffffff;
-  --secondary: #e1e1e5;
-  --muted: #bbbbc5;
-  --accent: #ff875e;
-  --hover: #ffac8e;
-  --on-accent: #160b08;
-  --tint: #ff875e18;
-  --chart-1: #80b7e4;
-  --chart-2: #eead69;
-  --chart-3: #62c8b3;
-  --chart-4: #da9fd2;
+  /* Hallmark Console (graphite colourway — dark) */
+  --canvas: #13161b;
+  --surface: #1b1f26;
+  --layer: #232832;
+  --border: #2f3642;
+  --control: #8c96a8;
+  --ink: #f1f3f7;
+  --secondary: #cbd2de;
+  --muted: #9ea8b8;
+  --accent: #e5a04b;
+  --hover: #f2bb72;
+  --on-accent: #181209;
+  --tint: #e5a04b18;
+  --cool: #85b4e8;
+  --cool-soft: #85b4e818;
+  --ok: #4cc38a;
+  --chart-1: #85b4e8;
+  --chart-2: #e5a04b;
+  --chart-3: #5ec4ad;
+  --chart-4: #d49bcb;
+  --mark-bg: #ffffff;
 }

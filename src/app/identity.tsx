@@ -25,7 +25,6 @@ export function ThemeSwitch() {
     window.addEventListener("storage", update);
     return () => {
       observer.disconnect();
-
       window.removeEventListener("storage", update);
     };
   }, []);
@@ -52,20 +51,33 @@ export function ThemeSwitch() {
   );
 }
 
-const visuals = [
-  ["gov.png", "Government of British Columbia"],
-  ["institute.png", "UBC Data Science Institute"],
-  ["extern.svg", "Extern"],
-  ["housing.webp", "Dene House at Totem Park, UBC"],
-  ["dsci.png", "UBC Data Science Club"],
+const visuals: readonly [string, string, number, number][] = [
+  ["gov-card.png", "Government of British Columbia", 240, 93],
+  ["institute-card.png", "UBC Data Science Institute", 160, 160],
+  ["extern.svg", "Extern", 96, 32],
+  ["housing.webp", "Dene House at Totem Park, UBC", 240, 160],
+  ["dsci.png", "UBC Data Science Club", 150, 150],
 ];
+
 export function Organization({ index }: { index: number }) {
-  const [file, alt] = visuals[index];
+  const [file, alt, width, height] = visuals[index];
   return (
     <div className={"organization org" + index}>
-      <img src={"/org/" + file} alt={alt} loading="lazy" />
+      <img
+        src={"/org/" + file}
+        alt={alt}
+        width={width}
+        height={height}
+        loading="lazy"
+      />
       {index === 2 && (
-        <img src="/org/out.png" alt="Outamation" loading="lazy" />
+        <img
+          src="/org/out-card.png"
+          alt="Outamation"
+          width="240"
+          height="25"
+          loading="lazy"
+        />
       )}
       {index === 3 && (
         <a

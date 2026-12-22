@@ -1,4 +1,3 @@
-import "@fontsource-variable/montserrat";
 import "@fontsource-variable/manrope";
 import "./style.css";
 import "./theme.css";
@@ -8,17 +7,23 @@ import "./refine.css";
 import "./finish.css";
 import "./editorial.css";
 import "./orbit.css";
+import "./console.css";
+import { Analytics } from "@vercel/analytics/next";
 import { profile } from "../data/portfolio";
-const title = profile.name + " | Data, AI & Product Strategy";
+
+const title = profile.name + " | Data Science, Applied AI & Product";
 const description =
-  "Vancouver-based UBC Statistics and Management student seeking a May–August 2027 co-op in data science, applied AI, product or technology consulting.";
+  "Vancouver-based UBC BSc Statistics + Master of Management (B+MM) student and AI Analyst Co-op at BC Ministry of Citizens’ Services. Seeking May–Aug 2027 co-ops in data science, applied AI, ML engineering, or product/tech consulting.";
+
 const image = {
   url: profile.site + "/shaam-linkedin.png",
   width: 2400,
   height: 1254,
-  alt: "Shaam Purushothaman Jayakumaran, Portfolio · Data science, AI and product strategy",
+  alt: "Shaam Purushothaman Jayakumaran — Data Science, Applied AI & Product Strategy Portfolio",
 };
+
 export const metadata = {
+  metadataBase: new URL(profile.site),
   twitter: { card: "summary_large_image", title, description, images: [image] },
   title,
   description,
@@ -31,6 +36,34 @@ export const metadata = {
     images: [image],
   },
 };
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: profile.site,
+  image: profile.site + "/speaking.webp",
+  jobTitle: "AI Analyst Co-op",
+  worksFor: {
+    "@type": "Organization",
+    name: "BC Ministry of Citizens' Services",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "University of British Columbia",
+  },
+  sameAs: [profile.linkedin, profile.github],
+  knowsAbout: [
+    "Data Science",
+    "Applied AI",
+    "Machine Learning Engineering",
+    "LoRA Fine-Tuning",
+    "Retrieval-Augmented Generation",
+    "Statistics",
+    "Product Strategy",
+  ],
+};
+
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -40,8 +73,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             __html: `(()=>{let t;try{t=localStorage.getItem("portfolio-theme")}catch{}document.documentElement.dataset.theme=t==="light"?"light":"dark"})()`,
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

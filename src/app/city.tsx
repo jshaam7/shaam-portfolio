@@ -1,4 +1,6 @@
 "use client";
+import dynamic from "next/dynamic";
+import { track } from "@vercel/analytics";
 import { useRef, useState, useEffect } from "react";
 import { destinations } from "./stops";
 import { Scorecards } from "./cricket";
@@ -17,8 +19,6 @@ import {
   timeline,
 } from "./stories";
 import { ThemeSwitch } from "./identity";
-import Room from "./room";
-import Gallery from "./gallery";
 import {
   projectUrl,
   exhibits,
@@ -27,6 +27,9 @@ import {
   profile,
   beyond,
 } from "../data/portfolio";
+
+const Room = dynamic(() => import("./room"), { ssr: false });
+const Gallery = dynamic(() => import("./gallery"), { ssr: false });
 
 const stops = [
   work[0],
@@ -166,9 +169,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
         list.scrollTop = state.scroll ?? section?.offsetTop ?? 0;
       }
       if (state.focus != null) {
-        const root = panel?.open
-          ? panel
-          : document.querySelector("main:not(.behind)");
+        const root = panel?.open ? panel : document.querySelector("main");
         root
           ?.querySelectorAll<HTMLElement>("button,a,summary")
           [state.focus]?.focus({ preventScroll: true });
@@ -177,9 +178,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
   }
   function navigate(url: string, replace = false) {
     const panel = dialog.current;
-    const root = panel?.open
-      ? panel
-      : document.querySelector("main:not(.behind)");
+    const root = panel?.open ? panel : document.querySelector("main");
     const focus = Array.from(
       root?.querySelectorAll("button,a,summary") || [],
     ).indexOf(document.activeElement!);
@@ -205,7 +204,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
       : {
           back: !replace,
           fromTour: parsePath().id === tour,
-          city: !!document.querySelector(".city:not(.behind)"),
+          city: !!document.querySelector("main.city"),
           tab: existing.tab ?? parsePath().tab,
           scroll,
         };
@@ -217,7 +216,11 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
     sync();
   }
   function open(i: number, story = false) {
-    navigate(i === 12 ? tabs[0] : pathFor(i, story));
+    const targetPath = i === 12 ? tabs[0] : pathFor(i, story);
+    try {
+      track("portfolio_open", { path: targetPath });
+    } catch {}
+    navigate(targetPath);
   }
   function dismiss() {
     if (history.state?.folio?.back) history.back();
@@ -355,11 +358,8 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
           />
         </main>
       )}
-      <main
-        role={city ? "main" : "presentation"}
-        className={city ? "city" : "city behind"}
-        data-motion={motion ? "on" : "off"}
-      >
+      {city && (
+        <main className="city" data-motion={motion ? "on" : "off"}>
         <header className="hud">
           <button
             aria-label="About Shaam"
@@ -622,7 +622,9 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
             </span>
           )}
         </div>
-        <dialog
+      </main>
+      )}
+      <dialog
           className={
             selected !== null && selected < 8 && !reading
               ? "suite"
@@ -707,7 +709,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                     >
                       {k}
                       {k === "Synthetic-data-validation"
-                        ? " (access required)"
+                        ? " (access restricted)"
                         : ""}{" "}
                       ↗
                     </a>
@@ -761,7 +763,6 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
             </div>
           )}
         </dialog>
-      </main>
     </Feed.Provider>
   );
 }
