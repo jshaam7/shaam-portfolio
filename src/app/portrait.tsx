@@ -231,7 +231,7 @@ export default function Portrait({ onClose }: { onClose: () => void }) {
         <span>Shaam</span>
       </header>
       <footer>
-        <small>AI Analyst · BC Public Service</small>
+        <small>AI Analyst Co-op · BC Public Service</small>
         <div>
           <button>
             Back to portfolio <span aria-hidden="true">↓</span>

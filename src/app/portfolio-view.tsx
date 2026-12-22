@@ -91,7 +91,7 @@ export default function PortfolioView({
                 Hey, I’m Shaam<span>.</span>
               </h1>
               <p>
-                I study statistics at UBC. As an AI analyst at the BC Public
+                I study statistics at UBC. As an AI Analyst Co-op at the BC Public
                 Service, I help teams decide which software to keep, combine or
                 retire.
               </p>

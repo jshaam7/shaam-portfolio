@@ -94,7 +94,7 @@ export const dssg = "https://dsi.ubc.ca/data-science-social-good/2026";
 export const work: Entry[] = [
   {
     id: "bc",
-    title: "AI Analyst Co-op Intern",
+    title: "AI Analyst Co-op",
     org: "Ministry of Citizens’ Services, BC Public Service Agency",
     date: "Sept 2026 – Present",
     intro:
