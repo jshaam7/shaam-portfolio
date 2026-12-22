@@ -384,6 +384,44 @@ body .workRows .organization.org3 a {
   display: block;
 }
 
+.caseVisualLink {
+  display: block;
+  position: relative;
+  border-radius: var(--radius-media);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.caseVisualLink img {
+  border: none;
+  border-radius: 0;
+}
+
+.caseVisualLink:hover {
+  border-color: var(--accent);
+}
+
+.visualBadge {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.caseVisualLink:hover .visualBadge {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .caseMetricCard {
   background: var(--layer);
   border: 1px solid var(--border);

@@ -40,11 +40,6 @@ export const repos = {
     "Python",
     "Customer segmentation and digital outreach recommendation across 16K+ records.",
   ],
-  "Synthetic-data-validation": [
-    "Synthetic data validation",
-    "DSSG · R Shiny",
-    "Built validation routines comparing synthetic and original survey estimates in an R Shiny app.",
-  ],
   "system-one-models-research": [
     "System One models",
     "Research guide",
@@ -94,7 +89,7 @@ export type Entry = {
   built: string;
   result: string;
   tools: string;
-  access?: "restricted" | "partial";
+  access?: "restricted";
   links: Repo[];
 };
 
@@ -109,6 +104,8 @@ export type FeaturedProject = {
   secondaryMetric?: string;
   image?: string;
   imageAlt?: string;
+  imageHref?: string;
+  imageLabel?: string;
   problem: string;
   built: string;
   result: string;
@@ -118,6 +115,7 @@ export type FeaturedProject = {
 };
 
 export const dssg = "https://dsi.ubc.ca/data-science-social-good/2026";
+export const dssgVideo = "https://www.youtube.com/watch?v=o6oWk0pg4yk";
 export const bcMinistryUrl =
   "https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/ministries/citizens-services";
 
@@ -154,8 +152,7 @@ export const work: Entry[] = [
     result:
       "Cut manual survey review time by 80% and delivered reproducible statistical validation across 1.3M household records.",
     tools: "R, LightGBM, R Shiny, Python, Sentence Transformers, Reranking",
-    access: "partial",
-    links: ["nlp-variable-matching", "Synthetic-data-validation"],
+    links: ["nlp-variable-matching"],
   },
   {
     id: "documents",
@@ -216,8 +213,9 @@ export const featuredProjects: FeaturedProject[] = [
     headlineLabel: "Manual survey review · 1.3M records",
     secondaryMetric: "LightGBM + R Shiny validation app",
     image: "/midterm.webp",
-    imageAlt: "UBC Data Science for Social Good project presentation",
-    accessLabel: "NLP repo public · Lab repo access restricted",
+    imageAlt: "Watch UBC Data Science for Social Good project presentation",
+    imageHref: dssgVideo,
+    imageLabel: "Watch presentation ↗",
   }),
   makeFeatured(2, {
     id: "mortgage-rag",
@@ -279,10 +277,7 @@ export const projects: Entry[] = [
   },
 ];
 
-export const projectUrl = (slug: string) =>
-  slug === "Synthetic-data-validation"
-    ? "https://github.com/susmatlab/Synthetic-data-validation"
-    : profile.github + "/" + slug;
+export const projectUrl = (slug: string) => profile.github + "/" + slug;
 
 export const skills: Record<string, string[]> = {
   "Applied AI & LLMs": [

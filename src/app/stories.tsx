@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import {
   bcMinistryUrl,
   dssg,
+  dssgVideo,
   work,
   projects,
   beyond,
@@ -108,12 +109,6 @@ export function Study({ id, open }: { id: number; open: Open }) {
           cannot be published publicly.
         </p>
       )}
-      {entry.access === "partial" && (
-        <p className="accessNote">
-          <strong>Partial access</strong> — NLP variable-matching code is public
-          on GitHub; the DSSG lab validation repository requires access.
-        </p>
-      )}
 
       <details className="caseNotes">
         <summary>{demos[id]}</summary>
@@ -163,7 +158,7 @@ export function Study({ id, open }: { id: number; open: Open }) {
           <a
             target="_blank"
             rel="noopener noreferrer"
-            href="https://www.youtube.com/watch?v=o6oWk0pg4yk"
+            href={dssgVideo}
             title="Opens in a new tab"
           >
             Watch DSSG talk ↗

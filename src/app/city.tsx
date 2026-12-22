@@ -80,6 +80,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
   } | null>(null);
   const [picker, showPicker] = useState(false);
   const activeRoute = useRef(-1);
+  const scrollLock = useRef(0);
   function enterCity() {
     navigate("/city");
   }
@@ -339,6 +340,31 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
       window.removeEventListener("blur", blur);
     };
   }, [city]);
+  function scrollToSection(i: number) {
+    const list = document.querySelector<HTMLElement>(".landing .folio-body");
+    const section = list?.querySelector<HTMLElement>(`[data-section="${i}"]`);
+    if (list && section) {
+      setTab(i);
+      history.pushState({ folio: { tab: i } }, "", tabs[i]);
+      const targetTop = Math.max(0, section.offsetTop - list.offsetTop);
+      if (motion) {
+        scrollLock.current = performance.now() + 700;
+        list.addEventListener(
+          "scrollend",
+          () => {
+            scrollLock.current = 0;
+          },
+          { once: true },
+        );
+      }
+      list.scrollTo({
+        top: targetTop,
+        behavior: motion ? "smooth" : "auto",
+      });
+      return;
+    }
+    navigate(tabs[i]);
+  }
   return (
     <Feed.Provider value={cards}>
       {!city && (
@@ -347,9 +373,14 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
             tab={tab}
             about={panels[1]}
             contact={panels[3]}
-            setTab={(i) => navigate(tabs[i])}
+            setTab={scrollToSection}
             onSection={(i) => {
-              if (selected !== null || i === tab) return;
+              if (
+                selected !== null ||
+                i === tab ||
+                performance.now() < scrollLock.current
+              )
+                return;
               setTab(i);
               history.replaceState({ folio: { tab: i } }, "", tabs[i]);
             }}
@@ -707,11 +738,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                       href={projectUrl(k)}
                       title="Opens in a new tab"
                     >
-                      {k}
-                      {k === "Synthetic-data-validation"
-                        ? " (access restricted)"
-                        : ""}{" "}
-                      ↗
+                      {k} ↗
                     </a>
                   ))}
                 </>

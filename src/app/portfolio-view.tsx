@@ -269,13 +269,39 @@ export default function PortfolioView({
               <article key={item.id} className="caseCard">
                 <div className="caseVisual">
                   {item.image ? (
-                    <img
-                      loading="lazy"
-                      src={item.image}
-                      width="480"
-                      height="320"
-                      alt={item.imageAlt || item.title}
-                    />
+                    item.imageHref ? (
+                      <a
+                        className="caseVisualLink"
+                        href={item.imageHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Opens presentation video in a new tab"
+                        onClick={() => {
+                          try {
+                            track("cta_click", { action: "dssg_presentation" });
+                          } catch {}
+                        }}
+                      >
+                        <img
+                          loading="lazy"
+                          src={item.image}
+                          width="480"
+                          height="320"
+                          alt={item.imageAlt || item.title}
+                        />
+                        {item.imageLabel && (
+                          <span className="visualBadge">{item.imageLabel}</span>
+                        )}
+                      </a>
+                    ) : (
+                      <img
+                        loading="lazy"
+                        src={item.image}
+                        width="480"
+                        height="320"
+                        alt={item.imageAlt || item.title}
+                      />
+                    )
                   ) : (
                     <div className="proof caseMetricCard">
                       <span>{item.org}</span>
@@ -326,11 +352,19 @@ export default function PortfolioView({
                         href={projectUrl(slug)}
                         title="Opens GitHub repository in a new tab"
                       >
-                        {slug === "Synthetic-data-validation"
-                          ? "Lab repo (restricted) ↗"
-                          : `${slug} ↗`}
+                        {slug} ↗
                       </a>
                     ))}
+                    {item.imageHref && item.imageLabel && (
+                      <a
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href={item.imageHref}
+                        title="Opens presentation video in a new tab"
+                      >
+                        {item.imageLabel}
+                      </a>
+                    )}
                     {item.studyId === 0 && (
                       <a
                         target="_blank"

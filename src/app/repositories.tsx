@@ -228,7 +228,6 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
 }
 
 const pictures: Record<string, string> = {
-  "Synthetic-data-validation": "/midterm.webp",
   "cyclistic-bike-share-analysis": "/cyclistic.webp",
   "deepfake-detection-cnn-model": "/matrix.webp",
   "totem-networking-night": "/totem.webp",

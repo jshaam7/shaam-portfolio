@@ -147,10 +147,7 @@ export async function GET() {
       );
       if (batch.length < 100) break;
     }
-    const [title, tech, description] = repos["Synthetic-data-validation"];
-    const cards = [
-      { slug: "Synthetic-data-validation", title, tech, description },
-    ];
+    const cards = [];
     for (let i = 0; i < list.length; i += 10)
       cards.push(...(await Promise.all(list.slice(i, i + 10).map(card))));
     return Response.json(cards, {
