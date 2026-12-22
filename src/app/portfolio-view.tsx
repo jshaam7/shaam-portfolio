@@ -2,13 +2,13 @@
 import dynamic from "next/dynamic";
 import { track } from "@vercel/analytics";
 import { useState, useEffect } from "react";
+import AmbientField from "./ambient-field";
 import { EvidenceGraphic } from "./evidence";
 import { GoogleCertificate } from "./coursework";
 import {
   bcMinistryUrl,
   dssg,
   featuredProjects,
-  proofStats,
   work,
   projects,
   beyond,
@@ -23,6 +23,70 @@ import Repositories from "./repositories";
 const Portrait = dynamic(() => import("./portrait"), { ssr: false });
 
 const sections = ["Home", "Work", "Projects", "Stack", "About"];
+
+function ProjectSchematic({ kind }: { kind: "graph" | "rag" }) {
+  if (kind === "graph") {
+    return (
+      <div className="caseSchematic" aria-hidden="true">
+        <svg viewBox="0 0 280 180">
+          <g className="schematicEdges">
+            <line x1="48" y1="48" x2="136" y2="88" />
+            <line x1="48" y1="132" x2="136" y2="88" />
+            <line x1="136" y1="88" x2="226" y2="54" />
+            <line x1="136" y1="88" x2="226" y2="126" />
+            <line x1="48" y1="48" x2="48" y2="132" strokeDasharray="4 4" />
+            <line x1="226" y1="54" x2="226" y2="126" strokeDasharray="4 4" />
+          </g>
+          <circle cx="48" cy="48" r="14" className="nodeMuted" />
+          <circle cx="48" cy="132" r="14" className="nodeMuted" />
+          <circle cx="136" cy="88" r="20" className="nodeAccent" />
+          <circle cx="226" cy="54" r="14" className="nodeCool" />
+          <circle cx="226" cy="126" r="14" className="nodeCool" />
+          <text x="48" y="24" textAnchor="middle" className="schematicLabel">
+            Records
+          </text>
+          <text x="136" y="128" textAnchor="middle" className="schematicLabel">
+            LoRA · Graph
+          </text>
+          <text x="226" y="156" textAnchor="middle" className="schematicLabel">
+            Resolved
+          </text>
+        </svg>
+        <span className="schematicTag">Entity resolution &amp; graph</span>
+      </div>
+    );
+  }
+  return (
+    <div className="caseSchematic" aria-hidden="true">
+      <svg viewBox="0 0 280 180">
+        <rect x="24" y="42" width="58" height="78" rx="6" className="nodeMuted" />
+        <line x1="34" y1="62" x2="72" y2="62" className="schematicRule" />
+        <line x1="34" y1="76" x2="66" y2="76" className="schematicRule" />
+        <line x1="34" y1="90" x2="70" y2="90" className="schematicRule" />
+        <line x1="34" y1="104" x2="58" y2="104" className="schematicRule" />
+
+        <line x1="88" y1="81" x2="112" y2="81" className="schematicArrow" />
+        <rect x="116" y="54" width="52" height="54" rx="6" className="nodeAccent" />
+        <line x1="174" y1="81" x2="198" y2="81" className="schematicArrow" />
+
+        <rect x="202" y="42" width="54" height="22" rx="4" className="nodeCool" />
+        <rect x="202" y="70" width="54" height="22" rx="4" className="nodeCool" />
+        <rect x="202" y="98" width="54" height="22" rx="4" className="nodeCool" />
+
+        <text x="53" y="142" textAnchor="middle" className="schematicLabel">
+          Scans
+        </text>
+        <text x="142" y="142" textAnchor="middle" className="schematicLabel">
+          OCR · RAG
+        </text>
+        <text x="229" y="142" textAnchor="middle" className="schematicLabel">
+          Fields
+        </text>
+      </svg>
+      <span className="schematicTag">Document extraction pipeline</span>
+    </div>
+  );
+}
 
 export default function PortfolioView({
   tab,
@@ -45,9 +109,14 @@ export default function PortfolioView({
 
   return (
     <div className="folio orbit">
+      <AmbientField />
       {portrait && <Portrait onClose={() => showPortrait(false)} />}
       <header className="orbitHeader">
-        <button className="monogram" onClick={close} title="Open interactive 3D city">
+        <button
+          className="monogram"
+          onClick={close}
+          title="Open interactive 3D city"
+        >
           SJ<span>Explore city ↗</span>
         </button>
         <nav aria-label="Portfolio sections">
@@ -101,16 +170,16 @@ export default function PortfolioView({
                 Hey, I’m Shaam<span>.</span>
               </h1>
               <p>
-                UBC BSc Statistics + Master of Management (B+MM) student and AI
-                Analyst Co-op at the BC Ministry of Citizens’ Services. Seeking
-                a May–Aug 2027 co-op in data science, applied AI, ML
-                engineering, or product and tech consulting.
+                I study Statistics and Management at UBC and co-op as an AI
+                Analyst with the BC Public Service — building fine-tuned
+                language models, graph pipelines, and data tools that turn messy
+                records into clear decisions.
               </p>
             </div>
             <button
               className="orbitAvatar"
               aria-label="Open interactive particle portrait of Shaam"
-              title="Open interactive particle portrait"
+              title="Click for interactive particle portrait"
               onClick={() => showPortrait(true)}
             >
               <img
@@ -119,6 +188,9 @@ export default function PortfolioView({
                 height="132"
                 alt={profile.name}
               />
+              <span className="avatarHint" aria-hidden="true">
+                Particles ✦
+              </span>
             </button>
             <div className="orbitActions">
               <CopyEmail />
@@ -177,19 +249,15 @@ export default function PortfolioView({
                 <span className="actionText">GitHub</span>
               </a>
             </div>
-            <button className="link quickTour" onClick={() => open(tour)}>
-              Take the 60-second recruiter tour →
-            </button>
+            <div className="heroExplore">
+              <button className="link quickTour" onClick={() => open(tour)}>
+                Take the 60-second tour →
+              </button>
+              <button className="link quickTour" onClick={close}>
+                Drive the 3D city →
+              </button>
+            </div>
           </div>
-
-          <dl className="proofStrip" aria-label="Selected impact metrics">
-            {proofStats.map(([figure, label]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{figure}</dd>
-              </div>
-            ))}
-          </dl>
         </section>
 
         <section data-section="1" aria-label="Experience">
@@ -303,14 +371,9 @@ export default function PortfolioView({
                       />
                     )
                   ) : (
-                    <div className="proof caseMetricCard">
-                      <span>{item.org}</span>
-                      <strong>{item.headlineMetric}</strong>
-                      <p>{item.headlineLabel}</p>
-                      {item.secondaryMetric && (
-                        <small>{item.secondaryMetric}</small>
-                      )}
-                    </div>
+                    <ProjectSchematic
+                      kind={item.visualKind === "rag" ? "rag" : "graph"}
+                    />
                   )}
                 </div>
                 <div className="caseContent">
@@ -319,20 +382,7 @@ export default function PortfolioView({
                     <time className="roleDate">{item.date}</time>
                   </div>
                   <h3>{item.title}</h3>
-                  <dl className="caseSummary">
-                    <div>
-                      <dt>Problem</dt>
-                      <dd>{item.problem}</dd>
-                    </div>
-                    <div>
-                      <dt>What I built</dt>
-                      <dd>{item.built}</dd>
-                    </div>
-                    <div>
-                      <dt>Result</dt>
-                      <dd>{item.result}</dd>
-                    </div>
-                  </dl>
+                  <p className="caseIntro">{item.summary}</p>
                   <p className="caseTools">{item.tools}</p>
                   <div className="caseLinks">
                     <button
@@ -438,7 +488,7 @@ export default function PortfolioView({
             </button>
           </div>
           <details className="archive">
-            <summary>More repositories & other builds</summary>
+            <summary>More repositories &amp; other builds</summary>
             <Repositories open={(i) => open(i, i < 6)} />
           </details>
         </section>

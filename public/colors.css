@@ -1,25 +1,27 @@
 :root {
   color-scheme: light;
-  /* Hallmark Console (paper colourway — light) */
-  --canvas: #f7f6f2;
+  /* Flat architectural alabaster + deep forest-teal (light mode, zero gradients) */
+  --canvas: #f4f7f6;
   --surface: #ffffff;
-  --layer: #eeede7;
-  --border: #d7d5cc;
-  --control: #5f6672;
-  --ink: #171a20;
-  --secondary: #3a404c;
-  --muted: #525966;
-  --accent: #9a4708;
-  --hover: #733404;
+  --layer: #e7efec;
+  --border: #c8d6d1;
+  --control: #52635e;
+  --ink: #0f1a18;
+  --secondary: #31423e;
+  --muted: #4b5e59;
+  --accent: #096850;
+  --hover: #064d3b;
   --on-accent: #ffffff;
-  --tint: #9a470812;
-  --cool: #1e56a0;
-  --cool-soft: #1e56a012;
-  --ok: #1b6b46;
-  --chart-1: #24578a;
-  --chart-2: #9a4708;
-  --chart-3: #176b5a;
-  --chart-4: #764473;
+  --tint: #09685012;
+  --cool: #a8421a;
+  --cool-soft: #a8421a14;
+  --ok: #096850;
+  --particle: #096850;
+  --particle-line: #52635e;
+  --chart-1: #096850;
+  --chart-2: #a8421a;
+  --chart-3: #1e568a;
+  --chart-4: #6d3f75;
   --mark-bg: #ffffff;
 
   /* Shared typography, radius, spacing, and motion tokens */
@@ -52,25 +54,27 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  /* Hallmark Console (graphite colourway — dark) */
-  --canvas: #13161b;
-  --surface: #1b1f26;
-  --layer: #232832;
-  --border: #2f3642;
-  --control: #8c96a8;
-  --ink: #f1f3f7;
-  --secondary: #cbd2de;
-  --muted: #9ea8b8;
-  --accent: #e5a04b;
-  --hover: #f2bb72;
-  --on-accent: #181209;
-  --tint: #e5a04b18;
-  --cool: #85b4e8;
-  --cool-soft: #85b4e818;
-  --ok: #4cc38a;
-  --chart-1: #85b4e8;
-  --chart-2: #e5a04b;
-  --chart-3: #5ec4ad;
-  --chart-4: #d49bcb;
+  /* Flat obsidian-teal + crisp seafoam mint (dark mode, zero gradients) */
+  --canvas: #0b1116;
+  --surface: #111b23;
+  --layer: #17242f;
+  --border: #243646;
+  --control: #7d96aa;
+  --ink: #eef5f8;
+  --secondary: #bdd0dc;
+  --muted: #8ea6b8;
+  --accent: #38d9a9;
+  --hover: #63e6be;
+  --on-accent: #062119;
+  --tint: #38d9a918;
+  --cool: #f29d63;
+  --cool-soft: #f29d6318;
+  --ok: #38d9a9;
+  --particle: #38d9a9;
+  --particle-line: #6b8ba3;
+  --chart-1: #38d9a9;
+  --chart-2: #f29d63;
+  --chart-3: #6bb5f0;
+  --chart-4: #d094de;
   --mark-bg: #ffffff;
 }

@@ -70,14 +70,13 @@ export default function Page() {
             <div>
               <h3>Leadership</h3>
               <p>
-                As President of the UBC Data Science Club (150+ members, $8K
-                budget), I run technical workshops and bring industry speakers
-                to campus.
+                As President of the UBC Data Science Club, I organize technical
+                workshops and bring industry speakers to campus.
               </p>
               <p>
-                As a Senior Residence Advisor leading a team of 5 supporting
-                200+ residents, I learned to stay calm in emergencies, listen
-                first, and give clear direction.
+                As a Senior Residence Advisor, I learned to stay calm in
+                emergencies, listen first, and give clear direction when it
+                matters.
               </p>
             </div>
           </div>

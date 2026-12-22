@@ -1,20 +1,19 @@
-# Portfolio Color System (Hallmark Console)
+# Portfolio Color System
 
-Defined in [public/colors.css](public/colors.css) and verified with `node scripts/contrast.mjs` (WCAG AA >= 4.5:1 for text, >= 3:1 for controls and chart marks across canvas, surface, and layer).
+Defined in [public/colors.css](public/colors.css) and verified with `node scripts/contrast.mjs` (WCAG AA >= 4.5:1 for text, >= 3:1 for controls and chart marks). Pure flat color surfaces with zero gradients.
 
-| Purpose | Token | Light (`paper`) | Dark (`graphite`) |
+| Purpose | Token | Light (`alabaster`) | Dark (`obsidian-teal`) |
 |---|---|---|---|
-| Canvas | `--canvas` | `#f7f6f2` | `#13161b` |
-| Elevated surface | `--surface` | `#ffffff` | `#1b1f26` |
-| Recessed / code layer | `--layer` | `#eeede7` | `#232832` |
-| Hairline rule | `--border` | `#d7d5cc` | `#2f3642` |
-| Control outline | `--control` | `#5f6672` | `#8c96a8` |
-| Primary text | `--ink` | `#171a20` | `#f1f3f7` |
-| Secondary text | `--secondary` | `#3a404c` | `#cbd2de` |
-| Muted text | `--muted` | `#525966` | `#9ea8b8` |
-| Primary accent (amber) | `--accent` | `#9a4708` | `#e5a04b` |
-| Accent hover | `--hover` | `#733404` | `#f2bb72` |
-| Label on accent | `--on-accent` | `#ffffff` | `#181209` |
-| Subtle accent tint | `--tint` | `#9a470812` | `#e5a04b18` |
-| Secondary instrument accent | `--cool` | `#1e56a0` | `#85b4e8` |
-| Chart 1–4 | `--chart-1..4` | `#24578a`, `#9a4708`, `#176b5a`, `#764473` | `#85b4e8`, `#e5a04b`, `#5ec4ad`, `#d49bcb` |
+| Canvas | `--canvas` | `#f4f7f6` | `#0b1116` |
+| Elevated surface | `--surface` | `#ffffff` | `#111b23` |
+| Recessed / code layer | `--layer` | `#e7efec` | `#17242f` |
+| Hairline rule | `--border` | `#c8d6d1` | `#243646` |
+| Control outline | `--control` | `#52635e` | `#7d96aa` |
+| Primary text | `--ink` | `#0f1a18` | `#eef5f8` |
+| Secondary text | `--secondary` | `#31423e` | `#bdd0dc` |
+| Muted text | `--muted` | `#4b5e59` | `#8ea6b8` |
+| Primary accent (teal/mint) | `--accent` | `#096850` | `#38d9a9` |
+| Accent hover | `--hover` | `#064d3b` | `#63e6be` |
+| Label on accent | `--on-accent` | `#ffffff` | `#062119` |
+| Secondary accent (coral) | `--cool` | `#a8421a` | `#f29d63` |
+| Particle dots / edges | `--particle` / `--particle-line` | `#096850` / `#52635e` | `#38d9a9` / `#6b8ba3` |
