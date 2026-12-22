@@ -1,27 +1,27 @@
 :root {
   color-scheme: light;
-  /* Flat Slate Paper + Deep Navy Ink & Burnished Gold/Amber (light mode, zero gradients) */
-  --canvas: #f6f7fa;
+  /* Flat daylight pairing of #1C3334 / #2F4454 / #DA7B93 / #376E6F / #2E151B (zero gradients) */
+  --canvas: #f4f6f6;
   --surface: #ffffff;
-  --layer: #eaeef5;
-  --border: #cfd7e6;
-  --control: #52607a;
-  --ink: #0f172a;
-  --secondary: #334155;
-  --muted: #4b5870;
-  --accent: #945604;
-  --hover: #6e3f02;
+  --layer: #e7eeee;
+  --border: #c5d3d4;
+  --control: #4e646c;
+  --ink: #1c3334;
+  --secondary: #2f4454;
+  --muted: #4b616b;
+  --accent: #9c3b57;
+  --hover: #7a2b42;
   --on-accent: #ffffff;
-  --tint: #94560412;
-  --cool: #1e4ea8;
-  --cool-soft: #1e4ea812;
-  --ok: #157347;
-  --particle: #945604;
-  --particle-line: #5b6d8a;
-  --chart-1: #945604;
-  --chart-2: #1e4ea8;
-  --chart-3: #156b5e;
-  --chart-4: #6c4380;
+  --tint: #9c3b5712;
+  --cool: #295859;
+  --cool-soft: #29585914;
+  --ok: #295859;
+  --particle: #9c3b57;
+  --particle-line: #376e6f;
+  --chart-1: #9c3b57;
+  --chart-2: #295859;
+  --chart-3: #2f4454;
+  --chart-4: #6e3a4b;
   --mark-bg: #ffffff;
 
   /* Shared typography, radius, spacing, and motion tokens */
@@ -54,27 +54,27 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  /* Flat Dark Slate / Midnight Navy + Muted Gold/Amber (dark mode, zero gradients) */
-  --canvas: #0b1220;
-  --surface: #121c2e;
-  --layer: #1a2740;
-  --border: #273854;
-  --control: #8499ba;
-  --ink: #f1f5fc;
-  --secondary: #c5d1e5;
-  --muted: #93a5c2;
-  --accent: #e5b34c;
-  --hover: #f2ca74;
-  --on-accent: #140f05;
-  --tint: #e5b34c18;
-  --cool: #7eb5f7;
-  --cool-soft: #7eb5f718;
-  --ok: #4fd18b;
-  --particle: #e5b34c;
-  --particle-line: #617a9e;
-  --chart-1: #e5b34c;
-  --chart-2: #7eb5f7;
-  --chart-3: #5ec9b5;
-  --chart-4: #cfa0e3;
+  /* Exact palette from reference: #1C3334, #2F4454, #2E151B, #DA7B93, #376E6F (flat, zero gradients) */
+  --canvas: #142526;
+  --surface: #1c3334;
+  --layer: #243b45;
+  --border: #375361;
+  --control: #83a3ad;
+  --ink: #f3f6f7;
+  --secondary: #cbd9dd;
+  --muted: #9eb6bd;
+  --accent: #eb9eb2;
+  --hover: #f5bccb;
+  --on-accent: #2e151b;
+  --tint: #da7b9314;
+  --cool: #7ec7c8;
+  --cool-soft: #376e6f33;
+  --ok: #7ec7c8;
+  --particle: #da7b93;
+  --particle-line: #5b9394;
+  --chart-1: #e38ba1;
+  --chart-2: #7ec7c8;
+  --chart-3: #8db0c7;
+  --chart-4: #d8a6b4;
   --mark-bg: #ffffff;
 }

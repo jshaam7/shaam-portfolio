@@ -184,8 +184,8 @@ export default function PortfolioView({
             >
               <img
                 src="/speaking.webp"
-                width="132"
-                height="132"
+                width="156"
+                height="195"
                 alt={profile.name}
               />
             </button>
