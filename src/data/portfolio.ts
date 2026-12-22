@@ -192,7 +192,7 @@ function makeFeatured(
 export const featuredProjects: FeaturedProject[] = [
   makeFeatured(0, {
     id: "bc-assessment",
-    title: "Application assessment & entity resolution fine-tuning",
+    title: "Application assessment & entity resolution",
     summary:
       "Graph-backed portfolio assessment paired with LoRA fine-tuned Qwen models on NVIDIA DGX Spark and a validated synthetic data pipeline.",
     visualKind: "graph",

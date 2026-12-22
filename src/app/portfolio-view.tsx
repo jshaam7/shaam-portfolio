@@ -45,7 +45,7 @@ function ProjectSchematic({ kind }: { kind: "graph" | "rag" }) {
           <text x="48" y="24" textAnchor="middle" className="schematicLabel">
             Records
           </text>
-          <text x="136" y="128" textAnchor="middle" className="schematicLabel">
+          <text x="136" y="136" textAnchor="middle" className="schematicLabel">
             LoRA · Graph
           </text>
           <text x="226" y="156" textAnchor="middle" className="schematicLabel">
@@ -188,9 +188,6 @@ export default function PortfolioView({
                 height="132"
                 alt={profile.name}
               />
-              <span className="avatarHint" aria-hidden="true">
-                Particles ✦
-              </span>
             </button>
             <div className="orbitActions">
               <CopyEmail />

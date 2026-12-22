@@ -28,14 +28,14 @@ export default function AmbientField() {
     let last = 0;
     let nodes: NodePoint[] = [];
     let pointer = { x: -9999, y: -9999, active: false };
-    let palette = { dot: "#38d9a9", line: "#6b8ba3", cool: "#f29d63" };
+    let palette = { dot: "#e5b34c", line: "#617a9e", cool: "#7eb5f7" };
 
     function readTheme() {
       const style = getComputedStyle(document.documentElement);
       palette = {
-        dot: style.getPropertyValue("--particle").trim() || "#38d9a9",
-        line: style.getPropertyValue("--particle-line").trim() || "#6b8ba3",
-        cool: style.getPropertyValue("--cool").trim() || "#f29d63",
+        dot: style.getPropertyValue("--particle").trim() || "#e5b34c",
+        line: style.getPropertyValue("--particle-line").trim() || "#617a9e",
+        cool: style.getPropertyValue("--cool").trim() || "#7eb5f7",
       };
     }
 
@@ -114,7 +114,7 @@ export default function AmbientField() {
           const dy = a.y - b.y;
           const dist = Math.hypot(dx, dy);
           if (dist < linkDist) {
-            const alpha = (1 - dist / linkDist) * (isLight ? 0.16 : 0.22);
+            const alpha = (1 - dist / linkDist) * (isLight ? 0.26 : 0.24);
             ctx.strokeStyle = palette.line;
             ctx.globalAlpha = alpha;
             ctx.beginPath();
@@ -127,7 +127,7 @@ export default function AmbientField() {
           const pd = Math.hypot(a.x - pointer.x, a.y - pointer.y);
           if (pd < pointerDist) {
             ctx.strokeStyle = palette.dot;
-            ctx.globalAlpha = (1 - pd / pointerDist) * (isLight ? 0.28 : 0.36);
+            ctx.globalAlpha = (1 - pd / pointerDist) * (isLight ? 0.38 : 0.42);
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(pointer.x, pointer.y);
@@ -140,11 +140,11 @@ export default function AmbientField() {
         ctx.fillStyle = n.accent ? palette.dot : palette.line;
         ctx.globalAlpha = n.accent
           ? isLight
-            ? 0.55
-            : 0.72
+            ? 0.72
+            : 0.78
           : isLight
-            ? 0.34
-            : 0.45;
+            ? 0.48
+            : 0.5;
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fill();
