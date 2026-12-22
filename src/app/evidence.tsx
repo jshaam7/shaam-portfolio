@@ -1,4 +1,5 @@
 "use client";
+import { imageTest } from "../data/classification";
 import { useState } from "react";
 import { beyond, projectUrl, repos } from "../data/portfolio";
 import { HotelDemo } from "./repositories";
@@ -6,11 +7,13 @@ import { HotelDemo } from "./repositories";
 export function EvidenceGraphic({ id }: { id: number }) {
   return id === 4 ? (
     <div className="proof matrixProof">
-      <span>Held-out test</span>
-      <strong>63 / 77</strong>
+      <span>Test images</span>
+      <strong>
+        {imageTest.correct} / {imageTest.total}
+      </strong>
       <div aria-hidden="true">
-        {Array.from({ length: 77 }, (_, i) => (
-          <i key={i} className={i < 63 ? "hit" : ""} />
+        {Array.from({ length: imageTest.total }, (_, i) => (
+          <i key={i} className={i < imageTest.correct ? "hit" : ""} />
         ))}
       </div>
       <span>Correct predictions</span>
@@ -43,11 +46,11 @@ export function PortfolioDecision() {
     [essential, setEssential] = useState(true);
   const advice = essential
     ? risk
-      ? "Remediate the risk while keeping intake available. Test a replacement with staff before migrating."
-      : "Keep the tool. Confirm the service owner and review the dependency at the next renewal."
+      ? "Keep permits available while you fix the risk. Test a replacement with staff."
+      : "Keep the tool and check again at renewal."
     : risk
-      ? "Review for retirement. Confirm records retention and migration costs before switching off access."
-      : "Explore consolidation. Compare workflow exceptions with the alternative and test the handoff.";
+      ? "Check migration costs and record retention rules before retiring the tool."
+      : "Try moving both forms into one system. Test unusual cases first.";
   return (
     <section className="experiment">
       <small>Fictional scenario · Permit intake</small>
@@ -93,42 +96,52 @@ export function PortfolioDecision() {
   );
 }
 
+const reference = [10, 20, 30, 40, 50];
+const samples = [
+  [11, 19, 30, 41, 49],
+  [26, 28, 30, 32, 34],
+];
+const scaleMax = Math.max(...reference, ...samples.flat());
+const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+const range = (xs: number[]) => Math.max(...xs) - Math.min(...xs);
+
 export function SurveyPreview() {
-  const [different, set] = useState(false);
+  const [index, select] = useState(1);
+  const sample = samples[index];
   return (
-    <section className="experiment">
-      <small>Illustrative data · Same mean, different spread</small>
-      <h3>Would the synthetic sample pass?</h3>
-      <div className="storyButtons">
-        {["Matched spread", "Compressed spread"].map((l, i) => (
+    <section className="experiment samplePlot">
+      <small>Illustrative data</small>
+      <h3>What can an average hide?</h3>
+      <div className="storyButtons" role="group" aria-label="Synthetic sample">
+        {["Similar spread", "Narrow spread"].map((label, i) => (
           <button
-            key={l}
-            aria-pressed={different === !!i}
-            onClick={() => set(!!i)}
+            key={label}
+            aria-pressed={index === i}
+            onClick={() => select(i)}
           >
-            {l}
+            {label}
           </button>
         ))}
       </div>
-      <div aria-live="polite">
-        {[
-          [10, 20, 30, 40, 50],
-          different ? [26, 28, 30, 32, 34] : [11, 19, 30, 41, 49],
-        ].map((values, i) => (
-          <div className="miniSeries" key={i}>
-            <b>{i ? "Synthetic" : "Reference"}</b>
-            {values.map((n) => (
-              <span key={n} style={{ height: 20 + n }}>
-                {n}
-              </span>
-            ))}
+      <div aria-live="polite" aria-atomic="true">
+        {[reference, sample].map((values, i) => (
+          <div className="sampleRow" key={i}>
+            <div>
+              {i ? "Synthetic" : "Original"} <span>Mean {mean(values)}</span>
+            </div>
+            <div className="sampleBars">
+              {values.map((value, j) => (
+                <div key={j} style={{ height: (100 * value) / scaleMax + "%" }}>
+                  <span>{value}</span>
+                </div>
+              ))}
+            </div>
           </div>
         ))}
         <p>
-          Both means are 30.{" "}
-          {different
-            ? "The narrower sample hides variation, so I’d check uncertainty before trusting the result."
-            : "The ranges are close. I’d next compare regression effects and confidence intervals."}
+          Both averages are {mean(reference)}. The synthetic values span{" "}
+          {range(sample)} points, compared with {range(reference)} in the
+          original.
         </p>
       </div>
     </section>
@@ -223,13 +236,13 @@ export function SoftwareCase({
       <h2>{name}</h2>
       <p className="outcome">
         {event
-          ? "Totem Park attendees can find and bookmark people to meet. Organizers can manage profiles securely."
-          : "Reception staff can reopen bookings across shifts and trace changes to guest records."}
+          ? "Totem Park attendees can search the guest list and save people to meet."
+          : "Front desk staff can reopen bookings and see what changed between shifts."}
       </p>
       <p>
         {event
-          ? "I built registration, search and an organizer dashboard with four automated access tests."
-          : "I built a Java app covering ten front desk workflows, including availability and billing."}
+          ? "I built registration and the organizer dashboard, then wrote four tests for access permissions."
+          : "I built ten front desk workflows in Java, including room availability and billing."}
       </p>
       <details className="caseNotes">
         <summary>{event ? "Try the directory" : "Watch the demo"}</summary>

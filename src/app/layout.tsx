@@ -7,6 +7,7 @@ import "./polish.css";
 import "./refine.css";
 import "./finish.css";
 import "./editorial.css";
+import "./orbit.css";
 import { profile } from "../data/portfolio";
 const title = profile.name + " | Data, AI & Product Strategy";
 const description =
@@ -36,7 +37,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(()=>{let t;try{t=localStorage.getItem("portfolio-theme")}catch{}document.documentElement.dataset.theme=t==="dark"||t==="light"?t:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"})()`,
+            __html: `(()=>{let t;try{t=localStorage.getItem("portfolio-theme")}catch{}document.documentElement.dataset.theme=t==="light"?"light":"dark"})()`,
           }}
         />
       </head>

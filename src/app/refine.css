@@ -51,8 +51,8 @@
   justify-content: center;
   flex-direction: column;
   gap: 6px;
-  background: #102c42;
-  color: #9fe3d4;
+  background: #123c37;
+  color: #c6e8de;
   width: 100%;
   height: clamp(156px, 18vh, 180px);
   border-radius: 10px;
@@ -68,7 +68,9 @@
   padding: 0;
 }
 .proof span {
-  font: 600 12px monospace;
+  font:
+    600 12px/1.2 "Montserrat Variable",
+    sans-serif;
   text-align: center;
 }
 .proof strong,
@@ -87,15 +89,15 @@
 .matrixProof i {
   width: 6px;
   height: 6px;
-  background: #617789;
+  background: #64837e;
   border-radius: 1px;
 }
 .matrixProof .hit {
   background: #70e1c3;
 }
 .proof.boltProof {
-  background: #292957;
-  color: #ffc888;
+  background: #45271e;
+  color: #ffd1a9;
 }
 .brief .chapter > .proof {
   height: 100%;
@@ -150,7 +152,6 @@
   margin-top: 6px;
 }
 .personRow,
-.miniSeries,
 .chapters {
   display: flex;
   align-items: center;
@@ -160,21 +161,53 @@
   flex-wrap: wrap;
   font-size: 14px;
 }
-.miniSeries {
+.sampleRow {
+  color: var(--chart-3);
+  margin-block: 16px;
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.sampleRow + .sampleRow {
+  color: var(--accent);
+}
+.sampleRow > div:first-child {
+  display: flex;
+  justify-content: space-between;
+}
+.sampleRow > div:first-child span {
+  color: var(--secondary);
+}
+.sampleBars {
+  margin-top: 24px;
+  height: 76px;
+  display: flex;
   align-items: end;
-  flex-wrap: nowrap;
+  justify-content: space-around;
+  border-bottom: 1px solid var(--control);
 }
-.miniSeries b {
-  font-size: 12px;
-  flex: 1;
-}
-.miniSeries span {
-  background: var(--accent);
-  color: var(--on-accent);
+.sampleBars > div {
+  position: relative;
   width: 12%;
-  text-align: center;
-  padding: 5px 0;
-  border-radius: 4px 4px 0 0;
+  max-width: 48px;
+  background: currentColor;
+  border-radius: 3px 3px 0 0;
+}
+.sampleBars span {
+  white-space: nowrap;
+  width: max-content;
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-bottom: 2px;
+  line-height: 18px;
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sampleBars > div {
+    transition: height 220ms ease-out;
+  }
 }
 .chapters button {
   font-size: 12px;

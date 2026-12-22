@@ -2,18 +2,9 @@ import { useEffect, useRef } from "react";
 import { ThemeSwitch } from "./identity";
 import { renderer, type PortraitFrame } from "./portrait-scene";
 
-export default function Portrait() {
+export default function Portrait({ onClose }: { onClose: () => void }) {
   const modal = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    if (
-      location.pathname !== "/" ||
-      location.hash ||
-      location.search ||
-      history.state?.folio?.scroll != null ||
-      window.scrollY > 0 ||
-      document.querySelector("dialog[open]")
-    )
-      return;
     const dialog = modal.current!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const device = navigator as Navigator & {
@@ -230,6 +221,9 @@ export default function Portrait() {
     <dialog
       className="splash"
       ref={modal}
+      onClose={(e) => {
+        if (!e.currentTarget.open) onClose();
+      }}
       aria-label="Shaam’s interactive portfolio introduction"
     >
       <ThemeSwitch />
@@ -240,7 +234,7 @@ export default function Portrait() {
         <small>AI Analyst · BC Public Service</small>
         <div>
           <button>
-            View portfolio <span aria-hidden="true">↓</span>
+            Back to portfolio <span aria-hidden="true">↓</span>
           </button>
           <a
             href="/resume.pdf"

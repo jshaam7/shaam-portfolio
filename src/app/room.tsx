@@ -83,8 +83,7 @@ const rooms: Piece[][] = [
     {
       name: "Field extraction",
       symbol: "⌗",
-      caption:
-        "Explore how page coordinates and text patterns help identify structured fields.",
+      caption: "See how the position of text on a page helps identify fields.",
       href: profile.github + "/mortgage-pdf-field-extraction",
     },
   ],
@@ -98,8 +97,7 @@ const rooms: Piece[][] = [
     {
       name: "Tableau dashboard",
       image: "tableau",
-      caption:
-        "Explore casual and member travel across more than 800,000 trips.",
+      caption: "Compare members and casual riders across 800,000+ trips.",
       action: 13,
     },
     {
@@ -127,7 +125,7 @@ const rooms: Piece[][] = [
       name: "Model notebook",
       symbol: "⟨/⟩",
       caption:
-        "Open the Python notebook to inspect preprocessing, training and evaluation.",
+        "See how I prepared the images, trained the model and tested it.",
       href: profile.github + "/deepfake-detection-cnn-model",
     },
   ],
@@ -171,22 +169,22 @@ const examples = [
     "Two apps offer intake forms. Should they merge?",
     "Same workflow",
     "Different obligations",
-    "Compare migration cost and service continuity with both owners before proposing consolidation.",
-    "Keep distinct requirements visible. A shared form does not imply interchangeable services.",
+    "Ask both owners what a move would cost and how to keep the service running.",
+    "Keep the forms separate if the teams follow different rules.",
   ],
   [
     "Do two survey variables measure the same thing?",
     "Same period",
     "Week vs. year",
     "Check units and wording, then compare estimates and confidence intervals.",
-    "Flag the mismatch for review. Similar wording alone can mask a different reporting period.",
+    "Check the reporting period. Weekly and annual figures need the same units.",
   ],
   [
     "How would you extract a field from a PDF?",
     "Selectable text",
     "Scanned page",
-    "Retrieve the relevant passage and check the extracted field against its source.",
-    "Preprocess the scan and use OCR before retrieval. Review the result against the page image.",
+    "Find the passage and check the field against the original text.",
+    "Run text recognition, then check the result against the scan.",
   ],
 ];
 function WorkMonitor({ station }: { station: number }) {
@@ -564,9 +562,8 @@ export default function Room({
               <>
                 <Scorecards />
                 <p className="pitchNote">
-                  Cricket taught me to adjust my role to the team. Sometimes
-                  that means attacking the next ball. Other times it means
-                  taking a single and giving my partner the strike.
+                  Sometimes the best shot is a single that puts my partner back
+                  on strike.
                 </p>
               </>
             )}

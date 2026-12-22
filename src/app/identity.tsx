@@ -4,13 +4,12 @@ import { useEffect, useState } from "react";
 export function ThemeSwitch() {
   const [dark, set] = useState(false);
   useEffect(() => {
-    const media = matchMedia("(prefers-color-scheme: dark)");
     function update() {
       let theme: string | null = null;
       try {
         theme = localStorage.getItem("portfolio-theme");
       } catch {}
-      const next = theme === "dark" || (!theme && media.matches);
+      const next = theme !== "light";
       document.documentElement.dataset.theme = next ? "dark" : "light";
       set(next);
     }
@@ -22,11 +21,11 @@ export function ThemeSwitch() {
       attributeFilter: ["data-theme"],
     });
     update();
-    media.addEventListener("change", update);
+
     window.addEventListener("storage", update);
     return () => {
       observer.disconnect();
-      media.removeEventListener("change", update);
+
       window.removeEventListener("storage", update);
     };
   }, []);

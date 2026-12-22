@@ -1,3 +1,4 @@
+import { imageGroups } from "../data/classification";
 import { useState } from "react";
 import { Directory } from "./evidence";
 import { HotelDemo } from "./repositories";
@@ -11,8 +12,7 @@ function Comparison({ id }: { id: number }) {
       : id === 3
         ? ["Casual riders", "Members"]
         : ["Baseline", "Proposal"];
-  const correct = second ? 26 : 37,
-    total = second ? 34 : 43;
+  const { correct, total } = imageGroups[Number(second)];
   return (
     <>
       <h4>

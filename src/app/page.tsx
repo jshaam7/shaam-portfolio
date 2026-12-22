@@ -7,7 +7,7 @@ function Footer() {
       <div className="wrap">
         <h2>Get in touch</h2>
         <p>
-          Available May–August 2027 for co-ops in data science, AI, product or
+          Based in Vancouver. Available May–August 2027 for co-ops in data science, AI, product or
           consulting.
         </p>
         <div className="storyButtons">
@@ -34,26 +34,26 @@ export default function Page() {
       panels={[
         null,
         <section key="about">
-          <h2>About me</h2>
+          <h2>{p.name}</h2>
           <div className="two">
             <div>
-              <h3>UBC · Statistics and Management</h3>
+              <h3>University of British Columbia</h3>
               <p>
-                BSc Statistics + Master of Management
+                <a href="https://www.sauder.ubc.ca/programs/dual-degrees/bachelor-and-master-management" target="_blank" rel="noopener noreferrer">BSc Statistics + Master of Management (B+MM) ↗</a>
                 <br />
                 Expected December 2028 · Dean’s List 2024–25
               </p>
               <p>
-                At UBC, I built an app that lets researchers check whether
-                synthetic data changes their conclusions.
+                As president of the UBC Data Science Club, I bring students and
+                industry speakers together for workshops.
               </p>
             </div>
             <div>
               <h3>How I lead</h3>
               <p>
-                In residence, I learned to listen before giving directions in an
-                emergency. Playing cricket for Meraloma taught me when to let a
-                teammate make the call.
+                I led five residence advisors supporting over 200 students. In
+                an emergency, I learned to listen first, then give clear
+                directions.
               </p>
             </div>
           </div>

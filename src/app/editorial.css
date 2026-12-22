@@ -74,6 +74,9 @@
   padding: 14px 20px;
 }
 .folio .intro .actions button {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
   min-height: 44px;
   font-weight: 650;
 }
@@ -96,8 +99,14 @@
 }
 .impact button span {
   max-width: 18ch;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
+.folio .impact i {
+  color: var(--accent);
+  font-style: normal;
+  white-space: nowrap;
+}
+
 .folio .impact strong {
   font-size: clamp(30px, 3.5vw, 48px);
   letter-spacing: -0.045em;
@@ -228,6 +237,35 @@
   margin: 0;
   padding: 0;
   border-bottom: 0;
+}
+.caseStudy .caseNotes summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  gap: 12px;
+  list-style: none;
+  cursor: pointer;
+}
+.caseStudy .caseNotes summary::-webkit-details-marker {
+  display: none;
+}
+.caseStudy .caseNotes summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  margin-right: 5px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.caseStudy .caseNotes[open] summary::after {
+  transform: rotate(225deg);
+}
+.caseStudy .caseNotes summary:is(:hover, :focus-visible) {
+  color: var(--hover);
+  background: var(--tint);
 }
 .caseNotes summary {
   color: var(--accent);
@@ -517,7 +555,7 @@
     flex: none;
     gap: 24px;
   }
-  .landing .folio-top .contactLink {
+  .landing .folio-top .networkLink {
     display: none;
   }
   .folio .impact {

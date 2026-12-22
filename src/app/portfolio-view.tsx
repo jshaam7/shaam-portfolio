@@ -1,4 +1,6 @@
 "use client";
+import { useState, useEffect } from "react";
+import Portrait from "./portrait";
 import { EvidenceGraphic } from "./evidence";
 
 import { GoogleCertificate } from "./coursework";
@@ -25,43 +27,42 @@ export default function PortfolioView({
   open: (id: number, story?: boolean) => void;
   close: () => void;
 }) {
+  const [portrait, showPortrait] = useState(false);
   return (
-    <div className="folio">
-      <div className="folio-top">
-        <button onClick={close}>
-          <span className="fullLabel">Explore </span>3D city →
-        </button>
-        <ThemeSwitch />
-        <button className="contactLink" onClick={() => open(11)}>
-          Contact
-        </button>
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href="/resume.pdf"
-          title="Opens in a new tab"
+    <div className="folio orbit">
+      {portrait && <Portrait onClose={() => showPortrait(false)} />}
+      <header className="orbitHeader">
+        <button
+          className="monogram"
+          onClick={close}
+          aria-label="Explore 3D city"
         >
-          Résumé ↗
-        </a>
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href={profile.linkedin}
-          title="Opens in a new tab"
-        >
-          LinkedIn ↗
-        </a>
-      </div>
-      <nav aria-label="Portfolio sections">
-        {sections.map((name, i) => (
-          <button key={name} aria-pressed={tab === i} onClick={() => setTab(i)}>
-            <span className="fullLabel">{name}</span>
-            <span className="shortLabel">
-              {["Home", "Work", "Projects", "Stack", "About"][i]}
-            </span>
+          SJ<span>Explore city ↗</span>
+        </button>
+        <nav aria-label="Portfolio sections">
+          {["Home", "Work", "Projects", "Stack", "About"].map((name, i) => (
+            <button
+              key={name}
+              aria-label={sections[i]}
+              aria-pressed={tab === i}
+              onClick={() => setTab(i)}
+            >
+              {name}
+            </button>
+          ))}
+        </nav>
+        <div className="orbitTools">
+          <button
+            className="status"
+            onClick={() => open(11)}
+            title="Contact Shaam"
+            aria-label="Contact Shaam · available May to August 2027"
+          >
+            <span>Available&nbsp;</span>May–Aug ’27
           </button>
-        ))}
-      </nav>
+          <ThemeSwitch />
+        </div>
+      </header>
       <div
         className="folio-body"
         tabIndex={0}
@@ -84,63 +85,71 @@ export default function PortfolioView({
         }}
       >
         <section data-section="0" aria-label="Overview">
-          <div className="intro">
-            <div>
-              <small className="availability">
-                Vancouver · May–Aug 2027 co-op
-              </small>
+          <div className="intro greeting">
+            <div className="hello">
               <h1>
-                Shaam Purushothaman
-                <br />
-                Jayakumaran
+                Hey, I’m Shaam<span>.</span>
               </h1>
-              <p className="specialty">AI Analyst at the BC Public Service</p>
               <p>
-                I use data and AI to help government teams decide which software
-                to keep, combine or retire.
+                I study statistics at UBC. As an AI analyst at the BC Public
+                Service, I help teams decide which software to keep, combine or
+                retire.
               </p>
-              <div className="actions">
-                <button className="btn" onClick={() => setTab(1)}>
-                  View my work ↓
-                </button>
-                <button className="link" onClick={() => open(tour)}>
-                  60-second overview →
-                </button>
-              </div>
             </div>
-            <figure className="headshot">
+            <button
+              className="orbitAvatar"
+              aria-label="Open interactive particle portrait"
+              title="Open particle portrait"
+              onClick={() => showPortrait(true)}
+            >
               <img
                 src="/speaking.webp"
                 width="920"
                 height="1209"
-                alt="Shaam smiling with a microphone at a UBC Library lectern"
+                alt={profile.name}
               />
-              <figcaption>
-                <a
-                  href="https://www.sauder.ubc.ca/programs/dual-degrees/bachelor-and-master-management"
-                  target="_blank"
-                  rel="noreferrer"
-                  title="Opens in a new tab"
-                >
-                  UBC · Statistics + Management (B+MM) ↗
-                </a>
-              </figcaption>
-            </figure>
+            </button>
+            <div className="orbitActions">
+              <CopyEmail />
+              <a
+                className="readCV"
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Opens in a new tab"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M14 2H5v20h14V7zM14 2v6h5M8 12h8M8 16h6" />
+                </svg>
+                Résumé
+              </a>
+              <a
+                className="inLink"
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn (opens in a new tab)"
+              >
+                <span>in</span>
+              </a>
+            </div>
+            <button className="link quickTour" onClick={() => open(tour)}>
+              Take the 60-second tour →
+            </button>
           </div>
-          <Impact open={open} />
         </section>
         {[1, 2].map((tab) => (
           <section key={tab} data-section={tab} aria-label={sections[tab]}>
             <h2>{tab === 2 ? "Featured projects" : sections[tab]}</h2>
             {tab === 1 && (
-              <>
+              <div className="careerLinks">
                 <button className="course-link" onClick={() => open(timeline)}>
                   Career timeline →
                 </button>
                 <button className="course-link" onClick={() => open(6, true)}>
                   UBC coursework →
                 </button>
-              </>
+              </div>
             )}
 
             <div className={tab === 1 ? "workRows" : "folio-grid projectRows"}>
@@ -161,8 +170,11 @@ export default function PortfolioView({
                   <time className="roleDate">{entry.date}</time>
                   <h3>{entry.title}</h3>
                   <p>{entry.intro}</p>
-                  <button onClick={() => open(tab === 1 ? i : i + 3, true)}>
-                    View details →
+                  <button
+                    aria-label={`View details for ${entry.title}`}
+                    onClick={() => open(tab === 1 ? i : i + 3, true)}
+                  >
+                    {tab === 1 ? "View details" : "View project"} →
                   </button>
                   {entry.id === "bikes" && (
                     <p>
@@ -237,6 +249,10 @@ export default function PortfolioView({
           <Stack />
         </div>
         <div data-section="4" className="aboutFlow">
+          <button className="cityFeature" onClick={close}>
+            <img src="/city-preview.webp" alt="" loading="lazy" />
+            <span>Explore my 3D city →</span>
+          </button>
           {about}
           {contact}
         </div>
@@ -245,29 +261,32 @@ export default function PortfolioView({
   );
 }
 
-function Impact({ open }: { open: (id: number, story: boolean) => void }) {
+function CopyEmail() {
+  const [state, set] = useState("Copy email");
+  useEffect(() => {
+    if (state !== "Copied") return;
+    const timer = setTimeout(() => set("Copy email"), 2000);
+    return () => clearTimeout(timer);
+  }, [state]);
   return (
-    <div className="impact">
-      {[
-        ["80%", "less time reviewing surveys"],
-        ["1.3M", "household records analyzed"],
-        ["150+", "members in the club I lead"],
-      ].map(([stat, label], i) => (
-        <button
-          key={label}
-          aria-label={
-            stat +
-            " " +
-            label +
-            " · " +
-            (i === 2 ? "Leadership" : "DSSG case study")
-          }
-          onClick={() => open(i === 2 ? 24 : 1, true)}
-        >
-          <strong>{stat}</strong>
-          <span>{label}</span>
-        </button>
-      ))}
-    </div>
+    <button
+      className="mailAction"
+      aria-live="polite"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(profile.email);
+          set("Copied");
+        } catch {
+          window.location.href = "mailto:" + profile.email;
+          set("Email me");
+        }
+      }}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="4" />
+        <path d="m3 6 9 7 9-7" />
+      </svg>
+      {state}
+    </button>
   );
 }

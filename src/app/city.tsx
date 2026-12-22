@@ -6,7 +6,7 @@ import { Feed, useFeed } from "./feed";
 import { Credentials, Courses, tracks } from "./coursework";
 import { parsePath, tabs, roomPath, pathFor, tourPath } from "./paths";
 import { SoftwareCase } from "./evidence";
-import Portrait from "./portrait";
+
 import PortfolioView from "./portfolio-view";
 import {
   Study,
@@ -340,7 +340,6 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
     <Feed.Provider value={cards}>
       {!city && (
         <main className="landing">
-          <Portrait />
           <PortfolioView
             tab={tab}
             about={panels[1]}
@@ -377,13 +376,13 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
           <div className="quick">
             <button onClick={() => open(12)}>Portfolio</button>
             <button onClick={() => open(8)}>Projects</button>
-            <button onClick={() => open(tour)}>Recruiter mode</button>
+            <button onClick={() => open(tour)}>60-second tour</button>
             <ThemeSwitch />
             <details className="cityMenu">
               <summary>Menu</summary>
               <div>
                 {[
-                  ["Recruiter mode", tour],
+                  ["60-second tour", tour],
                   ["Timeline", timeline],
                   ["About", 9],
                   ["Projects", 8],
@@ -406,7 +405,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                   href="/resume.pdf"
                   title="Opens in a new tab"
                 >
-                  Resumé ↗
+                  Résumé ↗
                 </a>
               </div>
             </details>

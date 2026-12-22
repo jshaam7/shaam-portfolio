@@ -51,12 +51,12 @@ export const repos = {
   "totem-networking-night": [
     "Career Connections · Totem Park Networking Night",
     "React · TypeScript · Netlify",
-    "I built registration, searchable profiles and bookmarks with serverless APIs and persistent storage. I added an organizer dashboard and four automated tests for authentication and access controls.",
+    "I built a searchable event directory where attendees can save profiles.",
   ],
   "hotel-guest-management-system": [
     "Hotel guest management",
     "Java",
-    "I built a Java desktop app around 10 front desk user stories, covering guest records, room availability and billing. JSON storage preserves bookings between sessions, and an event log tracks changes.",
+    "I built a Java app for room bookings, check-in and billing.",
   ],
   "mortgage-pdf-field-extraction": [
     "Mortgage field extraction",
@@ -97,9 +97,10 @@ export const work: Entry[] = [
     title: "AI Analyst Co-op Intern",
     org: "Ministry of Citizens’ Services, BC Public Service Agency",
     date: "Sept 2026 – Present",
-    intro: "I flag overlapping applications and help teams weigh technical risk against service value.",
+    intro:
+      "I compare application descriptions and flag possible overlaps for service owners.",
     detail: [
-      "I prepared records for owner review, tested text similarity and clustering, and helped design a framework that weighs technical risk alongside business value, cost and service dependencies.",
+      "I grouped similar applications for owners to review. We weighed cost and technical risk against the services each app supports.",
     ],
     tools:
       "Python, TF-IDF, semantic similarity, clustering, business value assessment",
@@ -110,9 +111,10 @@ export const work: Entry[] = [
     title: "Data Science Co-op Intern",
     org: "UBC Data Science Institute",
     date: "May 2026 – Aug 2026",
-    intro: "I automated survey matching at UBC, cutting manual review time by 80%.",
+    intro:
+      "I cut manual survey review time by 80% and analyzed 1.3 million household records.",
     detail: [
-      "I used sentence-transformer embeddings and semantic reranking to match variables across surveys. I also built a Shiny app to compare synthetic and original data using regression coefficients, confidence intervals and weighted analyses.",
+      "I matched survey questions by meaning and built a Shiny app to compare estimates and confidence intervals across original and synthetic data.",
     ],
     tools: "R, LightGBM, R Shiny, sentence transformers",
     links: ["Synthetic-data-validation", "nlp-variable-matching"],
@@ -122,9 +124,10 @@ export const work: Entry[] = [
     title: "AI & Data Engineering Extern",
     org: "Extern.com / Outamation",
     date: "December 2025 – Present",
-    intro: "I built a tool to extract key fields from mortgage files over 200 pages long.",
+    intro:
+      "I automated field extraction from mortgage files over 200 pages long.",
     detail: [
-      "I compared PaddleOCR, EasyOCR and Tesseract. PaddleOCR gave the most complete extraction in this comparison, and image preprocessing resolved recognition issues.",
+      "I tested three text recognition tools on scanned pages. PaddleOCR captured the most complete text.",
     ],
     tools: "LlamaIndex, PyMuPDF, OCR",
     links: [
@@ -140,7 +143,8 @@ export const projects: Entry[] = [
     title: "Cyclistic bike-share",
     org: "Membership strategy",
     date: "Nov – Dec 2025",
-    intro: "I compared 800K+ bike trips and proposed flexible memberships for casual riders.",
+    intro:
+      "I analyzed over 800,000 bike trips and proposed a weekend plan for casual riders.",
     detail: [
       "Members rode mainly on weekdays and averaged under 20 minutes. Casual rides often exceeded an hour. I recommended weekend offers and flexible plans.",
     ],
@@ -152,7 +156,8 @@ export const projects: Entry[] = [
     title: "Deepfake detection",
     org: "Image classification",
     date: "Feb – Mar 2025",
-    intro: "My image classifier correctly identified 63 of 77 test images.",
+    intro:
+      "I tested which edits my model missed and how often it flagged a real photo.",
     detail: [
       "I preprocessed images in OpenCV and used convolutional layers, max pooling and dropout.",
     ],
@@ -164,9 +169,10 @@ export const projects: Entry[] = [
     title: "BOLT Datathon finalist",
     org: "Business analytics",
     date: "Sept 2023",
-    intro: "I analyzed 16,000+ customer records to recommend a campaign for ages 20–35.",
+    intro:
+      "I used over 16,000 customer records to identify an audience for a retail campaign.",
     detail: [
-      "I proposed influencer outreach and Instagram Shopping for ages 20–35. The projected increase from 60K to 120K impressions was a forecast.",
+      "I proposed Instagram Shopping and influencer partnerships. The plan projected a rise from 60,000 to 120,000 impressions.",
     ],
     tools: "Python",
     links: ["boltbyte"],
@@ -196,7 +202,7 @@ export const beyond = [
   [
     "Competitive cricket",
     "Off the clock",
-    "I play competitive cricket. I like the decisions between deliveries, when a change in the field can change the next shot. I also follow basketball and football.",
+    "I play competitive cricket. My favourite part is reading the field before the next ball. I follow basketball and football too.",
   ],
 ];
 
@@ -232,17 +238,17 @@ export const exhibits = [
       [
         "tableau",
         "Rider behavior dashboard",
-        "I put trip counts and duration side by side. Members account for more trips, but casual riders spend longer on each ride. Those patterns suggest different offers for the two groups.",
+        "Members took more trips. Casual riders stayed out longer.",
       ],
       [
         "rides",
         "Ride volume by weekday",
-        "Member trips peak midweek and drop on weekends. The pattern is consistent with commuting, though the counts alone can’t tell us why people rode.",
+        "Member trips peaked midweek and fell on weekends.",
       ],
       [
         "duration",
         "Average ride duration",
-        "Casual rides are longer across the week. The Wednesday spike is worth checking for unusually long trips before using the mean to set prices.",
+        "Casual rides lasted longer throughout the week, especially on Wednesdays.",
       ],
     ],
   },
@@ -255,12 +261,12 @@ export const exhibits = [
       [
         "matrix",
         "Where the classifier went wrong",
-        "The model correctly classified 63 of 77 test images. It missed eight altered images and flagged six real ones. Those mistakes have different consequences in a screening tool.",
+        "The model missed eight altered images and flagged six real ones.",
       ],
       [
         "training",
         "Training and validation accuracy",
-        "The blue line tracks training accuracy. The orange line tracks validation accuracy. Both peaked at epoch eight, then fell. More training didn’t guarantee better predictions.",
+        "Training and validation accuracy both peaked at epoch eight, then fell.",
       ],
     ],
   },

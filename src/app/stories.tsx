@@ -1,4 +1,5 @@
 "use client";
+import { imageGroups, imageTest } from "../data/classification";
 import { useEffect, useState, useRef } from "react";
 import { dssg, work, projects, beyond, posts } from "../data/portfolio";
 import { Organization } from "./identity";
@@ -12,88 +13,74 @@ type Open = (id: number, story?: boolean) => void;
 const entries = [...work, ...projects];
 const studies = [
   {
-    question: "What would you check before recommending a change?",
-    choices: ["Similar applications", "Few users", "Aging technology"],
-    examples: [
-      "Two tools have similar descriptions. I’d ask their owners to compare the tasks people complete in each. If one handles an exception the other can’t, a merger needs a plan for that gap.",
-      "A small team may run a critical service. I’d verify the usage period and ask what stops working if the tool disappears. Missing activity data leaves that question open.",
-      "An older application can still deliver considerable value. I’d weigh the risk of keeping it against migration costs, dependencies and the disruption a replacement could cause.",
-    ],
-    why: "I standardized portfolio records and traced fields back to their sources. In reproducible notebooks, I compared keyword and semantic similarity and grouped related capabilities. Gaps in descriptions made some matches hard to interpret, so I turned them into questions for application owners.",
+    why: "I cleaned application records, compared keywords and grouped descriptions by meaning. Owners could check each match against the original records.",
     result:
-      "I helped design a framework to weigh the risks of retiring software against the value it delivers to the public.",
+      "I helped BC teams weigh the cost of replacing software against the risk of disrupting public services.",
   },
   {
-    question: "Two checks for comparability",
-    choices: ["Match variables", "Validate synthetic data"],
+    choices: ["Survey questions", "Synthetic data"],
     examples: [
-      "Two surveys can ask about the same household expense in different words. I used sentence embeddings to find candidates and reranked them by meaning.",
-      "A similar average can hide a different relationship between spending and life satisfaction. I compared regression coefficients, confidence intervals and weighted analyses in Shiny.",
+      "I used sentence embeddings to find survey questions that asked the same thing in different words.",
+      "Two datasets can have the same average spending but tell different stories about spending and life satisfaction.",
     ],
-    why: "I separated the question of which variables correspond from whether the synthetic data preserved the relationships under study.",
-    result:
-      "My survey matching tool cut manual review time by 80%. I analyzed 1.3 million household records.",
+    why: "I compared regression estimates, confidence intervals and weighted results to see whether the findings held up.",
+    result: "My matching tool cut manual survey review time by 80%.",
   },
   {
-    question: "Where can extraction fail?",
     choices: ["Scanned text", "Field context"],
     examples: [
-      "On a scan, retrieval depends on text quality. I compared PaddleOCR, EasyOCR and Tesseract and preprocessed images to improve recognition.",
-      "A long application can contain many dates. I built a retrieval-augmented pipeline to bring relevant passages into context before extracting structured fields.",
+      "I cleaned up scans before testing PaddleOCR, EasyOCR and Tesseract.",
+      "A mortgage file can contain dozens of dates. My tool finds the relevant passage before choosing a date.",
     ],
-    why: "Separating text recognition from retrieval helps identify whether a missing field came from the scan or the search.",
+    why: "I checked the scanned text first, then the search results. That helped me trace missing fields to the right step.",
     result:
-      "PaddleOCR gave the most complete extraction in my comparison. The pipeline turned long documents into structured fields.",
+      "I built a tool that pulls key fields from mortgage files over 200 pages long.",
   },
   {
-    question: "Compare riding habits",
     choices: ["Casual rider", "Member"],
     examples: [
-      "Casual rides often exceeded an hour. A weekend offer could appeal to riders who want longer, occasional trips.",
-      "Members rode mainly on weekdays and averaged under 20 minutes. That pattern suggests frequent, shorter trips.",
+      "Casual rides often lasted over an hour.",
+      "Members rode mostly on weekdays and averaged under 20 minutes per trip.",
     ],
-    why: "I compared ride duration and day of week in Tableau. A single average across riders would blur those differences.",
+    why: "I cleaned the trip records in R and used Tableau to compare ride length by day and membership type.",
     result:
-      "I recommended weekend offers and flexible plans. A follow-up test could measure how many casual riders become members.",
+      "I proposed a weekend plan for casual riders, who took longer trips than members.",
   },
   {
-    question: "Inspect the classification errors",
     choices: ["Real images", "Altered images"],
     examples: [
-      "37 of 43 real images were correctly classified. The model incorrectly flagged 6 as fake.",
-      "26 of 34 altered images were detected. The model missed 8, a larger error share than for real images.",
+      `${imageGroups[0].correct} of ${imageGroups[0].total} real images were correctly classified. The model flagged the rest as altered.`,
+      `The model detected ${imageGroups[1].correct} of ${imageGroups[1].total} altered images.`,
     ],
-    why: "I preprocessed images with OpenCV, then trained a CNN with max pooling and dropout. The confusion matrix shows how errors differ by class.",
-    result:
-      "The model classified 63 of 77 test images correctly. I’d prioritize missed alterations in the next evaluation.",
+    why: "I prepared images in OpenCV and trained a convolutional neural network with max pooling and dropout.",
+    result: `My model correctly classified ${imageTest.correct} of ${imageTest.total} test images.`,
   },
   {
-    question: "Test the outreach proposal",
     choices: ["Audience", "Forecast"],
     examples: [
-      "I compared sales, unit volume and profit across five age bands and 15 product categories to identify an audience for digital outreach.",
-      "The proposal projected 60K → 120K impressions. To test it, I’d compare reach and purchases against a control audience.",
+      "I compared sales, units sold and profit across five age groups to choose an audience.",
+      "I projected a rise from 60,000 to 120,000 impressions. I’d test purchases against a control group.",
     ],
-    why: "I used Python to analyze 16,000+ customer records and proposed influencer outreach and Instagram Shopping for ages 20–35.",
+    why: "I used Python to compare 15 product categories and proposed Instagram Shopping and influencer partnerships.",
     result:
       "My campaign proposal for shoppers aged 20–35 reached the BOLT finals.",
   },
 ];
 const contributions = [
-  "I built a workbook for application owners to verify potential overlaps against the original records.",
-  "I also built a Shiny app so researchers could check whether synthetic data changed their conclusions.",
-  "I compared three OCR engines and built a pipeline to retrieve relevant passages and extract fields.",
-  "I standardized more than 800,000 trips in R and compared member and casual rides in Tableau.",
-  "I trained a convolutional network to distinguish authentic and manipulated images.",
-  "I compared sales and profit across five age groups and 15 product categories.",
+  "I built a workbook that lets teams check whether two apps do the same job.",
+  "I analyzed 1.3 million household records and built an app to check whether synthetic data changed the findings.",
+  "Of the three tools I tested, PaddleOCR gave the most complete results from scans.",
+  "I compared ride times across more than 800,000 trips.",
+  "It missed eight altered images and flagged six real ones.",
+  "I analyzed 16,000+ customer records to choose the audience.",
 ];
 const demos = [
-  "Try a fictional application review",
+  "Try a sample decision",
   "Compare survey samples",
-  "Compare extraction methods",
-  "Explore rider habits",
+  "How I handled scans and dates",
+  "Compare ride lengths",
   "Inspect classification errors",
-  "Explore the campaign proposal",
+  "Audience and forecast",
 ];
 export function Study({ id, open }: { id: number; open: Open }) {
   const [choice, pick] = useState(0);
@@ -113,9 +100,8 @@ export function Study({ id, open }: { id: number; open: Open }) {
         ) : (
           <>
             {" "}
-            <h3>{s.question}</h3>
-            <div className="storyButtons">
-              {s.choices.map((c, i) => (
+            <div className="storyButtons" role="group" aria-label={demos[id]}>
+              {s.choices?.map((c, i) => (
                 <button
                   key={c}
                   aria-pressed={choice === i}
@@ -129,11 +115,11 @@ export function Study({ id, open }: { id: number; open: Open }) {
               {id === 4 && (
                 <progress
                   aria-label="Correct classifications"
-                  value={choice ? 26 : 37}
-                  max={choice ? 34 : 43}
+                  value={imageGroups[choice].correct}
+                  max={imageGroups[choice].total}
                 />
               )}
-              {s.examples[choice]}
+              {s.examples?.[choice]}
             </div>
           </>
         )}{" "}
@@ -223,8 +209,8 @@ const club: Chapter = [
 const technical: Chapter[] = [
   [
     "AI",
-    "Finding duplicate applications",
-    "I compared keywords and meaning across application descriptions, then flagged uncertain matches for owners to review.",
+    "Finding apps with similar roles",
+    "I used Python to find apps with similar descriptions and asked owners to check the matches.",
     "BC government · Python · Text analysis",
     "org/gov",
     0,
@@ -233,7 +219,7 @@ const technical: Chapter[] = [
   [
     "Evaluation",
     "What 82% accuracy misses",
-    "My classifier got 63 of 77 images right but missed eight alterations. That’s where I’d focus the next test.",
+    "The model missed eight altered images and flagged six real ones.",
     "Python · TensorFlow · OpenCV",
     "matrix",
     4,
@@ -270,7 +256,7 @@ const advisory: Chapter[] = [
   [
     "Product",
     "A weekend offer for casual riders",
-    "Across 800K+ trips, casual riders took longer rides. I proposed testing a flexible weekend plan.",
+    "Casual riders took longer trips. I used 800,000+ rides to make the case for a flexible plan.",
     "Google Data Analytics Certificate · Tableau",
     "cyclistic",
     3,
@@ -278,7 +264,7 @@ const advisory: Chapter[] = [
   [
     "Strategy",
     "A finalist proposal at BOLT",
-    "I compared sales and profit across 15 product categories and proposed targeting customers aged 20–35.",
+    "I compared profits across 15 product categories and recommended a campaign for shoppers aged 20–35.",
     "16,000+ records · Python",
     "analysis",
     5,
@@ -290,15 +276,15 @@ const software: Chapter[] = [
   [
     "Portfolio",
     "Tracing application data",
-    "I traced BC application records to their sources so owners could verify potential overlaps.",
+    "I linked each potential match to its source so BC teams could check the evidence.",
     "Python · Data quality · Traceability",
     "org/gov",
     0,
   ],
   [
     "Validation",
-    "Make comparisons repeatable",
-    "I built a Shiny interface to compare regression estimates across original and synthetic surveys.",
+    "Comparing survey results",
+    "I built a Shiny app to compare regression estimates from original and synthetic surveys.",
     "R Shiny · Statistical validation",
     "org/institute",
     1,
@@ -314,8 +300,8 @@ const software: Chapter[] = [
   ],
   [
     "Persistence",
-    "Restoring a front desk session",
-    "My Java app restores bookings after a restart and logs changes across ten reception workflows.",
+    "Keeping bookings across shifts",
+    "My Java app restores bookings after a restart and logs changes for the next shift.",
     "Java · Object-oriented design · JSON",
     "hotel",
     23,
