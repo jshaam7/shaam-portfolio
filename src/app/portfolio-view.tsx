@@ -134,9 +134,10 @@ export default function PortfolioView({
           <button
             className="status"
             onClick={() => open(11)}
-            title="Contact Shaam for Summer 2027 co-ops"
+            title="Contact Shaam for co-ops starting May 2027"
           >
-            <span>Available&nbsp;</span>May–Aug ’27
+            <span className="statusPrefix">Available:&nbsp;</span>Co-ops
+            starting May ’27
           </button>
           <ThemeSwitch />
         </div>
@@ -184,8 +185,8 @@ export default function PortfolioView({
             >
               <img
                 src="/speaking.webp"
-                width="156"
-                height="195"
+                width="144"
+                height="144"
                 alt={profile.name}
               />
             </button>

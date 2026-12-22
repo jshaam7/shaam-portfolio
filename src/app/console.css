@@ -1,5 +1,5 @@
-/* Hallmark · v2.0.0 · theme: Deep Pine, Slate & Dusty Rose (flat, zero gradients) · genre: modern-minimal · redesign: restyle */
-/* Critique: deep pine, slate, dusty rose, teal-jade & espresso-plum flat palette, particle field, clean portrait & media framing, 44px hit areas, zero gradients. */
+/* Hallmark · v2.0.0 · theme: Ink-Black, Night-Bordeaux & Amber-Flame (flat, zero gradients) · genre: modern-minimal · redesign: restyle */
+/* Critique: ink-black, night-bordeaux, red-ochre & amber-flame flat palette, circular portrait, particle field, 44px hit areas, zero gradients. */
 
 html,
 body {
@@ -59,7 +59,7 @@ dialog small,
 /* Header & navigation — full-bleed subtle rule, 44px hit areas */
 .orbitHeader {
   width: 100%;
-  padding: var(--space-3) max(var(--space-6), calc((100% - 1080px) / 2));
+  padding: var(--space-3) max(var(--space-6), calc((100% - 1200px) / 2));
   border-bottom: 1px solid var(--border);
   background: var(--canvas);
 }
@@ -71,6 +71,7 @@ dialog small,
   letter-spacing: -0.02em;
   min-height: 44px;
   gap: var(--space-3);
+  white-space: nowrap;
 }
 
 .monogram span {
@@ -93,13 +94,14 @@ dialog small,
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink);
-  gap: var(--space-2);
+  gap: 0;
+  white-space: nowrap;
 }
 
 .status::before {
   background: var(--ok);
   box-shadow: none;
-  margin-right: 0;
+  margin-right: var(--space-2);
 }
 
 .orbit .orbitHeader nav button {
@@ -122,7 +124,7 @@ dialog small,
 /* Hero — spacious, intriguing, zero gradient text */
 .landing .orbit .folio-body .greeting {
   max-width: 820px;
-  grid-template-columns: minmax(0, 1fr) 156px;
+  grid-template-columns: minmax(0, 1fr) 144px;
   gap: var(--space-4) var(--space-8);
 }
 
@@ -151,9 +153,9 @@ dialog small,
 
 .orbit .greeting .orbitAvatar {
   width: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-card);
-  border: 1px solid var(--border);
+  aspect-ratio: 1;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--border);
   background: var(--surface);
   overflow: hidden;
   padding: 0;
@@ -165,10 +167,10 @@ dialog small,
 .orbit .greeting .orbitAvatar img {
   width: 100%;
   height: 100%;
-  border-radius: 0;
+  border-radius: var(--radius-pill);
   transform: none;
   object-fit: cover;
-  object-position: 50% 10%;
+  object-position: 50% 14%;
   background: transparent;
   display: block;
 }
@@ -985,7 +987,7 @@ body .workRows .organization.org3 a {
 
 @media (max-width: 760px) {
   .landing .orbit .folio-body .greeting {
-    grid-template-columns: minmax(0, 1fr) 96px;
+    grid-template-columns: minmax(0, 1fr) 92px;
     gap: var(--space-3) var(--space-4);
   }
   body .workRows article .organization {
@@ -1020,6 +1022,12 @@ body .workRows .organization.org3 a {
     min-height: 44px;
     font-size: var(--text-xs);
     padding: 0 var(--space-3);
+  }
+  .orbit .orbitHeader .status .statusPrefix {
+    display: none;
+  }
+  .orbit .orbitHeader .monogram span {
+    display: none;
   }
   .orbit .iconAction .actionText {
     display: none;

@@ -7,7 +7,7 @@ function Footer() {
       <div className="wrap">
         <h2>Get in touch</h2>
         <p>
-          Based in Vancouver. Available May–August 2027 for co-ops in data
+          Based in Vancouver. Available for co-ops starting May 2027 in data
           science, applied AI, ML engineering, or product and tech consulting.
         </p>
         <div className="storyButtons">

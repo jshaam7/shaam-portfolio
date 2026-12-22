@@ -218,7 +218,7 @@ const club: Chapter = [
   "Collaboration",
   "150+ members & $8K club budget",
   "As President of the UBC Data Science Club, I organize technical workshops and connect students with industry speakers.",
-  "Available for a May–Aug 2027 co-op",
+  "Available for co-ops starting May 2027",
   "org/dsci",
   11,
 ];
