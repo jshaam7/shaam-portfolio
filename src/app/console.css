@@ -982,93 +982,132 @@ dialog .proof.boltProof {
   color: var(--on-accent);
 }
 
-/* Tech Stack — Hiring-track chips with clickable case-study links */
+/* Tech Stack — Clean horizontal category rows & rounded app-icon tiles */
 .stackLead {
-  margin: calc(var(--space-2) * -1) 0 var(--space-4);
+  margin: calc(var(--space-2) * -1) 0 var(--space-5);
   font-size: var(--text-sm);
   color: var(--muted);
 }
 
 .orbit .tools > section {
-  padding-block: var(--space-4);
+  display: grid;
+  grid-template-columns: minmax(180px, 24%) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-4) var(--space-6);
+  padding-block: var(--space-6);
   border-top: 1px solid var(--border);
 }
 
 .orbit .tools h3 {
-  font-size: var(--text-base);
-  font-weight: 600;
+  font-size: var(--text-lg);
+  font-weight: 700;
   color: var(--ink);
-  margin: 0 0 var(--space-3);
+  margin: 0;
+  padding-top: 18px;
   text-align: left;
   text-transform: none;
-  letter-spacing: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .orbit .tools .stackGroup {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-4);
+  align-items: start;
 }
 
 .orbit .tools .tool {
-  display: inline-flex;
-  flex-direction: row;
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
   gap: var(--space-2);
   min-height: 44px;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-control);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--secondary);
-  font-size: var(--text-sm);
+  padding: var(--space-1) 2px;
+  border-radius: var(--radius-media);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
   font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.orbit .tools .toolLabel {
+  max-width: 100%;
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 .orbit .tools .toolLink {
   cursor: pointer;
   color: var(--ink);
-  font-weight: 600;
-  background: var(--tint);
-  border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.orbit .tools .mark {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: #ffffff;
+  box-shadow: none;
+  padding: 9px;
+  display: grid;
+  place-items: center;
+  flex: none;
   transition:
+    transform var(--dur-fast) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out);
+    box-shadow var(--dur-fast) var(--ease-out);
 }
 
-.orbit .tools .toolCue {
+.orbit .tools .mark img,
+.orbit .tools .mark svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.orbit .tools .toolLink:hover,
+.orbit .tools .toolLink:focus-visible {
   color: var(--accent);
-  font-size: var(--text-xs);
-  line-height: 1;
 }
 
-.orbit .tools .toolLink:hover {
+.orbit .tools .toolLink:hover .mark,
+.orbit .tools .toolLink:focus-visible .mark {
+  transform: translateY(-2px);
   border-color: var(--accent);
-  background: var(--layer);
-  color: var(--accent);
+  box-shadow: 0 0 0 1.5px var(--accent);
 }
 
 .orbit .tools .tool:not(.toolLink):hover .mark {
   transform: none;
+  border-color: var(--border);
 }
 
-.orbit .tools .mark {
-  width: 24px;
-  height: 24px;
-  border-radius: 4px;
-  box-shadow: none;
-  background: var(--mark-bg);
-  padding: 2px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
+@media (max-width: 960px) {
+  .orbit .tools .stackGroup {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
-.orbit .tools .mark img {
-  width: 18px;
-  height: 18px;
+@media (max-width: 760px) {
+  .orbit .tools > section {
+    display: block;
+    padding-block: var(--space-5);
+  }
+  .orbit .tools h3 {
+    padding-top: 0;
+    margin-bottom: var(--space-4);
+  }
+  .orbit .tools .stackGroup {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-2);
+  }
 }
 
 /* 3D City Feature Banner & About/Footer */
