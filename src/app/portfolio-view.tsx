@@ -9,7 +9,6 @@ import {
   bcMinistryUrl,
   dssg,
   featuredProjects,
-  work,
   projects,
   beyond,
   profile,
@@ -28,62 +27,62 @@ function ProjectSchematic({ kind }: { kind: "graph" | "rag" }) {
   if (kind === "graph") {
     return (
       <div className="caseSchematic" aria-hidden="true">
-        <svg viewBox="0 0 280 180">
+        <svg viewBox="0 0 320 156">
           <g className="schematicEdges">
-            <line x1="48" y1="48" x2="136" y2="88" />
-            <line x1="48" y1="132" x2="136" y2="88" />
-            <line x1="136" y1="88" x2="226" y2="54" />
-            <line x1="136" y1="88" x2="226" y2="126" />
-            <line x1="48" y1="48" x2="48" y2="132" strokeDasharray="4 4" />
-            <line x1="226" y1="54" x2="226" y2="126" strokeDasharray="4 4" />
+            <line x1="66" y1="42" x2="160" y2="76" />
+            <line x1="66" y1="112" x2="160" y2="76" />
+            <line x1="160" y1="76" x2="254" y2="46" />
+            <line x1="160" y1="76" x2="254" y2="108" />
+            <line x1="66" y1="42" x2="66" y2="112" strokeDasharray="4 4" />
+            <line x1="254" y1="46" x2="254" y2="108" strokeDasharray="4 4" />
           </g>
-          <circle cx="48" cy="48" r="14" className="nodeMuted" />
-          <circle cx="48" cy="132" r="14" className="nodeMuted" />
-          <circle cx="136" cy="88" r="20" className="nodeAccent" />
-          <circle cx="226" cy="54" r="14" className="nodeCool" />
-          <circle cx="226" cy="126" r="14" className="nodeCool" />
-          <text x="48" y="24" textAnchor="middle" className="schematicLabel">
-            Records
+          <circle cx="66" cy="42" r="13" className="nodeMuted" />
+          <circle cx="66" cy="112" r="13" className="nodeMuted" />
+          <circle cx="160" cy="76" r="19" className="nodeAccent" />
+          <circle cx="254" cy="46" r="13" className="nodeCool" />
+          <circle cx="254" cy="108" r="13" className="nodeCool" />
+          <text x="66" y="20" textAnchor="middle" className="schematicLabel">
+            Postgres · Neo4j
           </text>
-          <text x="136" y="136" textAnchor="middle" className="schematicLabel">
-            LoRA · Graph
+          <text x="160" y="120" textAnchor="middle" className="schematicLabel">
+            Qwen3.5 LoRA
           </text>
-          <text x="226" y="156" textAnchor="middle" className="schematicLabel">
-            Resolved
+          <text x="254" y="138" textAnchor="middle" className="schematicLabel">
+            Verified decisions
           </text>
         </svg>
-        <span className="schematicTag">Entity resolution &amp; graph</span>
+        <span className="schematicTag">Entity resolution &amp; graph pipeline</span>
       </div>
     );
   }
   return (
     <div className="caseSchematic" aria-hidden="true">
-      <svg viewBox="0 0 280 180">
-        <rect x="24" y="42" width="58" height="78" rx="6" className="nodeMuted" />
-        <line x1="34" y1="62" x2="72" y2="62" className="schematicRule" />
-        <line x1="34" y1="76" x2="66" y2="76" className="schematicRule" />
-        <line x1="34" y1="90" x2="70" y2="90" className="schematicRule" />
-        <line x1="34" y1="104" x2="58" y2="104" className="schematicRule" />
+      <svg viewBox="0 0 320 156">
+        <rect x="36" y="34" width="58" height="74" rx="6" className="nodeMuted" />
+        <line x1="46" y1="54" x2="84" y2="54" className="schematicRule" />
+        <line x1="46" y1="68" x2="78" y2="68" className="schematicRule" />
+        <line x1="46" y1="82" x2="82" y2="82" className="schematicRule" />
+        <line x1="46" y1="96" x2="70" y2="96" className="schematicRule" />
 
-        <line x1="88" y1="81" x2="112" y2="81" className="schematicArrow" />
-        <rect x="116" y="54" width="52" height="54" rx="6" className="nodeAccent" />
-        <line x1="174" y1="81" x2="198" y2="81" className="schematicArrow" />
+        <line x1="100" y1="71" x2="126" y2="71" className="schematicArrow" />
+        <rect x="132" y="44" width="56" height="54" rx="6" className="nodeAccent" />
+        <line x1="194" y1="71" x2="220" y2="71" className="schematicArrow" />
 
-        <rect x="202" y="42" width="54" height="22" rx="4" className="nodeCool" />
-        <rect x="202" y="70" width="54" height="22" rx="4" className="nodeCool" />
-        <rect x="202" y="98" width="54" height="22" rx="4" className="nodeCool" />
+        <rect x="226" y="34" width="58" height="20" rx="4" className="nodeCool" />
+        <rect x="226" y="61" width="58" height="20" rx="4" className="nodeCool" />
+        <rect x="226" y="88" width="58" height="20" rx="4" className="nodeCool" />
 
-        <text x="53" y="142" textAnchor="middle" className="schematicLabel">
-          Scans
+        <text x="65" y="130" textAnchor="middle" className="schematicLabel">
+          Multi-page PDF
         </text>
-        <text x="142" y="142" textAnchor="middle" className="schematicLabel">
+        <text x="160" y="130" textAnchor="middle" className="schematicLabel">
           OCR · RAG
         </text>
-        <text x="229" y="142" textAnchor="middle" className="schematicLabel">
-          Fields
+        <text x="255" y="130" textAnchor="middle" className="schematicLabel">
+          Structured JSON
         </text>
       </svg>
-      <span className="schematicTag">Document extraction pipeline</span>
+      <span className="schematicTag">Document extraction &amp; OCR benchmark</span>
     </div>
   );
 }
@@ -167,14 +166,17 @@ export default function PortfolioView({
         <section data-section="0" aria-label="Introduction">
           <div className="intro greeting">
             <div className="hello">
+              <div className="heroEyebrow">
+                {profile.name} · UBC BSc Statistics + MM · Dean’s List
+              </div>
               <h1>
-                Hey, I’m Shaam<span>.</span>
+                Applied AI, statistical rigor, and product judgment—built to
+                ship<span>.</span>
               </h1>
               <p>
-                I study Statistics and Management at UBC and co-op as an AI
-                Analyst with the BC Public Service — building fine-tuned
-                language models, graph pipelines, and data tools that turn messy
-                records into clear decisions.
+                AI Analyst Co-op at the BC Ministry of Citizens’ Services.
+                Available for co-ops starting May 2027 across Data Science,
+                Applied AI, ML Engineering, and Product/Tech Consulting.
               </p>
             </div>
             <button
@@ -247,9 +249,17 @@ export default function PortfolioView({
                 <span className="actionText">GitHub</span>
               </a>
             </div>
+
+            <div className="heroDirect">
+              <span>Email:</span>
+              <a href={"mailto:" + profile.email} title="Send email to Shaam">
+                {profile.email}
+              </a>
+            </div>
+
             <div className="heroExplore">
               <button className="link quickTour" onClick={() => open(tour)}>
-                Take the 60-second tour →
+                Take the 60-second role brief →
               </button>
               <button className="link quickTour" onClick={close}>
                 Drive the 3D city →
@@ -258,8 +268,8 @@ export default function PortfolioView({
           </div>
         </section>
 
-        <section data-section="1" aria-label="Experience">
-          <h2>Experience</h2>
+        <section data-section="1" aria-label="Selected work">
+          <h2>Selected work</h2>
           <div className="careerLinks">
             <button className="course-link" onClick={() => open(timeline)}>
               Career timeline →
@@ -269,85 +279,42 @@ export default function PortfolioView({
             </button>
           </div>
 
-          <div className="workRows">
-            {work.map((entry, i) => (
-              <article key={entry.id}>
-                <Organization index={i} />
-                <small>{entry.org}</small>
-                <time className="roleDate">{entry.date}</time>
-                <h3>{entry.title}</h3>
-                <p>{entry.intro}</p>
-                <button
-                  aria-label={`View details for ${entry.title}`}
-                  onClick={() => open(i, true)}
-                >
-                  View details →
-                </button>
-                {entry.id === "research" && (
-                  <a
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    href={dssg}
-                    title="Opens in a new tab"
-                  >
-                    UBC DSSG 2026 ↗
-                  </a>
-                )}
-              </article>
-            ))}
-
-            <h3 className="groupTitle leadership">Campus leadership</h3>
-            <article>
-              <Organization index={3} />
-              <small>{beyond[0][1]}</small>
-              <h3>{beyond[0][0]}</h3>
-              <p>{beyond[0][2]}</p>
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
-                href="https://shcs.ubc.ca/about/"
-                title="Opens in a new tab"
-              >
-                UBC Student Housing ↗
-              </a>
-            </article>
-            <article>
-              <Organization index={4} />
-              <small>{beyond[1][1]}</small>
-              <h3>{beyond[1][0]}</h3>
-              <p>{beyond[1][2]}</p>
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
-                href="https://www.ubcdsci.com/"
-                title="Opens in a new tab"
-              >
-                Club website ↗
-              </a>
-            </article>
-          </div>
-        </section>
-
-        <section data-section="2" aria-label="Projects">
-          <h2>Featured projects</h2>
-          <div className="featuredCases">
+          <div className="workList">
             {featuredProjects.map((item) => (
-              <article key={item.id} className="caseCard">
-                <div className="caseVisual">
-                  {item.image ? (
-                    item.imageHref ? (
-                      <a
-                        className="caseVisualLink"
-                        href={item.imageHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title="Opens presentation video in a new tab"
-                        onClick={() => {
-                          try {
-                            track("cta_click", { action: "dssg_presentation" });
-                          } catch {}
-                        }}
-                      >
+              <article key={item.id} className="workCard">
+                <div className="workMedia">
+                  <Organization index={item.studyId} />
+                  <div className="caseVisual">
+                    {item.image ? (
+                      item.imageHref ? (
+                        <a
+                          className="caseVisualLink"
+                          href={item.imageHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Opens presentation video in a new tab"
+                          onClick={() => {
+                            try {
+                              track("cta_click", {
+                                action: "dssg_presentation",
+                              });
+                            } catch {}
+                          }}
+                        >
+                          <img
+                            loading="lazy"
+                            src={item.image}
+                            width="480"
+                            height="320"
+                            alt={item.imageAlt || item.title}
+                          />
+                          {item.imageLabel && (
+                            <span className="visualBadge">
+                              {item.imageLabel}
+                            </span>
+                          )}
+                        </a>
+                      ) : (
                         <img
                           loading="lazy"
                           src={item.image}
@@ -355,39 +322,31 @@ export default function PortfolioView({
                           height="320"
                           alt={item.imageAlt || item.title}
                         />
-                        {item.imageLabel && (
-                          <span className="visualBadge">{item.imageLabel}</span>
-                        )}
-                      </a>
+                      )
                     ) : (
-                      <img
-                        loading="lazy"
-                        src={item.image}
-                        width="480"
-                        height="320"
-                        alt={item.imageAlt || item.title}
+                      <ProjectSchematic
+                        kind={item.visualKind === "rag" ? "rag" : "graph"}
                       />
-                    )
-                  ) : (
-                    <ProjectSchematic
-                      kind={item.visualKind === "rag" ? "rag" : "graph"}
-                    />
-                  )}
+                    )}
+                  </div>
                 </div>
                 <div className="caseContent">
                   <div className="caseMeta">
-                    <small>{item.org}</small>
+                    <small>
+                      {item.org} · {item.roleTitle}
+                    </small>
                     <time className="roleDate">{item.date}</time>
                   </div>
                   <h3>{item.title}</h3>
                   <p className="caseIntro">{item.summary}</p>
+                  <p className="caseOutcome">{item.outcome}</p>
                   <p className="caseTools">{item.tools}</p>
                   <div className="caseLinks">
                     <button
-                      aria-label={`View case study for ${item.title}`}
+                      aria-label={`Read case study for ${item.title}`}
                       onClick={() => open(item.studyId, true)}
                     >
-                      View case study →
+                      Read case study →
                     </button>
                     {item.accessLabel && (
                       <span className="accessBadge">{item.accessLabel}</span>
@@ -403,16 +362,6 @@ export default function PortfolioView({
                         {slug} ↗
                       </a>
                     ))}
-                    {item.imageHref && item.imageLabel && (
-                      <a
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        href={item.imageHref}
-                        title="Opens presentation video in a new tab"
-                      >
-                        {item.imageLabel}
-                      </a>
-                    )}
                     {item.studyId === 0 && (
                       <a
                         target="_blank"
@@ -423,13 +372,61 @@ export default function PortfolioView({
                         Ministry overview ↗
                       </a>
                     )}
+                    {item.studyId === 1 && (
+                      <a
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href={dssg}
+                        title="Opens UBC DSSG 2026 in a new tab"
+                      >
+                        UBC DSSG 2026 ↗
+                      </a>
+                    )}
                   </div>
                 </div>
               </article>
             ))}
           </div>
 
-          <h3 className="groupTitle analysisHeading">More analysis projects</h3>
+          <h3 className="groupTitle leadership">Campus leadership</h3>
+          <div className="leadershipGrid">
+            <article className="leadershipCard">
+              <Organization index={3} />
+              <div className="leadershipBody">
+                <small>{beyond[0][1]}</small>
+                <h4>{beyond[0][0]}</h4>
+                <p>{beyond[0][2]}</p>
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://shcs.ubc.ca/about/"
+                  title="Opens in a new tab"
+                >
+                  UBC Student Housing ↗
+                </a>
+              </div>
+            </article>
+            <article className="leadershipCard">
+              <Organization index={4} />
+              <div className="leadershipBody">
+                <small>{beyond[1][1]}</small>
+                <h4>{beyond[1][0]}</h4>
+                <p>{beyond[1][2]}</p>
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.ubcdsci.com/"
+                  title="Opens in a new tab"
+                >
+                  Club website ↗
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section data-section="2" aria-label="Projects">
+          <h2>Selected projects</h2>
           <div className="analysisRow">
             {projects.map((entry, i) => (
               <article key={entry.id} className="analysisCard">
@@ -443,14 +440,14 @@ export default function PortfolioView({
                       alt="Cyclistic Bike-Share dashboard preview"
                     />
                   ) : (
-                    <EvidenceGraphic id={i + 3} />
+                    <EvidenceGraphic id={i + 3} compact />
                   )}
                 </div>
                 <div className="caseMeta">
                   <small>{entry.org}</small>
                   <time className="roleDate">{entry.date}</time>
                 </div>
-                <h4>{entry.title}</h4>
+                <h3>{entry.title}</h3>
                 <p>{entry.intro}</p>
                 <p className="caseTools">{entry.tools}</p>
                 <div className="caseLinks">

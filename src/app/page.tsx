@@ -10,6 +10,12 @@ function Footer() {
           Based in Vancouver. Available for co-ops starting May 2027 in data
           science, applied AI, ML engineering, or product and tech consulting.
         </p>
+        <p className="contactEmail">
+          Email directly:{" "}
+          <a href={"mailto:" + p.email} title="Send email to Shaam">
+            {p.email}
+          </a>
+        </p>
         <div className="storyButtons">
           <a href={"mailto:" + p.email}>Email me ↗</a>
           <a
@@ -46,7 +52,7 @@ export default function Page() {
           <h2>About</h2>
           <div className="two">
             <div>
-              <h3>Education & focus</h3>
+              <h3>Education &amp; focus</h3>
               <p>
                 <a
                   href="https://www.sauder.ubc.ca/programs/dual-degrees/bachelor-and-master-management"
@@ -60,9 +66,9 @@ export default function Page() {
               </p>
               <p>
                 Pairing statistics with management trains me to move from model
-                validation to clear business decisions. For Summer 2027, I want
-                to join a data science, applied AI, ML engineering, or
-                product/tech consulting team shipping measurable work where
+                validation to clear business decisions. For co-ops starting May
+                2027, I want to join a data science, applied AI, ML engineering,
+                or product/tech consulting team shipping measurable work where
                 statistical rigor directly shapes product or operational
                 outcomes.
               </p>

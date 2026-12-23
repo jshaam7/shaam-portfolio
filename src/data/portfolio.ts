@@ -21,7 +21,7 @@ export const repos = {
   "cyclistic-bike-share-analysis": [
     "Cyclistic bike-share",
     "R · Tableau",
-    "Comparing casual riders and annual members across 800K+ trips.",
+    "Comparing casual riders and annual members across historical bike-share trips.",
   ],
   "deepfake-detection-cnn-model": [
     "Deepfake detection",
@@ -31,7 +31,7 @@ export const repos = {
   boltbyte: [
     "BOLT Datathon",
     "Python",
-    "Customer segmentation and digital outreach recommendation across 16K+ records.",
+    "Customer segmentation and digital outreach recommendation across retail records.",
   ],
   "system-one-models-research": [
     "System One models",
@@ -51,7 +51,7 @@ export const repos = {
   "mortgage-pdf-field-extraction": [
     "Mortgage field extraction",
     "LlamaIndex · PyMuPDF",
-    "Automated field extraction from 200+ page mortgage applications.",
+    "Automated field extraction from long multi-page mortgage applications.",
   ],
   "ocr-engine-comparison": [
     "OCR engine comparison",
@@ -90,9 +90,11 @@ export type FeaturedProject = {
   id: string;
   studyId: number;
   title: string;
+  roleTitle: string;
   org: string;
   date: string;
   summary: string;
+  outcome: string;
   visualKind: "graph" | "photo" | "rag";
   image?: string;
   imageAlt?: string;
@@ -118,15 +120,15 @@ export const work: Entry[] = [
     org: "BC Ministry of Citizens’ Services",
     date: "Sept 2026 – Present",
     intro:
-      "Building an application assessment pipeline, fine-tuning open-weight LLMs on NVIDIA DGX Spark for entity resolution, and generating validated synthetic data to guide software modernization.",
+      "Built a graph-backed application assessment pipeline, LoRA fine-tuned open-weight LLMs on NVIDIA DGX Spark for entity resolution, and shipped a validated synthetic data workflow.",
     problem:
-      "Service teams needed reliable evidence to decide which government applications to modernize, consolidate, or retire, plus accurate entity resolution across noisy records.",
+      "Service teams needed reliable evidence to decide which of 2,112 government applications to modernize, consolidate, or retire, alongside high-accuracy entity resolution across noisy records.",
     built:
       "Built a Python, PostgreSQL, Neo4j, and Docker assessment pipeline; LoRA fine-tuned Qwen3.5-2B and a 27B model on NVIDIA DGX Spark; built a validated synthetic data generation pipeline and contributed to the BC Government AI repository.",
     result:
-      "Guided modernization, consolidation, and retirement decisions across provincial applications, boosted entity-resolution accuracy on held-out synthetic pairs, and passed all synthetic data validation checks.",
+      "Guided modernization, consolidation, and retirement decisions across 2,112 applications; raised entity-resolution accuracy on 192 held-out synthetic pairs (Qwen3.5-2B: 71.9% → 100%; 27B model: 99.48%); generated 1,000 synthetic records from 170 sources passing all 5 validation checks.",
     tools:
-      "Python, LoRA fine-tuning, Qwen3.5-2B / 27B, NVIDIA DGX Spark, PostgreSQL, Neo4j, Docker",
+      "Python · LoRA fine-tuning · Qwen3.5-2B / 27B · NVIDIA DGX Spark · PostgreSQL · Neo4j · Docker",
     access: "restricted",
     links: [],
   },
@@ -136,14 +138,14 @@ export const work: Entry[] = [
     org: "UBC Data Science Institute (DSSG)",
     date: "May 2026 – Aug 2026",
     intro:
-      "Modeled household spending and life satisfaction in R, automated cross-survey variable matching with sentence transformers, and shipped an R Shiny app to validate synthetic survey data.",
+      "Modeled household spending and life satisfaction in R, built semantic cross-survey variable matching, and shipped an R Shiny app to validate synthetic survey data.",
     problem:
-      "Researchers analyzing household spending and life satisfaction needed fast cross-dictionary survey variable matching and statistical checks comparing synthetic vs original survey data.",
+      "Researchers analyzing household spending and life satisfaction needed fast cross-dictionary survey variable matching and statistical checks verifying whether synthetic survey data preserved original findings.",
     built:
-      "Built LightGBM and statistical models in R, a sentence-transformer plus reranking variable-matching workflow, and an R Shiny app evaluating synthetic vs original survey data.",
+      "Built LightGBM and statistical models in R, a sentence-transformer plus reranking variable-matching workflow, and an interactive R Shiny app evaluating synthetic vs original survey data.",
     result:
-      "Dramatically reduced manual survey variable review effort and delivered reproducible statistical validation for researchers.",
-    tools: "R, LightGBM, R Shiny, Python, Sentence Transformers, Reranking",
+      "Modeled 1.3M household records in R, cut manual cross-survey variable review time by 80%, and delivered reproducible statistical validation comparing synthetic vs original survey estimates.",
+    tools: "R · LightGBM · R Shiny · Python · Sentence Transformers · Reranking",
     links: ["nlp-variable-matching"],
   },
   {
@@ -152,14 +154,14 @@ export const work: Entry[] = [
     org: "Extern / Outamation",
     date: "Dec 2025 – Present",
     intro:
-      "Built a LlamaIndex and PyMuPDF RAG pipeline for long mortgage applications and benchmarked PaddleOCR, EasyOCR, and Tesseract on scanned documents.",
+      "Built a layout-aware RAG pipeline for complex multi-page mortgage files and benchmarked OCR engines to isolate where scanned-document extraction breaks.",
     problem:
       "Long mortgage applications mix scans with complex multi-page layouts, making manual field extraction slow and error-prone.",
     built:
       "Built a retrieval-augmented generation (RAG) extraction pipeline using LlamaIndex and PyMuPDF, and benchmarked PaddleOCR, EasyOCR, and Tesseract on scanned pages.",
     result:
-      "Automated structured field extraction across long mortgage files and identified PaddleOCR as producing the most complete OCR text.",
-    tools: "Python, LlamaIndex, RAG, PyMuPDF, PaddleOCR, EasyOCR, Tesseract",
+      "Automated structured field extraction across 200+ page mortgage applications and identified PaddleOCR as producing the most complete OCR text across tested engines.",
+    tools: "Python · LlamaIndex · RAG · PyMuPDF · PaddleOCR · EasyOCR · Tesseract",
     links: [
       "mortgage-pdf-field-extraction",
       "ocr-engine-comparison",
@@ -172,13 +174,22 @@ function makeFeatured(
   studyId: number,
   meta: Omit<
     FeaturedProject,
-    "studyId" | "org" | "date" | "problem" | "built" | "result" | "tools" | "links"
+    | "studyId"
+    | "roleTitle"
+    | "org"
+    | "date"
+    | "problem"
+    | "built"
+    | "result"
+    | "tools"
+    | "links"
   >,
 ): FeaturedProject {
   const source = work[studyId];
   return {
     ...meta,
     studyId,
+    roleTitle: source.title,
     org: source.org,
     date: source.date,
     problem: source.problem,
@@ -194,7 +205,9 @@ export const featuredProjects: FeaturedProject[] = [
     id: "bc-assessment",
     title: "Application assessment & entity resolution",
     summary:
-      "Graph-backed portfolio assessment paired with LoRA fine-tuned Qwen models on NVIDIA DGX Spark and a validated synthetic data pipeline.",
+      "Containerized PostgreSQL and Neo4j portfolio pipeline paired with LoRA fine-tuned Qwen3.5-2B and 27B models on NVIDIA DGX Spark and a validated synthetic record generator.",
+    outcome:
+      "Gave service teams structured evidence for modernization, consolidation, and retirement decisions.",
     visualKind: "graph",
     accessLabel: "Internal codebase",
   }),
@@ -202,7 +215,9 @@ export const featuredProjects: FeaturedProject[] = [
     id: "dssg-validation",
     title: "Well-being modeling & synthetic data validation",
     summary:
-      "Statistical and LightGBM modeling in R, semantic survey variable matching with reranking, and an interactive R Shiny validation app.",
+      "LightGBM and statistical modeling in R, semantic cross-dictionary variable matching with reranking, and an interactive R Shiny validation app.",
+    outcome:
+      "Reduced manual variable matching effort while letting researchers verify whether synthetic surveys preserve real relationships.",
     visualKind: "photo",
     image: "/midterm.webp",
     imageAlt: "Watch UBC Data Science for Social Good project presentation",
@@ -213,7 +228,9 @@ export const featuredProjects: FeaturedProject[] = [
     id: "mortgage-rag",
     title: "Mortgage RAG pipeline & OCR engine comparison",
     summary:
-      "Layout-aware PDF extraction with LlamaIndex and PyMuPDF alongside a head-to-head benchmark of PaddleOCR, EasyOCR, and Tesseract.",
+      "Layout-aware PDF extraction with LlamaIndex and PyMuPDF alongside a head-to-head OCR benchmark of PaddleOCR, EasyOCR, and Tesseract.",
+    outcome:
+      "Automated structured field extraction from messy scans and established PaddleOCR as the strongest baseline.",
     visualKind: "rag",
   }),
 ];
@@ -225,14 +242,14 @@ export const projects: Entry[] = [
     org: "Membership strategy",
     date: "Nov – Dec 2025",
     intro:
-      "Compared casual rider and member trip behavior in R and Tableau to design a weekend membership strategy.",
+      "Compared casual rider and annual member trip behavior in R and Tableau to propose a flexible weekend membership pass.",
     problem:
-      "Identify behavioral differences between casual riders and annual members to guide membership conversion offers.",
+      "Identify behavioral differences between casual riders and annual members across 800K+ historical trips to guide membership conversion offers.",
     built:
       "Cleaned and analyzed historical trip records in R and built Tableau dashboards comparing ride duration and weekday patterns.",
     result:
       "Showed casual riders took longer weekend trips while members favored short weekday commutes; proposed flexible weekend passes.",
-    tools: "R, Tableau",
+    tools: "R · Tableau",
     links: ["cyclistic-bike-share-analysis"],
   },
   {
@@ -247,8 +264,8 @@ export const projects: Entry[] = [
     built:
       "Preprocessed images in OpenCV and trained a convolutional neural network in TensorFlow/Keras with max pooling and dropout.",
     result:
-      "Documented how overall accuracy masks false negatives on subtle edits versus false positives on real portraits.",
-    tools: "Python, TensorFlow, Keras, OpenCV",
+      "Achieved 63 of 77 correct test predictions and documented how overall accuracy masks false negatives (8 missed edits) vs false positives (6 real portraits flagged).",
+    tools: "Python · TensorFlow · Keras · OpenCV",
     links: ["deepfake-detection-cnn-model"],
   },
   {
@@ -257,13 +274,13 @@ export const projects: Entry[] = [
     org: "Business analytics",
     date: "Sept 2023",
     intro:
-      "Segmented retail customer records across product categories in Python for a finalist outreach proposal.",
+      "Segmented retail customer records across product categories in Python for a finalist digital outreach proposal.",
     problem:
-      "Choose a target customer segment and digital channel strategy from historical retail sales records.",
+      "Choose a target customer segment and digital channel strategy from 16,000+ historical retail sales records across 15 product categories.",
     built:
       "Analyzed sales, volume, and profit across customer age groups and product categories in Python.",
     result:
-      "Reached the BOLT finals with a focused digital campaign and holdout experiment plan.",
+      "Reached the BOLT finals with a targeted campaign for ages 20–35 and a holdout experiment plan.",
     tools: "Python",
     links: ["boltbyte"],
   },

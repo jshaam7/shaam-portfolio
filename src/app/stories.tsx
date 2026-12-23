@@ -491,17 +491,11 @@ export function Recruiter({
                 : "Autoplay"}
         </button>
         <a
-          href={
-            [
-              "/shaam-data-ai.pdf",
-              "/shaam-consulting.pdf",
-              "/shaam-software.pdf",
-            ][track]
-          }
+          href="/resume.pdf"
           download
-          title="Download this track’s résumé"
+          title="Download Shaam’s résumé PDF"
         >
-          Track PDF ↓
+          Résumé PDF ↓
         </a>
       </div>
     </section>

@@ -22,6 +22,8 @@ export default function AmbientField() {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let width = 0;
     let height = 0;
+    let seededWidth = 0;
+    let seededHeight = 0;
     let dpr = 1;
     let raf = 0;
     let started = false;
@@ -53,8 +55,14 @@ export default function AmbientField() {
 
     function resize() {
       if (!canvas) return;
-      width = window.innerWidth;
-      height = window.innerHeight;
+      const nextWidth = window.innerWidth;
+      const nextHeight = window.innerHeight;
+      const shouldReseed =
+        nodes.length === 0 ||
+        Math.abs(nextWidth - seededWidth) > 24 ||
+        Math.abs(nextHeight - seededHeight) > 120;
+      width = nextWidth;
+      height = nextHeight;
       dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
@@ -62,7 +70,11 @@ export default function AmbientField() {
       canvas.style.height = height + "px";
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
       readTheme();
-      seed();
+      if (shouldReseed) {
+        seededWidth = nextWidth;
+        seededHeight = nextHeight;
+        seed();
+      }
       renderFrame(true);
     }
 

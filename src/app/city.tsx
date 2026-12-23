@@ -346,7 +346,10 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
     if (list && section) {
       setTab(i);
       history.pushState({ folio: { tab: i } }, "", tabs[i]);
-      const targetTop = Math.max(0, section.offsetTop - list.offsetTop);
+      const targetTop =
+        section.offsetParent === list
+          ? section.offsetTop
+          : Math.max(0, section.offsetTop - list.offsetTop);
       if (motion) {
         scrollLock.current = performance.now() + 700;
         list.addEventListener(

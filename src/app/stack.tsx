@@ -42,6 +42,11 @@ export default function Stack({
   return (
     <section className="tools">
       <h2>Tech stack</h2>
+      {open && (
+        <p className="stackLead">
+          Select any accented tool (→) to inspect the project where I used it.
+        </p>
+      )}
       {Object.entries(skills).map(([group, tools]) => (
         <section key={group}>
           <h3>{group}</h3>
@@ -76,6 +81,9 @@ export default function Stack({
                     onClick={() => open(target, target < 6)}
                   >
                     {content}
+                    <span className="toolCue" aria-hidden="true">
+                      →
+                    </span>
                   </button>
                 );
               }

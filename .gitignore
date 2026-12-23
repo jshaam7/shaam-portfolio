@@ -11,3 +11,4 @@ next-env.d.ts
 *.p12
 .npmrc
 .impeccable
+.arena

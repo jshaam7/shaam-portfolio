@@ -4,19 +4,27 @@ import { useState } from "react";
 import { beyond, projectUrl, repos } from "../data/portfolio";
 import { HotelDemo } from "./repositories";
 
-export function EvidenceGraphic({ id }: { id: number }) {
+export function EvidenceGraphic({
+  id,
+  compact = false,
+}: {
+  id: number;
+  compact?: boolean;
+}) {
   return id === 4 ? (
     <div className="proof matrixProof">
-      <span>Test images</span>
+      <span>{compact ? "Held-out error audit" : "Test images"}</span>
       <strong>
-        {imageTest.correct} / {imageTest.total}
+        {compact ? "CNN baseline" : `${imageTest.correct} / ${imageTest.total}`}
       </strong>
       <div aria-hidden="true">
         {Array.from({ length: imageTest.total }, (_, i) => (
           <i key={i} className={i < imageTest.correct ? "hit" : ""} />
         ))}
       </div>
-      <span>Correct predictions</span>
+      <span>
+        {compact ? "False negatives vs false positives" : "Correct predictions"}
+      </span>
     </div>
   ) : (
     <div className="proof boltProof">
@@ -36,7 +44,9 @@ export function EvidenceGraphic({ id }: { id: number }) {
           />
         ))}
       </svg>
-      <span>5 age bands × 15 categories</span>
+      <span>
+        {compact ? "Customer segmentation" : "5 age bands × 15 categories"}
+      </span>
     </div>
   );
 }
