@@ -1,6 +1,6 @@
 export const profile = {
   name: "Shaam Purushothaman Jayakumaran",
-  updated: "2026-12-17",
+  updated: "2026-12-22",
   email: "jspurushothaman150904@gmail.com",
   github: "https://github.com/jshaam7",
   linkedin: "https://www.linkedin.com/in/shaam-purushothaman-jayakumaran/",
@@ -8,128 +8,160 @@ export const profile = {
     "https://cricclubs.com/bcmcl/viewPlayer.do?playerId=4122235&clubId=10126",
   portrait: "",
   site: "https://shaampj.vercel.app",
-  ministry: "", // TODO optional photo, canonical URL, approved public work
+  ministry: "", // TODO optional approved public photo or URL for BC Ministry work
 };
-export const metrics = [
-  ["800K+", "Bike-share trips analyzed"],
-  ["1.3M", "Household records analyzed"],
-  ["80%", "Less time spent on manual survey review"],
-  ["200+", "Residents supported by my team"],
-];
+
+// TODO: Re-enable citz-imb-ai with a specific public contribution note if desired.
 export const repos = {
   "nlp-variable-matching": [
     "NLP variable matching",
-    "Python",
-    "Matching survey variables across data dictionaries.",
+    "Python · Sentence Transformers",
+    "Matching survey variables across data dictionaries with sentence transformers and reranking.",
   ],
-  "citz-imb-ai": ["citz-imb-ai", "Fork", "Public fork of an upstream project."],
   "cyclistic-bike-share-analysis": [
     "Cyclistic bike-share",
     "R · Tableau",
-    "Comparing casual riders and members.",
+    "Comparing casual riders and annual members across historical bike-share trips.",
   ],
   "deepfake-detection-cnn-model": [
     "Deepfake detection",
-    "TensorFlow",
-    "An image classification baseline.",
+    "Python · TensorFlow · OpenCV",
+    "Convolutional neural network image classification baseline.",
   ],
   boltbyte: [
     "BOLT Datathon",
     "Python",
-    "Customer segmentation and digital outreach.",
-  ],
-  "Synthetic-data-validation": [
-    "Synthetic data validation",
-    "DSSG · R Shiny",
-    "I contributed locally to the validation engine that compares synthetic and original survey data. Lilit pushed the code to the lab repository.",
+    "Customer segmentation and digital outreach recommendation across retail records.",
   ],
   "system-one-models-research": [
     "System One models",
     "Research guide",
-    "Evaluation designs for classification and entity matching with Jev and Laya.",
+    "Evaluation designs for classification and entity matching.",
   ],
   "totem-networking-night": [
     "Career Connections · Totem Park Networking Night",
     "React · TypeScript · Netlify",
-    "I built a searchable event directory where attendees can save profiles.",
+    "Searchable event directory where attendees can filter and save profiles.",
   ],
   "hotel-guest-management-system": [
     "Hotel guest management",
     "Java",
-    "I built a Java app for room bookings, check-in and billing.",
+    "Java desktop application for room bookings, check-in, and billing.",
   ],
   "mortgage-pdf-field-extraction": [
     "Mortgage field extraction",
-    "PyMuPDF · OpenCV",
-    "Locate fields using patterns and page coordinates.",
+    "LlamaIndex · PyMuPDF",
+    "Automated field extraction from long multi-page mortgage applications.",
   ],
   "ocr-engine-comparison": [
-    "OCR comparison",
-    "Python",
-    "Compare three text recognition engines on a scan.",
+    "OCR engine comparison",
+    "Python · PaddleOCR · EasyOCR · Tesseract",
+    "Head-to-head OCR benchmark on scanned documents; PaddleOCR produced the most complete text.",
   ],
   "pdf-layout-aware-extraction": [
     "Layout-aware PDF extraction",
-    "PyMuPDF",
-    "Three approaches to converting document layouts to JSON.",
+    "Python · PyMuPDF",
+    "Converting complex multi-page PDF layouts into structured JSON.",
   ],
   "flappy-bird-game": [
     "Flappy Bird · Unity",
     "Unity · C#",
-    "Flight controls, collision detection and randomized pipe heights.",
+    "2D physics flight controls, collision detection, and randomized pipe heights.",
   ],
 };
+
 export type Repo = keyof typeof repos;
+
 export type Entry = {
   id: string;
   title: string;
   org: string;
   date: string;
   intro: string;
-  detail: string[];
+  problem: string;
+  built: string;
+  result: string;
   tools: string;
+  access?: "restricted";
   links: Repo[];
 };
+
+export type FeaturedProject = {
+  id: string;
+  studyId: number;
+  title: string;
+  roleTitle: string;
+  org: string;
+  date: string;
+  summary: string;
+  outcome: string;
+  visualKind: "graph" | "photo" | "rag";
+  image?: string;
+  imageAlt?: string;
+  imageHref?: string;
+  imageLabel?: string;
+  problem: string;
+  built: string;
+  result: string;
+  tools: string;
+  accessLabel?: string;
+  links: Repo[];
+};
+
 export const dssg = "https://dsi.ubc.ca/data-science-social-good/2026";
+export const dssgVideo = "https://www.youtube.com/watch?v=o6oWk0pg4yk";
+export const bcMinistryUrl =
+  "https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/ministries/citizens-services";
+
 export const work: Entry[] = [
   {
     id: "bc",
     title: "AI Analyst Co-op",
-    org: "Ministry of Citizens’ Services, BC Public Service Agency",
+    org: "BC Ministry of Citizens’ Services",
     date: "Sept 2026 – Present",
     intro:
-      "I compare application descriptions and flag possible overlaps for service owners.",
-    detail: [
-      "I grouped similar applications for owners to review. We weighed cost and technical risk against the services each app supports.",
-    ],
+      "Built a graph-backed application assessment pipeline, LoRA fine-tuned open-weight LLMs on NVIDIA DGX Spark for entity resolution, and shipped a validated synthetic data workflow.",
+    problem:
+      "Service teams needed reliable evidence to decide which of 2,112 government applications to modernize, consolidate, or retire, alongside high-accuracy entity resolution across noisy records.",
+    built:
+      "Built a Python, PostgreSQL, Neo4j, and Docker assessment pipeline; LoRA fine-tuned Qwen3.5-2B and a 27B model on NVIDIA DGX Spark; built a validated synthetic data generation pipeline and contributed to the BC Government AI repository.",
+    result:
+      "Guided modernization, consolidation, and retirement decisions across 2,112 applications; raised entity-resolution accuracy on 192 held-out synthetic pairs (Qwen3.5-2B: 71.9% → 100%; 27B model: 99.48%); generated 1,000 synthetic records from 170 sources passing all 5 validation checks.",
     tools:
-      "Python, TF-IDF, semantic similarity, clustering, business value assessment",
+      "Python · LoRA fine-tuning · Qwen3.5-2B / 27B · NVIDIA DGX Spark · PostgreSQL · Neo4j · Docker",
+    access: "restricted",
     links: [],
   },
   {
     id: "research",
     title: "Data Science Co-op Intern",
-    org: "UBC Data Science Institute",
+    org: "UBC Data Science Institute (DSSG)",
     date: "May 2026 – Aug 2026",
     intro:
-      "I cut manual survey review time by 80% and analyzed 1.3 million household records.",
-    detail: [
-      "I matched survey questions by meaning and built a Shiny app to compare estimates and confidence intervals across original and synthetic data.",
-    ],
-    tools: "R, LightGBM, R Shiny, sentence transformers",
-    links: ["Synthetic-data-validation", "nlp-variable-matching"],
+      "Modeled household spending and life satisfaction in R, built semantic cross-survey variable matching, and shipped an R Shiny app to validate synthetic survey data.",
+    problem:
+      "Researchers analyzing household spending and life satisfaction needed fast cross-dictionary survey variable matching and statistical checks verifying whether synthetic survey data preserved original findings.",
+    built:
+      "Built LightGBM and statistical models in R, a sentence-transformer plus reranking variable-matching workflow, and an interactive R Shiny app evaluating synthetic vs original survey data.",
+    result:
+      "Modeled 1.3M household records in R, cut manual cross-survey variable review time by 80%, and delivered reproducible statistical validation comparing synthetic vs original survey estimates.",
+    tools: "R · LightGBM · R Shiny · Python · Sentence Transformers · Reranking",
+    links: ["nlp-variable-matching"],
   },
   {
     id: "documents",
     title: "AI & Data Engineering Extern",
-    org: "Extern.com / Outamation",
-    date: "December 2025 – Present",
+    org: "Extern / Outamation",
+    date: "Dec 2025 – Present",
     intro:
-      "I automated field extraction from mortgage files over 200 pages long.",
-    detail: [
-      "I tested three text recognition tools on scanned pages. PaddleOCR captured the most complete text.",
-    ],
-    tools: "LlamaIndex, PyMuPDF, OCR",
+      "Built a layout-aware RAG pipeline for complex multi-page mortgage files and benchmarked OCR engines to isolate where scanned-document extraction breaks.",
+    problem:
+      "Long mortgage applications mix scans with complex multi-page layouts, making manual field extraction slow and error-prone.",
+    built:
+      "Built a retrieval-augmented generation (RAG) extraction pipeline using LlamaIndex and PyMuPDF, and benchmarked PaddleOCR, EasyOCR, and Tesseract on scanned pages.",
+    result:
+      "Automated structured field extraction across 200+ page mortgage applications and identified PaddleOCR as producing the most complete OCR text across tested engines.",
+    tools: "Python · LlamaIndex · RAG · PyMuPDF · PaddleOCR · EasyOCR · Tesseract",
     links: [
       "mortgage-pdf-field-extraction",
       "ocr-engine-comparison",
@@ -137,6 +169,72 @@ export const work: Entry[] = [
     ],
   },
 ];
+
+function makeFeatured(
+  studyId: number,
+  meta: Omit<
+    FeaturedProject,
+    | "studyId"
+    | "roleTitle"
+    | "org"
+    | "date"
+    | "problem"
+    | "built"
+    | "result"
+    | "tools"
+    | "links"
+  >,
+): FeaturedProject {
+  const source = work[studyId];
+  return {
+    ...meta,
+    studyId,
+    roleTitle: source.title,
+    org: source.org,
+    date: source.date,
+    problem: source.problem,
+    built: source.built,
+    result: source.result,
+    tools: source.tools,
+    links: source.links,
+  };
+}
+
+export const featuredProjects: FeaturedProject[] = [
+  makeFeatured(0, {
+    id: "bc-assessment",
+    title: "Application assessment & entity resolution",
+    summary:
+      "Containerized PostgreSQL and Neo4j portfolio pipeline paired with LoRA fine-tuned Qwen3.5-2B and 27B models on NVIDIA DGX Spark and a validated synthetic record generator.",
+    outcome:
+      "Gave service teams structured evidence for modernization, consolidation, and retirement decisions.",
+    visualKind: "graph",
+    accessLabel: "Internal codebase",
+  }),
+  makeFeatured(1, {
+    id: "dssg-validation",
+    title: "Well-being modeling & synthetic data validation",
+    summary:
+      "LightGBM and statistical modeling in R, semantic cross-dictionary variable matching with reranking, and an interactive R Shiny validation app.",
+    outcome:
+      "Reduced manual variable matching effort while letting researchers verify whether synthetic surveys preserve real relationships.",
+    visualKind: "photo",
+    image: "/midterm.webp",
+    imageAlt: "Watch UBC Data Science for Social Good project presentation",
+    imageHref: dssgVideo,
+    imageLabel: "Watch presentation ↗",
+  }),
+  makeFeatured(2, {
+    id: "mortgage-rag",
+    title: "Mortgage RAG pipeline & OCR engine comparison",
+    summary:
+      "Layout-aware PDF extraction with LlamaIndex and PyMuPDF alongside a head-to-head OCR benchmark of PaddleOCR, EasyOCR, and Tesseract.",
+    outcome:
+      "Automated structured field extraction from messy scans and established PaddleOCR as the strongest baseline.",
+    visualKind: "rag",
+  }),
+];
+
 export const projects: Entry[] = [
   {
     id: "bikes",
@@ -144,24 +242,30 @@ export const projects: Entry[] = [
     org: "Membership strategy",
     date: "Nov – Dec 2025",
     intro:
-      "I analyzed over 800,000 bike trips and proposed a weekend plan for casual riders.",
-    detail: [
-      "Members rode mainly on weekdays and averaged under 20 minutes. Casual rides often exceeded an hour. I recommended weekend offers and flexible plans.",
-    ],
-    tools: "R, Tableau",
+      "Compared casual rider and annual member trip behavior in R and Tableau to propose a flexible weekend membership pass.",
+    problem:
+      "Identify behavioral differences between casual riders and annual members across 800K+ historical trips to guide membership conversion offers.",
+    built:
+      "Cleaned and analyzed historical trip records in R and built Tableau dashboards comparing ride duration and weekday patterns.",
+    result:
+      "Showed casual riders took longer weekend trips while members favored short weekday commutes; proposed flexible weekend passes.",
+    tools: "R · Tableau",
     links: ["cyclistic-bike-share-analysis"],
   },
   {
     id: "images",
-    title: "Deepfake detection",
+    title: "Deepfake detection CNN",
     org: "Image classification",
     date: "Feb – Mar 2025",
     intro:
-      "I tested which edits my model missed and how often it flagged a real photo.",
-    detail: [
-      "I preprocessed images in OpenCV and used convolutional layers, max pooling and dropout.",
-    ],
-    tools: "Python, TensorFlow, Keras, OpenCV",
+      "Trained a TensorFlow/OpenCV CNN baseline and audited false negatives vs false positives on held-out portraits.",
+    problem:
+      "Evaluate how a convolutional neural network baseline separates real vs altered portraits and where misclassifications cluster.",
+    built:
+      "Preprocessed images in OpenCV and trained a convolutional neural network in TensorFlow/Keras with max pooling and dropout.",
+    result:
+      "Achieved 63 of 77 correct test predictions and documented how overall accuracy masks false negatives (8 missed edits) vs false positives (6 real portraits flagged).",
+    tools: "Python · TensorFlow · Keras · OpenCV",
     links: ["deepfake-detection-cnn-model"],
   },
   {
@@ -170,34 +274,63 @@ export const projects: Entry[] = [
     org: "Business analytics",
     date: "Sept 2023",
     intro:
-      "I used over 16,000 customer records to identify an audience for a retail campaign.",
-    detail: [
-      "I proposed Instagram Shopping and influencer partnerships. The plan projected a rise from 60,000 to 120,000 impressions.",
-    ],
+      "Segmented retail customer records across product categories in Python for a finalist digital outreach proposal.",
+    problem:
+      "Choose a target customer segment and digital channel strategy from 16,000+ historical retail sales records across 15 product categories.",
+    built:
+      "Analyzed sales, volume, and profit across customer age groups and product categories in Python.",
+    result:
+      "Reached the BOLT finals with a targeted campaign for ages 20–35 and a holdout experiment plan.",
     tools: "Python",
     links: ["boltbyte"],
   },
 ];
-export const projectUrl = (slug: string) =>
-  slug === "Synthetic-data-validation"
-    ? "https://github.com/susmatlab/Synthetic-data-validation"
-    : profile.github + "/" + slug;
-export const skills = {
-  "Analysis & reporting": "Python, SQL, R, Tableau, Power BI, PostgreSQL",
-  "Models & development":
-    "PyTorch, TensorFlow, scikit-learn, NumPy, Pandas, Java",
-  "Delivery & product": "Docker, Airflow, GitHub, Bash, Figma, Jira",
+
+export const projectUrl = (slug: string) => profile.github + "/" + slug;
+
+export const skills: Record<string, string[]> = {
+  "Applied AI & LLMs": [
+    "Python",
+    "LoRA fine-tuning",
+    "RAG / LlamaIndex",
+    "HuggingFace",
+    "Unsloth",
+    "PyTorch",
+    "OCR",
+    "Sentence Transformers",
+  ],
+  "Data & Statistics": [
+    "R",
+    "LightGBM",
+    "R Shiny",
+    "SQL",
+    "PostgreSQL",
+    "Neo4j",
+    "scikit-learn",
+    "Pandas",
+    "NumPy",
+    "Tableau",
+  ],
+  "Engineering & Delivery": [
+    "Docker",
+    "GitHub",
+    "PyMuPDF",
+    "Bash",
+    "Java",
+    "React / TypeScript",
+  ],
 };
+
 export const beyond = [
   [
     "Senior Residence Advisor",
     "UBC Student Housing and Community Services",
-    "I led five advisors supporting 200+ residents through emergencies and conflicts.",
+    "Led a team of residence advisors supporting a large residential community through emergencies and conflicts.",
   ],
   [
     "President",
     "UBC Data Science Club",
-    "I connect 150+ members with industry speakers.",
+    "Lead UBC’s student data science community, organizing technical workshops and industry speaker events.",
   ],
   [
     "Competitive cricket",
@@ -214,14 +347,13 @@ export const posts: {
   alt: string;
 }[] = [
   {
-    title: "My DSSG reflection · Photo from Lilit Vanyan’s post",
+    title: "My DSSG reflection",
     url: "https://www.linkedin.com/feed/update/urn:li:activity:7509904772024573952/",
     image: "/dssg.webp",
     alt: "UBC Data Science Institute event display",
   },
   {
-    title:
-      "My reshare · Final presentations and photos by UBC Data Science Institute",
+    title: "DSSG final presentations · UBC Data Science Institute",
     url: "https://www.linkedin.com/feed/update/urn:li:activity:7495574373886525441/",
     image: "/fellows.webp",
     alt: "DSSG fellows presenting in a lecture hall",
@@ -279,12 +411,12 @@ export const exhibits = [
       [
         "hotel",
         "Front desk application",
-        "I built a Java desktop app for checking guests in and out, finding overstays, and saving hotel records between sessions. The reception menu groups those tasks in one window.",
+        "Java desktop app for checking guests in and out, finding overstays, and saving hotel records between sessions.",
       ],
       [
         "uml",
         "From the interface to saved data",
-        "My hand-drawn class diagram connects the hotel and guest objects to the desktop interface. Separate JSON reader and writer classes handle loading and saving.",
+        "Class diagram connecting hotel and guest objects to the desktop interface with separate JSON reader and writer classes.",
       ],
     ],
   },

@@ -24,7 +24,7 @@
 .brief .chapter small,
 .inspect > div > small {
   font:
-    550 14px/1.45 "Montserrat Variable",
+    550 14px/1.45 var(--font-sans),
     sans-serif;
   text-transform: none;
   letter-spacing: normal;

@@ -1,4 +1,6 @@
 "use client";
+import dynamic from "next/dynamic";
+import { track } from "@vercel/analytics";
 import { useRef, useState, useEffect } from "react";
 import { destinations } from "./stops";
 import { Scorecards } from "./cricket";
@@ -17,8 +19,6 @@ import {
   timeline,
 } from "./stories";
 import { ThemeSwitch } from "./identity";
-import Room from "./room";
-import Gallery from "./gallery";
 import {
   projectUrl,
   exhibits,
@@ -27,6 +27,9 @@ import {
   profile,
   beyond,
 } from "../data/portfolio";
+
+const Room = dynamic(() => import("./room"), { ssr: false });
+const Gallery = dynamic(() => import("./gallery"), { ssr: false });
 
 const stops = [
   work[0],
@@ -77,6 +80,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
   } | null>(null);
   const [picker, showPicker] = useState(false);
   const activeRoute = useRef(-1);
+  const scrollLock = useRef(0);
   function enterCity() {
     navigate("/city");
   }
@@ -166,9 +170,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
         list.scrollTop = state.scroll ?? section?.offsetTop ?? 0;
       }
       if (state.focus != null) {
-        const root = panel?.open
-          ? panel
-          : document.querySelector("main:not(.behind)");
+        const root = panel?.open ? panel : document.querySelector("main");
         root
           ?.querySelectorAll<HTMLElement>("button,a,summary")
           [state.focus]?.focus({ preventScroll: true });
@@ -177,9 +179,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
   }
   function navigate(url: string, replace = false) {
     const panel = dialog.current;
-    const root = panel?.open
-      ? panel
-      : document.querySelector("main:not(.behind)");
+    const root = panel?.open ? panel : document.querySelector("main");
     const focus = Array.from(
       root?.querySelectorAll("button,a,summary") || [],
     ).indexOf(document.activeElement!);
@@ -205,7 +205,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
       : {
           back: !replace,
           fromTour: parsePath().id === tour,
-          city: !!document.querySelector(".city:not(.behind)"),
+          city: !!document.querySelector("main.city"),
           tab: existing.tab ?? parsePath().tab,
           scroll,
         };
@@ -217,7 +217,11 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
     sync();
   }
   function open(i: number, story = false) {
-    navigate(i === 12 ? tabs[0] : pathFor(i, story));
+    const targetPath = i === 12 ? tabs[0] : pathFor(i, story);
+    try {
+      track("portfolio_open", { path: targetPath });
+    } catch {}
+    navigate(targetPath);
   }
   function dismiss() {
     if (history.state?.folio?.back) history.back();
@@ -336,6 +340,34 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
       window.removeEventListener("blur", blur);
     };
   }, [city]);
+  function scrollToSection(i: number) {
+    const list = document.querySelector<HTMLElement>(".landing .folio-body");
+    const section = list?.querySelector<HTMLElement>(`[data-section="${i}"]`);
+    if (list && section) {
+      setTab(i);
+      history.pushState({ folio: { tab: i } }, "", tabs[i]);
+      const targetTop =
+        section.offsetParent === list
+          ? section.offsetTop
+          : Math.max(0, section.offsetTop - list.offsetTop);
+      if (motion) {
+        scrollLock.current = performance.now() + 700;
+        list.addEventListener(
+          "scrollend",
+          () => {
+            scrollLock.current = 0;
+          },
+          { once: true },
+        );
+      }
+      list.scrollTo({
+        top: targetTop,
+        behavior: motion ? "smooth" : "auto",
+      });
+      return;
+    }
+    navigate(tabs[i]);
+  }
   return (
     <Feed.Provider value={cards}>
       {!city && (
@@ -344,9 +376,14 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
             tab={tab}
             about={panels[1]}
             contact={panels[3]}
-            setTab={(i) => navigate(tabs[i])}
+            setTab={scrollToSection}
             onSection={(i) => {
-              if (selected !== null || i === tab) return;
+              if (
+                selected !== null ||
+                i === tab ||
+                performance.now() < scrollLock.current
+              )
+                return;
               setTab(i);
               history.replaceState({ folio: { tab: i } }, "", tabs[i]);
             }}
@@ -355,11 +392,8 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
           />
         </main>
       )}
-      <main
-        role={city ? "main" : "presentation"}
-        className={city ? "city" : "city behind"}
-        data-motion={motion ? "on" : "off"}
-      >
+      {city && (
+        <main className="city" data-motion={motion ? "on" : "off"}>
         <header className="hud">
           <button
             aria-label="About Shaam"
@@ -622,7 +656,9 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
             </span>
           )}
         </div>
-        <dialog
+      </main>
+      )}
+      <dialog
           className={
             selected !== null && selected < 8 && !reading
               ? "suite"
@@ -705,11 +741,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                       href={projectUrl(k)}
                       title="Opens in a new tab"
                     >
-                      {k}
-                      {k === "Synthetic-data-validation"
-                        ? " (access required)"
-                        : ""}{" "}
-                      ↗
+                      {k} ↗
                     </a>
                   ))}
                 </>
@@ -761,7 +793,6 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
             </div>
           )}
         </dialog>
-      </main>
     </Feed.Provider>
   );
 }

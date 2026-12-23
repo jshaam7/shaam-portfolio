@@ -1,5 +1,12 @@
 import { repos } from "../../../data/portfolio";
+import {
+  isExcludedRepo,
+  safeExcerptText,
+  shouldSkipReadmeFetch,
+} from "../../../lib/repo-filter";
+
 export const dynamic = "force-dynamic";
+
 type PublicRepo = {
   name: string;
   private: boolean;
@@ -10,11 +17,13 @@ type PublicRepo = {
   pushed_at: string;
   updated_at: string;
 };
+
 const raw = "https://raw.githubusercontent.com/jshaam7/";
 const options = () => ({
   signal: AbortSignal.timeout(5500),
   headers: { "User-Agent": "shaam-public-portfolio" },
 });
+
 function excerpt(s: string) {
   return s
     .replace(/<[^>]*>/g, "")
@@ -24,11 +33,7 @@ function excerpt(s: string) {
     .replace(/\s+/g, " ")
     .trim();
 }
-function safe(s: string) {
-  return !/\d(?:[\s().+-]*\d){6}|@|\b(?:bc gov|bc public service|citz|government of british columbia|api[_ -]?key|password|secret|token)\b/i.test(
-    s,
-  );
-}
+
 function thumbnail(md: string, base: string) {
   for (const m of md.matchAll(
     /!\[[^\]]*\]\(<?([^)>\n]+)>?\)|<img\b[^>]*?\bsrc=["']([^"']+)["']/gi,
@@ -63,6 +68,7 @@ function thumbnail(md: string, base: string) {
     }
   }
 }
+
 async function card(r: PublicRepo) {
   const slug = r.name;
   const known = Object.hasOwn(repos, slug)
@@ -70,7 +76,7 @@ async function card(r: PublicRepo) {
     : undefined;
   const base = raw + slug + "/" + r.default_branch + "/";
   let md = "";
-  const skip = r.fork || /^jshaam7$|citz|bcgov/i.test(slug);
+  const skip = shouldSkipReadmeFetch(slug, r.fork);
   if (!skip) {
     try {
       const res = await fetch(base + "README.md", options());
@@ -94,11 +100,13 @@ async function card(r: PublicRepo) {
     )
     .find(
       (s) =>
-        s.length >= 48 && safe(s) && !/author:|^feel free|^install/i.test(s),
+        s.length >= 48 &&
+        safeExcerptText(s) &&
+        !/author:|^feel free|^install/i.test(s),
     );
   const summary =
     paragraph ||
-    (!skip && r.description && safe(r.description)
+    (!skip && r.description && safeExcerptText(r.description)
       ? excerpt(r.description)
       : "") ||
     known?.[2] ||
@@ -122,6 +130,7 @@ async function card(r: PublicRepo) {
     updated: r.updated_at,
   };
 }
+
 export async function GET() {
   try {
     const list: PublicRepo[] = [];
@@ -134,20 +143,11 @@ export async function GET() {
       if (!response.ok) throw Error();
       const batch: PublicRepo[] = await response.json();
       list.push(
-        ...batch.filter(
-          (r) =>
-            r.private === false &&
-            !["jshaam7", "shaam-portfolio", "consumption-wellbeing"].includes(
-              r.name.toLowerCase(),
-            ),
-        ),
+        ...batch.filter((r) => r.private === false && !isExcludedRepo(r.name)),
       );
       if (batch.length < 100) break;
     }
-    const [title, tech, description] = repos["Synthetic-data-validation"];
-    const cards = [
-      { slug: "Synthetic-data-validation", title, tech, description },
-    ];
+    const cards = [];
     for (let i = 0; i < list.length; i += 10)
       cards.push(...(await Promise.all(list.slice(i, i + 10).map(card))));
     return Response.json(cards, {

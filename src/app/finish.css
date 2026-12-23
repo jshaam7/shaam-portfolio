@@ -1,10 +1,10 @@
 .landing,
-.city.behind dialog,
+dialog,
 dialog.splash,
 .landing small,
-.city.behind dialog small,
+dialog small,
 .splash footer small {
-  font-family: "Montserrat Variable", sans-serif;
+  font-family: var(--font-sans);
 }
 .splash canvas {
   position: absolute;
@@ -21,16 +21,15 @@ dialog.splash,
   justify-content: flex-start;
   align-items: center;
   padding-top: clamp(36px, 7dvh, 90px);
-  background: #060607;
-  color: #edd9c6;
+  background: var(--canvas);
+  color: var(--ink);
   font:
-    800 min(20vw, 20dvh)/0.93 "Montserrat Variable",
-    sans-serif;
-  letter-spacing: -0.055em;
+    700 min(20vw, 20dvh)/0.95 var(--font-sans);
+  letter-spacing: -0.03em;
 }
 html[data-theme="light"] .splash .nameBackdrop {
-  background: #f9f6ef;
-  color: #66371e;
+  background: var(--canvas);
+  color: var(--ink);
 }
 .splash footer div {
   display: flex;
@@ -79,7 +78,7 @@ html[data-theme="light"] .splash footer a {
   }
 }
 .splash.dispersing .nameBackdrop {
-  transition: opacity 0.65s ease-in-out;
+  transition: opacity var(--dur-base) var(--ease-out);
 }
 .splash footer small {
   font-size: clamp(10px, 2.65vw, 12px);

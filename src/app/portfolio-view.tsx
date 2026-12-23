@@ -1,15 +1,92 @@
 "use client";
+import dynamic from "next/dynamic";
+import { track } from "@vercel/analytics";
 import { useState, useEffect } from "react";
-import Portrait from "./portrait";
+import AmbientField from "./ambient-field";
 import { EvidenceGraphic } from "./evidence";
-
 import { GoogleCertificate } from "./coursework";
-import { dssg, work, projects, beyond, profile } from "../data/portfolio";
+import {
+  bcMinistryUrl,
+  dssg,
+  featuredProjects,
+  projects,
+  beyond,
+  profile,
+  projectUrl,
+} from "../data/portfolio";
 import { ThemeSwitch, Organization } from "./identity";
 import { tour, timeline } from "./stories";
 import Stack from "./stack";
 import Repositories from "./repositories";
-const sections = ["Overview", "Experience", "Projects", "Tech stack", "About"];
+
+const Portrait = dynamic(() => import("./portrait"), { ssr: false });
+
+const sections = ["Home", "Work", "Projects", "Stack", "About"];
+
+function ProjectSchematic({ kind }: { kind: "graph" | "rag" }) {
+  if (kind === "graph") {
+    return (
+      <div className="caseSchematic" aria-hidden="true">
+        <svg viewBox="0 0 320 156">
+          <g className="schematicEdges">
+            <line x1="66" y1="42" x2="160" y2="76" />
+            <line x1="66" y1="112" x2="160" y2="76" />
+            <line x1="160" y1="76" x2="254" y2="46" />
+            <line x1="160" y1="76" x2="254" y2="108" />
+            <line x1="66" y1="42" x2="66" y2="112" strokeDasharray="4 4" />
+            <line x1="254" y1="46" x2="254" y2="108" strokeDasharray="4 4" />
+          </g>
+          <circle cx="66" cy="42" r="13" className="nodeMuted" />
+          <circle cx="66" cy="112" r="13" className="nodeMuted" />
+          <circle cx="160" cy="76" r="19" className="nodeAccent" />
+          <circle cx="254" cy="46" r="13" className="nodeCool" />
+          <circle cx="254" cy="108" r="13" className="nodeCool" />
+          <text x="66" y="20" textAnchor="middle" className="schematicLabel">
+            Postgres · Neo4j
+          </text>
+          <text x="160" y="120" textAnchor="middle" className="schematicLabel">
+            Qwen3.5 LoRA
+          </text>
+          <text x="254" y="138" textAnchor="middle" className="schematicLabel">
+            Verified decisions
+          </text>
+        </svg>
+        <span className="schematicTag">Entity resolution &amp; graph pipeline</span>
+      </div>
+    );
+  }
+  return (
+    <div className="caseSchematic" aria-hidden="true">
+      <svg viewBox="0 0 320 156">
+        <rect x="36" y="34" width="58" height="74" rx="6" className="nodeMuted" />
+        <line x1="46" y1="54" x2="84" y2="54" className="schematicRule" />
+        <line x1="46" y1="68" x2="78" y2="68" className="schematicRule" />
+        <line x1="46" y1="82" x2="82" y2="82" className="schematicRule" />
+        <line x1="46" y1="96" x2="70" y2="96" className="schematicRule" />
+
+        <line x1="100" y1="71" x2="126" y2="71" className="schematicArrow" />
+        <rect x="132" y="44" width="56" height="54" rx="6" className="nodeAccent" />
+        <line x1="194" y1="71" x2="220" y2="71" className="schematicArrow" />
+
+        <rect x="226" y="34" width="58" height="20" rx="4" className="nodeCool" />
+        <rect x="226" y="61" width="58" height="20" rx="4" className="nodeCool" />
+        <rect x="226" y="88" width="58" height="20" rx="4" className="nodeCool" />
+
+        <text x="65" y="130" textAnchor="middle" className="schematicLabel">
+          Multi-page PDF
+        </text>
+        <text x="160" y="130" textAnchor="middle" className="schematicLabel">
+          OCR · RAG
+        </text>
+        <text x="255" y="130" textAnchor="middle" className="schematicLabel">
+          Structured JSON
+        </text>
+      </svg>
+      <span className="schematicTag">Document extraction &amp; OCR benchmark</span>
+    </div>
+  );
+}
+
 export default function PortfolioView({
   tab,
   setTab,
@@ -28,22 +105,23 @@ export default function PortfolioView({
   close: () => void;
 }) {
   const [portrait, showPortrait] = useState(false);
+
   return (
     <div className="folio orbit">
+      <AmbientField />
       {portrait && <Portrait onClose={() => showPortrait(false)} />}
       <header className="orbitHeader">
         <button
           className="monogram"
           onClick={close}
-          aria-label="Explore 3D city"
+          title="Open interactive 3D city"
         >
           SJ<span>Explore city ↗</span>
         </button>
         <nav aria-label="Portfolio sections">
-          {["Home", "Work", "Projects", "Stack", "About"].map((name, i) => (
+          {sections.map((name, i) => (
             <button
               key={name}
-              aria-label={sections[i]}
               aria-pressed={tab === i}
               onClick={() => setTab(i)}
             >
@@ -55,14 +133,15 @@ export default function PortfolioView({
           <button
             className="status"
             onClick={() => open(11)}
-            title="Contact Shaam"
-            aria-label="Contact Shaam · available May to August 2027"
+            title="Contact Shaam for co-ops starting May 2027"
           >
-            <span>Available&nbsp;</span>May–Aug ’27
+            <span className="statusPrefix">Available:&nbsp;</span>Co-ops
+            starting May ’27
           </button>
           <ThemeSwitch />
         </div>
       </header>
+
       <div
         className="folio-body"
         tabIndex={0}
@@ -84,28 +163,32 @@ export default function PortfolioView({
           );
         }}
       >
-        <section data-section="0" aria-label="Overview">
+        <section data-section="0" aria-label="Introduction">
           <div className="intro greeting">
             <div className="hello">
+              <div className="heroEyebrow">
+                {profile.name} · UBC BSc Statistics + MM · Dean’s List
+              </div>
               <h1>
-                Hey, I’m Shaam<span>.</span>
+                Applied AI, statistical rigor, and product judgment—built to
+                ship<span>.</span>
               </h1>
               <p>
-                I study statistics at UBC. As an AI Analyst Co-op at the BC Public
-                Service, I help teams decide which software to keep, combine or
-                retire.
+                AI Analyst Co-op at the BC Ministry of Citizens’ Services.
+                Available for co-ops starting May 2027 across Data Science,
+                Applied AI, ML Engineering, and Product/Tech Consulting.
               </p>
             </div>
             <button
               className="orbitAvatar"
-              aria-label="Open interactive particle portrait"
-              title="Open particle portrait"
+              aria-label="Open interactive particle portrait of Shaam"
+              title="Click for interactive particle portrait"
               onClick={() => showPortrait(true)}
             >
               <img
                 src="/speaking.webp"
-                width="920"
-                height="1209"
+                width="144"
+                height="144"
                 alt={profile.name}
               />
             </button>
@@ -116,7 +199,12 @@ export default function PortfolioView({
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Opens in a new tab"
+                title="Opens résumé PDF in a new tab"
+                onClick={() => {
+                  try {
+                    track("cta_click", { action: "resume" });
+                  } catch {}
+                }}
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M14 2H5v20h14V7zM14 2v6h5M8 12h8M8 16h6" />
@@ -124,139 +212,321 @@ export default function PortfolioView({
                 Résumé
               </a>
               <a
-                className="inLink"
+                className="iconAction"
                 href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="LinkedIn (opens in a new tab)"
+                title="LinkedIn (opens in a new tab)"
+                aria-label="LinkedIn"
+                onClick={() => {
+                  try {
+                    track("cta_click", { action: "linkedin" });
+                  } catch {}
+                }}
               >
-                <span>in</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2z" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+                <span className="actionText">LinkedIn</span>
+              </a>
+              <a
+                className="iconAction"
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="GitHub (opens in a new tab)"
+                aria-label="GitHub"
+                onClick={() => {
+                  try {
+                    track("cta_click", { action: "github" });
+                  } catch {}
+                }}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22" />
+                </svg>
+                <span className="actionText">GitHub</span>
               </a>
             </div>
-            <button className="link quickTour" onClick={() => open(tour)}>
-              Take the 60-second tour →
-            </button>
+
+            <div className="heroDirect">
+              <span>Email:</span>
+              <a href={"mailto:" + profile.email} title="Send email to Shaam">
+                {profile.email}
+              </a>
+            </div>
+
+            <div className="heroExplore">
+              <button className="link quickTour" onClick={() => open(tour)}>
+                Take the 60-second role brief →
+              </button>
+              <button className="link quickTour" onClick={close}>
+                Drive the 3D city →
+              </button>
+            </div>
           </div>
         </section>
-        {[1, 2].map((tab) => (
-          <section key={tab} data-section={tab} aria-label={sections[tab]}>
-            <h2>{tab === 2 ? "Featured projects" : sections[tab]}</h2>
-            {tab === 1 && (
-              <div className="careerLinks">
-                <button className="course-link" onClick={() => open(timeline)}>
-                  Career timeline →
-                </button>
-                <button className="course-link" onClick={() => open(6, true)}>
-                  UBC coursework →
-                </button>
-              </div>
-            )}
 
-            <div className={tab === 1 ? "workRows" : "folio-grid projectRows"}>
-              {(tab === 1 ? work : projects).map((entry, i) => (
-                <article key={entry.id}>
-                  {tab === 1 ? (
-                    <Organization index={i} />
-                  ) : i !== 0 ? (
-                    <EvidenceGraphic id={i + 3} />
-                  ) : (
-                    <img
-                      loading="lazy"
-                      src="/cyclistic.webp"
-                      alt="Cyclistic Bike-Share"
-                    />
-                  )}
-                  <small>{entry.org}</small>
-                  <time className="roleDate">{entry.date}</time>
-                  <h3>{entry.title}</h3>
-                  <p>{entry.intro}</p>
-                  <button
-                    aria-label={`View details for ${entry.title}`}
-                    onClick={() => open(tab === 1 ? i : i + 3, true)}
-                  >
-                    {tab === 1 ? "View details" : "View project"} →
-                  </button>
-                  {entry.id === "bikes" && (
-                    <p>
-                      <GoogleCertificate />
-                    </p>
-                  )}
-                  {entry.id === "research" && (
-                    <>
-                      {" "}
+        <section data-section="1" aria-label="Selected work">
+          <h2>Selected work</h2>
+          <div className="careerLinks">
+            <button className="course-link" onClick={() => open(timeline)}>
+              Career timeline →
+            </button>
+            <button className="course-link" onClick={() => open(6, true)}>
+              UBC coursework →
+            </button>
+          </div>
+
+          <div className="workList">
+            {featuredProjects.map((item) => (
+              <article key={item.id} className="workCard">
+                <div className="workMedia">
+                  <Organization index={item.studyId} />
+                  <div className="caseVisual">
+                    {item.image ? (
+                      item.imageHref ? (
+                        <a
+                          className="caseVisualLink"
+                          href={item.imageHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Opens presentation video in a new tab"
+                          onClick={() => {
+                            try {
+                              track("cta_click", {
+                                action: "dssg_presentation",
+                              });
+                            } catch {}
+                          }}
+                        >
+                          <img
+                            loading="lazy"
+                            src={item.image}
+                            width="480"
+                            height="320"
+                            alt={item.imageAlt || item.title}
+                          />
+                          {item.imageLabel && (
+                            <span className="visualBadge">
+                              {item.imageLabel}
+                            </span>
+                          )}
+                        </a>
+                      ) : (
+                        <img
+                          loading="lazy"
+                          src={item.image}
+                          width="480"
+                          height="320"
+                          alt={item.imageAlt || item.title}
+                        />
+                      )
+                    ) : (
+                      <ProjectSchematic
+                        kind={item.visualKind === "rag" ? "rag" : "graph"}
+                      />
+                    )}
+                  </div>
+                </div>
+                <div className="caseContent">
+                  <div className="caseMeta">
+                    <small>
+                      {item.org} · {item.roleTitle}
+                    </small>
+                    <time className="roleDate">{item.date}</time>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p className="caseIntro">{item.summary}</p>
+                  <p className="caseOutcome">{item.outcome}</p>
+                  <p className="caseTools">{item.tools}</p>
+                  <div className="caseLinks">
+                    <button
+                      aria-label={`Read case study for ${item.title}`}
+                      onClick={() => open(item.studyId, true)}
+                    >
+                      Read case study →
+                    </button>
+                    {item.accessLabel && (
+                      <span className="accessBadge">{item.accessLabel}</span>
+                    )}
+                    {item.links.map((slug) => (
+                      <a
+                        key={slug}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href={projectUrl(slug)}
+                        title="Opens GitHub repository in a new tab"
+                      >
+                        {slug} ↗
+                      </a>
+                    ))}
+                    {item.studyId === 0 && (
+                      <a
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href={bcMinistryUrl}
+                        title="Opens BC Ministry of Citizens' Services in a new tab"
+                      >
+                        Ministry overview ↗
+                      </a>
+                    )}
+                    {item.studyId === 1 && (
                       <a
                         target="_blank"
                         rel="noopener noreferrer"
                         href={dssg}
-                        title="Opens in a new tab"
+                        title="Opens UBC DSSG 2026 in a new tab"
                       >
                         UBC DSSG 2026 ↗
                       </a>
-                    </>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <h3 className="groupTitle leadership">Campus leadership</h3>
+          <div className="leadershipGrid">
+            <article className="leadershipCard">
+              <Organization index={3} />
+              <div className="leadershipBody">
+                <small>{beyond[0][1]}</small>
+                <h4>{beyond[0][0]}</h4>
+                <p>{beyond[0][2]}</p>
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://shcs.ubc.ca/about/"
+                  title="Opens in a new tab"
+                >
+                  UBC Student Housing ↗
+                </a>
+              </div>
+            </article>
+            <article className="leadershipCard">
+              <Organization index={4} />
+              <div className="leadershipBody">
+                <small>{beyond[1][1]}</small>
+                <h4>{beyond[1][0]}</h4>
+                <p>{beyond[1][2]}</p>
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.ubcdsci.com/"
+                  title="Opens in a new tab"
+                >
+                  Club website ↗
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section data-section="2" aria-label="Projects">
+          <h2>Selected projects</h2>
+          <div className="analysisRow">
+            {projects.map((entry, i) => (
+              <article key={entry.id} className="analysisCard">
+                <div className="analysisThumb">
+                  {i === 0 ? (
+                    <img
+                      loading="lazy"
+                      src="/cyclistic.webp"
+                      width="480"
+                      height="300"
+                      alt="Cyclistic Bike-Share dashboard preview"
+                    />
+                  ) : (
+                    <EvidenceGraphic id={i + 3} compact />
                   )}
-                </article>
-              ))}
-              {tab === 1 && (
-                <h3 className="groupTitle leadership">Campus leadership</h3>
-              )}
-              {tab === 1 && (
-                <article>
-                  <Organization index={3} />
-                  <small>{beyond[0][1]}</small>
-                  <h3>{beyond[0][0]}</h3>
-                  <p>{beyond[0][2]}</p>
-                  <a
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    href="https://shcs.ubc.ca/about/"
-                    title="Opens in a new tab"
+                </div>
+                <div className="caseMeta">
+                  <small>{entry.org}</small>
+                  <time className="roleDate">{entry.date}</time>
+                </div>
+                <h3>{entry.title}</h3>
+                <p>{entry.intro}</p>
+                <p className="caseTools">{entry.tools}</p>
+                <div className="caseLinks">
+                  <button
+                    aria-label={`View project details for ${entry.title}`}
+                    onClick={() => open(i + 3, true)}
                   >
-                    UBC Student Housing ↗
-                  </a>{" "}
-                </article>
-              )}
-              {tab === 1 && (
-                <article>
-                  <Organization index={4} />
-                  <small>{beyond[1][1]}</small>
-                  <h3>President</h3>
-                  <p>{beyond[1][2]}</p>
-                  <a
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    href="https://www.ubcdsci.com/"
-                    title="Opens in a new tab"
-                  >
-                    Club website ↗
-                  </a>
-                </article>
-              )}
-            </div>
-            {tab === 2 && (
-              <>
-                <button className="link" onClick={() => open(13)}>
-                  Explore the project gallery →
-                </button>
-                <details className="archive">
-                  <summary>More projects and demos</summary>
-                  <Repositories open={(i) => open(i, i < 6)} />
-                </details>
-              </>
-            )}
-          </section>
-        ))}
+                    View project →
+                  </button>
+                  {entry.links[0] && (
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href={projectUrl(entry.links[0])}
+                      title="Opens GitHub repository in a new tab"
+                    >
+                      GitHub ↗
+                    </a>
+                  )}
+                </div>
+                {entry.id === "bikes" && (
+                  <p className="certNote">
+                    <GoogleCertificate />
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+
+          <div className="projectFooterLinks">
+            <button className="link" onClick={() => open(13)}>
+              Explore the project gallery →
+            </button>
+          </div>
+          <details className="archive">
+            <summary>More repositories &amp; other builds</summary>
+            <Repositories open={(i) => open(i, i < 6)} />
+          </details>
+        </section>
+
         <div data-section="3">
-          <Stack />
+          <Stack open={open} />
         </div>
+
         <div data-section="4" className="aboutFlow">
           <button className="cityFeature" onClick={close}>
-            <img src="/city-preview.webp" alt="" loading="lazy" />
+            <img
+              src="/city-preview.webp"
+              width="900"
+              height="240"
+              alt="Miniature 3D portfolio city preview"
+              loading="lazy"
+            />
             <span>Explore my 3D city →</span>
           </button>
           {about}
           {contact}
         </div>
       </div>
+
+      <nav className="mobileContactBar" aria-label="Quick contact actions">
+        <a href={"mailto:" + profile.email}>Email</a>
+        <a
+          href="/resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Opens résumé PDF in a new tab"
+        >
+          Résumé
+        </a>
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Opens GitHub in a new tab"
+        >
+          GitHub
+        </a>
+      </nav>
     </div>
   );
 }
@@ -276,6 +546,7 @@ function CopyEmail() {
         try {
           await navigator.clipboard.writeText(profile.email);
           set("Copied");
+          track("cta_click", { action: "copy_email" });
         } catch {
           window.location.href = "mailto:" + profile.email;
           set("Email me");
