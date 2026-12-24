@@ -38,7 +38,7 @@ const studyDemos: {
     choices: ["RAG extraction", "OCR benchmark"],
     examples: [
       "Built a LlamaIndex and PyMuPDF RAG pipeline extracting structured fields from 200+ page mortgage applications.",
-      "Compared PaddleOCR, EasyOCR, and Tesseract on scanned mortgage pages — PaddleOCR produced the most complete text.",
+      "Compared PaddleOCR, EasyOCR, and Tesseract on scanned mortgage pages; PaddleOCR produced the most complete text.",
     ],
   },
   {
@@ -109,7 +109,7 @@ export function Study({ id, open }: { id: number; open: Open }) {
 
       {entry.access === "restricted" && (
         <p className="accessNote">
-          <strong>Access restricted</strong> — internal government code and data
+          <strong>Access restricted:</strong> internal government code and data
           cannot be published publicly.
         </p>
       )}
@@ -497,9 +497,9 @@ export function Recruiter({
         <a
           href="/resume.pdf"
           download
-          title="Download Shaam’s résumé PDF"
+          title="Download Shaam’s resumé PDF"
         >
-          Résumé PDF ↓
+          Resumé PDF ↓
         </a>
       </div>
     </section>

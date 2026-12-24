@@ -439,7 +439,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                   href="/resume.pdf"
                   title="Opens in a new tab"
                 >
-                  Résumé ↗
+                  Resumé ↗
                 </a>
               </div>
             </details>

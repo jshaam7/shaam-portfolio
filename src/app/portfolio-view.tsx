@@ -180,7 +180,7 @@ export default function PortfolioView({
                 {profile.name} · UBC BSc Statistics + MM · Dean’s List
               </div>
               <h1>
-                Applied AI, statistical rigor, and product judgment—built to
+                Applied AI, statistical rigor, and product judgment, built to
                 ship<span>.</span>
               </h1>
               <p>
@@ -209,7 +209,7 @@ export default function PortfolioView({
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Opens résumé PDF in a new tab"
+                title="Opens resumé PDF in a new tab"
                 onClick={() => {
                   try {
                     track("cta_click", { action: "resume" });
@@ -219,7 +219,7 @@ export default function PortfolioView({
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M14 2H5v20h14V7zM14 2v6h5M8 12h8M8 16h6" />
                 </svg>
-                Résumé
+                Resumé
               </a>
               <a
                 className="iconAction"
@@ -529,9 +529,9 @@ export default function PortfolioView({
           href="/resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          title="Opens résumé PDF in a new tab"
+          title="Opens resumé PDF in a new tab"
         >
-          Résumé
+          Resumé
         </a>
         <a
           href={profile.github}

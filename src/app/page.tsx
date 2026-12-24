@@ -35,7 +35,7 @@ function Footer() {
             GitHub ↗
           </a>
           <a download href="/resume.pdf">
-            Download résumé ↓
+            Download resumé ↓
           </a>
         </div>
       </div>
@@ -66,9 +66,9 @@ export default function Page() {
               </p>
               <p>
                 Pairing statistics with management trains me to move from model
-                validation to clear business decisions—whether evaluating public
-                software portfolios, validating survey data, or scoping product
-                trade-offs.
+                validation to clear business decisions, whether evaluating
+                public software portfolios, validating survey data, or scoping
+                product trade-offs.
               </p>
             </div>
             <div>
@@ -79,7 +79,7 @@ export default function Page() {
                 pressure: stay calm, listen first, and make the next step clear.
               </p>
               <p>
-                Off the clock I play competitive cricket—my favourite part is
+                Off the clock I play competitive cricket. My favourite part is
                 reading the field before the next ball.
               </p>
             </div>

@@ -1,6 +1,6 @@
 :root {
   color-scheme: light;
-  /* Matte warm paper + deep charcoal & restrained burnt orange (flat, zero gradients) */
+  /* Matte warm paper + deep charcoal & restrained crimson red (flat, zero gradients) */
   --canvas: #f7f5f2;
   --surface: #ffffff;
   --layer: #eeebe6;
@@ -9,16 +9,16 @@
   --ink: #171615;
   --secondary: #3f3d3a;
   --muted: #5c5852;
-  --accent: #a64319;
-  --hover: #823210;
+  --accent: #b81d24;
+  --hover: #8f141a;
   --on-accent: #ffffff;
-  --tint: #a6431910;
+  --tint: #b81d2410;
   --cool: #5c5349;
   --cool-soft: #ebe6df;
   --ok: #2e6b4e;
-  --particle: #a64319;
+  --particle: #b81d24;
   --particle-line: #7a746c;
-  --chart-1: #a64319;
+  --chart-1: #b81d24;
   --chart-2: #6b5b49;
   --chart-3: #3b6b61;
   --chart-4: #705568;
@@ -58,7 +58,7 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  /* Matte charcoal-black + restrained burnt orange (subtle, strong, zero gradients) */
+  /* Matte charcoal-black + restrained crimson red (subtle, strong, zero gradients) */
   --canvas: #0d0d0e;
   --surface: #151517;
   --layer: #1d1d20;
@@ -67,16 +67,16 @@
   --ink: #f3f1ed;
   --secondary: #c4c1ba;
   --muted: #939089;
-  --accent: #d97341;
-  --hover: #e68c5e;
-  --on-accent: #140a05;
-  --tint: #d9734112;
+  --accent: #f05658;
+  --hover: #f5787a;
+  --on-accent: #120606;
+  --tint: #f0565814;
   --cool: #b8afa3;
   --cool-soft: #232120;
   --ok: #6ca88a;
-  --particle: #c96a3b;
+  --particle: #e04c4e;
   --particle-line: #5a5854;
-  --chart-1: #d97341;
+  --chart-1: #f05658;
   --chart-2: #b89872;
   --chart-3: #8ea39e;
   --chart-4: #a68fa0;
