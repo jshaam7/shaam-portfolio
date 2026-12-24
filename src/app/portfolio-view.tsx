@@ -183,9 +183,9 @@ export default function PortfolioView({
                 Hi, I’m Shaam<span>.</span>
               </h1>
               <p>
-                AI Analyst Co-op at the BC Ministry of Citizens’ Services.
-                Seeking co-ops starting May 2027 in Data Science, Applied AI, ML
-                Engineering, and Product/Tech Consulting.
+                AI Analyst Co&#8209;op at the BC Ministry of Citizens’ Services.
+                Seeking co&#8209;ops starting May 2027 in Data Science, Applied
+                AI, ML Engineering, and Product/Tech Consulting.
               </p>
             </div>
             <button
@@ -196,8 +196,8 @@ export default function PortfolioView({
             >
               <img
                 src="/speaking.webp"
-                width="144"
-                height="144"
+                width="240"
+                height="240"
                 alt={profile.name}
               />
             </button>

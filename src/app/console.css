@@ -52,8 +52,8 @@ dialog small,
 }
 
 .orbit .folio-body > [data-section="0"] {
-  padding-top: clamp(56px, 11vh, 108px);
-  padding-bottom: clamp(40px, 7vh, 72px);
+  padding-top: 64px;
+  padding-bottom: var(--space-12);
 }
 
 /* Header & navigation — aligned with 1040px page container, 44px hit areas */
@@ -126,11 +126,17 @@ dialog small,
   background: var(--layer);
 }
 
-/* Hero — spacious, intriguing, zero gradient text */
+/* Hero: balanced 2-column split (620px content + 240px circular portrait) on B2 spacing scale */
 .landing .orbit .folio-body .greeting {
   max-width: 1040px;
-  grid-template-columns: minmax(0, 1fr) 144px;
-  gap: var(--space-3) var(--space-8);
+  grid-template-columns: minmax(0, 620px) clamp(200px, 21vw, 240px);
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 var(--space-12);
+}
+
+.landing .orbit .greeting .hello {
+  grid-column: 1;
 }
 
 .landing .orbit .greeting .hello .heroEyebrow {
@@ -145,8 +151,8 @@ dialog small,
 
 .landing .orbit .greeting h1 {
   font-family: var(--font-sans);
-  font-size: clamp(2rem, 3.9vw, 3rem);
-  line-height: 1.1;
+  font-size: clamp(2.5rem, 4.8vw, 3.75rem);
+  line-height: 1.05;
   font-weight: 700;
   letter-spacing: 0;
   text-wrap: balance;
@@ -159,14 +165,18 @@ dialog small,
   color: var(--secondary);
   font-size: var(--text-lg);
   font-weight: 450;
-  line-height: 1.65;
+  line-height: 1.6;
   letter-spacing: 0;
   margin: var(--space-4) 0 0;
-  max-width: 58ch;
+  max-width: 54ch;
   text-wrap: pretty;
 }
 
 .orbit .greeting .orbitAvatar {
+  grid-column: 2;
+  grid-row: 1 / 5;
+  align-self: center;
+  justify-self: end;
   width: 100%;
   aspect-ratio: 1;
   border-radius: var(--radius-pill);
@@ -198,8 +208,9 @@ dialog small,
   border-color: var(--accent);
 }
 
-.orbitActions {
-  margin-top: var(--space-4);
+.orbit .greeting .orbitActions {
+  grid-column: 1;
+  margin-top: var(--space-6);
   gap: var(--space-3);
   flex-wrap: wrap;
 }
@@ -251,12 +262,12 @@ dialog small,
 }
 
 .heroDirect {
-  grid-column: 1 / -1;
+  grid-column: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  margin-top: var(--space-1);
+  margin-top: var(--space-3);
   font-size: var(--text-sm);
   color: var(--muted);
 }
@@ -279,11 +290,11 @@ dialog small,
 }
 
 .heroExplore {
-  grid-column: 1 / -1;
+  grid-column: 1;
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--space-6);
-  margin-top: 0;
+  margin-top: var(--space-1);
 }
 
 .orbit .greeting .quickTour {
@@ -1333,14 +1344,16 @@ dialog .theme-toggle:focus-visible {
     grid-template-columns: 1fr;
   }
   .landing .orbit .folio-body .greeting {
-    grid-template-columns: 72px minmax(0, 1fr);
+    grid-template-columns: 80px minmax(0, 1fr);
     gap: var(--space-3);
+    justify-content: stretch;
   }
   .landing .orbit .greeting .orbitAvatar {
     grid-area: 1 / 1;
-    width: 72px;
-    height: 72px;
+    width: 80px;
+    height: 80px;
     align-self: center;
+    justify-self: start;
   }
   .landing .orbit .greeting .hello .heroEyebrow {
     grid-area: 1 / 2;
@@ -1350,12 +1363,20 @@ dialog .theme-toggle:focus-visible {
   .landing .orbit .greeting h1 {
     grid-area: 2 / 1 / 3 / 3;
     align-self: center;
-    font-size: clamp(1.75rem, 7.2vw, 2.25rem);
+    font-size: clamp(2rem, 8.5vw, 2.5rem);
   }
   .landing .orbit .greeting .hello p {
     grid-area: 3 / 1 / 4 / 3;
     margin: var(--space-1) 0 0;
     font-size: var(--text-base);
+  }
+  .orbit .greeting .orbitActions,
+  .heroDirect,
+  .heroExplore {
+    grid-column: 1 / -1;
+  }
+  .orbit .greeting .orbitActions {
+    margin-top: var(--space-3);
   }
   body .workList .organization,
   body .workRows article .organization {
