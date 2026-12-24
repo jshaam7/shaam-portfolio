@@ -22,7 +22,7 @@ To deploy, use `npx vercel login`, link the existing project with `npx vercel li
 
 - Run `npm audit` and review the lockfile before publishing dependency updates.
 - Review `git diff --cached` and all staged filenames. Keep credentials, environment files, build output and Vercel settings out of Git.
-- Treat every committed file as public. Check résumé text, metadata, embedded files and links for private details. Use only the public PDF. Keep employer descriptions general and exclude internal data, documents and results.
+- Treat every committed file as public. Check resumé text, metadata, embedded files and links for private details. Use only the public PDF. Keep employer descriptions general and exclude internal data, documents and results.
 - The site publishes a contact email and profile links. It uses mailto, locally hosted Manrope (SIL OFL) and public GitHub data and preview images. No application analytics, tracking scripts, contact database or API keys are required. Hosting providers and external sites may log requests.
 - Check live response headers with `curl -I https://shaampj.vercel.app`. Framing, referrer disclosure and device permissions are restricted in `next.config.ts`.
 - Test mobile layout, keyboard navigation, reduced motion, city destinations and the deployed PDF after changes.
@@ -53,7 +53,7 @@ Add a short introductory paragraph and a screenshot such as `![Preview](docs/pre
 Work includes four corner stations and a central club presidency lectern. [Totem Park Residence by Daderot](https://commons.wikimedia.org/wiki/File:Totem_Park_Residence_-_University_of_British_Columbia_Vancouver_-_DSC07672.jpg) is a CC0 photograph converted to WebP. The desk includes a stylized [NVIDIA DGX Spark](https://docs.nvidia.com/dgx/dgx-spark/hardware.html). UBC Coursework links to the university calendar. Only selected completed academic courses are published.
 
 
-The Tech stack uses locally hosted [Devicon artwork](https://github.com/devicons/devicon) under its [MIT license](public/tech/LICENSE.txt). Brand marks belong to their owners. SQL, Power BI and Tableau are represented with inline illustrations. The public resumé is the owner-approved original. Review its contact information before replacing it.
+The Tech stack uses locally hosted [Devicon artwork](https://github.com/devicons/devicon) under its [MIT license](public/tech/LICENSE.txt) and the official [Hugging Face brand mark](https://huggingface.co/brand). Brand marks belong to their owners. SQL and Tableau are represented with inline illustrations. The public resumé is the owner-approved original. Review its contact information before replacing it.
 
 
 ## Keyboard access
@@ -71,3 +71,18 @@ Combined highlights add BCMCL one-day and T20 totals to CricHeroes without match
 ### Experience artwork
 
 Organization visuals live in `public/org`. The [BC Ministry page](https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/ministries/citizens-services) uses the provincial wordmark. The institute photo comes from [UBC DSI](https://dsi.ubc.ca/), the partner marks from [Extern](https://www.extern.com/) and [Outamation](https://outamation.com/), and the club artwork from Shaam. The [Dene House photograph](https://commons.wikimedia.org/wiki/File:Dene_Totem_Park.JPG) by Amateria1121 is resized and displayed cropped under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Organization graphics identify roles and do not imply endorsement.
+
+## Contributors and agent workflow
+
+- **[Shaam Purushothaman Jayakumaran](https://github.com/jshaam7)** (`@jshaam7`): Owner, portfolio content, design direction, and final review.
+- **Antigravity (Google DeepMind)**: Co-contributor for the May 2027 co-op portfolio redesign, responsive polish, token/contrast tuning, and PR verification.
+
+### Skills and tools used to build and refine this site
+
+- **Arena (`/arena`)**: Ran a single-elimination multi-agent tournament (attack, defense, revision, and rubric judging across 4 rounds) to stress-test information architecture, copy, and layout decisions before shipping.
+- **UNSLOP (`unslop`)**: Audited the live site and stylesheets against the UNSLOP canon and deterministic detector (`detect.mjs`) to catch and plan fixes for AI-generated UI tells (accent side-tabs, non-clickable card hover highlights, hardcoded color leaks, raw ISO dates, and approximated brand marks).
+- **Impeccable**: Evaluated visual craft, typography, dark/light tonal balance, modal ergonomics, and live responsive behavior across desktop, tablet, and mobile viewports.
+- **Hallmark & Hairline**: Enforced flat design-system tokens (`public/colors.css`), zero-gradient matte surfaces, and consistent spacing, radii, and type scales.
+- **Ponytail (`ponytail`, `ponytail-audit`, `ponytail-review`)**: Kept diffs minimal, audited codebase bloat and technical debt, and ran pre-merge code reviews.
+- **Landing Page Design**: Structured the hero, single-pass Selected Work cards, deep case-study drawers, and contact routing for 30-second recruiter skims and deeper hiring-manager review.
+- **Verification**: Verified every iteration with WCAG AA contrast checks (`node scripts/contrast.mjs`), repository privacy/filter unit tests (`tests/repo-filter.test.mjs`), Lighthouse audits, and live browser checks.
