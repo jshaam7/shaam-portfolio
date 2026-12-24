@@ -52,7 +52,8 @@
   padding: 16px;
   background: var(--tint);
   line-height: 1.55;
-  border-left: 3px solid var(--accent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-media);
   margin-bottom: 18px;
 }
 .milestones {

@@ -27,7 +27,7 @@ export function useFeed() {
         });
         if (!response.ok) return;
         const data: Card[] = await response.json();
-        if (Array.isArray(data))
+        if (Array.isArray(data) && data.length > 0)
           set((old) =>
             JSON.stringify(old) === JSON.stringify(data) ? old : data,
           );

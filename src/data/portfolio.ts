@@ -289,35 +289,29 @@ export const projects: Entry[] = [
 export const projectUrl = (slug: string) => profile.github + "/" + slug;
 
 export const skills: Record<string, string[]> = {
-  "Applied AI & LLMs": [
+  "Applied AI & ML": [
     "Python",
-    "LoRA fine-tuning",
-    "RAG / LlamaIndex",
-    "HuggingFace",
-    "Unsloth",
     "PyTorch",
-    "OCR",
-    "Sentence Transformers",
+    "HuggingFace",
+    "TensorFlow",
+    "scikit-learn",
+    "OpenCV",
   ],
   "Data & Statistics": [
     "R",
-    "LightGBM",
-    "R Shiny",
     "SQL",
     "PostgreSQL",
     "Neo4j",
-    "scikit-learn",
     "Pandas",
-    "NumPy",
     "Tableau",
   ],
   "Engineering & Delivery": [
     "Docker",
     "GitHub",
-    "PyMuPDF",
-    "Bash",
+    "TypeScript",
+    "React",
     "Java",
-    "React / TypeScript",
+    "Bash",
   ],
 };
 

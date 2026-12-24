@@ -10,6 +10,7 @@ import {
   dssg,
   featuredProjects,
   projects,
+  repos,
   beyond,
   profile,
   projectUrl,
@@ -105,9 +106,10 @@ export default function PortfolioView({
   close: () => void;
 }) {
   const [portrait, showPortrait] = useState(false);
+  const [midScroll, setMidScroll] = useState(false);
 
   return (
-    <div className="folio orbit">
+    <div className="folio orbit" data-midscroll={midScroll ? "true" : "false"}>
       <AmbientField />
       {portrait && <Portrait onClose={() => showPortrait(false)} />}
       <header className="orbitHeader">
@@ -148,12 +150,20 @@ export default function PortfolioView({
         role="region"
         aria-label="Portfolio"
         onScroll={({ currentTarget: list }) => {
-          const edge = list.scrollTop + Math.min(120, list.clientHeight * 0.2);
+          setMidScroll(
+            list.scrollTop > 360 &&
+              list.scrollTop + list.clientHeight < list.scrollHeight - 280,
+          );
+          const edge = list.scrollTop + Math.min(180, list.clientHeight * 0.28);
           let current = 0;
           for (const section of list.querySelectorAll<HTMLElement>(
             "[data-section]",
           )) {
-            if (section.offsetTop > edge) break;
+            const top =
+              section.offsetParent === list
+                ? section.offsetTop
+                : section.offsetTop - list.offsetTop;
+            if (top > edge) break;
             current = Number(section.dataset.section);
           }
           onSection(
@@ -351,17 +361,24 @@ export default function PortfolioView({
                     {item.accessLabel && (
                       <span className="accessBadge">{item.accessLabel}</span>
                     )}
-                    {item.links.map((slug) => (
-                      <a
-                        key={slug}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        href={projectUrl(slug)}
-                        title="Opens GitHub repository in a new tab"
-                      >
-                        {slug} ↗
-                      </a>
-                    ))}
+                    {item.links.map((slug) => {
+                      const shortLabels: Partial<Record<string, string>> = {
+                        "mortgage-pdf-field-extraction": "Mortgage RAG",
+                        "ocr-engine-comparison": "OCR benchmark",
+                        "pdf-layout-aware-extraction": "PDF layout",
+                      };
+                      return (
+                        <a
+                          key={slug}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          href={projectUrl(slug)}
+                          title={`Opens ${slug} on GitHub in a new tab`}
+                        >
+                          {shortLabels[slug] ?? repos[slug]?.[0] ?? slug} ↗
+                        </a>
+                      );
+                    })}
                     {item.studyId === 0 && (
                       <a
                         target="_blank"
@@ -468,11 +485,6 @@ export default function PortfolioView({
                     </a>
                   )}
                 </div>
-                {entry.id === "bikes" && (
-                  <p className="certNote">
-                    <GoogleCertificate />
-                  </p>
-                )}
               </article>
             ))}
           </div>
@@ -481,6 +493,9 @@ export default function PortfolioView({
             <button className="link" onClick={() => open(13)}>
               Explore the project gallery →
             </button>
+            <p className="certNote">
+              <GoogleCertificate />
+            </p>
           </div>
           <details className="archive">
             <summary>More repositories &amp; other builds</summary>
@@ -489,7 +504,7 @@ export default function PortfolioView({
         </section>
 
         <div data-section="3">
-          <Stack open={open} />
+          <Stack />
         </div>
 
         <div data-section="4" className="aboutFlow">

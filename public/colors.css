@@ -23,6 +23,10 @@
   --chart-3: #3b6b61;
   --chart-4: #705568;
   --mark-bg: #ffffff;
+  --plate-bg: #ffffff;
+  --scrim: #151517;
+  --scrim-border: #3a3a40;
+  --on-scrim: #f3f1ed;
 
   /* Shared typography, radius, spacing, and motion tokens */
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
@@ -77,4 +81,8 @@
   --chart-3: #8ea39e;
   --chart-4: #a68fa0;
   --mark-bg: #ffffff;
+  --plate-bg: #e8e4de;
+  --scrim: #151517;
+  --scrim-border: #3a3a40;
+  --on-scrim: #f3f1ed;
 }

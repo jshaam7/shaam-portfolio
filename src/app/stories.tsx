@@ -5,6 +5,7 @@ import {
   bcMinistryUrl,
   dssg,
   dssgVideo,
+  featuredProjects,
   work,
   projects,
   beyond,
@@ -75,14 +76,17 @@ const demos = [
 export function Study({ id, open }: { id: number; open: Open }) {
   const [choice, pick] = useState(0);
   const entry = entries[id];
+  const featured = id < featuredProjects.length ? featuredProjects[id] : null;
   const s = studyDemos[id];
 
   return (
     <section className="storyLab caseStudy">
       <small>
-        {entry.org} · {entry.date}
+        {featured
+          ? `${entry.org} · ${entry.title} · ${entry.date}`
+          : `${entry.org} · ${entry.date}`}
       </small>
-      <h2>{entry.title}</h2>
+      <h2>{featured ? featured.title : entry.title}</h2>
 
       <dl className="caseSummary modalSummary">
         <div>
