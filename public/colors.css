@@ -1,6 +1,6 @@
 :root {
   color-scheme: light;
-  /* Matte warm paper + deep charcoal & restrained burnt orange (flat, zero gradients) */
+  /* Matte warm paper + deep charcoal & restrained crimson red (flat, zero gradients) */
   --canvas: #f7f5f2;
   --surface: #ffffff;
   --layer: #eeebe6;
@@ -9,20 +9,24 @@
   --ink: #171615;
   --secondary: #3f3d3a;
   --muted: #5c5852;
-  --accent: #a64319;
-  --hover: #823210;
+  --accent: #c21212;
+  --hover: #960c0c;
   --on-accent: #ffffff;
-  --tint: #a6431910;
+  --tint: #c2121210;
   --cool: #5c5349;
   --cool-soft: #ebe6df;
   --ok: #2e6b4e;
-  --particle: #a64319;
+  --particle: #c21212;
   --particle-line: #7a746c;
-  --chart-1: #a64319;
+  --chart-1: #c21212;
   --chart-2: #6b5b49;
   --chart-3: #3b6b61;
   --chart-4: #705568;
   --mark-bg: #ffffff;
+  --plate-bg: #ffffff;
+  --scrim: #151517;
+  --scrim-border: #3a3a40;
+  --on-scrim: #f3f1ed;
 
   /* Shared typography, radius, spacing, and motion tokens */
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
@@ -54,27 +58,31 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  /* Matte charcoal-black + restrained burnt orange (subtle, strong, zero gradients) */
-  --canvas: #0d0d0e;
-  --surface: #151517;
-  --layer: #1d1d20;
-  --border: #2a2a2f;
-  --control: #82807c;
-  --ink: #f3f1ed;
-  --secondary: #c4c1ba;
-  --muted: #939089;
-  --accent: #d97341;
-  --hover: #e68c5e;
-  --on-accent: #140a05;
-  --tint: #d9734112;
-  --cool: #b8afa3;
-  --cool-soft: #232120;
-  --ok: #6ca88a;
-  --particle: #c96a3b;
-  --particle-line: #5a5854;
-  --chart-1: #d97341;
+  /* Pure ink black + stark white + signal red (high-contrast editorial, zero gradients) */
+  --canvas: #060606;
+  --surface: #0e0e10;
+  --layer: #151518;
+  --border: #252529;
+  --control: #828288;
+  --ink: #ffffff;
+  --secondary: #c8c8ce;
+  --muted: #909098;
+  --accent: #ff261e;
+  --hover: #ff4a42;
+  --on-accent: #080202;
+  --tint: #ff261e16;
+  --cool: #b4b4bc;
+  --cool-soft: #1e1e22;
+  --ok: #5ab885;
+  --particle: #ff261e;
+  --particle-line: #8a8a92;
+  --chart-1: #ff261e;
   --chart-2: #b89872;
   --chart-3: #8ea39e;
   --chart-4: #a68fa0;
   --mark-bg: #ffffff;
+  --plate-bg: #e8e4de;
+  --scrim: #151517;
+  --scrim-border: #3a3a40;
+  --on-scrim: #f3f1ed;
 }

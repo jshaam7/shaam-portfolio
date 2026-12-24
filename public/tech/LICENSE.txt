@@ -1,6 +1,8 @@
 The MIT License (MIT)
 
-Copyright (c) 2015 konpa
+Copyright (c) 2015 konpa (Devicon — postgresql, python, pytorch, r, react, typescript, neo4j, opencv, tensorflow, scikitlearn, pandas, numpy, docker, github, bash, java)
+
+Hugging Face brand mark (huggingface.svg) sourced from Hugging Face brand assets (https://huggingface.co/brand).
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of
 this software and associated documentation files (the "Software"), to deal in

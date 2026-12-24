@@ -10,6 +10,7 @@ import {
   dssg,
   featuredProjects,
   projects,
+  repos,
   beyond,
   profile,
   projectUrl,
@@ -105,9 +106,10 @@ export default function PortfolioView({
   close: () => void;
 }) {
   const [portrait, showPortrait] = useState(false);
+  const [midScroll, setMidScroll] = useState(false);
 
   return (
-    <div className="folio orbit">
+    <div className="folio orbit" data-midscroll={midScroll ? "true" : "false"}>
       <AmbientField />
       {portrait && <Portrait onClose={() => showPortrait(false)} />}
       <header className="orbitHeader">
@@ -148,12 +150,20 @@ export default function PortfolioView({
         role="region"
         aria-label="Portfolio"
         onScroll={({ currentTarget: list }) => {
-          const edge = list.scrollTop + Math.min(120, list.clientHeight * 0.2);
+          setMidScroll(
+            list.scrollTop > 360 &&
+              list.scrollTop + list.clientHeight < list.scrollHeight - 280,
+          );
+          const edge = list.scrollTop + Math.min(180, list.clientHeight * 0.28);
           let current = 0;
           for (const section of list.querySelectorAll<HTMLElement>(
             "[data-section]",
           )) {
-            if (section.offsetTop > edge) break;
+            const top =
+              section.offsetParent === list
+                ? section.offsetTop
+                : section.offsetTop - list.offsetTop;
+            if (top > edge) break;
             current = Number(section.dataset.section);
           }
           onSection(
@@ -167,16 +177,15 @@ export default function PortfolioView({
           <div className="intro greeting">
             <div className="hello">
               <div className="heroEyebrow">
-                {profile.name} · UBC BSc Statistics + MM · Dean’s List
+                {profile.name} · UBC BSc Statistics &amp; Master of Management
               </div>
               <h1>
-                Applied AI, statistical rigor, and product judgment—built to
-                ship<span>.</span>
+                Hi, I’m Shaam<span>.</span>
               </h1>
               <p>
-                AI Analyst Co-op at the BC Ministry of Citizens’ Services.
-                Available for co-ops starting May 2027 across Data Science,
-                Applied AI, ML Engineering, and Product/Tech Consulting.
+                AI Analyst Co&#8209;op at the BC Ministry of Citizens’ Services.
+                Seeking co&#8209;ops starting May 2027 in Data Science, Applied
+                AI, ML Engineering, and Product/Tech Consulting.
               </p>
             </div>
             <button
@@ -187,8 +196,8 @@ export default function PortfolioView({
             >
               <img
                 src="/speaking.webp"
-                width="144"
-                height="144"
+                width="240"
+                height="240"
                 alt={profile.name}
               />
             </button>
@@ -199,7 +208,7 @@ export default function PortfolioView({
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Opens résumé PDF in a new tab"
+                title="Opens resumé PDF in a new tab"
                 onClick={() => {
                   try {
                     track("cta_click", { action: "resume" });
@@ -209,7 +218,7 @@ export default function PortfolioView({
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M14 2H5v20h14V7zM14 2v6h5M8 12h8M8 16h6" />
                 </svg>
-                Résumé
+                Resumé
               </a>
               <a
                 className="iconAction"
@@ -351,17 +360,24 @@ export default function PortfolioView({
                     {item.accessLabel && (
                       <span className="accessBadge">{item.accessLabel}</span>
                     )}
-                    {item.links.map((slug) => (
-                      <a
-                        key={slug}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        href={projectUrl(slug)}
-                        title="Opens GitHub repository in a new tab"
-                      >
-                        {slug} ↗
-                      </a>
-                    ))}
+                    {item.links.map((slug) => {
+                      const shortLabels: Partial<Record<string, string>> = {
+                        "mortgage-pdf-field-extraction": "Mortgage RAG",
+                        "ocr-engine-comparison": "OCR benchmark",
+                        "pdf-layout-aware-extraction": "PDF layout",
+                      };
+                      return (
+                        <a
+                          key={slug}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          href={projectUrl(slug)}
+                          title={`Opens ${slug} on GitHub in a new tab`}
+                        >
+                          {shortLabels[slug] ?? repos[slug]?.[0] ?? slug} ↗
+                        </a>
+                      );
+                    })}
                     {item.studyId === 0 && (
                       <a
                         target="_blank"
@@ -468,11 +484,6 @@ export default function PortfolioView({
                     </a>
                   )}
                 </div>
-                {entry.id === "bikes" && (
-                  <p className="certNote">
-                    <GoogleCertificate />
-                  </p>
-                )}
               </article>
             ))}
           </div>
@@ -481,6 +492,9 @@ export default function PortfolioView({
             <button className="link" onClick={() => open(13)}>
               Explore the project gallery →
             </button>
+            <p className="certNote">
+              <GoogleCertificate />
+            </p>
           </div>
           <details className="archive">
             <summary>More repositories &amp; other builds</summary>
@@ -489,7 +503,7 @@ export default function PortfolioView({
         </section>
 
         <div data-section="3">
-          <Stack open={open} />
+          <Stack />
         </div>
 
         <div data-section="4" className="aboutFlow">
@@ -514,9 +528,9 @@ export default function PortfolioView({
           href="/resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          title="Opens résumé PDF in a new tab"
+          title="Opens resumé PDF in a new tab"
         >
-          Résumé
+          Resumé
         </a>
         <a
           href={profile.github}

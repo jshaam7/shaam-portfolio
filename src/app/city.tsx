@@ -439,7 +439,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                   href="/resume.pdf"
                   title="Opens in a new tab"
                 >
-                  Résumé ↗
+                  Resumé ↗
                 </a>
               </div>
             </details>
@@ -691,7 +691,6 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
           {selected !== null && (
             <div>
               <div className="panelTools">
-                <ThemeSwitch />
                 <button className="close" aria-label="Close" onClick={dismiss}>
                   ×
                 </button>

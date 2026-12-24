@@ -7,8 +7,8 @@ function Footer() {
       <div className="wrap">
         <h2>Get in touch</h2>
         <p>
-          Based in Vancouver. Available for co-ops starting May 2027 in data
-          science, applied AI, ML engineering, or product and tech consulting.
+          Based in Vancouver. Reach out for co-op roles starting May 2027 or to
+          walk through any project in detail.
         </p>
         <p className="contactEmail">
           Email directly:{" "}
@@ -17,7 +17,7 @@ function Footer() {
           </a>
         </p>
         <div className="storyButtons">
-          <a href={"mailto:" + p.email}>Email me ↗</a>
+          <a href={"mailto:" + p.email}>Email me</a>
           <a
             href={p.linkedin}
             target="_blank"
@@ -35,7 +35,7 @@ function Footer() {
             GitHub ↗
           </a>
           <a download href="/resume.pdf">
-            Download résumé ↓
+            Download resumé ↓
           </a>
         </div>
       </div>
@@ -66,23 +66,21 @@ export default function Page() {
               </p>
               <p>
                 Pairing statistics with management trains me to move from model
-                validation to clear business decisions. For co-ops starting May
-                2027, I want to join a data science, applied AI, ML engineering,
-                or product/tech consulting team shipping measurable work where
-                statistical rigor directly shapes product or operational
-                outcomes.
+                validation to clear business decisions, whether evaluating
+                public software portfolios, validating survey data, or scoping
+                product trade-offs.
               </p>
             </div>
             <div>
-              <h3>Leadership</h3>
+              <h3>How I work</h3>
               <p>
-                As President of the UBC Data Science Club, I organize technical
-                workshops and bring industry speakers to campus.
+                Leading student communities as UBC Data Science Club President
+                and Senior Residence Advisor shaped how I communicate under
+                pressure: stay calm, listen first, and make the next step clear.
               </p>
               <p>
-                As a Senior Residence Advisor, I learned to stay calm in
-                emergencies, listen first, and give clear direction when it
-                matters.
+                Off the clock I play competitive cricket. My favourite part is
+                reading the field before the next ball.
               </p>
             </div>
           </div>

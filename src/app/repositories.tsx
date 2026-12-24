@@ -14,6 +14,17 @@ const otherBuildSlugs = new Set([
   "hotel-guest-management-system",
 ]);
 
+function formatMonthYear(iso?: string) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(d);
+}
+
 export default function Repositories({ open }: { open: (id: number) => void }) {
   const [query, set] = useState("");
   const [showOtherBuilds, setShowOtherBuilds] = useState(false);
@@ -39,19 +50,29 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
 
   return (
     <section>
-      <input
-        type="search"
-        aria-label="Search other repositories"
-        placeholder="Search other repositories by name, topic, or tool"
-        value={query}
-        onChange={(e) => set(e.target.value)}
-      />
-      <p aria-live="polite">
-        {query &&
-          (matches.length
-            ? matches.length + (matches.length === 1 ? " match" : " matches")
-            : "No matches. Try a repository name or tool.")}
-      </p>
+      {cards.length > 4 && (
+        <>
+          <input
+            type="search"
+            aria-label="Search other repositories"
+            placeholder="Search other repositories by name, topic, or tool"
+            value={query}
+            onChange={(e) => set(e.target.value)}
+          />
+          <p aria-live="polite">
+            {query &&
+              (matches.length
+                ? matches.length + (matches.length === 1 ? " match" : " matches")
+                : "No matches. Try a repository name or tool.")}
+          </p>
+        </>
+      )}
+
+      {cards.length === 0 && (
+        <p className="emptyState">
+          No additional public repositories to display right now.
+        </p>
+      )}
 
       {primaryRepos.length > 0 && (
         <div className="repo-grid">
@@ -93,10 +114,14 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
                   <Preview slug={slug} image={image} tech={tech} />
                   <b>{title}</b>
                   <span>{slug} ↗</span>
-                  <span>{description}</span>
+                  <span>
+                    {repos[slug as keyof typeof repos]?.[2] ?? description}
+                  </span>
                   <small>
                     {tech}
-                    {updated ? " · " + updated.slice(0, 10) : ""}
+                    {formatMonthYear(updated)
+                      ? " · " + formatMonthYear(updated)
+                      : ""}
                   </small>
                 </a>
               ),
@@ -147,7 +172,9 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
                       </span>
                       <small>
                         {tech}
-                        {updated ? " · " + updated.slice(0, 10) : ""}
+                        {formatMonthYear(updated)
+                          ? " · " + formatMonthYear(updated)
+                          : ""}
                       </small>
                     </a>
                   ),

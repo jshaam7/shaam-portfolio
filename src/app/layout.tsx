@@ -19,7 +19,7 @@ const image = {
   url: profile.site + "/shaam-linkedin.png",
   width: 2400,
   height: 1254,
-  alt: "Shaam Purushothaman Jayakumaran — Data Science, Applied AI & Product Strategy Portfolio",
+  alt: "Shaam Purushothaman Jayakumaran | Data Science, Applied AI & Product Strategy Portfolio",
 };
 
 export const metadata = {

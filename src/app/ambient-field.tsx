@@ -30,14 +30,14 @@ export default function AmbientField() {
     let last = 0;
     let nodes: NodePoint[] = [];
     let pointer = { x: -9999, y: -9999, active: false };
-    let palette = { dot: "#c96a3b", line: "#5a5854", cool: "#b8afa3" };
+    let palette = { dot: "#ff261e", line: "#8a8a92", cool: "#b4b4bc" };
 
     function readTheme() {
       const style = getComputedStyle(document.documentElement);
       palette = {
-        dot: style.getPropertyValue("--particle").trim() || "#c96a3b",
-        line: style.getPropertyValue("--particle-line").trim() || "#5a5854",
-        cool: style.getPropertyValue("--cool").trim() || "#b8afa3",
+        dot: style.getPropertyValue("--particle").trim() || "#ff261e",
+        line: style.getPropertyValue("--particle-line").trim() || "#8a8a92",
+        cool: style.getPropertyValue("--cool").trim() || "#b4b4bc",
       };
     }
 
@@ -82,8 +82,8 @@ export default function AmbientField() {
       if (!ctx) return;
       ctx.clearRect(0, 0, width, height);
       const isLight = document.documentElement.dataset.theme === "light";
-      const linkDist = width < 640 ? 105 : 145;
-      const pointerDist = 175;
+      const linkDist = width < 640 ? 115 : 165;
+      const pointerDist = 190;
 
       for (const n of nodes) {
         if (!staticOnly) {
@@ -126,7 +126,7 @@ export default function AmbientField() {
           const dy = a.y - b.y;
           const dist = Math.hypot(dx, dy);
           if (dist < linkDist) {
-            const alpha = (1 - dist / linkDist) * (isLight ? 0.18 : 0.18);
+            const alpha = (1 - dist / linkDist) * (isLight ? 0.22 : 0.34);
             ctx.strokeStyle = palette.line;
             ctx.globalAlpha = alpha;
             ctx.beginPath();
@@ -139,7 +139,7 @@ export default function AmbientField() {
           const pd = Math.hypot(a.x - pointer.x, a.y - pointer.y);
           if (pd < pointerDist) {
             ctx.strokeStyle = palette.dot;
-            ctx.globalAlpha = (1 - pd / pointerDist) * (isLight ? 0.28 : 0.3);
+            ctx.globalAlpha = (1 - pd / pointerDist) * (isLight ? 0.34 : 0.56);
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(pointer.x, pointer.y);
@@ -152,11 +152,11 @@ export default function AmbientField() {
         ctx.fillStyle = n.accent ? palette.dot : palette.line;
         ctx.globalAlpha = n.accent
           ? isLight
-            ? 0.56
-            : 0.58
+            ? 0.62
+            : 0.88
           : isLight
-            ? 0.34
-            : 0.38;
+            ? 0.38
+            : 0.62;
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fill();
