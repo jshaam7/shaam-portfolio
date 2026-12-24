@@ -177,16 +177,15 @@ export default function PortfolioView({
           <div className="intro greeting">
             <div className="hello">
               <div className="heroEyebrow">
-                {profile.name} · UBC BSc Statistics + MM · Dean’s List
+                {profile.name} · UBC BSc Statistics &amp; Master of Management
               </div>
               <h1>
-                Applied AI, statistical rigor, and product judgment, built to
-                ship<span>.</span>
+                Hi, I’m Shaam<span>.</span>
               </h1>
               <p>
                 AI Analyst Co-op at the BC Ministry of Citizens’ Services.
-                Available for co-ops starting May 2027 across Data Science,
-                Applied AI, ML Engineering, and Product/Tech Consulting.
+                Seeking co-ops starting May 2027 in Data Science, Applied AI, ML
+                Engineering, and Product/Tech Consulting.
               </p>
             </div>
             <button
