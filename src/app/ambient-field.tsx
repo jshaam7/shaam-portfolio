@@ -30,14 +30,14 @@ export default function AmbientField() {
     let last = 0;
     let nodes: NodePoint[] = [];
     let pointer = { x: -9999, y: -9999, active: false };
-    let palette = { dot: "#ff3b3f", line: "#8f8a84", cool: "#b8afa3" };
+    let palette = { dot: "#ff261e", line: "#8a8a92", cool: "#b4b4bc" };
 
     function readTheme() {
       const style = getComputedStyle(document.documentElement);
       palette = {
-        dot: style.getPropertyValue("--particle").trim() || "#ff3b3f",
-        line: style.getPropertyValue("--particle-line").trim() || "#8f8a84",
-        cool: style.getPropertyValue("--cool").trim() || "#b8afa3",
+        dot: style.getPropertyValue("--particle").trim() || "#ff261e",
+        line: style.getPropertyValue("--particle-line").trim() || "#8a8a92",
+        cool: style.getPropertyValue("--cool").trim() || "#b4b4bc",
       };
     }
 
