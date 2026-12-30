@@ -30,8 +30,8 @@ const studyDemos: {
   {
     choices: ["Survey matching", "Synthetic validation"],
     examples: [
-      "Sentence-transformer embeddings plus reranking match survey questions across dictionaries, cutting manual review time by 80%.",
-      "An R Shiny validation app compares statistical estimates and relationships across synthetic vs original data on 1.3M household records.",
+      "I ranked similar questions so researchers could review the closest matches first.",
+      "Two samples can have identical averages even when their values vary widely.",
     ],
   },
   {
@@ -66,8 +66,8 @@ const studyDemos: {
 
 const demos = [
   "Try a sample decision",
-  "Inspect matching & validation",
-  "Compare RAG & OCR steps",
+  "Compare survey samples",
+  "How I checked the scans",
   "Compare ride lengths",
   "Inspect classification errors",
   "Audience and forecast",
@@ -81,39 +81,34 @@ export function Study({ id, open }: { id: number; open: Open }) {
 
   return (
     <section className="storyLab caseStudy">
-      <small>
+      <small>{featured ? entry.org : `${entry.org} · ${entry.date}`}</small>
+      <h2>
         {featured
-          ? `${entry.org} · ${entry.title} · ${entry.date}`
-          : `${entry.org} · ${entry.date}`}
-      </small>
-      <h2>{featured ? featured.title : entry.title}</h2>
+          ? [
+              "Application review",
+              "Survey matching",
+              "Mortgage document extraction",
+            ][id]
+          : entry.title}
+      </h2>
 
-      <dl className="caseSummary modalSummary">
-        <div>
-          <dt>Problem</dt>
-          <dd>{entry.problem}</dd>
-        </div>
-        <div>
-          <dt>What I built</dt>
-          <dd>{entry.built}</dd>
-        </div>
-        <div>
-          <dt>Result</dt>
-          <dd>{entry.result}</dd>
-        </div>
-        <div>
-          <dt>Tools</dt>
-          <dd>{entry.tools}</dd>
-        </div>
-      </dl>
-
-      {entry.access === "restricted" && (
-        <p className="accessNote">
-          <strong>Access restricted:</strong> internal government code and data
-          cannot be published publicly.
-        </p>
-      )}
-
+      <p className="outcome">{entry.result}</p>
+      <p>{entry.built}</p>
+      <details className="caseNotes">
+        <summary>Context and tools</summary>
+        <p>{entry.problem}</p>
+        {id === 0 && (
+          <p>
+            On 192 held-out synthetic record pairs, matching accuracy rose from
+            71.9% to 100% after fine-tuning. All 1,000 synthetic records I
+            generated passed five validation checks.
+          </p>
+        )}
+        <p>{entry.tools}</p>
+        {entry.access === "restricted" && (
+          <small>Government code and data are private.</small>
+        )}
+      </details>
       <details className="caseNotes">
         <summary>{demos[id]}</summary>
         {id === 0 ? (
@@ -200,137 +195,137 @@ export function Study({ id, open }: { id: number; open: Open }) {
 
 type Chapter = [string, string, string, string, string, number];
 
-const research: Chapter = [
-  "Research",
-  "80% less manual review across 1.3M records",
-  "Modeled 1.3M household records in R (LightGBM + statistics), automated survey variable matching with sentence transformers and reranking, and shipped an R Shiny validation app.",
-  "R · LightGBM · R Shiny · Sentence Transformers",
-  "org/institute",
-  1,
-];
-
 const leadership: Chapter = [
   "Leadership",
-  "Team of 5 supporting 200+ residents",
-  "As Senior Residence Advisor, I led five residence advisors through emergencies and student conflicts.",
-  "Team leadership · Crisis response",
+  "Five advisors, 200+ residents",
+  "I led a residence team through emergencies and helped students resolve conflicts.",
+  "UBC Student Housing",
   "totem",
   timeline,
 ];
-
 const club: Chapter = [
   "Collaboration",
-  "150+ members & $8K club budget",
-  "As President of the UBC Data Science Club, I organize technical workshops and connect students with industry speakers.",
-  "Available for co-ops starting May 2027",
+  "Leading a club of 150+ students",
+  "I manage an $8,000 budget and bring industry speakers to UBC for hands-on workshops.",
+  "UBC Data Science Club · Available May 2027",
   "org/dsci",
   11,
 ];
-
 const technical: Chapter[] = [
   [
     "Applied AI",
-    "71.9% → 100% entity resolution & 2,112 apps",
-    "Built a Python/PostgreSQL/Neo4j/Docker assessment pipeline for 2,112 BC government apps and LoRA fine-tuned Qwen3.5-2B (71.9% → 100%) and a 27B model (99.48%) on NVIDIA DGX Spark.",
-    "Python · LoRA · PostgreSQL · Neo4j · Docker",
+    "Matching inconsistent records",
+    "I improved matching accuracy from 71.9% to 100% on 192 held-out synthetic record pairs.",
+    "BC Ministry of Citizens’ Services · Python · LoRA",
     "org/gov",
     0,
   ],
-  research,
   [
-    "Extraction",
-    "RAG & OCR over 200+ page mortgage files",
-    "Built a LlamaIndex + PyMuPDF RAG pipeline at Extern / Outamation and compared PaddleOCR, EasyOCR, and Tesseract (PaddleOCR most complete).",
-    "LlamaIndex · PyMuPDF · PaddleOCR · RAG",
-    "org/out",
-    2,
+    "Research",
+    "80% less manual review",
+    "I matched survey questions by meaning and modeled spending and life satisfaction across 1.3 million household records.",
+    "UBC Data Science Institute · R · LightGBM",
+    "org/institute",
+    1,
   ],
   [
     "Evaluation",
-    "Auditing CNN errors (63 of 77 test images)",
-    "Trained a TensorFlow/OpenCV CNN baseline and analyzed false negatives (8 missed edits) vs false positives (6 real photos flagged).",
-    "Python · TensorFlow · OpenCV",
+    "Eight missed edits, six false alarms",
+    "I reviewed both kinds of errors to see how reliably my classifier detected edited portraits.",
+    "TensorFlow · OpenCV",
     "matrix",
     4,
+  ],
+  [
+    "Extraction",
+    "Reading 200-page mortgage files",
+    "I compared three tools for reading scans. PaddleOCR captured the most complete text.",
+    "Outamation · OCR · Retrieval",
+    "org/out",
+    2,
   ],
   leadership,
   club,
 ];
-
 const advisory: Chapter[] = [
   [
     "Portfolio strategy",
-    "Evaluating 2,112 government applications",
-    "Built a data and graph assessment pipeline helping BC Ministry of Citizens’ Services teams make modernization, consolidation, and retirement decisions.",
-    "BC Ministry of Citizens’ Services · Strategy",
+    "Which applications should stay?",
+    "I helped BC teams review 2,112 applications, weighing migration costs against the risk of interrupting services.",
+    "BC Ministry of Citizens’ Services",
     "org/gov",
     0,
   ],
   [
     "Research product",
-    "Can researchers trust synthetic survey data?",
-    "Shipped an R Shiny validation app over 1.3M household records so researchers can check whether synthetic data preserves statistical findings.",
-    "UBC Data Science Institute · R Shiny",
+    "Do the findings hold up?",
+    "I built a Shiny app that lets researchers see whether synthetic survey data changes their conclusions.",
+    "UBC Data Science Institute",
     "org/institute",
     1,
   ],
   [
     "Product analytics",
-    "A weekend offer for casual riders",
-    "Analyzed 800,000+ bike-share trips in R and Tableau to propose a flexible weekend plan for casual riders.",
-    "R · Tableau · Google Data Analytics Certificate",
+    "A weekend pass for casual riders",
+    "Across 800,000+ trips, casual riders took longer rides. I proposed a pass tailored to their weekend use.",
+    "Cyclistic · R · Tableau",
     "cyclistic",
     3,
   ],
   [
     "Strategy",
-    "BOLT Datathon finalist proposal",
-    "Compared profit across 15 product categories and 16,000+ customer records to recommend a targeted campaign for ages 20–35.",
-    "16,000+ records · Python",
+    "Choosing a retail audience",
+    "I recommended shoppers aged 20–35 after comparing profit across 15 categories. I proposed a control group to measure conversion.",
+    "BOLT Datathon · Finalist",
     "analysis",
     5,
   ],
   leadership,
   club,
 ];
-
 const software: Chapter[] = [
   [
-    "Pipelines & LLMs",
-    "2,112 apps & 1,000 synthetic records",
-    "Built a containerized Python, PostgreSQL, and Neo4j pipeline plus a synthetic generation pipeline (170 sources → 1,000 records, 5/5 validation checks).",
-    "Python · PostgreSQL · Neo4j · Docker · LoRA",
+    "Data engineering",
+    "Linking 2,112 applications",
+    "I built a containerized pipeline that connects application records and makes possible duplicates easier to check.",
+    "BC Government · PostgreSQL · Neo4j · Docker",
     "org/gov",
     0,
   ],
   [
     "Validation",
-    "R Shiny synthetic data evaluation app",
-    "Built statistical validation workflows in R comparing synthetic vs original survey estimates across 1.3M records.",
-    "R · LightGBM · R Shiny",
+    "Repeatable survey checks",
+    "I built one interface where researchers compare estimates and confidence intervals for original and synthetic data.",
+    "UBC Data Science Institute · R Shiny",
     "org/institute",
     1,
   ],
-  technical[2],
   [
-    "Web platform",
-    "Career Connections event directory",
-    "Built a searchable React and TypeScript directory with organizer controls and permission tests for Totem Park Networking Night.",
+    "Document processing",
+    "From a scan to a field",
+    "I separated text recognition from search so I could trace a missing field back to the step that failed.",
+    "Outamation · LlamaIndex · PyMuPDF",
+    "org/out",
+    2,
+  ],
+  [
+    "Web application",
+    "Career Connections",
+    "I built search and bookmarks for networking night and wrote four access tests for organizer controls.",
     "React · TypeScript · Netlify",
     "totem",
     22,
   ],
   [
     "Persistence",
-    "Hotel guest management in Java",
-    "Built a Java desktop app with JSON persistence and event logging across front-desk shifts.",
-    "Java · Object-oriented design · JSON",
+    "Keeping bookings across shifts",
+    "My Java app saves bookings between shifts and records changes to guest records.",
+    "Java · JSON",
     "hotel",
     23,
   ],
   club,
 ];
-
 export function Recruiter({
   open,
   initial,
@@ -494,11 +489,7 @@ export function Recruiter({
                 ? "Play"
                 : "Autoplay"}
         </button>
-        <a
-          href="/resume.pdf"
-          download
-          title="Download Shaam’s resumé PDF"
-        >
+        <a href="/resume.pdf" download title="Download Shaam’s resumé PDF">
           Resumé PDF ↓
         </a>
       </div>
@@ -510,7 +501,7 @@ const order = [5, 4, 3, 2, 1, 0];
 const milestones = [
   [
     "Applied AI & ML engineering",
-    "Evaluated 2,112 government applications and LoRA fine-tuned Qwen3.5-2B (71.9% → 100%) and a 27B model (99.48%) on NVIDIA DGX Spark.",
+    "I linked records to help BC teams review 2,112 applications.",
   ],
   [
     "Data science & statistical validation",

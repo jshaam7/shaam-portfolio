@@ -1,56 +1,121 @@
 "use client";
-import { imageTest } from "../data/classification";
+import { imageTest, imageGroups } from "../data/classification";
 import { useState } from "react";
 import { beyond, projectUrl, repos } from "../data/portfolio";
 import { HotelDemo } from "./repositories";
 
-export function EvidenceGraphic({
-  id,
-  compact = false,
-}: {
-  id: number;
-  compact?: boolean;
-}) {
+export function EvidenceGraphic({ id }: { id: number }) {
   return id === 4 ? (
     <div className="proof matrixProof">
-      <span>{compact ? "Held-out error audit" : "Test images"}</span>
+      <span>Test images</span>
       <strong>
-        {compact ? "CNN baseline" : `${imageTest.correct} / ${imageTest.total}`}
+        {imageTest.correct} / {imageTest.total}
       </strong>
       <div aria-hidden="true">
         {Array.from({ length: imageTest.total }, (_, i) => (
           <i key={i} className={i < imageTest.correct ? "hit" : ""} />
         ))}
       </div>
-      <span>
-        {compact ? "False negatives vs false positives" : "Correct predictions"}
-      </span>
+      <span>Correct predictions</span>
     </div>
   ) : (
     <div className="proof boltProof">
-      <span>BOLT · Datathon</span>
+      <span>BOLT Datathon</span>
       <strong>Finalist</strong>
-      <svg viewBox="0 0 180 60" aria-hidden="true">
-        {Array.from({ length: 75 }, (_, i) => (
-          <rect
-            key={i}
-            x={(i % 15) * 12}
-            y={Math.floor(i / 15) * 12}
-            width="9"
-            height="9"
-            rx="2"
-            fill="currentColor"
-            opacity={i % 2 ? 0.85 : 0.45}
-          />
-        ))}
-      </svg>
-      <span>
-        {compact ? "Customer segmentation" : "5 age bands × 15 categories"}
-      </span>
+      <span>15 product categories</span>
     </div>
   );
 }
 
+const comparisons = {
+  bikes: ["Trip count", "Duration"],
+  images: ["Real", "Edited"],
+  bolt: ["Baseline", "Forecast"],
+};
+export function ProjectPreview({ id }: { id: string }) {
+  const [index, select] = useState(0);
+  const key = id === "bikes" || id === "images" ? id : "bolt";
+  const { correct, total } = imageGroups[index];
+  const baseline = 60000,
+    target = 120000;
+  const impressions = index ? target : baseline;
+  return (
+    <div className="studyPreview">
+      <div
+        role="group"
+        aria-label={
+          key === "bikes"
+            ? "Bike trips"
+            : key === "images"
+              ? "Test images"
+              : "Campaign impressions"
+        }
+      >
+        {comparisons[key].map((label, i) => (
+          <button
+            key={label}
+            aria-pressed={index === i}
+            onClick={() => select(i)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div aria-live="polite" className="previewReadout">
+        {key === "bikes" ? (
+          <>
+            <a
+              className="chartLink"
+              href={index ? "/duration.webp" : "/rides.webp"}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open original chart in a new tab"
+            >
+              <img
+                src={index ? "/duration.webp" : "/rides.webp"}
+                loading="lazy"
+                alt={
+                  index
+                    ? "Average ride length by weekday for casual riders and members"
+                    : "Trip counts by weekday for casual riders and members"
+                }
+              />
+            </a>
+            <span>
+              {index
+                ? "Casual rides lasted longer every day."
+                : "Member trips peaked on Tuesdays."}
+            </span>
+          </>
+        ) : key === "images" ? (
+          <>
+            <strong>
+              {correct} of {total} correct
+            </strong>
+            <div className="testCells" aria-hidden="true">
+              {Array.from({ length: total }, (_, i) => (
+                <i key={i} className={i < correct ? "" : "mistake"} />
+              ))}
+            </div>
+            <span>
+              {total - correct} {index ? "missed edits" : "false alarms"}
+            </span>
+          </>
+        ) : (
+          <>
+            <strong>{impressions.toLocaleString("en-CA")} impressions</strong>
+            <div className="reachTrack" aria-hidden="true">
+              <div style={{ width: (impressions / target) * 100 + "%" }} />
+            </div>
+            <span>
+              {index ? "Proposed reach · 2× baseline" : "Starting reach"}
+            </span>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
 export function PortfolioDecision() {
   const [risk, setRisk] = useState(false),
     [essential, setEssential] = useState(true);
@@ -173,8 +238,8 @@ export function Directory() {
       p.join(" ").toLowerCase().includes(query.toLowerCase().trim()),
   );
   return (
-    <section className="experiment">
-      <small>Interactive preview · Fictional profiles</small>
+    <section className="experiment directoryDemo">
+      <small>Try the directory · Sample profiles</small>
       <input
         type="search"
         placeholder="Search by name, role or skill"
@@ -191,6 +256,11 @@ export function Directory() {
             <b>{name}</b> · {role} · {skill}
           </span>
           <button
+            aria-label={
+              saved.includes(name)
+                ? `Remove ${name} from saved profiles`
+                : `Save ${name}`
+            }
             aria-pressed={saved.includes(name)}
             onClick={() =>
               save(

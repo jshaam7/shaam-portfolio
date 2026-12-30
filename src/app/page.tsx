@@ -35,7 +35,7 @@ function Footer() {
             GitHub ↗
           </a>
           <a download href="/resume.pdf">
-            Download resumé ↓
+            Download résumé ↓
           </a>
         </div>
       </div>
@@ -49,7 +49,7 @@ export default function Page() {
       panels={[
         null,
         <section key="about">
-          <h2>About</h2>
+          <h2>{p.name}</h2>
           <div className="two">
             <div>
               <h3>Education &amp; focus</h3>
@@ -65,10 +65,8 @@ export default function Page() {
                 Expected December 2028 · Dean’s List 2024–25
               </p>
               <p>
-                Pairing statistics with management trains me to move from model
-                validation to clear business decisions, whether evaluating
-                public software portfolios, validating survey data, or scoping
-                product trade-offs.
+                I’m looking for co-ops in data science, applied AI, machine
+                learning engineering and technology consulting.
               </p>
             </div>
             <div>
