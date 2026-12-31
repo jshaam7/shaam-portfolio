@@ -22,7 +22,7 @@ function Footer() {
             rel="noopener noreferrer"
             title="Opens in a new tab"
           >
-            LinkedIn ↗
+            LinkedIn
           </a>
           <a
             href={p.github}
@@ -30,7 +30,7 @@ function Footer() {
             rel="noopener noreferrer"
             title="Opens in a new tab"
           >
-            GitHub ↗
+            GitHub
           </a>
           <a download href="/resume.pdf">
             Download résumé ↓

@@ -6,14 +6,14 @@
 
 Select the portrait to open the particle view. Click or tap the background to scatter the particles and return. The résumé opens separately. Google Data Analytics and ICDL credentials sit beside the introduction.
 
-- **[Experience](https://shaampj.vercel.app/experience)** starts with the decisions each role supported. Open the BC government case study to see how Shaam reviewed 2,112 applications. The model evaluation separately identifies its synthetic test set.
-- **Recruiter mode** offers three six-slide tours covering Data & AI, Product & consulting, and Software. Each starts with the BC government role and ends with contact options.
-- **[Projects](https://shaampj.vercel.app/projects)** shows four selected projects in a two-by-two grid that stacks on phones. Compare Cyclistic trip counts and duration, inspect image classification results, compare BOLT forecasts with a baseline, or preview Career Connections and its organizer dashboard. The dashboard image uses the empty interface from the [event repository](https://github.com/jshaam7/totem-networking-night). Try the sample directory in the project details.
-- **[Tech stack](https://shaampj.vercel.app/tech-stack)** groups tools by skill area. Open UBC coursework at the end of Experience. On phones, the bottom bar keeps email, résumé and GitHub within reach.
+- **[Experience](https://shaampj.vercel.app/experience)** starts with the decisions each role supported. Open the BC Ministry of Citizens’ Services and Technology case study to see how Shaam reviewed 2,112 applications. Each case explains the business decision behind the work. The model evaluation separately identifies its synthetic test set.
+- **Recruiter mode** offers three six-slide tours covering Data & AI, Product & consulting, and Software. Each starts with the BC government role and ends with contact options. Move at your own pace with Back, Next or a swipe, or choose Play tour for ten seconds per slide. A progress bar tracks the current slide.
+- **[Projects](https://shaampj.vercel.app/projects)** shows four selected projects in a two-by-two grid that stacks on phones. Compare Cyclistic weekday patterns, inspect the image classifier’s results by class, switch between BOLT’s baseline and forecast, or enlarge the Career Connections dashboard. Cyclistic bar heights approximate the relative heights in the original R plots. Select a chart to open its source image. The dashboard image uses the empty interface from the [event repository](https://github.com/jshaam7/totem-networking-night). Try the sample directory in the project details.
+- **[Tech stack](https://shaampj.vercel.app/tech-stack)** groups tools by skill area. Open UBC coursework at the end of Experience. On phones, a compact contact bar appears while scrolling through the middle of the portfolio.
 
 ## [Explore the 3D city](https://shaampj.vercel.app/city)
 
-Visit Work, the GitHub room, the UBC classroom or the cricket ground. Select a destination on the map or explore at street level.
+Use Explore employers in Work, open the project theatre in the GitHub room, select a topic in the UBC classroom or choose View scorecard on the cricket ground. Select a destination on the map or explore at street level.
 
 ![Driving through the portfolio city](public/city-preview.webp)
 

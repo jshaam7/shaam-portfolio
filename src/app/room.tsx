@@ -436,11 +436,11 @@ export default function Room({
       </svg>
       {pieces.map((p, i) => (
         <button
-          className={id === 6 ? "object lecturePin" : "object"}
+          className={id === 6 ? "object lecturePin" : id === 1 && i === 1 ? "object theatreAction" : "object"}
           key={p.name}
           onClick={() => set(i)}
         >
-          {i + 1} · {id === 0 ? employers[i] : p.name}
+          {id === 1 && i === 1 ? "▶ Open project theatre" : `${i + 1} · ${id === 0 ? employers[i] : p.name}`}
         </button>
       ))}
       <div className="walkbar">
@@ -464,7 +464,7 @@ export default function Room({
       </div>
       {id === 7 ? (
         <button className="visitStation" onClick={() => set(0)}>
-          Career scorecard · Series highlights ↗
+          View scorecard →
         </button>
       ) : id === 6 ? (
         <nav className="lectureMenu" aria-label="Choose a classroom exhibit">
@@ -476,7 +476,7 @@ export default function Room({
           ].map((label, i) => (
             <button key={label} onClick={() => set(i)}>
               <span>{i + 1}</span>
-              {label}
+              {label} →
             </button>
           ))}
         </nav>
@@ -490,7 +490,7 @@ export default function Room({
             }}
           >
             <option value="" disabled>
-              {id === 1 ? "Choose an exhibit" : "Choose an employer"}
+              {id === 1 ? "Browse projects" : "Explore employers"}
             </option>
             {pieces.map((piece, i) => (
               <option key={piece.name} value={i}>

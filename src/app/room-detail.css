@@ -214,3 +214,29 @@
 .showcase .personRow {
   flex-wrap: wrap;
 }
+
+.city button.marker {
+  font-size: clamp(13px, 1.1vw, 16px);
+  font-weight: 750;
+  border: 1px solid var(--control);
+}
+.walkroom .lectureMenu button {
+  background: var(--layer);
+  border-color: var(--control);
+}
+.walkroom .lectureMenu button:is(:hover, :focus-visible) {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.walkroom .stationDock select, .walkroom button.visitStation {
+  color: var(--ink);
+  font-weight: 700;
+}
+.walkroom .stationDock, .walkroom button.visitStation {
+  border-color: var(--control);
+}
+.walkroom button.object.theatreAction {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 750;
+}

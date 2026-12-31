@@ -117,7 +117,7 @@ export const work: Entry[] = [
   {
     id: "bc",
     title: "AI Analyst Co-op",
-    org: "BC Ministry of Citizens’ Services",
+    org: "BC Ministry of Citizens’ Services and Technology",
     date: "Sept 2026 – Present",
     intro: "I helped teams review 2,112 government applications.",
     problem:
@@ -255,7 +255,7 @@ export const projects: Entry[] = [
     org: "Image classification",
     date: "Feb – Mar 2025",
     intro:
-      "I checked which edits the model missed and which real photos it flagged.",
+      "I traced the 14 errors to eight missed edits and six false alarms.",
     problem: "A single accuracy score hides two kinds of mistakes.",
     built:
       "I trained a convolutional network and checked each prediction against the original label.",
@@ -270,7 +270,7 @@ export const projects: Entry[] = [
     org: "Business analytics",
     date: "Sept 2023",
     intro:
-      "I used sales and profit data to choose an audience for a retail campaign.",
+      "I compared profit across 15 categories and proposed a campaign for shoppers aged 20–35.",
     problem: "Which audience should the retailer reach first?",
     built:
       "I compared sales and profit across 15 categories and over 16,000 records, then proposed a control group to measure purchases.",
@@ -307,12 +307,12 @@ export const beyond = [
   [
     "Senior Residence Advisor",
     "UBC Student Housing and Community Services",
-    "Led a team of residence advisors supporting a large residential community through emergencies and conflicts.",
+    "I led five advisors supporting 200+ residents through emergencies and conflicts.",
   ],
   [
     "President",
     "UBC Data Science Club",
-    "Lead UBC’s student data science community, organizing technical workshops and industry speaker events.",
+    "I organize workshops and industry talks for 150+ members and manage an $8,000 budget.",
   ],
   [
     "Competitive cricket",

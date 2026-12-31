@@ -20,6 +20,12 @@ import Repositories from "./repositories";
 
 const Portrait = dynamic(() => import("./portrait"), { ssr: false });
 
+function Highlights({ text }: { text: string }) {
+  return text.split(/(2,112|80%|1[.]3 million|200-page|200[+]|150[+]|[$]8,000)/).map((part, i) =>
+    i % 2 ? <strong key={i}>{part}</strong> : part
+  );
+}
+
 const sections = ["Home", "Experience", "Projects", "Stack", "About"];
 
 function ProjectSchematic({ kind }: { kind: "graph" | "rag" }) {
@@ -219,8 +225,8 @@ export default function PortfolioView({
               </h1>
               <p>
                 I’m an AI Analyst Co&#8209;op at BC’s Ministry of Citizens’
-                Services. I help teams decide which software to keep, combine or
-                retire.
+                Services and Technology. I help teams decide which software to
+                keep, combine or retire.
               </p>
               <p>
                 I’m looking for co-ops in data science, AI, machine learning,
@@ -357,9 +363,9 @@ export default function PortfolioView({
                     </small>
                     <time className="roleDate">{item.date}</time>
                   </div>
-                  <h3>{item.title}</h3>
+                  <h3><Highlights text={item.title} /></h3>
                   <p className="caseIntro">
-                    {item.summary} {item.outcome}
+                    <Highlights text={item.summary} /> {item.outcome}
                   </p>
 
                   <div className="caseLinks">
@@ -392,7 +398,7 @@ export default function PortfolioView({
               <div className="leadershipBody">
                 <small>{beyond[0][1]}</small>
                 <h4>{beyond[0][0]}</h4>
-                <p>{beyond[0][2]}</p>
+                <p><Highlights text={beyond[0][2]} /></p>
                 <a
                   target="_blank"
                   rel="noopener noreferrer"
@@ -408,7 +414,7 @@ export default function PortfolioView({
               <div className="leadershipBody">
                 <small>{beyond[1][1]}</small>
                 <h4>{beyond[1][0]}</h4>
-                <p>{beyond[1][2]}</p>
+                <p><Highlights text={beyond[1][2]} /></p>
                 <a
                   target="_blank"
                   rel="noopener noreferrer"
@@ -459,17 +465,18 @@ export default function PortfolioView({
               </article>
             ))}
             <article className="analysisCard">
-              <img className="networkPreview" src="/networking-preview.png"
+              <a className="networkZoom" href="/networking-preview.png" target="_blank" rel="noopener noreferrer" aria-label="Enlarge the directory and organizer dashboard preview in a new tab">
+                <img className="networkPreview" src="/networking-preview.png"
                 alt="Career Connections homepage and the organizer dashboard with profile review filters"
                 width="1200" height="500" loading="lazy" />
+              </a>
               <div className="caseMeta">
                 <small>UBC · Totem Park Networking Night</small>
                 <time className="roleDate">Nov 2026</time>
               </div>
               <h3>Career Connections</h3>
               <p>
-                I built a networking directory and a dashboard so organizers could
-                edit, approve or hide submitted profiles without touching code.
+                Organizers can edit, approve or hide profiles in the dashboard without waiting for a developer.
               </p>
               <div className="caseLinks">
                 <button aria-label="View project details for Career Connections" onClick={() => open(22, true)}>View project →</button>

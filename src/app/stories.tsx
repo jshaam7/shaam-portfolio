@@ -14,7 +14,7 @@ import {
 import { Organization } from "./identity";
 import { GoogleCertificate } from "./coursework";
 import "./stories.css";
-import { EvidenceGraphic, PortfolioDecision, SurveyPreview } from "./evidence";
+import { RideChart, EvidenceGraphic, PortfolioDecision, SurveyPreview } from "./evidence";
 
 export const tour = 20;
 export const features = ["Recruiter mode", "Residence leadership"];
@@ -63,6 +63,15 @@ const studyDemos: {
   },
 ];
 
+const decisions = [
+  "Before merging applications with similar functions, service owners need to weigh migration costs against the risk of interrupting a service.",
+  "Researchers can compare estimates and confidence intervals to decide when synthetic survey data is suitable for analysis.",
+  "I compared how much text each tool captured before choosing an OCR step for field extraction.",
+  "A weekend pass would let occasional riders try membership when they ride most often.",
+  "Missed edits and false alarms carry different costs. I reported both so reviewers could judge when to check an image manually.",
+  "A control group would show whether the proposed campaign increased purchases. More impressions alone would not answer that question.",
+];
+
 const demos = [
   "Try a sample decision",
   "Compare survey samples",
@@ -93,6 +102,8 @@ export function Study({ id, open }: { id: number; open: Open }) {
 
       <p className="outcome">{entry.result}</p>
       <p>{entry.built}</p>
+      <h3 className="decisionHeading">Business decision</h3>
+      <p>{decisions[id]}</p>
       <details className="caseNotes">
         <summary>Context and tools</summary>
         <p>{entry.problem}</p>
@@ -215,13 +226,13 @@ const technical: Chapter[] = [
     "Applied AI",
     "Matching inconsistent records",
     "I improved matching accuracy from 71.9% to 100% on 192 held-out synthetic record pairs.",
-    "BC Ministry of Citizens’ Services · Python · LoRA",
+    "BC Ministry of Citizens’ Services and Technology · Python · LoRA",
     "org/gov",
     0,
   ],
   [
     "Research",
-    "80% less manual review",
+    "Matching survey questions",
     "I matched survey questions by meaning and modeled spending and life satisfaction across 1.3 million household records.",
     "UBC Data Science Institute · R · LightGBM",
     "org/institute",
@@ -229,8 +240,8 @@ const technical: Chapter[] = [
   ],
   [
     "Evaluation",
-    "Eight missed edits, six false alarms",
-    "I reviewed both kinds of errors to see how reliably my classifier detected edited portraits.",
+    "63 of 77 images classified correctly",
+    "I separated eight missed edits from six false alarms to show where the classifier needs human review.",
     "TensorFlow · OpenCV",
     "matrix",
     4,
@@ -251,7 +262,7 @@ const advisory: Chapter[] = [
     "Portfolio strategy",
     "Which applications should stay?",
     "I helped BC teams review 2,112 applications, weighing migration costs against the risk of interrupting services.",
-    "BC Ministry of Citizens’ Services",
+    "BC Ministry of Citizens’ Services and Technology",
     "org/gov",
     0,
   ],
@@ -360,7 +371,7 @@ export function Recruiter({
   }
   return (
     <section className="storyLab brief">
-      <small>60-second overview</small>
+      <small>{playing ? "Guided · 60 seconds" : "Self-paced"}</small>
       <div
         className="tourTracks"
         role="group"
@@ -413,7 +424,15 @@ export function Recruiter({
           if (next >= 0 && next < chapters.length) jump(next);
         }}
       >
-        {target === 4 || target === 5 ? (
+        {target === 3 ? (
+          <div className="tourChart"><RideChart index={0} /></div>
+        ) : target === 22 ? (
+          <img className="fit" src="/networking-preview.png" alt="Event website and organizer dashboard" />
+        ) : target === 0 && track === 1 ? (
+          <div className="proof"><span>Application review</span><strong>2,112</strong><span>Keep · Combine · Retire</span></div>
+        ) : target === 1 && track === 0 ? (
+          <div className="proof"><strong>80% less</strong><span>manual review time</span></div>
+        ) : target === 4 || target === 5 ? (
           <EvidenceGraphic id={target} />
         ) : (
           <img
@@ -455,6 +474,7 @@ export function Recruiter({
           </button>
         </div>
       </div>
+      <progress className="tourProgress" aria-label="Tour progress" max={chapters.length} value={index + 1} />
       <div className="tourControls">
         <button
           aria-label="Previous chapter"
@@ -473,18 +493,13 @@ export function Recruiter({
         </button>
         <button
           className="playTour"
+          title={playing ? "Pause and continue at your own pace" : "Play the guided tour, 10 seconds per slide"}
           onClick={() => {
             if (time === 60) set(0);
             play(!playing);
           }}
         >
-          {playing
-            ? "Pause"
-            : time === 60
-              ? "Replay"
-              : time
-                ? "Play"
-                : "Autoplay"}
+          {playing ? "Pause" : time === 60 ? "Replay" : "Play tour"}
         </button>
         <a href="/resume.pdf" download title="Download Shaam’s résumé PDF">
           Résumé PDF ↓
