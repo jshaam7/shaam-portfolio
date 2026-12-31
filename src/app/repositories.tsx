@@ -83,14 +83,14 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
                   <Preview slug={slug} tech={tech} />
                   <b>{repos[slug][0]}</b>
                   <span>{repos[slug][2]}</span>
-                  <button onClick={() => open(22)}>Try the directory →</button>
+                  <button onClick={() => open(22)}>Try the directory</button>
                   <a
                     target="_blank"
                     rel="noopener noreferrer"
                     href="https://ubcnetworking.netlify.app/"
                     title="Opens in a new tab"
                   >
-                    Visit Career Connections ↗
+                    Visit Career Connections
                   </a>
                   <a
                     target="_blank"
@@ -98,7 +98,7 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
                     href={projectUrl(slug)}
                     title="Opens in a new tab"
                   >
-                    View source ↗
+                    View source
                   </a>
                   <small>{tech}</small>
                 </article>
@@ -113,7 +113,7 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
                 >
                   <Preview slug={slug} image={image} tech={tech} />
                   <b>{title}</b>
-                  <span>{slug} ↗</span>
+                  <span>{slug}</span>
                   <span>
                     {repos[slug as keyof typeof repos]?.[2] ?? description}
                   </span>
@@ -141,7 +141,7 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
                       <b>{title}</b>
                       <span>{repos["hotel-guest-management-system"][2]}</span>
                       <button onClick={() => open(23)}>
-                        Explore the design →
+                        Explore the design
                       </button>
                       <a
                         target="_blank"
@@ -149,7 +149,7 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
                         href={projectUrl(slug)}
                         title="Opens in a new tab"
                       >
-                        View Java source ↗
+                        View Java source
                       </a>
                       <small>{tech}</small>
                     </article>
@@ -164,7 +164,7 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
                     >
                       <Preview slug={slug} image={image} tech={tech} />
                       <b>{title}</b>
-                      <span>{slug} ↗</span>
+                      <span>{slug}</span>
                       <span>
                         {slug === "flappy-bird-game"
                           ? "Unity 2D physics flight controls, collision detection, and randomized pipe heights."
@@ -200,7 +200,7 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
                         <b>{title}</b>
                         <span>{repos["hotel-guest-management-system"][2]}</span>
                         <button onClick={() => open(23)}>
-                          Explore the design →
+                          Explore the design
                         </button>
                         <a
                           target="_blank"
@@ -208,7 +208,7 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
                           href={projectUrl(slug)}
                           title="Opens in a new tab"
                         >
-                          View Java source ↗
+                          View Java source
                         </a>
                         <small>{tech}</small>
                       </article>
@@ -223,7 +223,7 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
                       >
                         <Preview slug={slug} image={image} tech={tech} />
                         <b>{title}</b>
-                        <span>{slug} ↗</span>
+                        <span>{slug}</span>
                         <span>
                           {slug === "flappy-bird-game"
                             ? "Unity 2D physics flight controls, collision detection, and randomized pipe heights."
@@ -248,7 +248,7 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
         className="link"
         title="Opens in a new tab"
       >
-        View all repositories on GitHub ↗
+        View all repositories on GitHub
       </a>
     </section>
   );

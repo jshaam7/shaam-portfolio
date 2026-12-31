@@ -63,55 +63,30 @@ function ProjectSchematic({ kind }: { kind: "graph" | "rag" }) {
   return (
     <div className="caseSchematic" aria-hidden="true">
       <svg viewBox="0 0 320 156">
-        <rect
-          x="36"
-          y="34"
-          width="58"
-          height="74"
-          rx="6"
-          className="nodeMuted"
-        />
-        <line x1="46" y1="54" x2="84" y2="54" className="schematicRule" />
-        <line x1="46" y1="68" x2="78" y2="68" className="schematicRule" />
-        <line x1="46" y1="82" x2="82" y2="82" className="schematicRule" />
-        <line x1="46" y1="96" x2="70" y2="96" className="schematicRule" />
-
-        <line x1="100" y1="71" x2="126" y2="71" className="schematicArrow" />
-        <rect
-          x="132"
-          y="44"
-          width="56"
-          height="54"
-          rx="6"
-          className="nodeAccent"
-        />
-        <line x1="194" y1="71" x2="220" y2="71" className="schematicArrow" />
-
-        <rect
-          x="226"
-          y="34"
-          width="58"
-          height="20"
-          rx="4"
-          className="nodeCool"
-        />
-        <rect
-          x="226"
-          y="61"
-          width="58"
-          height="20"
-          rx="4"
-          className="nodeCool"
-        />
-        <rect
-          x="226"
-          y="88"
-          width="58"
-          height="20"
-          rx="4"
-          className="nodeCool"
-        />
-
+        <g strokeLinejoin="round" strokeWidth="1.4">
+          <path className="schematicRule" d="M85 76H235" />
+          {[12, 6, 0].map(dy => (
+            <g key={dy} transform={`translate(0 ${dy})`}>
+              <path d="M22 69 57 48 105 75 70 96Z" fill="var(--surface)" stroke="var(--control)" />
+              <path d="M22 69 70 96 105 75V79L70 100 22 73Z" fill="var(--layer)" stroke="var(--control)" />
+            </g>
+          ))}
+          <path d="M46 64l29 16M40 68l21 12M53 60l29 16" className="schematicRule" />
+          <path d="M118 76 160 52 202 76 160 100Z" fill="var(--surface)" stroke="var(--control)" />
+          <path d="M118 76 160 100 202 76V87L160 111 118 87Z" fill="var(--cool-soft)" stroke="var(--control)" />
+          <path d="M160 100v11M124 84l16 9" className="schematicRule" />
+          <path d="M128 80V37L163 17V60M139 86V43L174 23V66" stroke="var(--control)" fill="var(--layer)" />
+          <path d="M128 37 139 43 174 23 163 17Z" stroke="var(--control)" fill="var(--surface)" />
+          <path d="M145 47 169 33V70L145 84Z" fill="var(--tint)" stroke="var(--accent)" />
+          <path d="M145 84 169 70 190 82 166 96Z" fill="var(--tint)" stroke="var(--accent)" />
+          {[0, 20, 40].map(y => (
+            <g key={y} transform={`translate(0 ${y})`}>
+              <rect x="223" y="39" width="66" height="16" rx="3" fill="var(--surface)" stroke="var(--control)" />
+              <circle cx="232" cy="47" r="3" fill="var(--accent)" />
+              <path d="M241 47h37" className="schematicRule" />
+            </g>
+          ))}
+        </g>
         <text x="65" y="130" textAnchor="middle" className="schematicLabel">
           Multi-page PDF
         </text>
@@ -159,7 +134,7 @@ export default function PortfolioView({
           onClick={close}
           title="Open interactive 3D city"
         >
-          SJ<span>Explore city ↗</span>
+          SJ<span>Explore city</span>
         </button>
         <nav aria-label="Portfolio sections">
           {sections.map((name, i) => (
@@ -190,6 +165,13 @@ export default function PortfolioView({
         tabIndex={0}
         role="region"
         aria-label="Portfolio"
+        onClick={(event) => {
+          const target = event.target;
+          if (!(target instanceof Element) || target.closest("button, a, input, summary, select, textarea, video") ||
+              event.defaultPrevented || !window.getSelection()?.isCollapsed) return;
+          const card = target.closest(".workCard, .analysisCard, .leadershipCard, .repo-grid article.row");
+          card?.querySelector<HTMLElement>(".caseLinks button, .leadershipBody a, .row button, .row a")?.click();
+        }}
         onScroll={({ currentTarget: list }) => {
           setMidScroll(
             list.scrollTop > 360 &&
@@ -217,9 +199,6 @@ export default function PortfolioView({
         <section data-section="0" aria-label="Introduction">
           <div className="intro greeting">
             <div className="hello">
-              <div className="heroEyebrow">
-                UBC · BSc Statistics &amp; Master of Management
-              </div>
               <h1>
                 Hi, I’m Shaam<span>.</span>
               </h1>
@@ -247,6 +226,10 @@ export default function PortfolioView({
                   alt={profile.name}
                 />
               </button>
+              <div className="heroDegree">
+                <span className="ubcCrest" aria-hidden="true" />
+                <span><strong>UBC</strong> · BSc Statistics<br /> &amp; Master of Management</span>
+              </div>
               <div className="heroCredentials">
                 <strong>Certifications</strong>
                 <GoogleCertificate compact />
@@ -297,7 +280,7 @@ export default function PortfolioView({
                 60-second recruiter tour →
               </button>
               <button className="link quickTour mobileCity" onClick={close}>
-                Explore city →
+                Explore city
               </button>
             </div>
           </div>
@@ -373,7 +356,7 @@ export default function PortfolioView({
                       aria-label={`Read case study for ${item.title}`}
                       onClick={() => open(item.studyId, true)}
                     >
-                      Read case study →
+                      Read case study
                     </button>
                     {item.studyId === 1 && (
                       <a
@@ -382,7 +365,7 @@ export default function PortfolioView({
                         href={dssg}
                         title="Opens UBC DSSG 2026 in a new tab"
                       >
-                        UBC DSSG 2026 ↗
+                        UBC DSSG 2026
                       </a>
                     )}
                   </div>
@@ -405,7 +388,7 @@ export default function PortfolioView({
                   href="https://shcs.ubc.ca/about/"
                   title="Opens in a new tab"
                 >
-                  UBC Student Housing ↗
+                  UBC Student Housing
                 </a>
               </div>
             </article>
@@ -421,13 +404,13 @@ export default function PortfolioView({
                   href="https://www.ubcdsci.com/"
                   title="Opens in a new tab"
                 >
-                  Club website ↗
+                  Club website
                 </a>
               </div>
             </article>
           </div>
           <button className="course-link" onClick={() => open(6, true)}>
-            UBC coursework →
+            UBC coursework
           </button>
         </section>
 
@@ -449,7 +432,7 @@ export default function PortfolioView({
                     aria-label={`View project details for ${entry.title}`}
                     onClick={() => open(i + 3, true)}
                   >
-                    View project →
+                    View project
                   </button>
                   {entry.links[0] && (
                     <a
@@ -458,7 +441,7 @@ export default function PortfolioView({
                       href={projectUrl(entry.links[0])}
                       title="Opens GitHub repository in a new tab"
                     >
-                      GitHub ↗
+                      GitHub
                     </a>
                   )}
                 </div>
@@ -479,8 +462,8 @@ export default function PortfolioView({
                 Organizers can edit, approve or hide profiles in the dashboard without waiting for a developer.
               </p>
               <div className="caseLinks">
-                <button aria-label="View project details for Career Connections" onClick={() => open(22, true)}>View project →</button>
-                <a href="https://ubcnetworking.netlify.app/" target="_blank" rel="noopener noreferrer">Visit site ↗</a>
+                <button aria-label="View project details for Career Connections" onClick={() => open(22, true)}>View project</button>
+                <a href="https://ubcnetworking.netlify.app/" target="_blank" rel="noopener noreferrer">Visit site</a>
               </div>
             </article>
           </div>
@@ -509,7 +492,7 @@ export default function PortfolioView({
               alt="Miniature 3D portfolio city preview"
               loading="lazy"
             />
-            <span>Explore my 3D city →</span>
+            <span>Explore my 3D city</span>
           </button>
           {about}
           {contact}

@@ -220,7 +220,7 @@ export const featuredProjects: FeaturedProject[] = [
     image: "/midterm.webp",
     imageAlt: "Watch UBC Data Science for Social Good project presentation",
     imageHref: dssgVideo,
-    imageLabel: "Watch presentation ↗",
+    imageLabel: "Watch presentation",
   }),
   makeFeatured(2, {
     id: "mortgage-rag",
@@ -317,7 +317,7 @@ export const beyond = [
   [
     "Competitive cricket",
     "Off the clock",
-    "I play competitive cricket. My favourite part is reading the field before the next ball. I follow basketball and football too.",
+    "I love the pace of competitive cricket. My teammates and I read the pitch, share what we see and adjust our game together.",
   ],
 ];
 

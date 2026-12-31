@@ -39,7 +39,7 @@ export default function Gallery({
           title="Opens in a new tab"
         >
           <img src={"/" + file + ".webp"} alt={title} />
-          <span>Full size ↗</span>
+          <span>Full size</span>
         </a>
       )}
       <div className="thumbs">
@@ -61,10 +61,10 @@ export default function Gallery({
           href={profile.github + "/" + project.repo}
           title="Opens in a new tab"
         >
-          View source ↗
+          View source
         </a>
         {project.stop !== null ? (
-          <button onClick={() => open(project.stop!)}>Read case study →</button>
+          <button onClick={() => open(project.stop!)}>Read case study</button>
         ) : (
           <a
             target="_blank"
@@ -72,7 +72,7 @@ export default function Gallery({
             href={profile.github + "/" + project.repo + "/blob/main/demo.mp4"}
             title="Opens in a new tab"
           >
-            Video demo ↗
+            Video demo
           </a>
         )}
       </div>

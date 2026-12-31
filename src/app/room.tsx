@@ -370,7 +370,7 @@ export default function Room({
               : id === 6
                 ? "All courses"
                 : "My story"}{" "}
-          ↗
+
         </button>
       </div>
       {id !== 7 && !fallback && (
@@ -550,7 +550,7 @@ export default function Room({
                         rel="noreferrer"
                         title="Opens in a new tab"
                       >
-                        {title} ↗<small>{tech}</small>
+                        {title}<small>{tech}</small>
                       </a>
                     ))}
                   </div>
@@ -576,7 +576,7 @@ export default function Room({
                 rel="noreferrer"
                 title="Opens in a new tab"
               >
-                On the desk · NVIDIA DGX Spark ↗
+                On the desk · NVIDIA DGX Spark
               </a>
             )}
             {item.href && (
@@ -587,12 +587,12 @@ export default function Room({
                 title="Opens in a new tab"
               >
                 {id === 7
-                  ? "BCMCL player profile ↗"
+                  ? "BCMCL player profile"
                   : item.href === video
                     ? "▶ Watch on YouTube"
                     : item.href.includes("linkedin.com")
-                      ? "Read on LinkedIn ↗"
-                      : "Visit page ↗"}
+                      ? "Read on LinkedIn"
+                      : "Visit page"}
               </a>
             )}
             {id === 0 && (

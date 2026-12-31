@@ -192,7 +192,7 @@ export function Scorecards() {
         rel="noreferrer"
         title="Opens in a new tab"
       >
-        BCMCL profile ↗
+        BCMCL profile
       </a>
       <a
         href={cricHeroesProfile}
@@ -200,7 +200,7 @@ export function Scorecards() {
         rel="noreferrer"
         title="Opens in a new tab"
       >
-        CricHeroes profile ↗
+        CricHeroes profile
       </a>
       <a
         href="https://www.instagram.com/amsubccricketclub/"
@@ -208,7 +208,7 @@ export function Scorecards() {
         rel="noreferrer"
         title="Opens in a new tab"
       >
-        AMS Cricket Club · Instagram ↗
+        AMS Cricket Club · Instagram
       </a>
     </div>
   );

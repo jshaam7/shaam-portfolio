@@ -86,7 +86,7 @@ export function Organization({ index }: { index: number }) {
           rel="noreferrer"
           title="Opens in a new tab"
         >
-          Amateria1121 · CC BY 3.0 ↗
+          Amateria1121 · CC BY 3.0
         </a>
       )}
     </div>

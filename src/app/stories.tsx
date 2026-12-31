@@ -160,7 +160,7 @@ export function Study({ id, open }: { id: number; open: Open }) {
             href={bcMinistryUrl}
             title="Opens in a new tab"
           >
-            Ministry website ↗
+            Ministry website
           </a>
         )}
         {id === 1 && (
@@ -170,7 +170,7 @@ export function Study({ id, open }: { id: number; open: Open }) {
             href={dssgVideo}
             title="Opens in a new tab"
           >
-            Watch DSSG talk ↗
+            Watch DSSG talk
           </a>
         )}
         {id === 1 && (
@@ -180,7 +180,7 @@ export function Study({ id, open }: { id: number; open: Open }) {
             href={dssg}
             title="Opens in a new tab"
           >
-            UBC DSSG 2026 ↗
+            UBC DSSG 2026
           </a>
         )}
         {id === 1 && (
@@ -190,12 +190,12 @@ export function Study({ id, open }: { id: number; open: Open }) {
             href={posts[0].url}
             title="Opens in a new tab"
           >
-            DSSG reflection ↗
+            DSSG reflection
           </a>
         )}
         {(id === 3 || id === 4) && (
           <button onClick={() => open(id + 10)}>
-            Explore original {id === 3 ? "charts" : "plots"} ↗
+            Explore original {id === 3 ? "charts" : "plots"}
           </button>
         )}
       </div>
@@ -470,7 +470,7 @@ export function Recruiter({
             {target === 11
                 ? "Get in touch"
                 : "View details"}{" "}
-            →
+
           </button>
         </div>
       </div>
@@ -502,7 +502,7 @@ export function Recruiter({
           {playing ? "Pause" : time === 60 ? "Replay" : "Play tour"}
         </button>
         <a href="/resume.pdf" download title="Download Shaam’s résumé PDF">
-          Résumé PDF ↓
+          Résumé PDF
         </a>
       </div>
     </section>

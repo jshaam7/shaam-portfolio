@@ -250,7 +250,7 @@ export default function Portrait({ onClose }: { onClose: () => void }) {
             rel="noopener noreferrer"
             title="Opens in a new tab"
           >
-            Résumé ↗
+            Résumé
           </a>
         </div>
       </footer>

@@ -4,7 +4,9 @@
 
 ## Explore the portfolio
 
-Select the portrait to open the particle view. Click or tap the background to scatter the particles and return. The résumé opens separately. Google Data Analytics and ICDL credentials sit beside the introduction.
+Select the portrait to open the particle view. Click or tap the background to scatter the particles and return. The résumé opens separately. The [UBC crest](https://cdn.ubc.ca/clf/7.0.5/img/ubc7-clf-sprite-white-2x.png) and degree sit beneath the portrait, followed by Google Data Analytics and ICDL Big Data. The full ICDL Profile Certificate in Coursework lists Big Data and Application Essentials.
+
+Click or tap an experience or project card to open its details. Leadership cards open the organization’s site. The links and buttons inside each card remain available to keyboard users. Cards expand slightly on hover with a mouse unless reduced motion is enabled.
 
 - **[Experience](https://shaampj.vercel.app/experience)** starts with the decisions each role supported. Open the BC Ministry of Citizens’ Services and Technology case study to see how Shaam reviewed 2,112 applications. Each case explains the business decision behind the work. The model evaluation separately identifies its synthetic test set.
 - **Recruiter mode** offers three six-slide tours covering Data & AI, Product & consulting, and Software. Each starts with the BC government role and ends with contact options. Move at your own pace with Back, Next or a swipe, or choose Play tour for ten seconds per slide. A progress bar tracks the current slide.

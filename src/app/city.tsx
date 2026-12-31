@@ -436,7 +436,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                   href="/resume.pdf"
                   title="Opens in a new tab"
                 >
-                  Résumé ↗
+                  Résumé
                 </a>
               </div>
             </details>
@@ -598,7 +598,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                   {info.near
                     ? "Enter "
                     : info.direction + " · " + info.distance + " units · "}
-                  {labels[info.id]} ↗
+                  {labels[info.id]}
                 </button>
               )}
             </div>
@@ -735,7 +735,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                       href={projectUrl(k)}
                       title="Opens in a new tab"
                     >
-                      {k} ↗
+                      {k}
                     </a>
                   ))}
                 </>

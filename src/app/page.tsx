@@ -33,7 +33,7 @@ function Footer() {
             GitHub
           </a>
           <a download href="/resume.pdf">
-            Download résumé ↓
+            Download résumé
           </a>
         </div>
       </div>
@@ -62,8 +62,9 @@ export default function Page() {
                 pressure: stay calm, listen first, and make the next step clear.
               </p>
               <p>
-                I love playing cricket for the team moments. Building a partnership
-                or celebrating a teammate’s first wicket is what keeps me coming back.
+                I love how fast a cricket match can change. My batting partner and I
+                read the pitch, watch the field and talk between balls. Figuring
+                out together when to take a risk is my favourite part of the game.
               </p>
             </div>
           </div>
