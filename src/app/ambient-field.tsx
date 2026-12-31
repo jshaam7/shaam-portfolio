@@ -41,8 +41,26 @@ export default function AmbientField() {
       };
     }
 
+    // Keep a loose group in the open space below the tour as the page scrolls.
+    const body = canvas.parentElement?.querySelector(".folio-body");
+    const tour = body?.querySelector(".quickTour");
+    const heading = body?.querySelector('[data-section="1"] h2');
+    let gap: NodePoint[] = [];
+    let gapY = 0;
+    let amplitude = 0;
+    let phase = 0;
+
+    function measureGap() {
+      if (!body || !tour || !heading) return;
+      const start = tour.getBoundingClientRect().bottom;
+      const end = heading.getBoundingClientRect().top;
+      gapY = (start + end) / 2 + body.scrollTop;
+      amplitude = Math.min(32, (end - start) * 0.38);
+      if (reduced.matches && started) renderFrame(true);
+    }
+
     function seed() {
-      const count = width < 640 ? 24 : width < 1024 ? 38 : 54;
+      const count = width < 640 ? 30 : width < 1024 ? 48 : 68;
       nodes = Array.from({ length: count }, (_, i) => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -50,6 +68,9 @@ export default function AmbientField() {
         vy: (Math.random() - 0.5) * 0.36,
         r: i % 6 === 0 ? 2.4 : 1.5,
         accent: i % 5 === 0,
+      }));
+      gap = Array.from({ length: width < 640 ? 5 : 9 }, (_, i) => ({
+        x: 0, y: 0, vx: 0, vy: 0, r: i % 3 ? 1.4 : 2, accent: i % 5 === 1,
       }));
     }
 
@@ -75,6 +96,7 @@ export default function AmbientField() {
         seededHeight = nextHeight;
         seed();
       }
+      measureGap();
       renderFrame(true);
     }
 
@@ -117,11 +139,22 @@ export default function AmbientField() {
         }
       }
 
+      const y = gapY - (body?.scrollTop ?? 0);
+      const showGap = amplitude > 6 && y > -40 && y < height + 40;
+      if (!staticOnly) phase += 0.012;
+      if (showGap) {
+        const step = Math.min(74, width * 0.68 / (gap.length - 1));
+        gap.forEach((point, i) => {
+          point.x = width * 0.48 + step * (i - (gap.length - 1) / 2 + 0.32 * Math.sin(phase + i * 2.3));
+          point.y = y + amplitude * Math.cos(phase * 1.4 + i * 2.6);
+        });
+      }
+      const visible = showGap ? nodes.concat(gap) : nodes;
       ctx.lineWidth = 1;
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
+      for (let i = 0; i < visible.length; i++) {
+        const a = visible[i];
+        for (let j = i + 1; j < visible.length; j++) {
+          const b = visible[j];
           const dx = a.x - b.x;
           const dy = a.y - b.y;
           const dist = Math.hypot(dx, dy);
@@ -148,7 +181,7 @@ export default function AmbientField() {
         }
       }
 
-      for (const n of nodes) {
+      for (const n of visible) {
         ctx.fillStyle = n.accent ? palette.dot : palette.line;
         ctx.globalAlpha = n.accent
           ? isLight
@@ -204,6 +237,14 @@ export default function AmbientField() {
       attributeFilter: ["data-theme"],
     });
 
+    function onScroll() {
+      if (reduced.matches && started) renderFrame(true);
+    }
+    const layout = new ResizeObserver(measureGap);
+    const hero = body?.querySelector(".greeting");
+    if (hero) layout.observe(hero);
+    body?.addEventListener("scroll", onScroll, { passive: true });
+
     const boot = setTimeout(() => {
       started = true;
       resize();
@@ -214,7 +255,7 @@ export default function AmbientField() {
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerleave", onLeave);
     document.addEventListener("visibilitychange", onVisibility);
-    reduced.addEventListener("change", () => {
+    function onMotionChange() {
       if (!started) return;
       if (reduced.matches) {
         cancelAnimationFrame(raf);
@@ -223,11 +264,15 @@ export default function AmbientField() {
       } else {
         schedule();
       }
-    });
+    }
+    reduced.addEventListener("change", onMotionChange);
 
     return () => {
+      reduced.removeEventListener("change", onMotionChange);
       clearTimeout(boot);
       cancelAnimationFrame(raf);
+      layout.disconnect();
+      body?.removeEventListener("scroll", onScroll);
       themeObserver.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);

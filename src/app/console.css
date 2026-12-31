@@ -21,7 +21,7 @@ body {
   height: 100%;
   pointer-events: none;
   z-index: 0;
-  mask-image: linear-gradient(to right, black, #0002 max(9%, 50% - 520px), #0002 min(91%, 50% + 520px), black);
+  mask-image: linear-gradient(to right, black 6%, #0009 28%, #0009 72%, black 94%);
 }
 
 .orbitHeader,
