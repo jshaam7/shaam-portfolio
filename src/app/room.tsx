@@ -1,4 +1,5 @@
 "use client";
+import { useResultMotion } from "./use-result-motion";
 import "./room-detail.css";
 import { Organization, ThemeSwitch } from "./identity";
 import { Credentials, Courses, tracks } from "./coursework";
@@ -189,6 +190,7 @@ const examples = [
 function WorkMonitor({ station }: { station: number }) {
   const [choice, pick] = useState<number | null>(null);
   const [question, ...steps] = examples[station];
+  const resultRef = useResultMotion<HTMLParagraphElement>(choice);
   return (
     <section className="labDemo">
       <small>Illustrative scenario</small>
@@ -204,7 +206,7 @@ function WorkMonitor({ station }: { station: number }) {
           </button>
         ))}
       </div>
-      <p aria-live="polite">
+      <p ref={resultRef} aria-live="polite">
         {choice === null
           ? "Select a scenario to see my approach."
           : steps[choice + 2]}
@@ -216,10 +218,11 @@ function Lecture({ topic }: { topic: number }) {
   const [index, pick] = useState(0);
   const slides = tracks[topic].courses;
   const [code, title, example] = slides[index];
+  const resultRef = useResultMotion(index);
   return (
     <>
       <section className="labDemo">
-        <div aria-live="polite">
+        <div ref={resultRef} aria-live="polite">
           <small>
             Slide {index + 1} / {slides.length} · {code}
           </small>
@@ -370,7 +373,7 @@ export default function Room({
               : id === 6
                 ? "All courses"
                 : "My story"}{" "}
-          ↗
+
         </button>
       </div>
       {id !== 7 && !fallback && (
@@ -436,11 +439,11 @@ export default function Room({
       </svg>
       {pieces.map((p, i) => (
         <button
-          className={id === 6 ? "object lecturePin" : "object"}
+          className={id === 6 ? "object lecturePin" : id === 1 && i === 1 ? "object theatreAction" : "object"}
           key={p.name}
           onClick={() => set(i)}
         >
-          {i + 1} · {id === 0 ? employers[i] : p.name}
+          {id === 1 && i === 1 ? "▶ Open project theatre" : `${i + 1} · ${id === 0 ? employers[i] : p.name}`}
         </button>
       ))}
       <div className="walkbar">
@@ -464,7 +467,7 @@ export default function Room({
       </div>
       {id === 7 ? (
         <button className="visitStation" onClick={() => set(0)}>
-          Career scorecard · Series highlights ↗
+          View scorecard →
         </button>
       ) : id === 6 ? (
         <nav className="lectureMenu" aria-label="Choose a classroom exhibit">
@@ -476,7 +479,7 @@ export default function Room({
           ].map((label, i) => (
             <button key={label} onClick={() => set(i)}>
               <span>{i + 1}</span>
-              {label}
+              {label} →
             </button>
           ))}
         </nav>
@@ -490,7 +493,7 @@ export default function Room({
             }}
           >
             <option value="" disabled>
-              {id === 1 ? "Choose an exhibit" : "Choose an employer"}
+              {id === 1 ? "Browse projects" : "Explore experience"}
             </option>
             {pieces.map((piece, i) => (
               <option key={piece.name} value={i}>
@@ -550,7 +553,7 @@ export default function Room({
                         rel="noreferrer"
                         title="Opens in a new tab"
                       >
-                        {title} ↗<small>{tech}</small>
+                        {title}<small>{tech}</small>
                       </a>
                     ))}
                   </div>
@@ -569,16 +572,6 @@ export default function Room({
             {id === 6 &&
               focus !== null &&
               (focus === 3 ? <Credentials /> : <Lecture topic={focus} />)}
-            {id === 0 && focus === 0 && (
-              <a
-                href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/"
-                target="_blank"
-                rel="noreferrer"
-                title="Opens in a new tab"
-              >
-                On the desk · NVIDIA DGX Spark ↗
-              </a>
-            )}
             {item.href && (
               <a
                 href={item.href}
@@ -587,12 +580,12 @@ export default function Room({
                 title="Opens in a new tab"
               >
                 {id === 7
-                  ? "BCMCL player profile ↗"
+                  ? "BCMCL player profile"
                   : item.href === video
                     ? "▶ Watch on YouTube"
                     : item.href.includes("linkedin.com")
-                      ? "Read on LinkedIn ↗"
-                      : "Visit page ↗"}
+                      ? "Read on LinkedIn"
+                      : "Visit page"}
               </a>
             )}
             {id === 0 && (

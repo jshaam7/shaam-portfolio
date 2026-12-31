@@ -434,11 +434,11 @@ export function interior(
     const positions =
       id === 0
         ? [
-            [-2.8, -3.35],
-            [2.8, -3.35],
+            [0, -3.35],
+            [-3, -3.35],
+            [3, -3.35],
             [-2.8, 3.35],
             [2.8, 3.35],
-            [0, -3.85],
           ]
         : [
             [-3, -2],
@@ -485,6 +485,13 @@ export function interior(
         continue;
       }
       if (id === 0) {
+        function faceAisle() {
+          for (const m of scene.children.slice(ranges[i])) {
+            m.position.x = 2 * x - m.position.x;
+            m.position.z = 2 * z - m.position.z;
+            m.rotateY(Math.PI);
+          }
+        }
         if (i === 4) {
           points[i].y = 2.55;
           box(x, 0.54, z, 0.92, 1.08, 0.57, wood);
@@ -494,22 +501,24 @@ export function interior(
           bar(x + 0.3, 1.1, z, x + 0.3, 1.4, z - 0.12, 0.018, black);
           ball(x + 0.3, 1.4, z - 0.12, 0.046, black);
           panel(x, 1.83, z - 0.83, 1.03, 1.03, "DSCI", "/org/dsci.png");
+          faceAisle();
           obs.push([x, z, 0.76, 0.57]);
           continue;
         }
         const accent = ["#25423e", "#27456a", "#824d32", "#53653f"][i];
-        box(x, 1.6, z - 1.42, 3.72, 3.2, 0.12, accent);
-        box(x, 0.015, z, 3.64, 0.025, 2.95, accent);
+        box(x, 1.6, z - 1.42, z < 0 ? 2.96 : 3.72, 3.2, 0.12, accent);
+        box(x, 0.015, z, z < 0 ? 2.92 : 3.64, 0.025, 2.95, accent);
         table(x, z, 2.45, 1, oak);
         points[i].y = i === 0 ? 3 : 2.72;
-        if (i === 0) panel(x, 2.32, z - 0.85, 1.72, 0.61, "BC", "/org/gov.png");
+        if (i === 0) panel(x, 2.32, z - 0.85, 2.14, 0.76, "BC", "/org/gov.png");
         if (i === 0) {
+          const bars: T.Mesh[] = [];
           for (const side of [-1, 1]) {
             const u = x + side * 0.58;
             box(u, 1.12, z, 0.12, 0.6, 0.13, metal);
             panel(u, 1.52, z, 1.03, 0.72, side < 0 ? "AI LAB" : "DATA");
             for (let j = 0; j < 6; j++)
-              box(
+              bars.push(box(
                 u - 0.37 + j * 0.14,
                 1.35 + 0.04 * (j % 3),
                 z + 0.07,
@@ -517,7 +526,15 @@ export function interior(
                 0.11 + 0.08 * (j % 3),
                 0.025,
                 "#81b3a1",
-              );
+              ));
+          }
+          if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            lightSweep = (progress) => bars.forEach((bar, index) => {
+              const height = 0.11 + 0.08 * (index % 3);
+              const amount = Math.min(1, Math.max(0.08, progress * 1.6 - (index % 6) * 0.12));
+              bar.scale.y = height * amount;
+              bar.position.y = 1.295 + bar.scale.y / 2;
+            });
           }
           box(x, 0.89, z + 0.34, 0.85, 0.045, 0.25, metal);
           const u = x + 0.87;
@@ -604,13 +621,7 @@ export function interior(
             box(x - 0.8 + j * 0.4, 0.95, z + 0.24, 0.21, 0.065, 0.01, ivory);
           }
         }
-        // Rotate the rear stations towards the central aisle.
-        if (z > 0)
-          for (const m of scene.children.slice(ranges[i])) {
-            m.position.x = 2 * x - m.position.x;
-            m.position.z = 2 * z - m.position.z;
-            m.rotateY(Math.PI);
-          }
+        if (z > 0) faceAisle();
         continue;
       }
       if (id === 2 && i !== 1) {
@@ -872,7 +883,7 @@ export function interior(
   const start = field ? 29 : hall ? 6.95 : 3.55;
   pos.set(0, 1.58 + rise(start), start);
   camera.rotation.order = "YXZ";
-  let yaw = id === 0 ? Math.atan2(-points[0].x, start - points[0].z) : 0,
+  let yaw = 0,
     pitch = hall ? -0.155 : field ? -0.08 : -0.06,
     drag: number[] | null = null;
   const ray = new T.Raycaster();

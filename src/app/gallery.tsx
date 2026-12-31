@@ -1,4 +1,5 @@
 "use client";
+import { useResultMotion } from "./use-result-motion";
 import { HotelDemo } from "./repositories";
 import { useState } from "react";
 import { exhibits, profile } from "../data/portfolio";
@@ -12,6 +13,7 @@ export default function Gallery({
   const [page, set] = useState(0);
   const project = exhibits[index];
   const [file, title, body] = project.frames[page];
+  const resultRef = useResultMotion(file);
   return (
     <section className="gallery">
       <small>Project gallery · {project.tool}</small>
@@ -38,8 +40,8 @@ export default function Gallery({
           aria-label={"Open full-size " + title}
           title="Opens in a new tab"
         >
-          <img src={"/" + file + ".webp"} alt={title} />
-          <span>Full size ↗</span>
+          <img key={file} src={"/" + file + ".webp"} alt={title} />
+          <span>Full size</span>
         </a>
       )}
       <div className="thumbs">
@@ -50,7 +52,7 @@ export default function Gallery({
           </button>
         ))}
       </div>
-      <div aria-live="polite">
+      <div ref={resultRef} aria-live="polite">
         <b>{title}</b>
         <p>{body}</p>
       </div>
@@ -61,10 +63,10 @@ export default function Gallery({
           href={profile.github + "/" + project.repo}
           title="Opens in a new tab"
         >
-          View source ↗
+          View source
         </a>
         {project.stop !== null ? (
-          <button onClick={() => open(project.stop!)}>Read case study →</button>
+          <button onClick={() => open(project.stop!)}>Read case study</button>
         ) : (
           <a
             target="_blank"
@@ -72,7 +74,7 @@ export default function Gallery({
             href={profile.github + "/" + project.repo + "/blob/main/demo.mp4"}
             title="Opens in a new tab"
           >
-            Video demo ↗
+            Video demo
           </a>
         )}
       </div>

@@ -89,7 +89,7 @@ export function Courses({ index }: { index: number }) {
             rel="noreferrer"
             title="Opens in a new tab"
           >
-            {title} ↗
+            {title}
           </a>
           <span>{use}</span>
         </div>
@@ -124,7 +124,7 @@ export function IcdlCertificate({ compact = false } = {}) {
         title="Opens in a new tab"
       >
         <img src="/org/icdl.png" alt="ICDL" width="34" height="18" />{" "}
-        {compact ? "Digital Literacy ↗" : "International Certification in Digital Literacy ↗"}
+        {compact ? "Big Data" : "ICDL Profile Certificate · Big Data and Application Essentials"}
       </a>
 
   );
@@ -145,7 +145,7 @@ export function GoogleCertificate({ compact = false } = {}) {
         height="18"
         style={{ verticalAlign: "middle" }}
       />{" "}
-      {compact ? "Google Data Analytics ↗" : "Google Data Analytics Professional Certificate ↗"}
+      {compact ? "Google Data Analytics" : "Google Data Analytics Professional Certificate"}
     </a>
   );
 }

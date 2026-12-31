@@ -1,4 +1,5 @@
 "use client";
+import { useResultMotion } from "./use-result-motion";
 import { imageGroups } from "../data/classification";
 import { useEffect, useState, useRef } from "react";
 import {
@@ -14,7 +15,7 @@ import {
 import { Organization } from "./identity";
 import { GoogleCertificate } from "./coursework";
 import "./stories.css";
-import { EvidenceGraphic, PortfolioDecision, SurveyPreview } from "./evidence";
+import { RideChart, EvidenceGraphic, PortfolioDecision, SurveyPreview } from "./evidence";
 
 export const tour = 20;
 export const features = ["Recruiter mode", "Residence leadership"];
@@ -50,8 +51,8 @@ const studyDemos: {
   {
     choices: ["Real images", "Altered images"],
     examples: [
-      `${imageGroups[0].correct} of ${imageGroups[0].total} real images were correctly classified; 6 real images were flagged as altered.`,
-      `The model detected ${imageGroups[1].correct} of ${imageGroups[1].total} altered images and missed 8 alterations.`,
+      `${imageGroups[0].correct} of ${imageGroups[0].total} real images were correctly classified. The model flagged 6 as altered (false positives).`,
+      `The model detected ${imageGroups[1].correct} of ${imageGroups[1].total} altered images and missed 8 (false negatives).`,
     ],
   },
   {
@@ -61,6 +62,15 @@ const studyDemos: {
       "Projected a rise from 60,000 to 120,000 impressions with a holdout control group plan to test conversions.",
     ],
   },
+];
+
+const decisions = [
+  "Service owners can weigh migration costs against the risk of disrupting public services.",
+  "Researchers can see whether using synthetic data changes their conclusions.",
+  "Reviewers can trace missing fields back to the scan or the search step.",
+  "Weekend demand points to a good time to offer a membership trial.",
+  "Separating the two errors helps reviewers decide which images to check by hand.",
+  "A control group would show whether the campaign increased purchases.",
 ];
 
 const demos = [
@@ -78,6 +88,7 @@ export function Study({ id, open }: { id: number; open: Open }) {
   const featured = id < featuredProjects.length ? featuredProjects[id] : null;
   const s = studyDemos[id];
 
+  const resultRef = useResultMotion(choice);
   return (
     <section className="storyLab caseStudy">
       <small>{featured ? entry.org : `${entry.org} · ${entry.date}`}</small>
@@ -92,9 +103,12 @@ export function Study({ id, open }: { id: number; open: Open }) {
       </h2>
 
       <p className="outcome">{entry.result}</p>
+      <h3 className="decisionHeading">My contribution</h3>
       <p>{entry.built}</p>
+      <h3 className="decisionHeading">Why it matters</h3>
+      <p>{decisions[id]}</p>
       <details className="caseNotes">
-        <summary>Context and tools</summary>
+        <summary>Technical details</summary>
         <p>{entry.problem}</p>
         {id === 0 && (
           <p>
@@ -125,7 +139,7 @@ export function Study({ id, open }: { id: number; open: Open }) {
                 </button>
               ))}
             </div>
-            <div aria-live="polite" className="insight">
+            <div ref={resultRef} aria-live="polite" className="insight">
               {id === 4 && (
                 <progress
                   aria-label="Correct classifications"
@@ -149,7 +163,7 @@ export function Study({ id, open }: { id: number; open: Open }) {
             href={bcMinistryUrl}
             title="Opens in a new tab"
           >
-            Ministry website ↗
+            Ministry website
           </a>
         )}
         {id === 1 && (
@@ -159,7 +173,7 @@ export function Study({ id, open }: { id: number; open: Open }) {
             href={dssgVideo}
             title="Opens in a new tab"
           >
-            Watch DSSG talk ↗
+            Watch DSSG talk
           </a>
         )}
         {id === 1 && (
@@ -169,7 +183,7 @@ export function Study({ id, open }: { id: number; open: Open }) {
             href={dssg}
             title="Opens in a new tab"
           >
-            UBC DSSG 2026 ↗
+            UBC DSSG 2026
           </a>
         )}
         {id === 1 && (
@@ -179,12 +193,12 @@ export function Study({ id, open }: { id: number; open: Open }) {
             href={posts[0].url}
             title="Opens in a new tab"
           >
-            DSSG reflection ↗
+            DSSG reflection
           </a>
         )}
         {(id === 3 || id === 4) && (
           <button onClick={() => open(id + 10)}>
-            Explore original {id === 3 ? "charts" : "plots"} ↗
+            Explore original {id === 3 ? "charts" : "plots"}
           </button>
         )}
       </div>
@@ -215,13 +229,13 @@ const technical: Chapter[] = [
     "Applied AI",
     "Matching inconsistent records",
     "I improved matching accuracy from 71.9% to 100% on 192 held-out synthetic record pairs.",
-    "BC Ministry of Citizens’ Services · Python · LoRA",
+    "BC Ministry of Citizens’ Services and Technology · Python · LoRA",
     "org/gov",
     0,
   ],
   [
     "Research",
-    "80% less manual review",
+    "Matching survey questions",
     "I matched survey questions by meaning and modeled spending and life satisfaction across 1.3 million household records.",
     "UBC Data Science Institute · R · LightGBM",
     "org/institute",
@@ -229,8 +243,8 @@ const technical: Chapter[] = [
   ],
   [
     "Evaluation",
-    "Eight missed edits, six false alarms",
-    "I reviewed both kinds of errors to see how reliably my classifier detected edited portraits.",
+    "63 of 77 images classified correctly",
+    "I reviewed 8 missed edits (false negatives) and 6 false alarms (false positives) to see where human review could help.",
     "TensorFlow · OpenCV",
     "matrix",
     4,
@@ -251,7 +265,7 @@ const advisory: Chapter[] = [
     "Portfolio strategy",
     "Which applications should stay?",
     "I helped BC teams review 2,112 applications, weighing migration costs against the risk of interrupting services.",
-    "BC Ministry of Citizens’ Services",
+    "BC Ministry of Citizens’ Services and Technology",
     "org/gov",
     0,
   ],
@@ -360,7 +374,7 @@ export function Recruiter({
   }
   return (
     <section className="storyLab brief">
-      <small>60-second overview</small>
+      <small>{playing ? "Guided · 60 seconds" : "Self-paced"}</small>
       <div
         className="tourTracks"
         role="group"
@@ -413,7 +427,15 @@ export function Recruiter({
           if (next >= 0 && next < chapters.length) jump(next);
         }}
       >
-        {target === 4 || target === 5 ? (
+        {target === 3 ? (
+          <div className="tourChart"><RideChart index={0} /></div>
+        ) : target === 22 ? (
+          <img className="fit" src="/networking-preview.png" alt="Event website and organizer dashboard" />
+        ) : target === 0 && track === 1 ? (
+          <div className="proof"><span>Application review</span><strong>2,112</strong><span>Keep · Combine · Retire</span></div>
+        ) : target === 1 && track === 0 ? (
+          <div className="proof"><strong>80% less</strong><span>manual review time</span></div>
+        ) : target === 4 || target === 5 ? (
           <EvidenceGraphic id={target} />
         ) : (
           <img
@@ -451,10 +473,11 @@ export function Recruiter({
             {target === 11
                 ? "Get in touch"
                 : "View details"}{" "}
-            →
+
           </button>
         </div>
       </div>
+      <progress className="tourProgress" aria-label="Tour progress" max={chapters.length} value={index + 1} />
       <div className="tourControls">
         <button
           aria-label="Previous chapter"
@@ -473,21 +496,16 @@ export function Recruiter({
         </button>
         <button
           className="playTour"
+          title={playing ? "Pause and continue at your own pace" : "Play the guided tour, 10 seconds per slide"}
           onClick={() => {
             if (time === 60) set(0);
             play(!playing);
           }}
         >
-          {playing
-            ? "Pause"
-            : time === 60
-              ? "Replay"
-              : time
-                ? "Play"
-                : "Autoplay"}
+          {playing ? "Pause" : time === 60 ? "Replay" : "Play tour"}
         </button>
         <a href="/resume.pdf" download title="Download Shaam’s résumé PDF">
-          Résumé PDF ↓
+          Résumé PDF
         </a>
       </div>
     </section>

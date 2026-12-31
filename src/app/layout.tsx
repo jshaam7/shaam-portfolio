@@ -13,7 +13,7 @@ import { profile } from "../data/portfolio";
 
 const title = profile.name + " | Data Science, Applied AI & Product";
 const description =
-  "Vancouver-based UBC BSc Statistics + Master of Management (B+MM) student and AI Analyst Co-op at BC Ministry of Citizens’ Services. Available for co-ops starting May 2027 in data science, applied AI, ML engineering, or product/tech consulting.";
+  "Vancouver-based UBC BSc Statistics + Master of Management (B+MM) student and AI Analyst Co-op at BC Ministry of Citizens’ Services and Technology. Available for co-ops starting May 2027 in data science, applied AI, ML engineering, or product/tech consulting.";
 
 const image = {
   url: profile.site + "/shaam-linkedin.png",
@@ -46,7 +46,7 @@ const personJsonLd = {
   jobTitle: "AI Analyst Co-op",
   worksFor: {
     "@type": "Organization",
-    name: "BC Ministry of Citizens' Services",
+    name: "BC Ministry of Citizens’ Services and Technology",
   },
   alumniOf: {
     "@type": "CollegeOrUniversity",

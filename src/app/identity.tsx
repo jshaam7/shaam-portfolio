@@ -38,8 +38,15 @@ export function ThemeSwitch() {
       title={dark ? "Use light mode" : "Use dark mode"}
       onClick={() => {
         const value = dark ? "light" : "dark";
-        document.documentElement.dataset.theme = value;
-        set(!dark);
+        const apply = () => {
+          document.documentElement.dataset.theme = value;
+          set(value === "dark");
+        };
+        if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.startViewTransition(apply);
+        } else {
+          apply();
+        }
         try {
           localStorage.setItem("portfolio-theme", value);
         } catch {}
@@ -86,7 +93,7 @@ export function Organization({ index }: { index: number }) {
           rel="noreferrer"
           title="Opens in a new tab"
         >
-          Amateria1121 · CC BY 3.0 ↗
+          Amateria1121 · CC BY 3.0
         </a>
       )}
     </div>

@@ -1,4 +1,5 @@
 "use client";
+import { useResultMotion } from "./use-result-motion";
 import { imageTest, imageGroups } from "../data/classification";
 import { useState } from "react";
 import { beyond, projectUrl, repos } from "../data/portfolio";
@@ -27,6 +28,34 @@ export function EvidenceGraphic({ id }: { id: number }) {
   );
 }
 
+// Relative bar heights measured from the two published R plots, Sunday first.
+// Each series pair shares a baseline and scale. These are not raw trip counts.
+const ridePlots = [
+  { casual: [43, 13, 17, 18, 17, 19, 31], member: [138, 252, 292, 279, 286, 263, 136] },
+  { casual: [175, 164, 158, 155, 292, 211, 171], member: [34, 29, 27, 25, 25, 28, 34] },
+];
+
+export function RideChart({ index }: { index: number }) {
+  const { casual, member } = ridePlots[index];
+  const peak = Math.max(...casual, ...member);
+  return (
+    <a className="rideChart" href={index ? "/duration.webp" : "/rides.webp"}
+       target="_blank" rel="noopener noreferrer"
+       title="Relative heights from the original R plot. Open the labelled chart in a new tab.">
+      <span className="rideKey">Casual <span>Member</span> · Relative {index ? "duration" : "trips"}</span>
+      <span className="rideDays" aria-hidden="true">
+        {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day, i) => (
+          <span key={day}>
+            <i style={{ height: casual[i] / peak * 100 + "%" }} />
+            <i style={{ height: member[i] / peak * 100 + "%" }} />
+            <small>{day}</small>
+          </span>
+        ))}
+      </span>
+    </a>
+  );
+}
+
 const comparisons = {
   bikes: ["Trip count", "Duration"],
   images: ["Real", "Edited"],
@@ -39,6 +68,7 @@ export function ProjectPreview({ id }: { id: string }) {
   const baseline = 60000,
     target = 120000;
   const impressions = index ? target : baseline;
+  const resultRef = useResultMotion(index);
   return (
     <div className="studyPreview">
       <div
@@ -61,36 +91,20 @@ export function ProjectPreview({ id }: { id: string }) {
           </button>
         ))}
       </div>
-      <div aria-live="polite" className="previewReadout">
+      <div ref={resultRef} aria-live="polite" className="previewReadout">
         {key === "bikes" ? (
           <>
-            <a
-              className="chartLink"
-              href={index ? "/duration.webp" : "/rides.webp"}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Open original chart in a new tab"
-            >
-              <img
-                src={index ? "/duration.webp" : "/rides.webp"}
-                loading="lazy"
-                alt={
-                  index
-                    ? "Average ride length by weekday for casual riders and members"
-                    : "Trip counts by weekday for casual riders and members"
-                }
-              />
-            </a>
+            <RideChart index={index} />
             <span>
               {index
                 ? "Casual rides lasted longer every day."
-                : "Member trips peaked on Tuesdays."}
+                : "Casual trips peaked on Sundays."}
             </span>
           </>
         ) : key === "images" ? (
           <>
             <strong>
-              {correct} of {total} correct
+              {imageTest.correct}/{imageTest.total} correct overall
             </strong>
             <div className="testCells" aria-hidden="true">
               {Array.from({ length: total }, (_, i) => (
@@ -98,17 +112,17 @@ export function ProjectPreview({ id }: { id: string }) {
               ))}
             </div>
             <span>
-              {total - correct} {index ? "missed edits" : "false alarms"}
+              {correct}/{total} {index ? "edits detected" : "real photos recognized"}
             </span>
           </>
         ) : (
           <>
-            <strong>{impressions.toLocaleString("en-CA")} impressions</strong>
+            <strong>Datathon finalist</strong>
             <div className="reachTrack" aria-hidden="true">
               <div style={{ width: (impressions / target) * 100 + "%" }} />
             </div>
             <span>
-              {index ? "Proposed reach · 2× baseline" : "Starting reach"}
+              {index ? "Forecast" : "Baseline"} · {impressions.toLocaleString("en-CA")} impressions
             </span>
           </>
         )}
@@ -126,6 +140,7 @@ export function PortfolioDecision() {
     : risk
       ? "Check migration costs and record retention rules before retiring the tool."
       : "Try moving both forms into one system. Test unusual cases first.";
+  const resultRef = useResultMotion<HTMLParagraphElement>(advice);
   return (
     <section className="experiment">
       <small>Fictional scenario · Permit intake</small>
@@ -161,7 +176,7 @@ export function PortfolioDecision() {
           </fieldset>
         ))}
       </div>
-      <p aria-live="polite">
+      <p ref={resultRef} aria-live="polite">
         <b>My recommendation</b> · {advice}
       </p>
       <small>
@@ -183,6 +198,7 @@ const range = (xs: number[]) => Math.max(...xs) - Math.min(...xs);
 export function SurveyPreview() {
   const [index, select] = useState(1);
   const sample = samples[index];
+  const resultRef = useResultMotion(index);
   return (
     <section className="experiment samplePlot">
       <small>Illustrative data</small>
@@ -198,7 +214,7 @@ export function SurveyPreview() {
           </button>
         ))}
       </div>
-      <div aria-live="polite" aria-atomic="true">
+      <div ref={resultRef} aria-live="polite" aria-atomic="true">
         {[reference, sample].map((values, i) => (
           <div className="sampleRow" key={i}>
             <div>
@@ -287,7 +303,7 @@ export function SoftwareCase({ id }: { id: number }) {
         <small>UBC Student Housing</small>
         <h2>Senior Residence Advisor</h2>
         <p>I led five advisors supporting more than 200 residents. During emergencies and conflicts, I helped the team coordinate a response and keep residents informed.</p>
-        <a href="https://shcs.ubc.ca/about/" target="_blank" rel="noreferrer">UBC Student Housing ↗</a>
+        <a href="https://shcs.ubc.ca/about/" target="_blank" rel="noreferrer">UBC Student Housing</a>
       </section>
     );
   if (id === 24)
@@ -303,7 +319,7 @@ export function SoftwareCase({ id }: { id: number }) {
           href="https://www.ubcdsci.com/"
           title="Opens in a new tab"
         >
-          Visit the club ↗
+          Visit the club
         </a>
       </section>
     );
@@ -344,7 +360,7 @@ export function SoftwareCase({ id }: { id: number }) {
             href="https://ubcnetworking.netlify.app/"
             title="Opens in a new tab"
           >
-            Visit Career Connections ↗
+            Visit Career Connections
           </a>
         )}
         <a
@@ -353,7 +369,7 @@ export function SoftwareCase({ id }: { id: number }) {
           href={projectUrl(slug)}
           title="Opens in a new tab"
         >
-          View source ↗
+          View source
         </a>
       </div>
     </section>
