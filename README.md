@@ -4,7 +4,7 @@
 
 ## Explore the portfolio
 
-The primary action opens the résumé in a new tab. Copy email and LinkedIn sit beside it. Select the portrait to open the particle view. A hover or keyboard focus reveals the portrait hint, and touch screens show a particle icon. Click or tap the background to scatter the particles and return. The [UBC crest](https://cdn.ubc.ca/clf/7.0.5/img/ubc7-clf-sprite-white-2x.png) and degree sit beneath the portrait, with Google Data Analytics and ICDL Big Data side by side below a divider. On phones the certifications follow the introduction, contact actions and recruiter tour. The full ICDL Profile Certificate in Coursework lists Big Data and Application Essentials.
+The primary action opens the résumé in a new tab. The introduction also offers Copy email, LinkedIn and GitHub. Both profiles open in new tabs. Select the portrait to open the particle view. A hover or keyboard focus reveals the portrait hint, and touch screens show a particle icon. Click or tap the background to scatter the particles and return. The [UBC crest](https://cdn.ubc.ca/clf/7.0.5/img/ubc7-clf-sprite-white-2x.png) and degree sit beneath the portrait, with Google Data Analytics and ICDL Big Data side by side below a divider. On phones the certifications follow the introduction, contact actions and recruiter tour. The full ICDL Profile Certificate in Coursework lists Big Data and Application Essentials.
 
 Pointer-responsive constellations drift across the portfolio, including the space below the recruiter tour. Tabs, slides, results and expandable panels use short transitions. Supported browsers crossfade theme changes. Reduced motion keeps the stars still and skips these effects.
 

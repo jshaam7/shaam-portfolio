@@ -282,6 +282,21 @@ export default function PortfolioView({
                 </svg>
                 <span className="actionText">LinkedIn</span>
               </a>
+              <a
+                className="iconAction"
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="GitHub (opens in a new tab)"
+                onClick={() => {
+                  try {
+                    track("cta_click", { action: "github" });
+                  } catch {}
+                }}
+              >
+                <span className="githubMark" aria-hidden="true" />
+                <span className="actionText">GitHub</span>
+              </a>
             </div>
             <div className="heroExplore">
               <button className="link quickTour" onClick={() => open(tour)}>

@@ -2006,10 +2006,26 @@ html[data-theme="light"] .ubcCrest { filter: brightness(0); }
   color: var(--accent);
 }
 .orbit .repo-grid .row .repoActions :is(button,a):hover { text-decoration: underline; }
-@media (min-width: 761px) and (max-width: 945px) {
+.githubMark {
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: url("/tech/github.svg") center / contain no-repeat;
+}
+@media (max-width: 760px) {
+  .githubMark { display: none; }
+}
+@media (max-width: 520px), (min-width: 761px) and (max-width: 830px) {
+  .orbit .greeting .orbitActions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .orbit .greeting .orbitActions > * { min-width: 0; width: 100%; }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
   .orbit .greeting .orbitActions { gap: 8px; }
   .orbit .greeting .orbitActions > * { padding-inline: 10px; min-width: 0; }
-  .orbit .greeting .orbitActions svg { display: none; }
+  .orbit .greeting .orbitActions :is(svg, .githubMark) { display: none; }
 }
 @media (min-width: 741px) and (max-width: 790px) {
   .city .dock { display: none; }
