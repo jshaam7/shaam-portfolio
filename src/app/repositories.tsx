@@ -9,11 +9,6 @@ import {
   projectUrl,
 } from "../data/portfolio";
 
-const otherBuildSlugs = new Set([
-  "flappy-bird-game",
-  "hotel-guest-management-system",
-]);
-
 function formatMonthYear(iso?: string) {
   if (!iso) return "";
   const d = new Date(iso);
@@ -27,15 +22,16 @@ function formatMonthYear(iso?: string) {
 
 export default function Repositories({ open }: { open: (id: number) => void }) {
   const [query, set] = useState("");
-  const [showOtherBuilds, setShowOtherBuilds] = useState(false);
-
-  const featuredSlugs = new Set<string>([
+  const excluded = new Set<string>([
+    "totem-networking-night",
+    "flappy-bird-game",
+    "citz-imb-ai",
     ...projects.flatMap((p) => p.links),
     ...featuredProjects.flatMap((p) => p.links),
   ]);
 
   const cards = useContext(Feed).filter(
-    (c) => !featuredSlugs.has(c.slug) && c.slug.toLowerCase() !== "citz-imb-ai",
+    (c) => !excluded.has(c.slug.toLowerCase()),
   );
 
   const matches = cards.filter(({ slug, title, tech, description }) =>
@@ -44,9 +40,6 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
       .toLowerCase()
       .includes(query.trim().toLowerCase()),
   );
-
-  const primaryRepos = matches.filter((c) => !otherBuildSlugs.has(c.slug));
-  const otherBuilds = matches.filter((c) => otherBuildSlugs.has(c.slug));
 
   return (
     <section>
@@ -74,31 +67,23 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
         </p>
       )}
 
-      {primaryRepos.length > 0 && (
+      {matches.length > 0 && (
         <div className="repo-grid">
-          {primaryRepos.map(
+          {matches.map(
             ({ slug, title, tech, description, image, updated }) =>
-              slug === "totem-networking-night" ? (
+              slug === "hotel-guest-management-system" ? (
                 <article key={slug} className="row">
-                  <Preview slug={slug} tech={tech} />
-                  <b>{repos[slug][0]}</b>
+                  <HotelDemo />
+                  <b>Hotel Guest Management</b>
                   <span>{repos[slug][2]}</span>
-                  <button onClick={() => open(22)}>Try the directory</button>
-                  <a
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    href="https://ubcnetworking.netlify.app/"
-                    title="Opens in a new tab"
-                  >
-                    Visit Career Connections
-                  </a>
+                  <button onClick={() => open(23)}>Explore the design</button>
                   <a
                     target="_blank"
                     rel="noopener noreferrer"
                     href={projectUrl(slug)}
                     title="Opens in a new tab"
                   >
-                    View source
+                    View Java source
                   </a>
                   <small>{tech}</small>
                 </article>
@@ -128,118 +113,6 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
           )}
         </div>
       )}
-
-      {otherBuilds.length > 0 &&
-        (query.trim() ? (
-          <div className="otherBuilds">
-            <div className="repo-grid">
-              {otherBuilds.map(
-                ({ slug, title, tech, description, image, updated }) =>
-                  slug === "hotel-guest-management-system" ? (
-                    <article className="row" key={slug}>
-                      <HotelDemo />
-                      <b>{title}</b>
-                      <span>{repos["hotel-guest-management-system"][2]}</span>
-                      <button onClick={() => open(23)}>
-                        Explore the design
-                      </button>
-                      <a
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        href={projectUrl(slug)}
-                        title="Opens in a new tab"
-                      >
-                        View Java source
-                      </a>
-                      <small>{tech}</small>
-                    </article>
-                  ) : (
-                    <a
-                      className="row"
-                      key={slug}
-                      href={projectUrl(slug)}
-                      target="_blank"
-                      rel="noreferrer"
-                      title="Opens in a new tab"
-                    >
-                      <Preview slug={slug} image={image} tech={tech} />
-                      <b>{title}</b>
-                      <span>{slug}</span>
-                      <span>
-                        {slug === "flappy-bird-game"
-                          ? "Unity 2D physics flight controls, collision detection, and randomized pipe heights."
-                          : description}
-                      </span>
-                      <small>
-                        {tech}
-                        {formatMonthYear(updated)
-                          ? " · " + formatMonthYear(updated)
-                          : ""}
-                      </small>
-                    </a>
-                  ),
-              )}
-            </div>
-          </div>
-        ) : (
-          <details
-            className="otherBuilds"
-            open={showOtherBuilds}
-            onToggle={(e) => setShowOtherBuilds(e.currentTarget.open)}
-          >
-            <summary>
-              Other builds (Hotel Guest Management, Flappy Bird · Unity)
-            </summary>
-            {showOtherBuilds && (
-              <div className="repo-grid">
-                {otherBuilds.map(
-                  ({ slug, title, tech, description, image, updated }) =>
-                    slug === "hotel-guest-management-system" ? (
-                      <article className="row" key={slug}>
-                        <HotelDemo />
-                        <b>{title}</b>
-                        <span>{repos["hotel-guest-management-system"][2]}</span>
-                        <button onClick={() => open(23)}>
-                          Explore the design
-                        </button>
-                        <a
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          href={projectUrl(slug)}
-                          title="Opens in a new tab"
-                        >
-                          View Java source
-                        </a>
-                        <small>{tech}</small>
-                      </article>
-                    ) : (
-                      <a
-                        className="row"
-                        key={slug}
-                        href={projectUrl(slug)}
-                        target="_blank"
-                        rel="noreferrer"
-                        title="Opens in a new tab"
-                      >
-                        <Preview slug={slug} image={image} tech={tech} />
-                        <b>{title}</b>
-                        <span>{slug}</span>
-                        <span>
-                          {slug === "flappy-bird-game"
-                            ? "Unity 2D physics flight controls, collision detection, and randomized pipe heights."
-                            : description}
-                        </span>
-                        <small>
-                          {tech}
-                          {updated ? " · " + updated.slice(0, 10) : ""}
-                        </small>
-                      </a>
-                    ),
-                )}
-              </div>
-            )}
-          </details>
-        ))}
 
       <a
         target="_blank"

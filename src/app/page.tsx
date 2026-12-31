@@ -62,9 +62,8 @@ export default function Page() {
                 pressure: stay calm, listen first, and make the next step clear.
               </p>
               <p>
-                I love how fast a cricket match can change. My batting partner and I
-                read the pitch, watch the field and talk between balls. Figuring
-                out together when to take a risk is my favourite part of the game.
+                Opening the batting in cricket taught me to read the situation,
+                make quick calls and keep my team in sync.
               </p>
             </div>
           </div>

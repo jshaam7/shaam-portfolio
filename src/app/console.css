@@ -963,25 +963,6 @@ dialog.showcase .storyLab.brief .chapter b {
   font-weight: 500;
 }
 
-/* Collapsed Other Builds & Token-backed Repo Art */
-.otherBuilds {
-  margin-top: var(--space-4);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  background: var(--layer);
-  padding: var(--space-3) var(--space-4);
-}
-
-.otherBuilds summary {
-  cursor: pointer;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--ink);
-}
-
 .repo-art.graphic {
   background-image: none;
 }

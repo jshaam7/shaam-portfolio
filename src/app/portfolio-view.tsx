@@ -170,7 +170,7 @@ export default function PortfolioView({
           if (!(target instanceof Element) || target.closest("button, a, input, summary, select, textarea, video") ||
               event.defaultPrevented || !window.getSelection()?.isCollapsed) return;
           const card = target.closest(".workCard, .analysisCard, .leadershipCard, .repo-grid article.row");
-          card?.querySelector<HTMLElement>(".caseLinks button, .leadershipBody a, .row button, .row a")?.click();
+          card?.querySelector<HTMLElement>(".caseLinks button, .leadershipBody a, .row > button, .row > a")?.click();
         }}
         onScroll={({ currentTarget: list }) => {
           setMidScroll(
@@ -474,7 +474,7 @@ export default function PortfolioView({
             </button>
           </div>
           <details className="archive">
-            <summary>More repositories &amp; other builds</summary>
+            <summary>More repositories</summary>
             <Repositories open={(i) => open(i, i < 6)} />
           </details>
         </section>
