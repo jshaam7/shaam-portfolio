@@ -62,8 +62,8 @@ export default function Page() {
                 pressure: stay calm, listen first, and make the next step clear.
               </p>
               <p>
-                Opening the batting in cricket taught me to read the situation,
-                make quick calls and keep my team in sync.
+                Cricket taught me to stay disciplined under pressure, back my
+                teammates and put the team’s goal ahead of my own.
               </p>
             </div>
           </div>
