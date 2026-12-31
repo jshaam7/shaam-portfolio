@@ -1,4 +1,5 @@
 "use client";
+import { useResultMotion } from "./use-result-motion";
 import { imageGroups } from "../data/classification";
 import { useEffect, useState, useRef } from "react";
 import {
@@ -50,8 +51,8 @@ const studyDemos: {
   {
     choices: ["Real images", "Altered images"],
     examples: [
-      `${imageGroups[0].correct} of ${imageGroups[0].total} real images were correctly classified; 6 real images were flagged as altered.`,
-      `The model detected ${imageGroups[1].correct} of ${imageGroups[1].total} altered images and missed 8 alterations.`,
+      `${imageGroups[0].correct} of ${imageGroups[0].total} real images were correctly classified. The model flagged 6 as altered (false positives).`,
+      `The model detected ${imageGroups[1].correct} of ${imageGroups[1].total} altered images and missed 8 (false negatives).`,
     ],
   },
   {
@@ -87,6 +88,7 @@ export function Study({ id, open }: { id: number; open: Open }) {
   const featured = id < featuredProjects.length ? featuredProjects[id] : null;
   const s = studyDemos[id];
 
+  const resultRef = useResultMotion(choice);
   return (
     <section className="storyLab caseStudy">
       <small>{featured ? entry.org : `${entry.org} · ${entry.date}`}</small>
@@ -136,7 +138,7 @@ export function Study({ id, open }: { id: number; open: Open }) {
                 </button>
               ))}
             </div>
-            <div aria-live="polite" className="insight">
+            <div ref={resultRef} aria-live="polite" className="insight">
               {id === 4 && (
                 <progress
                   aria-label="Correct classifications"
@@ -241,7 +243,7 @@ const technical: Chapter[] = [
   [
     "Evaluation",
     "63 of 77 images classified correctly",
-    "I separated eight missed edits from six false alarms to show where the classifier needs human review.",
+    "I reviewed 8 missed edits (false negatives) and 6 false alarms (false positives) to see where human review could help.",
     "TensorFlow · OpenCV",
     "matrix",
     4,

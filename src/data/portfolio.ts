@@ -255,12 +255,12 @@ export const projects: Entry[] = [
     org: "Image classification",
     date: "Feb – Mar 2025",
     intro:
-      "I traced the 14 errors to eight missed edits and six false alarms.",
+      "I found 8 missed edits (false negatives) and 6 false alarms (false positives).",
     problem: "A single accuracy score hides two kinds of mistakes.",
     built:
       "I trained a convolutional network and checked each prediction against the original label.",
     result:
-      "My model classified 63 of 77 test images correctly. It missed eight edits and flagged six real photos.",
+      "My model classified 63 of 77 test images correctly. It missed 8 altered images (false negatives) and flagged 6 real photos as altered (false positives).",
     tools: "Python · TensorFlow · Keras · OpenCV",
     links: ["deepfake-detection-cnn-model"],
   },
@@ -375,7 +375,7 @@ export const exhibits = [
       [
         "matrix",
         "Where the classifier went wrong",
-        "The model missed eight altered images and flagged six real ones.",
+        "The model missed 8 altered images (false negatives) and flagged 6 real ones (false positives).",
       ],
       [
         "training",

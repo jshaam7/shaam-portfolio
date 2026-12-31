@@ -157,7 +157,7 @@ function League({ overall }: { overall: boolean }) {
         ))}
       </div>
       <div aria-live="polite">
-        <Figures data={splits[format]} />
+        <Figures key={format} data={splits[format]} />
       </div>
       {format === 0 && (
         <small>124 runs from 75 balls · Included in T20 totals</small>

@@ -1903,3 +1903,35 @@ html[data-theme="light"] .ubcCrest { filter: brightness(0); }
   .heroDegree { font-size: 13px; gap: 6px; }
   .heroDegree strong { position: absolute; clip-path: inset(50%); }
 }
+
+@keyframes content-enter {
+  from { opacity: .35; translate: 0 4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: 190ms;
+    animation-timing-function: ease-out;
+  }
+  button[aria-pressed], .gallery .thumbs button {
+    transition: color 150ms ease-out, background-color 150ms ease-out,
+      border-color 150ms ease-out, box-shadow 150ms ease-out;
+  }
+  .brief .chapter, .gallery .viewer img, .gallery > h3,
+  .scorecards .innings, .innings [aria-live] dl, .labDemo .exercise,
+  .storyLab.caseStudy, .gallery, .personRow {
+    animation: content-enter 190ms var(--ease-out);
+  }
+  .sampleBars > div { transition: height 180ms var(--ease-out); }
+  details[open] > :not(summary) {
+    animation: content-enter 180ms var(--ease-out);
+  }
+  @supports (interpolate-size: allow-keywords) {
+    details:not(.cityMenu)::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 200ms var(--ease-out), content-visibility 200ms allow-discrete;
+    }
+    details[open]:not(.cityMenu)::details-content { block-size: auto; }
+  }
+}

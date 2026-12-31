@@ -1,4 +1,5 @@
 "use client";
+import { useResultMotion } from "./use-result-motion";
 import "./room-detail.css";
 import { Organization, ThemeSwitch } from "./identity";
 import { Credentials, Courses, tracks } from "./coursework";
@@ -189,6 +190,7 @@ const examples = [
 function WorkMonitor({ station }: { station: number }) {
   const [choice, pick] = useState<number | null>(null);
   const [question, ...steps] = examples[station];
+  const resultRef = useResultMotion<HTMLParagraphElement>(choice);
   return (
     <section className="labDemo">
       <small>Illustrative scenario</small>
@@ -204,7 +206,7 @@ function WorkMonitor({ station }: { station: number }) {
           </button>
         ))}
       </div>
-      <p aria-live="polite">
+      <p ref={resultRef} aria-live="polite">
         {choice === null
           ? "Select a scenario to see my approach."
           : steps[choice + 2]}
@@ -216,10 +218,11 @@ function Lecture({ topic }: { topic: number }) {
   const [index, pick] = useState(0);
   const slides = tracks[topic].courses;
   const [code, title, example] = slides[index];
+  const resultRef = useResultMotion(index);
   return (
     <>
       <section className="labDemo">
-        <div aria-live="polite">
+        <div ref={resultRef} aria-live="polite">
           <small>
             Slide {index + 1} / {slides.length} · {code}
           </small>

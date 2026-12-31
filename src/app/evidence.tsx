@@ -1,4 +1,5 @@
 "use client";
+import { useResultMotion } from "./use-result-motion";
 import { imageTest, imageGroups } from "../data/classification";
 import { useState } from "react";
 import { beyond, projectUrl, repos } from "../data/portfolio";
@@ -67,6 +68,7 @@ export function ProjectPreview({ id }: { id: string }) {
   const baseline = 60000,
     target = 120000;
   const impressions = index ? target : baseline;
+  const resultRef = useResultMotion(index);
   return (
     <div className="studyPreview">
       <div
@@ -89,7 +91,7 @@ export function ProjectPreview({ id }: { id: string }) {
           </button>
         ))}
       </div>
-      <div aria-live="polite" className="previewReadout">
+      <div ref={resultRef} aria-live="polite" className="previewReadout">
         {key === "bikes" ? (
           <>
             <RideChart index={index} />
@@ -138,6 +140,7 @@ export function PortfolioDecision() {
     : risk
       ? "Check migration costs and record retention rules before retiring the tool."
       : "Try moving both forms into one system. Test unusual cases first.";
+  const resultRef = useResultMotion<HTMLParagraphElement>(advice);
   return (
     <section className="experiment">
       <small>Fictional scenario · Permit intake</small>
@@ -173,7 +176,7 @@ export function PortfolioDecision() {
           </fieldset>
         ))}
       </div>
-      <p aria-live="polite">
+      <p ref={resultRef} aria-live="polite">
         <b>My recommendation</b> · {advice}
       </p>
       <small>
@@ -195,6 +198,7 @@ const range = (xs: number[]) => Math.max(...xs) - Math.min(...xs);
 export function SurveyPreview() {
   const [index, select] = useState(1);
   const sample = samples[index];
+  const resultRef = useResultMotion(index);
   return (
     <section className="experiment samplePlot">
       <small>Illustrative data</small>
@@ -210,7 +214,7 @@ export function SurveyPreview() {
           </button>
         ))}
       </div>
-      <div aria-live="polite" aria-atomic="true">
+      <div ref={resultRef} aria-live="polite" aria-atomic="true">
         {[reference, sample].map((values, i) => (
           <div className="sampleRow" key={i}>
             <div>

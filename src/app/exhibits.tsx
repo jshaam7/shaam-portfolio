@@ -1,3 +1,4 @@
+import { useResultMotion } from "./use-result-motion";
 import { imageGroups } from "../data/classification";
 import { useState } from "react";
 import { Directory } from "./evidence";
@@ -13,6 +14,7 @@ function Comparison({ id }: { id: number }) {
         ? ["Casual riders", "Members"]
         : ["Baseline", "Proposal"];
   const { correct, total } = imageGroups[Number(second)];
+  const resultRef = useResultMotion(second);
   return (
     <>
       <h4>
@@ -33,7 +35,7 @@ function Comparison({ id }: { id: number }) {
           </button>
         ))}
       </div>
-      <div aria-live="polite" className="demoResult">
+      <div ref={resultRef} aria-live="polite" className="demoResult">
         {id === 4 ? (
           <>
             <strong>
@@ -45,8 +47,8 @@ function Comparison({ id }: { id: number }) {
               ))}
             </div>
             {second
-              ? "The model missed eight alterations. I’d examine these false negatives first."
-              : "The model flagged six real images as altered. Switch to altered images to compare the error rates."}
+              ? "The model missed 8 altered images (false negatives). I’d review these first."
+              : "The model flagged 6 real images as altered (false positives). Switch to altered images to compare the error rates."}
           </>
         ) : id === 3 ? (
           <>
@@ -189,6 +191,7 @@ const trials = [
 export function Exercise({ course }: { course: number }) {
   const [choice, pick] = useState<number | null>(null);
   const trial = trials[course];
+  const resultRef = useResultMotion(choice);
   return (
     <section className="exercise">
       <small>Try it · Illustrative example</small>
@@ -204,7 +207,7 @@ export function Exercise({ course }: { course: number }) {
           </button>
         ))}
       </div>
-      <div aria-live="polite">
+      <div ref={resultRef} aria-live="polite">
         {choice !== null && <p>{trial[choice + 3]}</p>}
       </div>
     </section>

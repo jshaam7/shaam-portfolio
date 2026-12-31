@@ -1,4 +1,5 @@
 "use client";
+import { useResultMotion } from "./use-result-motion";
 import { HotelDemo } from "./repositories";
 import { useState } from "react";
 import { exhibits, profile } from "../data/portfolio";
@@ -12,6 +13,7 @@ export default function Gallery({
   const [page, set] = useState(0);
   const project = exhibits[index];
   const [file, title, body] = project.frames[page];
+  const resultRef = useResultMotion(file);
   return (
     <section className="gallery">
       <small>Project gallery · {project.tool}</small>
@@ -38,7 +40,7 @@ export default function Gallery({
           aria-label={"Open full-size " + title}
           title="Opens in a new tab"
         >
-          <img src={"/" + file + ".webp"} alt={title} />
+          <img key={file} src={"/" + file + ".webp"} alt={title} />
           <span>Full size</span>
         </a>
       )}
@@ -50,7 +52,7 @@ export default function Gallery({
           </button>
         ))}
       </div>
-      <div aria-live="polite">
+      <div ref={resultRef} aria-live="polite">
         <b>{title}</b>
         <p>{body}</p>
       </div>

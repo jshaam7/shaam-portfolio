@@ -6,7 +6,7 @@
 
 Select the portrait to open the particle view. Click or tap the background to scatter the particles and return. The résumé opens separately. The [UBC crest](https://cdn.ubc.ca/clf/7.0.5/img/ubc7-clf-sprite-white-2x.png) and degree sit beneath the portrait, with Google Data Analytics and ICDL Big Data side by side below a divider. The full ICDL Profile Certificate in Coursework lists Big Data and Application Essentials.
 
-Pointer-responsive constellations drift across the portfolio, including the space below the recruiter tour. Reduced motion keeps the stars still.
+Pointer-responsive constellations drift across the portfolio, including the space below the recruiter tour. Tabs, slides, results and expandable panels use short transitions. Supported browsers crossfade theme changes. Reduced motion keeps the stars still and skips these effects.
 
 Click or tap an experience or project card to open its details. Leadership cards open the organization’s site. The links and buttons inside each card remain available to keyboard users. Cards expand slightly on hover with a mouse unless reduced motion is enabled.
 
@@ -48,7 +48,7 @@ To deploy, use `npx vercel login`, link the existing project with `npx vercel li
 
 ## Media and city implementation
 
-The gallery uses the public Cyclistic Tableau and R exports, deepfake notebook evaluation plots, and a cropped application frame and UML diagram from the hotel management repository. Edit exhibits in src/data/portfolio.ts to update captions and source links. Keep guest information, desktop content and raw training images out of the gallery.
+The gallery uses the public Cyclistic Tableau and R exports, deepfake notebook evaluation plots, and a cropped application frame and UML diagram from the hotel management repository. The deepfake evaluation treats altered images as positive and pairs missed edits (false negatives) with false alarms (false positives). Edit exhibits in src/data/portfolio.ts to update captions and source links. Keep guest information, desktop content and raw training images out of the gallery.
 
 The DSSG case study links to the research reflection and midterm presentation. The recruiter tour uses a presentation photo from the UBC Data Science Institute reshare. The UBC Library portrait and club logo were supplied by Shaam. Keep signed media URLs and browser exports out of version control.
 
