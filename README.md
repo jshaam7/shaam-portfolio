@@ -72,7 +72,7 @@ The Tech stack uses locally hosted [Devicon artwork](https://github.com/devicons
 
 ## Keyboard access
 
-Press 1–4 in the city to enter Work, GitHub, Coursework or Cricket. M switches between the map and street, and F switches between driving and walking. Use WASD or the arrow keys to move. In a room, use its exhibit numbers or press E near an object. Escape closes the current exhibit or room. The portfolio follows the OS color scheme until the visitor overrides it, and respects reduced motion. The city renderer loads only on entry.
+Press 1–4 in the city to enter Work, GitHub, Coursework or Cricket. M switches between the map and street, and F switches between driving and walking. Use WASD or the arrow keys to move. In a room, use its exhibit numbers or press E near an object. Escape closes the current exhibit or room. The portfolio defaults to black with bright red accents and off-white body text. The theme switch remembers your preference. Motion respects the device’s reduced-motion setting. The city renderer loads only on entry.
 
 ### Portfolio media and statistics
 
