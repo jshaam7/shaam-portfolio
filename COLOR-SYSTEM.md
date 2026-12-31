@@ -1,19 +1,19 @@
-# Portfolio Color System — Matte Charcoal-Black & Burnt Orange
+# Portfolio Color System — Matte Charcoal-Black & Red
 
-Defined in [public/colors.css](public/colors.css) and verified with `node scripts/contrast.mjs` (WCAG AA >= 4.5:1 text, >= 3:1 controls/charts). Pure flat neutral surfaces with one restrained burnt-orange accent and zero gradients.
+Defined in [public/colors.css](public/colors.css) and verified with `node scripts/contrast.mjs` (WCAG AA >= 4.5:1 text, >= 3:1 controls/charts). Pure flat neutral surfaces with one restrained red accent and zero gradients.
 
 | Purpose | Token | Light | Dark |
 |---|---|---|---|
-| Canvas | `--canvas` | `#f7f5f2` | `#0d0d0e` |
-| Elevated surface | `--surface` | `#ffffff` | `#151517` |
-| Recessed / schematic layer | `--layer` | `#eeebe6` | `#1d1d20` |
-| Hairline rule | `--border` | `#dad5cd` | `#2a2a2f` |
-| Control outline | `--control` | `#635f59` | `#82807c` |
-| Primary text | `--ink` | `#171615` | `#f3f1ed` |
-| Secondary text | `--secondary` | `#3f3d3a` | `#c4c1ba` |
-| Muted text | `--muted` | `#5c5852` | `#939089` |
-| Primary accent (burnt orange) | `--accent` | `#a64319` | `#d97341` |
-| Accent hover | `--hover` | `#823210` | `#e68c5e` |
-| Label on accent | `--on-accent` | `#ffffff` | `#140a05` |
-| Secondary label (warm stone) | `--cool` | `#5c5349` | `#b8afa3` |
-| Particle dots / edges | `--particle` / `--particle-line` | `#a64319` / `#7a746c` | `#c96a3b` / `#5a5854` |
+| Canvas | `--canvas` | `#f7f5f2` | `#0a0a0b` |
+| Elevated surface | `--surface` | `#ffffff` | `#0e0e10` |
+| Recessed / schematic layer | `--layer` | `#eeebe6` | `#151518` |
+| Hairline rule | `--border` | `#dad5cd` | `#252529` |
+| Control outline | `--control` | `#635f59` | `#828288` |
+| Primary text | `--ink` | `#171615` | `#ffffff` |
+| Secondary text | `--secondary` | `#3f3d3a` | `#c8c8ce` |
+| Muted text | `--muted` | `#5c5852` | `#909098` |
+| Primary accent (red) | `--accent` | `#c21212` | `#f54b44` |
+| Accent hover | `--hover` | `#960c0c` | `#ff655e` |
+| Label on accent | `--on-accent` | `#ffffff` | `#080202` |
+| Secondary label (warm stone) | `--cool` | `#5c5349` | `#b4b4bc` |
+| Particle dots / edges | `--particle` / `--particle-line` | `#c21212` / `#7a746c` | `#f54b44` / `#8a8a92` |

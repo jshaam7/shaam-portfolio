@@ -3,7 +3,7 @@ import dynamic from "next/dynamic";
 import { track } from "@vercel/analytics";
 import { useState, useEffect } from "react";
 import AmbientField from "./ambient-field";
-import { Directory, ProjectPreview } from "./evidence";
+import { ProjectPreview } from "./evidence";
 import { GoogleCertificate } from "./coursework";
 import {
   dssg,
@@ -222,6 +222,10 @@ export default function PortfolioView({
                 Services. I help teams decide which software to keep, combine or
                 retire.
               </p>
+              <p>
+                I’m looking for co-ops in data science, AI, machine learning,
+                product or consulting.
+              </p>
             </div>
             <button
               className="orbitAvatar"
@@ -422,27 +426,6 @@ export default function PortfolioView({
 
         <section data-section="2" aria-label="Projects">
           <h2>Selected projects</h2>
-          <article className="directoryFeature">
-            <div>
-              <small>Totem Park Networking Night · UBC</small>
-              <h3>Career Connections</h3>
-              <p>
-                I built a directory so students could find people by skill or
-                role and save a shortlist before the event.
-              </p>
-              <div className="caseLinks">
-                <button onClick={() => open(22, true)}>View project →</button>
-                <a
-                  href="https://ubcnetworking.netlify.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Visit site ↗
-                </a>
-              </div>
-            </div>
-            <Directory />
-          </article>
           <div className="analysisRow">
             {projects.map((entry, i) => (
               <article key={entry.id} className="analysisCard">
@@ -474,6 +457,24 @@ export default function PortfolioView({
                 </div>
               </article>
             ))}
+            <article className="analysisCard">
+              <img className="networkPreview" src="/networking-preview.png"
+                alt="Career Connections homepage and the organizer dashboard with profile review filters"
+                width="1200" height="500" loading="lazy" />
+              <div className="caseMeta">
+                <small>UBC · Totem Park Networking Night</small>
+                <time className="roleDate">Nov 2026</time>
+              </div>
+              <h3>Career Connections</h3>
+              <p>
+                I built a networking directory and a dashboard so organizers could
+                edit, approve or hide submitted profiles without touching code.
+              </p>
+              <div className="caseLinks">
+                <button aria-label="View project details for Career Connections" onClick={() => open(22, true)}>View project →</button>
+                <a href="https://ubcnetworking.netlify.app/" target="_blank" rel="noopener noreferrer">Visit site ↗</a>
+              </div>
+            </article>
           </div>
 
           <div className="projectFooterLinks">

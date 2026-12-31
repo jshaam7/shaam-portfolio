@@ -52,8 +52,8 @@ dialog small,
 }
 
 .orbit .folio-body > [data-section="0"] {
-  padding-top: 64px;
-  padding-bottom: var(--space-12);
+  padding-top: 48px;
+  padding-bottom: 0;
 }
 
 /* Header & navigation — aligned with 1040px page container, 44px hit areas */
@@ -783,10 +783,11 @@ body .leadershipGrid .organization.org3 a {
   margin: var(--space-3) 0;
 }
 
-/* More Analysis Projects row (Cyclistic, Deepfake, BOLT) */
+/* Selected projects */
 .analysisRow {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
   margin-bottom: var(--space-6);
 }
@@ -1291,8 +1292,7 @@ dialog .theme-toggle:focus-visible {
   .orbit .featuredCases .caseCard {
     grid-template-columns: 1fr;
   }
-  .leadershipGrid,
-  .analysisRow {
+  .leadershipGrid {
     grid-template-columns: 1fr;
   }
 }
@@ -1300,7 +1300,7 @@ dialog .theme-toggle:focus-visible {
 @media (max-width: 760px) {
   .orbit .folio-body > [data-section="0"] {
     padding-top: var(--space-6);
-    padding-bottom: var(--space-6);
+    padding-bottom: 0;
   }
   .orbit .workList .workCard {
     grid-template-columns: minmax(0, 1fr);
@@ -1347,7 +1347,7 @@ dialog .theme-toggle:focus-visible {
     font-size: clamp(2rem, 8.5vw, 2.5rem);
   }
   .landing .orbit .greeting .hello p {
-    grid-area: 3 / 1 / 4 / 3;
+    grid-area: auto / 1 / auto / -1;
     margin: var(--space-1) 0 0;
     font-size: var(--text-base);
   }
@@ -1463,31 +1463,8 @@ dialog .theme-toggle:focus-visible {
 }
 
 /* Project comparisons and directory */
-.orbit .directoryFeature {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  align-items: center;
-  gap: var(--space-6);
-  margin-bottom: var(--space-4);
-  padding: var(--space-6);
-  border-radius: var(--radius-card);
-}
-.directoryFeature .directoryDemo {
-  margin: 0;
-  background: var(--layer);
-  border-radius: var(--radius-media);
-  min-width: 0;
-}
 .directoryDemo .personRow {
   margin-bottom: 0;
-}
-.directoryFeature h3 {
-  margin: 12px 0;
-  font-size: var(--text-xl);
-}
-.directoryFeature p {
-  line-height: 1.55;
-  margin: 0 0 12px;
 }
 .directoryDemo button {
   font-size: var(--text-sm);
@@ -1554,14 +1531,6 @@ dialog .theme-toggle:focus-visible {
   }
 }
 @media (max-width: 760px) {
-  .orbit .directoryFeature {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 16px;
-    gap: 12px;
-  }
-  .directoryFeature .directoryDemo {
-    padding: 12px;
-  }
   .orbit .workList .caseMeta {
     grid-template-columns: 1fr;
     justify-items: start;
@@ -1630,12 +1599,6 @@ dialog .theme-toggle:focus-visible {
   background: transparent;
   border: 2px solid var(--accent);
 }
-.orbit .directoryFeature h3 {
-  margin: 10px 0;
-}
-.orbit .directoryFeature p {
-  margin-bottom: 14px;
-}
 .orbit .directoryDemo .personRow button {
   min-width: 74px;
 }
@@ -1667,5 +1630,56 @@ dialog .theme-toggle:focus-visible {
   }
   .orbit .greeting .orbitActions > * {
     white-space: nowrap;
+  }
+}
+
+.orbit .folio-body > [data-section="1"] {
+  padding-top: var(--space-6);
+}
+.orbit .analysisCard > :is(.networkPreview, .studyPreview) {
+  width: 100%;
+  height: clamp(205px, 19vw, 232px);
+  object-fit: contain;
+  background: var(--layer);
+  border-radius: var(--radius-media);
+  margin: 0 0 6px;
+}
+.analysisCard .studyPreview {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.orbit .aboutFlow .degree {
+  font-size: var(--text-lg);
+  font-weight: 650;
+  color: var(--ink);
+}
+.orbit .aboutFlow .contact {
+  margin-top: var(--space-4);
+  padding: var(--space-6);
+}
+.orbit .aboutFlow .contact .wrap {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+.orbit .aboutFlow .contact .wrap > * {
+  margin: 0;
+  min-width: 0;
+}
+.orbit .aboutFlow .contact .storyButtons {
+  padding-top: var(--space-2);
+}
+@media (max-width: 760px) {
+  .analysisRow {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+  .orbit .analysisCard > .networkPreview {
+    height: auto;
+  }
+  .orbit .aboutFlow .contact {
+    padding: var(--space-4);
   }
 }

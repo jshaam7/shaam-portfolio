@@ -7,11 +7,9 @@ function Footer() {
       <div className="wrap">
         <h2>Get in touch</h2>
         <p>
-          Based in Vancouver. Reach out for co-op roles starting May 2027 or to
-          walk through any project in detail.
+          I’m based in Vancouver and available for co-ops starting May 2027.
         </p>
         <p className="contactEmail">
-          Email directly:{" "}
           <a href={"mailto:" + p.email} title="Send email to Shaam">
             {p.email}
           </a>
@@ -52,22 +50,9 @@ export default function Page() {
           <h2>{p.name}</h2>
           <div className="two">
             <div>
-              <h3>Education &amp; focus</h3>
-              <p>
-                <a
-                  href="https://www.sauder.ubc.ca/programs/dual-degrees/bachelor-and-master-management"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  BSc Statistics + Master of Management (B+MM), UBC ↗
-                </a>
-                <br />
-                Expected December 2028 · Dean’s List 2024–25
-              </p>
-              <p>
-                I’m looking for co-ops in data science, applied AI, machine
-                learning engineering and technology consulting.
-              </p>
+              <h3>Education</h3>
+              <p className="degree">BSc Statistics + Master of Management (B+MM), UBC</p>
+              <p>Expected December 2028 · Dean’s List 2024–25</p>
             </div>
             <div>
               <h3>How I work</h3>
@@ -77,8 +62,8 @@ export default function Page() {
                 pressure: stay calm, listen first, and make the next step clear.
               </p>
               <p>
-                Off the clock I play competitive cricket. My favourite part is
-                reading the field before the next ball.
+                I love playing cricket for the team moments. Building a partnership
+                or celebrating a teammate’s first wicket is what keeps me coming back.
               </p>
             </div>
           </div>

@@ -321,7 +321,7 @@ export function SoftwareCase({
       </p>
       <p>
         {event
-          ? "I built registration and the organizer dashboard, then wrote four tests for access permissions."
+          ? "I built a dashboard where organizers can edit, approve or hide submitted profiles without writing code. Four tests check access permissions."
           : "I built ten front desk workflows in Java, including room availability and billing."}
       </p>
       <details className="caseNotes">

@@ -311,7 +311,7 @@ const software: Chapter[] = [
   [
     "Web application",
     "Career Connections",
-    "I built search and bookmarks for networking night and wrote four access tests for organizer controls.",
+    "Students can shortlist guests. Organizers can review, edit and publish submissions without a developer.",
     "React · TypeScript · Netlify",
     "totem",
     22,

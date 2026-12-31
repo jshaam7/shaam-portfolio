@@ -41,7 +41,7 @@ export const repos = {
   "totem-networking-night": [
     "Career Connections · Totem Park Networking Night",
     "React · TypeScript · Netlify",
-    "Searchable event directory where attendees can filter and save profiles.",
+    "Students can save profiles. Organizers can edit and publish submissions from a dashboard.",
   ],
   "hotel-guest-management-system": [
     "Hotel guest management",

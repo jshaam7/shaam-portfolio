@@ -117,7 +117,7 @@ export function renderer(canvas: HTMLCanvasElement | OffscreenCanvas) {
   const palette = Array.from(
     { length: 48 },
     (_, i) =>
-      `rgb(${Math.min(255, 64 + i * 7)},${Math.round(12 + i * 3.94)},${Math.round(4 + i * i * 0.045)})`,
+      `rgb(${Math.min(255, 64 + i * 7)},${Math.round(10 + i * 1.55)},${Math.round(10 + i * 1.36)})`,
   );
 
   return ({

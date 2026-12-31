@@ -41,7 +41,7 @@ html[data-theme="light"] .splash .nameBackdrop {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: #ffe1c9;
+  color: var(--ink);
   font-weight: 650;
   font-size: 15px;
 }

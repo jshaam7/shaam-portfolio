@@ -4,9 +4,11 @@
 
 ## Explore the portfolio
 
+Select the portrait to open the particle view. Click or tap the background or choose **Reveal portfolio** to scatter the particles and return.
+
 - **[Experience](https://shaampj.vercel.app/experience)** starts with the decisions each role supported. Open the BC government case study to see how Shaam reviewed 2,112 applications. The model evaluation separately identifies its synthetic test set.
 - **Recruiter mode** offers three six-slide tours covering Data & AI, Product & consulting, and Software. Each starts with the BC government role and ends with contact options.
-- **[Projects](https://shaampj.vercel.app/projects)** opens with Career Connections. Search sample profiles by name, role or skill, save a shortlist and filter to saved profiles. Compare Cyclistic trip counts and duration, inspect image classification results, or compare BOLT forecasts with a baseline.
+- **[Projects](https://shaampj.vercel.app/projects)** shows four selected projects in a two-by-two grid that stacks on phones. Compare Cyclistic trip counts and duration, inspect image classification results, compare BOLT forecasts with a baseline, or preview Career Connections and its organizer dashboard. The dashboard image uses the empty interface from the [event repository](https://github.com/jshaam7/totem-networking-night). Try the sample directory in the project details.
 - **[Tech stack](https://shaampj.vercel.app/tech-stack)** groups tools by skill area. The career timeline connects coursework and work experience. On phones, the bottom bar keeps email, résumé and GitHub within reach.
 
 ## [Explore the 3D city](https://shaampj.vercel.app/city)

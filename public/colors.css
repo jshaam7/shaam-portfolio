@@ -58,8 +58,8 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  /* Pure ink black + stark white + signal red (high-contrast editorial, zero gradients) */
-  --canvas: #060606;
+  /* Soft ink black + stark white + signal red (high-contrast editorial, zero gradients) */
+  --canvas: #0a0a0b;
   --surface: #0e0e10;
   --layer: #151518;
   --border: #252529;
@@ -67,16 +67,16 @@
   --ink: #ffffff;
   --secondary: #c8c8ce;
   --muted: #909098;
-  --accent: #ff261e;
-  --hover: #ff4a42;
+  --accent: #f54b44;
+  --hover: #ff655e;
   --on-accent: #080202;
-  --tint: #ff261e16;
+  --tint: #f54b4416;
   --cool: #b4b4bc;
   --cool-soft: #1e1e22;
   --ok: #5ab885;
-  --particle: #ff261e;
+  --particle: #f54b44;
   --particle-line: #8a8a92;
-  --chart-1: #ff261e;
+  --chart-1: #f54b44;
   --chart-2: #b89872;
   --chart-3: #8ea39e;
   --chart-4: #a68fa0;
