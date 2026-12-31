@@ -228,7 +228,7 @@ export default function PortfolioView({
               </button>
               <div className="heroDegree">
                 <span className="ubcCrest" aria-hidden="true" />
-                <span><strong>UBC</strong> · BSc Statistics<br /> &amp; Master of Management</span>
+                <span><strong>UBC · </strong>BSc Statistics &amp; Master of Management</span>
               </div>
               <div className="heroCredentials">
                 <strong>Certifications</strong>

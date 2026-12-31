@@ -4,7 +4,7 @@
 
 ## Explore the portfolio
 
-Select the portrait to open the particle view. Click or tap the background to scatter the particles and return. The résumé opens separately. The [UBC crest](https://cdn.ubc.ca/clf/7.0.5/img/ubc7-clf-sprite-white-2x.png) and degree sit beneath the portrait, followed by Google Data Analytics and ICDL Big Data. The full ICDL Profile Certificate in Coursework lists Big Data and Application Essentials.
+Select the portrait to open the particle view. Click or tap the background to scatter the particles and return. The résumé opens separately. The [UBC crest](https://cdn.ubc.ca/clf/7.0.5/img/ubc7-clf-sprite-white-2x.png) and degree sit beneath the portrait, with Google Data Analytics and ICDL Big Data side by side below a divider. The full ICDL Profile Certificate in Coursework lists Big Data and Application Essentials.
 
 Click or tap an experience or project card to open its details. Leadership cards open the organization’s site. The links and buttons inside each card remain available to keyboard users. Cards expand slightly on hover with a mouse unless reduced motion is enabled.
 
