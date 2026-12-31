@@ -280,13 +280,16 @@ export function Directory() {
     </section>
   );
 }
-export function SoftwareCase({
-  id,
-  open,
-}: {
-  id: number;
-  open: (i: number) => void;
-}) {
+export function SoftwareCase({ id }: { id: number }) {
+  if (id === 21)
+    return (
+      <section className="storyLab">
+        <small>UBC Student Housing</small>
+        <h2>Senior Residence Advisor</h2>
+        <p>I led five advisors supporting more than 200 residents. During emergencies and conflicts, I helped the team coordinate a response and keep residents informed.</p>
+        <a href="https://shcs.ubc.ca/about/" target="_blank" rel="noreferrer">UBC Student Housing ↗</a>
+      </section>
+    );
   if (id === 24)
     return (
       <section className="storyLab">
@@ -302,9 +305,6 @@ export function SoftwareCase({
         >
           Visit the club ↗
         </a>
-        <div className="storyButtons">
-          <button onClick={() => open(21)}>Career timeline →</button>
-        </div>
       </section>
     );
   const event = id === 22,

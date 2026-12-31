@@ -4,7 +4,7 @@ import { track } from "@vercel/analytics";
 import { useState, useEffect } from "react";
 import AmbientField from "./ambient-field";
 import { ProjectPreview } from "./evidence";
-import { GoogleCertificate } from "./coursework";
+import { GoogleCertificate, IcdlCertificate } from "./coursework";
 import {
   dssg,
   featuredProjects,
@@ -14,13 +14,13 @@ import {
   projectUrl,
 } from "../data/portfolio";
 import { ThemeSwitch, Organization } from "./identity";
-import { tour, timeline } from "./stories";
+import { tour } from "./stories";
 import Stack from "./stack";
 import Repositories from "./repositories";
 
 const Portrait = dynamic(() => import("./portrait"), { ssr: false });
 
-const sections = ["Home", "Work", "Projects", "Stack", "About"];
+const sections = ["Home", "Experience", "Projects", "Stack", "About"];
 
 function ProjectSchematic({ kind }: { kind: "graph" | "rag" }) {
   if (kind === "graph") {
@@ -227,19 +227,26 @@ export default function PortfolioView({
                 product or consulting.
               </p>
             </div>
-            <button
-              className="orbitAvatar"
-              aria-label="Open interactive particle portrait of Shaam"
-              title="Click for interactive particle portrait"
-              onClick={() => showPortrait(true)}
-            >
-              <img
-                src="/speaking.webp"
-                width="240"
-                height="240"
-                alt={profile.name}
-              />
-            </button>
+            <div className="heroProfile">
+              <button
+                className="orbitAvatar"
+                aria-label="Open interactive particle portrait of Shaam"
+                title="Click for interactive particle portrait"
+                onClick={() => showPortrait(true)}
+              >
+                <img
+                  src="/speaking.webp"
+                  width="240"
+                  height="240"
+                  alt={profile.name}
+                />
+              </button>
+              <div className="heroCredentials">
+                <strong>Certifications</strong>
+                <GoogleCertificate compact />
+                <IcdlCertificate compact />
+              </div>
+            </div>
             <div className="orbitActions">
               <CopyEmail />
               <a
@@ -290,17 +297,8 @@ export default function PortfolioView({
           </div>
         </section>
 
-        <section data-section="1" aria-label="Selected work">
-          <h2>Selected work</h2>
-          <div className="careerLinks">
-            <button className="course-link" onClick={() => open(timeline)}>
-              Career timeline →
-            </button>
-            <button className="course-link" onClick={() => open(6, true)}>
-              UBC coursework →
-            </button>
-          </div>
-
+        <section data-section="1" aria-label="Experience">
+          <h2>Experience</h2>
           <div className="workList">
             {featuredProjects.map((item) => (
               <article key={item.id} className="workCard">
@@ -422,10 +420,13 @@ export default function PortfolioView({
               </div>
             </article>
           </div>
+          <button className="course-link" onClick={() => open(6, true)}>
+            UBC coursework →
+          </button>
         </section>
 
         <section data-section="2" aria-label="Projects">
-          <h2>Selected projects</h2>
+          <h2>Projects</h2>
           <div className="analysisRow">
             {projects.map((entry, i) => (
               <article key={entry.id} className="analysisCard">
@@ -481,9 +482,6 @@ export default function PortfolioView({
             <button className="link" onClick={() => open(13)}>
               Explore the project gallery →
             </button>
-            <p className="certNote">
-              <GoogleCertificate />
-            </p>
           </div>
           <details className="archive">
             <summary>More repositories &amp; other builds</summary>

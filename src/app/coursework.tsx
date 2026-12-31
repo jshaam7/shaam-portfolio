@@ -110,6 +110,13 @@ export function Credentials() {
       </div>
       <h4>Certifications</h4>
       <GoogleCertificate />
+      <IcdlCertificate />
+    </div>
+  );
+}
+
+export function IcdlCertificate({ compact = false } = {}) {
+  return (
       <a
         href="https://profile.icdlasia.org/fcd55cd7-e801-4bfa-bb56-c66886f2899c#acc.Opwsz8GT"
         target="_blank"
@@ -117,13 +124,13 @@ export function Credentials() {
         title="Opens in a new tab"
       >
         <img src="/org/icdl.png" alt="ICDL" width="34" height="18" />{" "}
-        International Certification in Digital Literacy ↗
+        {compact ? "Digital Literacy ↗" : "International Certification in Digital Literacy ↗"}
       </a>
-    </div>
+
   );
 }
 
-export function GoogleCertificate() {
+export function GoogleCertificate({ compact = false } = {}) {
   return (
     <a
       href="https://www.coursera.org/account/accomplishments/professional-cert/EVO50B6RWPOP"
@@ -138,7 +145,7 @@ export function GoogleCertificate() {
         height="18"
         style={{ verticalAlign: "middle" }}
       />{" "}
-      Google Data Analytics Professional Certificate ↗
+      {compact ? "Google Data Analytics ↗" : "Google Data Analytics Professional Certificate ↗"}
     </a>
   );
 }

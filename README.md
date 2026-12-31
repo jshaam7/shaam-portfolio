@@ -4,12 +4,12 @@
 
 ## Explore the portfolio
 
-Select the portrait to open the particle view. Click or tap the background or choose **Reveal portfolio** to scatter the particles and return.
+Select the portrait to open the particle view. Click or tap the background to scatter the particles and return. The résumé opens separately. Google Data Analytics and ICDL credentials sit beside the introduction.
 
 - **[Experience](https://shaampj.vercel.app/experience)** starts with the decisions each role supported. Open the BC government case study to see how Shaam reviewed 2,112 applications. The model evaluation separately identifies its synthetic test set.
 - **Recruiter mode** offers three six-slide tours covering Data & AI, Product & consulting, and Software. Each starts with the BC government role and ends with contact options.
 - **[Projects](https://shaampj.vercel.app/projects)** shows four selected projects in a two-by-two grid that stacks on phones. Compare Cyclistic trip counts and duration, inspect image classification results, compare BOLT forecasts with a baseline, or preview Career Connections and its organizer dashboard. The dashboard image uses the empty interface from the [event repository](https://github.com/jshaam7/totem-networking-night). Try the sample directory in the project details.
-- **[Tech stack](https://shaampj.vercel.app/tech-stack)** groups tools by skill area. The career timeline connects coursework and work experience. On phones, the bottom bar keeps email, résumé and GitHub within reach.
+- **[Tech stack](https://shaampj.vercel.app/tech-stack)** groups tools by skill area. Open UBC coursework at the end of Experience. On phones, the bottom bar keeps email, résumé and GitHub within reach.
 
 ## [Explore the 3D city](https://shaampj.vercel.app/city)
 
@@ -37,7 +37,7 @@ To deploy, use `npx vercel login`, link the existing project with `npx vercel li
 
 - Run `npm audit` and review the lockfile before publishing dependency updates.
 - Review `git diff --cached` and all staged filenames. Keep credentials, environment files, build output and Vercel settings out of Git.
-- Treat every committed file as public. Check resumé text, metadata, embedded files and links for private details. Use only the public PDF. Keep employer descriptions general and exclude internal data, documents and results.
+- Treat every committed file as public. Check résumé text, metadata, embedded files and links for private details. Use only the public PDF. Keep employer descriptions general and exclude internal data, documents and results.
 - The site publishes a contact email and profile links. It uses mailto, locally hosted Manrope (SIL OFL) and public GitHub data and preview images. Vercel Analytics records page views and selected interactions, including opening portfolio content and clicking contact links. Hosting providers and external sites may log requests.
 - Check live response headers with `curl -I https://shaampj.vercel.app`. Framing, referrer disclosure and device permissions are restricted in `next.config.ts`.
 - Test mobile layout, keyboard navigation, reduced motion, city destinations and the deployed PDF after changes.
@@ -67,7 +67,7 @@ Add a short introductory paragraph and a screenshot such as `![Preview](docs/pre
 Work includes four corner stations and a central club presidency lectern. [Totem Park Residence by Daderot](https://commons.wikimedia.org/wiki/File:Totem_Park_Residence_-_University_of_British_Columbia_Vancouver_-_DSC07672.jpg) is a CC0 photograph converted to WebP. The desk includes a stylized [NVIDIA DGX Spark](https://docs.nvidia.com/dgx/dgx-spark/hardware.html). UBC Coursework links to the university calendar. Only selected completed academic courses are published.
 
 
-The Tech stack uses locally hosted [Devicon artwork](https://github.com/devicons/devicon) under its [MIT license](public/tech/LICENSE.txt) and the official [Hugging Face brand mark](https://huggingface.co/brand). Brand marks belong to their owners. SQL and Tableau are represented with inline illustrations. The public resumé is the owner-approved original. Review its contact information before replacing it.
+The Tech stack uses locally hosted [Devicon artwork](https://github.com/devicons/devicon) under its [MIT license](public/tech/LICENSE.txt) and the official [Hugging Face brand mark](https://huggingface.co/brand). Brand marks belong to their owners. SQL and Tableau are represented with inline illustrations. The public résumé is the owner-approved original. Review its contact information before replacing it.
 
 
 ## Keyboard access

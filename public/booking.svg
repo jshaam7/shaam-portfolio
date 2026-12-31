@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 236" fill="none">
+<title>Room 204 reservation saved and reopened on the next shift</title>
+<rect width="360" height="236" rx="14" fill="#18181b"/>
+<g stroke="#ff5147" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="72" cy="47" r="12"/><path d="M72 22v6m0 38v6M47 47h6m38 0h6M54 29l5 5m26 26 5 5M54 65l5-5m26-26 5-5"/>
+<path d="M294 28a20 20 0 1 0 14 29 20 20 0 0 1-14-29Z"/>
+<path d="M117 47h126m-9-9 9 9-9 9"/>
+</g>
+<rect x="31" y="92" width="298" height="110" rx="10" fill="#faf6ef"/>
+<path d="M31 133h298" stroke="#c5bfb8" stroke-dasharray="5 4"/>
+<g font-family="system-ui,sans-serif" fill="#19191b" font-weight="700">
+<text x="51" y="119" font-size="16" letter-spacing="2">RESERVATION</text>
+<text x="51" y="177" font-size="28">Room 204</text>
+<text x="241" y="173" font-size="17">Saved</text>
+</g>
+<circle cx="219" cy="167" r="12" fill="#29734a"/><path d="m213 167 4 4 8-9" stroke="white" stroke-width="2.5"/>
+</svg>

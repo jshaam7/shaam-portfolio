@@ -11,7 +11,7 @@ const config: NextConfig = {
       "/contact",
       "/coursework",
       "/cricket",
-      "/timeline",
+      "/residence-leadership",
       "/leadership",
       "/city",
       "/city/:room",

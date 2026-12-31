@@ -48,7 +48,7 @@ dialog small,
 .orbit .folio-body > [data-section] {
   width: min(100%, 1040px);
   margin-inline: auto;
-  padding: var(--space-12) 0;
+  padding: var(--space-6) 0;
 }
 
 .orbit .folio-body > [data-section="0"] {
@@ -145,7 +145,7 @@ dialog small,
   font-size: var(--text-sm);
   font-weight: 600;
   letter-spacing: 0;
-  color: var(--muted);
+  color: var(--ink);
   text-wrap: pretty;
 }
 
@@ -397,7 +397,7 @@ body .workRows article .organization {
 }
 
 body .leadershipGrid .organization {
-  height: 112px;
+  height: 100px;
 }
 
 body .leadershipGrid .organization.org3,
@@ -542,7 +542,7 @@ body .leadershipGrid .organization.org3 a {
 
 .orbit .leadershipGrid .leadershipCard {
   display: grid;
-  grid-template-columns: 196px minmax(0, 1fr);
+  grid-template-columns: 28% minmax(0, 1fr);
   gap: var(--space-4);
   align-items: start;
   padding: var(--space-4);
@@ -1322,7 +1322,7 @@ dialog .theme-toggle:focus-visible {
     max-height: 190px;
   }
   .orbit .leadershipGrid .leadershipCard {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .landing .orbit .folio-body .greeting {
     grid-template-columns: 80px minmax(0, 1fr);
@@ -1683,3 +1683,97 @@ dialog .theme-toggle:focus-visible {
     padding: var(--space-4);
   }
 }
+
+.heroProfile {
+  grid-area: 1 / 2 / 5 / 3;
+  align-self: center;
+  text-align: center;
+}
+.heroCredentials {
+  display: grid;
+  justify-items: center;
+  margin-top: 12px;
+  font-size: var(--text-sm);
+}
+.orbit .heroCredentials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  color: var(--secondary);
+  font-weight: 650;
+}
+.heroCredentials img {
+  flex: none;
+  object-fit: contain;
+}
+.heroCredentials img[alt="ICDL"] {
+  background: white;
+  border-radius: 3px;
+}
+.heroCredentials a:hover { text-decoration: underline; }
+.orbit .folio-body button.course-link {
+  margin: 12px 0 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+.orbit .leadershipGrid .leadershipBody a { margin: 0; }
+.orbit .leadershipGrid .leadershipBody p { text-wrap: pretty; }
+.orbit .orbitHeader nav button { padding-inline: 11px; }
+@media (max-width: 760px) {
+  .heroProfile { display: contents; }
+  .heroCredentials {
+    order: 1;
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    margin: 0;
+    font-size: 12px;
+  }
+  .heroCredentials strong { width: 100%; text-align: center; }
+  .orbit .heroCredentials a { gap: 4px; min-height: 44px; }
+  .orbit .orbitHeader nav button { padding-inline: clamp(3px, calc(8vw - 23px), 12px); }
+  .orbit .leadershipGrid .leadershipCard { gap: 10px; }
+}
+@media (max-width: 359px) {
+  .orbit .orbitHeader nav { padding-inline: 0; gap: 0; }
+  .orbit .orbitHeader nav button { font-size: 11px; }
+}
+dialog.splash footer div { flex-wrap: wrap; justify-content: center; gap: 8px 16px; }
+dialog.splash footer span { color: var(--ink); font-weight: 600; }
+dialog.splash footer a {
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  color: var(--on-accent);
+  background: var(--accent);
+}
+dialog.splash footer a:hover { background: var(--hover); }
+dialog.showcase .storyLab.brief .chapter img[src="/booking.svg"] {
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+.orbit :is(.workCard, .leadershipCard, .analysisCard, .repo-grid .row):focus-within {
+  outline: 1px solid var(--accent);
+}
+@media (hover: hover) {
+  .orbit :is(.workList, .leadershipGrid, .analysisRow, .repo-grid) :is(.workCard, .leadershipCard, .analysisCard, .row):hover {
+    border-color: color-mix(in srgb, var(--accent) 70%, var(--border));
+    background: color-mix(in srgb, var(--surface) 97%, var(--accent));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open]:not(.splash) {
+    animation: panel-enter 230ms cubic-bezier(.2,.75,.25,1);
+  }
+  dialog[open]:not(.splash)::backdrop {
+    animation: veil-enter 180ms ease-out;
+  }
+}
+@keyframes panel-enter {
+  from { opacity: 0; translate: 0 8px; scale: .99; }
+}
+@keyframes veil-enter { from { opacity: 0; } }

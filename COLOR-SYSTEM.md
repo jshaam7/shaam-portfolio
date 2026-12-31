@@ -12,8 +12,8 @@ Defined in [public/colors.css](public/colors.css) and verified with `node script
 | Primary text | `--ink` | `#171615` | `#ffffff` |
 | Secondary text | `--secondary` | `#3f3d3a` | `#c8c8ce` |
 | Muted text | `--muted` | `#5c5852` | `#909098` |
-| Primary accent (red) | `--accent` | `#c21212` | `#f54b44` |
+| Primary accent (red) | `--accent` | `#c7080c` | `#ff4038` |
 | Accent hover | `--hover` | `#960c0c` | `#ff655e` |
 | Label on accent | `--on-accent` | `#ffffff` | `#080202` |
 | Secondary label (warm stone) | `--cool` | `#5c5349` | `#b4b4bc` |
-| Particle dots / edges | `--particle` / `--particle-line` | `#c21212` / `#7a746c` | `#f54b44` / `#8a8a92` |
+| Particle dots / edges | `--particle` / `--particle-line` | `#c7080c` / `#7a746c` | `#ff4038` / `#8a8a92` |

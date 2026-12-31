@@ -1,7 +1,6 @@
 "use client";
 import "./room-detail.css";
 import { Organization, ThemeSwitch } from "./identity";
-import { timeline } from "./stories";
 import { Credentials, Courses, tracks } from "./coursework";
 import { Scorecards } from "./cricket";
 import { destinations, nextStop } from "./stops";
@@ -599,10 +598,10 @@ export default function Room({
             {id === 0 && (
               <button
                 className="link"
-                onClick={() => open(focus! < 3 ? focus! : timeline, true)}
+                onClick={() => open(focus! < 3 ? focus! : focus === 3 ? 21 : 24, true)}
               >
                 {" "}
-                {focus! < 3 ? "Explore case study" : "Career timeline"} →
+                {focus! < 3 ? "Explore case study" : "Leadership details"} →
               </button>
             )}
             {id === 1 && focus !== 1 && (

@@ -12,13 +12,12 @@ import {
   posts,
 } from "../data/portfolio";
 import { Organization } from "./identity";
-import { GoogleCertificate, tracks, Courses, Credentials } from "./coursework";
+import { GoogleCertificate } from "./coursework";
 import "./stories.css";
 import { EvidenceGraphic, PortfolioDecision, SurveyPreview } from "./evidence";
 
-export const tour = 20,
-  timeline = 21;
-export const features = ["Recruiter mode", "Career timeline"];
+export const tour = 20;
+export const features = ["Recruiter mode", "Residence leadership"];
 type Open = (id: number, story?: boolean) => void;
 const entries = [...work, ...projects];
 
@@ -201,7 +200,7 @@ const leadership: Chapter = [
   "I led a residence team through emergencies and helped students resolve conflicts.",
   "UBC Student Housing",
   "totem",
-  timeline,
+  21,
 ];
 const club: Chapter = [
   "Collaboration",
@@ -418,9 +417,9 @@ export function Recruiter({
           <EvidenceGraphic id={target} />
         ) : (
           <img
-            src={"/" + photo + (photo.startsWith("org/") ? ".png" : ".webp")}
+            src={photo === "hotel" ? "/booking.svg" : "/" + photo + (photo.startsWith("org/") ? ".png" : ".webp")}
             alt={
-              photo === "org/institute"
+              photo === "hotel" ? "A saved hotel booking passes from day shift to night shift" : photo === "org/institute"
                 ? "UBC Data Science Institute"
                 : photo === "org/out"
                   ? "Outamation"
@@ -432,7 +431,7 @@ export function Recruiter({
             }
             className={
               photo.startsWith("org/") ||
-              ["matrix", "cyclistic"].includes(photo)
+              ["matrix", "cyclistic", "hotel"].includes(photo)
                 ? "fit"
                 : ""
             }
@@ -449,9 +448,7 @@ export function Recruiter({
             className="chapterLink"
             onClick={() => open(target, target < 7)}
           >
-            {target === timeline
-              ? "Career timeline"
-              : target === 11
+            {target === 11
                 ? "Get in touch"
                 : "View details"}{" "}
             →
@@ -489,101 +486,9 @@ export function Recruiter({
                 ? "Play"
                 : "Autoplay"}
         </button>
-        <a href="/resume.pdf" download title="Download Shaam’s resumé PDF">
-          Resumé PDF ↓
+        <a href="/resume.pdf" download title="Download Shaam’s résumé PDF">
+          Résumé PDF ↓
         </a>
-      </div>
-    </section>
-  );
-}
-
-const order = [5, 4, 3, 2, 1, 0];
-const milestones = [
-  [
-    "Applied AI & ML engineering",
-    "I linked records to help BC teams review 2,112 applications.",
-  ],
-  [
-    "Data science & statistical validation",
-    "Modeled 1.3M household records in R, cut manual variable review time by 80%, and built an R Shiny synthetic data validation app.",
-  ],
-  [
-    "Document AI & RAG engineering",
-    "Built a LlamaIndex + PyMuPDF RAG pipeline over 200+ page mortgage files and benchmarked three OCR engines.",
-  ],
-  [
-    "Product analytics",
-    "Analyzed 800,000+ bike-share trips in R and Tableau to propose a flexible weekend membership plan.",
-  ],
-  [
-    "Computer vision evaluation",
-    "Audited false negatives and false positives on a TensorFlow/OpenCV CNN baseline (63 of 77 test images).",
-  ],
-  [
-    "Business analytics",
-    "Segmented 16,000+ retail customer records across 15 product categories for a BOLT Datathon finalist proposal.",
-  ],
-];
-
-export function Timeline({ open }: { open: Open }) {
-  const [selected, pick] = useState(0);
-  return (
-    <section className="storyLab">
-      <small>Career timeline</small>
-      <h2>From business analytics to applied AI</h2>
-      <div className="storyButtons">
-        {["Career", "Projects", "Work", "Leadership", "Coursework"].map(
-          (l, i) => (
-            <button
-              aria-pressed={selected === i}
-              key={l}
-              onClick={() => pick(i)}
-            >
-              {l}
-            </button>
-          ),
-        )}
-      </div>
-      {selected === 4 ? (
-        <div className="studyTracks">
-          <img src="/campus.webp" alt="UBC Vancouver clock tower" />
-          <h3>Statistics & Management · UBC</h3>
-          {tracks.map(({ name, caption }, i) => (
-            <details key={name}>
-              <summary>{name}</summary>
-              <p>{caption}</p>
-              <Courses index={i} />
-            </details>
-          ))}
-          <Credentials />
-        </div>
-      ) : (
-        <div className="milestones">
-          {selected === 3
-            ? beyond.slice(0, 2).map(([title, org, text], i) => (
-                <article key={title}>
-                  <Organization index={i + 3} />
-                  <small>{org}</small>
-                  <b>{title}</b>
-                  {text}
-                </article>
-              ))
-            : order
-                .filter(
-                  (i) => selected === 0 || (selected === 2 ? i < 3 : i >= 3),
-                )
-                .map((i) => (
-                  <button key={i} onClick={() => open(i, true)}>
-                    <small>{entries[i].date}</small>
-                    <b>{milestones[i][0]} ↗</b>
-                    {milestones[i][1]}
-                    <small>{entries[i].title}</small>
-                  </button>
-                ))}
-        </div>
-      )}
-      <div className="storyButtons">
-        <button onClick={() => open(tour)}>Recruiter mode</button>
       </div>
     </section>
   );

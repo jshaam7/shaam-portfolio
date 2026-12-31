@@ -45,9 +45,6 @@ html[data-theme="light"] .splash .nameBackdrop {
   font-weight: 650;
   font-size: 15px;
 }
-html[data-theme="light"] .splash footer a {
-  color: #66371e;
-}
 .splash footer button {
   box-shadow: none;
   padding: 14px 22px;
