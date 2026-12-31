@@ -76,16 +76,18 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
                   <HotelDemo />
                   <b>Hotel Guest Management</b>
                   <span>{repos[slug][2]}</span>
-                  <button onClick={() => open(23)}>Explore the design</button>
-                  <a
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    href={projectUrl(slug)}
-                    title="Opens in a new tab"
-                  >
-                    View Java source
-                  </a>
                   <small>{tech}</small>
+                  <div className="repoActions">
+                    <button onClick={() => open(23)}>Explore the design</button>
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href={projectUrl(slug)}
+                      title="Opens in a new tab"
+                    >
+                      View Java source
+                    </a>
+                  </div>
                 </article>
               ) : (
                 <a
@@ -98,7 +100,6 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
                 >
                   <Preview slug={slug} image={image} tech={tech} />
                   <b>{title}</b>
-                  <span>{slug}</span>
                   <span>
                     {repos[slug as keyof typeof repos]?.[2] ?? description}
                   </span>
@@ -108,6 +109,7 @@ export default function Repositories({ open }: { open: (id: number) => void }) {
                       ? " · " + formatMonthYear(updated)
                       : ""}
                   </small>
+                  <span className="repoActions">View repository</span>
                 </a>
               ),
           )}
@@ -131,7 +133,7 @@ const pictures: Record<string, string> = {
   "cyclistic-bike-share-analysis": "/cyclistic.webp",
   "deepfake-detection-cnn-model": "/matrix.webp",
   "totem-networking-night": "/totem.webp",
-  "system-one-models-research": "/analysis.webp",
+
 };
 
 function Preview({
@@ -145,6 +147,22 @@ function Preview({
 }) {
   const [failed, set] = useState("");
   const url = image && failed !== image ? image : pictures[slug];
+  if (slug === "system-one-models-research")
+    return (
+      <svg className="repo-art matchDiagram" viewBox="0 0 360 144" role="img"
+        aria-label="Illustration of matching two variations of a name to a single entity">
+        <path d="M140 38 C185 38 160 72 204 72 M140 106 C185 106 160 72 204 72"
+          fill="none" stroke="currentColor" strokeWidth="1.6" />
+        <circle cx="177" cy="72" r="12" fill="var(--accent)" />
+        <path d="m172 72 4 4 7-8" fill="none" stroke="var(--on-accent)" strokeWidth="2" />
+        {[[26, 18, "Cedar Ltd."], [26, 86, "Cedar Limited"], [204, 52, "Cedar Limited"]].map(([x,y,label]) => (
+          <g key={y} transform={`translate(${x} ${y})`}>
+            <rect width={x === 26 ? 114 : 130} height="40" rx="6" fill="var(--surface)" stroke="var(--control)" />
+            <text x={x === 26 ? 57 : 65} y="25" textAnchor="middle" fill="var(--ink)" fontSize="14">{label}</text>
+          </g>
+        ))}
+      </svg>
+    );
   if (slug === "flappy-bird-game")
     return (
       <div

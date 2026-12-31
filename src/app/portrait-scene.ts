@@ -36,7 +36,8 @@ function sculpt(compact: boolean, lite: boolean) {
         hi = rings[k];
       const mix = (i: number) =>
         lo[i] + ((hi[i] - lo[i]) * (v - lo[0])) / (hi[0] - lo[0]);
-      const count = Math.ceil(mix(1) * (lite ? 214 : compact ? 302 : 450));
+      const density = !lite && (!head || v < -0.26) ? 1.12 : 1;
+      const count = Math.ceil(mix(1) * density * (lite ? 214 : compact ? 302 : 450));
       for (let i = 0; i < count; i++) {
         const phase = random() * Math.PI * 2;
         const angle = ((i + random() * 0.45) * Math.PI * 2) / count;

@@ -327,7 +327,10 @@ export function drive(
         street.position.set(x, 1.57, z);
         street.lookAt(x + Math.cos(yaw), 1.51, z + Math.sin(yaw));
       }
-    } else cam.position.set(6, 38, 48);
+    } else {
+      cam.position.set(narrow ? 2 : 6, narrow ? 43 : 38, 48);
+      cam.lookAt(0, 1, 0);
+    }
     eye.updateMatrixWorld();
     eye.updateProjectionMatrix();
     pins.forEach((pin, i) => {
@@ -376,16 +379,21 @@ export function drive(
     narrow = !following && host.clientWidth / host.clientHeight < 1.12;
     X = narrow ? 10 : 20;
     Z = narrow ? 18 : 9;
-    const width = Math.max(
-        narrow ? 26 : 46,
-        ((narrow ? 32 : 20) * host.clientWidth) / host.clientHeight,
-      ),
-      height = (width * host.clientHeight) / host.clientWidth;
+    // Frame the map between the toolbar and destination buttons, including short phones.
+    const stage = host.getBoundingClientRect();
+    const toolbar = host.parentElement?.querySelector(".dash");
+    const routes = host.parentElement?.querySelector(".wayfinder.map");
+    const top = narrow && toolbar ? toolbar.getBoundingClientRect().bottom - stage.top : 0;
+    const bottom = narrow && routes ? routes.getBoundingClientRect().top - stage.top : stage.height;
+    const available = Math.max(1, bottom - top);
+    const width = Math.max(narrow ? 22.5 : 44, (narrow ? 27 : 20) * stage.width / available);
+    const units = width / stage.width;
+    const center = (top + bottom) / 2;
     Object.assign(cam, {
       left: -width / 2,
       right: width / 2,
-      top: height / 2,
-      bottom: -height / 2,
+      top: center * units,
+      bottom: (center - stage.height) * units,
     });
     cam.updateProjectionMatrix();
     cam.updateMatrixWorld();

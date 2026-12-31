@@ -493,7 +493,7 @@ export default function Room({
             }}
           >
             <option value="" disabled>
-              {id === 1 ? "Browse projects" : "Explore employers"}
+              {id === 1 ? "Browse projects" : "Explore experience"}
             </option>
             {pieces.map((piece, i) => (
               <option key={piece.name} value={i}>
@@ -572,16 +572,6 @@ export default function Room({
             {id === 6 &&
               focus !== null &&
               (focus === 3 ? <Credentials /> : <Lecture topic={focus} />)}
-            {id === 0 && focus === 0 && (
-              <a
-                href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/"
-                target="_blank"
-                rel="noreferrer"
-                title="Opens in a new tab"
-              >
-                On the desk · NVIDIA DGX Spark
-              </a>
-            )}
             {item.href && (
               <a
                 href={item.href}

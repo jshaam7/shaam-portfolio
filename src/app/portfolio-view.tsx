@@ -1,7 +1,8 @@
 "use client";
 import dynamic from "next/dynamic";
 import { track } from "@vercel/analytics";
-import { useState, useEffect } from "react";
+import { CopyEmail } from "./copy-email";
+import { useState } from "react";
 import AmbientField from "./ambient-field";
 import { ProjectPreview } from "./evidence";
 import { GoogleCertificate, IcdlCertificate } from "./coursework";
@@ -170,7 +171,7 @@ export default function PortfolioView({
           if (!(target instanceof Element) || target.closest("button, a, input, summary, select, textarea, video") ||
               event.defaultPrevented || !window.getSelection()?.isCollapsed) return;
           const card = target.closest(".workCard, .analysisCard, .leadershipCard, .repo-grid article.row");
-          card?.querySelector<HTMLElement>(".caseLinks button, .leadershipBody a, .row > button, .row > a")?.click();
+          card?.querySelector<HTMLElement>(".caseLinks button, .leadershipBody a, .repoActions button")?.click();
         }}
         onScroll={({ currentTarget: list }) => {
           setMidScroll(
@@ -216,7 +217,6 @@ export default function PortfolioView({
               <button
                 className="orbitAvatar"
                 aria-label="Open interactive particle portrait of Shaam"
-                title="Click for interactive particle portrait"
                 onClick={() => showPortrait(true)}
               >
                 <img
@@ -225,6 +225,14 @@ export default function PortfolioView({
                   height="240"
                   alt={profile.name}
                 />
+                <span className="portraitHint" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                    {[4, 12, 20].map(x => [4, 12, 20].map(y => (
+                      <circle key={x * 24 + y} cx={x} cy={y} r={x === 12 || y === 12 ? 2.6 : 1.4} />
+                    )))}
+                  </svg>
+                  <span>Interactive portrait</span>
+                </span>
               </button>
               <div className="heroDegree">
                 <span className="ubcCrest" aria-hidden="true" />
@@ -237,7 +245,6 @@ export default function PortfolioView({
               </div>
             </div>
             <div className="orbitActions">
-              <CopyEmail />
               <a
                 className="readCV"
                 href="/resume.pdf"
@@ -253,8 +260,9 @@ export default function PortfolioView({
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M14 2H5v20h14V7zM14 2v6h5M8 12h8M8 16h6" />
                 </svg>
-                Résumé
+                <span><span className="viewVerb">View </span>résumé</span>
               </a>
+              <CopyEmail />
               <a
                 className="iconAction"
                 href={profile.linkedin}
@@ -519,36 +527,5 @@ export default function PortfolioView({
         </a>
       </nav>
     </div>
-  );
-}
-
-function CopyEmail() {
-  const [state, set] = useState("Copy email");
-  useEffect(() => {
-    if (state !== "Copied") return;
-    const timer = setTimeout(() => set("Copy email"), 2000);
-    return () => clearTimeout(timer);
-  }, [state]);
-  return (
-    <button
-      className="mailAction"
-      aria-live="polite"
-      onClick={async () => {
-        try {
-          await navigator.clipboard.writeText(profile.email);
-          set("Copied");
-          track("cta_click", { action: "copy_email" });
-        } catch {
-          window.location.href = "mailto:" + profile.email;
-          set("Email me");
-        }
-      }}
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="2" y="4" width="20" height="16" rx="4" />
-        <path d="m3 6 9 7 9-7" />
-      </svg>
-      {state}
-    </button>
   );
 }

@@ -4,20 +4,20 @@
 
 ## Explore the portfolio
 
-Select the portrait to open the particle view. Click or tap the background to scatter the particles and return. The résumé opens separately. The [UBC crest](https://cdn.ubc.ca/clf/7.0.5/img/ubc7-clf-sprite-white-2x.png) and degree sit beneath the portrait, with Google Data Analytics and ICDL Big Data side by side below a divider. The full ICDL Profile Certificate in Coursework lists Big Data and Application Essentials.
+The primary action opens the résumé in a new tab. Copy email and LinkedIn sit beside it. Select the portrait to open the particle view. A hover or keyboard focus reveals the portrait hint, and touch screens show a particle icon. Click or tap the background to scatter the particles and return. The [UBC crest](https://cdn.ubc.ca/clf/7.0.5/img/ubc7-clf-sprite-white-2x.png) and degree sit beneath the portrait, with Google Data Analytics and ICDL Big Data side by side below a divider. On phones the certifications follow the introduction, contact actions and recruiter tour. The full ICDL Profile Certificate in Coursework lists Big Data and Application Essentials.
 
 Pointer-responsive constellations drift across the portfolio, including the space below the recruiter tour. Tabs, slides, results and expandable panels use short transitions. Supported browsers crossfade theme changes. Reduced motion keeps the stars still and skips these effects.
 
 Click or tap an experience or project card to open its details. Leadership cards open the organization’s site. The links and buttons inside each card remain available to keyboard users. Cards expand slightly on hover with a mouse unless reduced motion is enabled.
 
-- **[Experience](https://shaampj.vercel.app/experience)** starts with the decisions each role supported. Open the BC Ministry of Citizens’ Services and Technology case study to see how Shaam reviewed 2,112 applications. Each case explains the business decision behind the work. The model evaluation separately identifies its synthetic test set.
+- **[Experience](https://shaampj.vercel.app/experience)** starts with the decisions each role supported. Open the BC Ministry of Citizens’ Services and Technology case study to see how Shaam reviewed 2,112 applications. Each case leads with the outcome, contribution and why it matters. Expand Technical details for the methods and tools. The model evaluation separately identifies its synthetic test set.
 - **Recruiter mode** offers three six-slide tours covering Data & AI, Product & consulting, and Software. Each starts with the BC government role and ends with contact options. Move at your own pace with Back, Next or a swipe, or choose Play tour for ten seconds per slide. A progress bar tracks the current slide.
-- **[Projects](https://shaampj.vercel.app/projects)** shows four selected projects in a two-by-two grid that stacks on phones. Compare Cyclistic weekday patterns, inspect the image classifier’s results by class, switch between BOLT’s baseline and forecast, or enlarge the Career Connections dashboard. Cyclistic bar heights approximate the relative heights in the original R plots. Select a chart to open its source image. The dashboard image uses the empty interface from the [event repository](https://github.com/jshaam7/totem-networking-night). Try the sample directory in the project details. Expand **More repositories** to watch the Hotel Guest Management demo, explore its design or view its Java source. **View all repositories on GitHub** opens the full list in a new tab.
+- **[Projects](https://shaampj.vercel.app/projects)** shows four selected projects in a two-by-two grid that stacks on phones. Compare Cyclistic weekday patterns, inspect the image classifier’s results by class, switch between BOLT’s baseline and forecast, or enlarge the Career Connections dashboard. Cyclistic bar heights approximate the relative heights in the original R plots. Select a chart to open its source image. The dashboard image uses the empty interface from the [event repository](https://github.com/jshaam7/totem-networking-night). Try the sample directory in the project details. Expand **More repositories** to see an illustrative entity match for System One models, watch the Hotel Guest Management demo, explore its design or view its Java source. **View all repositories on GitHub** opens the full list in a new tab.
 - **[Tech stack](https://shaampj.vercel.app/tech-stack)** groups tools by skill area. Open UBC coursework at the end of Experience. On phones, a compact contact bar appears while scrolling through the middle of the portfolio.
 
 ## [Explore the 3D city](https://shaampj.vercel.app/city)
 
-Use Explore employers in Work, open the project theatre in the GitHub room, select a topic in the UBC classroom or choose View scorecard on the cricket ground. Select a destination on the map or explore at street level.
+Use Explore experience in Work, open the project theatre in the GitHub room, select a topic in the UBC classroom or choose View scorecard on the cricket ground. Select a destination on the map or explore at street level. The portrait map fits between the toolbar and the destination shortcuts. The theme switch is available in the portfolio, city, rooms, exhibits and dialogs.
 
 ![Driving through the portfolio city](public/city-preview.webp)
 
@@ -68,7 +68,7 @@ Add a short introductory paragraph and a screenshot such as `![Preview](docs/pre
 
 [Color system and contrast tests](COLOR-SYSTEM.md) · [CSS tokens](public/colors.css)
 
-Work includes four corner stations and a central club presidency lectern. [Totem Park Residence by Daderot](https://commons.wikimedia.org/wiki/File:Totem_Park_Residence_-_University_of_British_Columbia_Vancouver_-_DSC07672.jpg) is a CC0 photograph converted to WebP. The desk includes a stylized [NVIDIA DGX Spark](https://docs.nvidia.com/dgx/dgx-spark/hardware.html). UBC Coursework links to the university calendar. Only selected completed academic courses are published.
+Work opens facing BC Government between UBC Data Science Institute and Extern / Outamation. The housing and club leadership stations face the aisle behind the visitor. [Totem Park Residence by Daderot](https://commons.wikimedia.org/wiki/File:Totem_Park_Residence_-_University_of_British_Columbia_Vancouver_-_DSC07672.jpg) is a CC0 photograph converted to WebP. The desk includes a stylized [NVIDIA DGX Spark](https://docs.nvidia.com/dgx/dgx-spark/hardware.html). UBC Coursework links to the university calendar. Only selected completed academic courses are published.
 
 
 The Tech stack uses locally hosted [Devicon artwork](https://github.com/devicons/devicon) under its [MIT license](public/tech/LICENSE.txt) and the official [Hugging Face brand mark](https://huggingface.co/brand). Brand marks belong to their owners. SQL and Tableau are represented with inline illustrations. The public résumé is the owner-approved original. Review its contact information before replacing it.
@@ -103,5 +103,5 @@ Organization visuals live in `public/org`. The [BC Ministry page](https://www2.g
 - **Impeccable**: Evaluated visual craft, typography, dark/light tonal balance, modal ergonomics, and live responsive behavior across desktop, tablet, and mobile viewports.
 - **Hallmark & Hairline**: Enforced flat design-system tokens (`public/colors.css`), zero-gradient matte surfaces, and consistent spacing, radii, and type scales.
 - **Ponytail (`ponytail`, `ponytail-audit`, `ponytail-review`)**: Kept diffs minimal, audited codebase bloat and technical debt, and ran pre-merge code reviews.
-- **Landing Page Design**: Structured the hero, single-pass Selected Work cards, deep case-study drawers, and contact routing for 30-second recruiter skims and deeper hiring-manager review.
+- **Landing Page Design**: The introduction leads to Experience and Projects. Get in touch includes a visible email address, a copy action, LinkedIn, GitHub and a résumé download.
 - **Verification**: Verified every iteration with WCAG AA contrast checks (`node scripts/contrast.mjs`), repository privacy/filter unit tests (`tests/repo-filter.test.mjs`), Lighthouse audits, and live browser checks.

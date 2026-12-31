@@ -65,12 +65,12 @@ const studyDemos: {
 ];
 
 const decisions = [
-  "Before merging applications with similar functions, service owners need to weigh migration costs against the risk of interrupting a service.",
-  "Researchers can compare estimates and confidence intervals to decide when synthetic survey data is suitable for analysis.",
-  "I compared how much text each tool captured before choosing an OCR step for field extraction.",
-  "A weekend pass would let occasional riders try membership when they ride most often.",
-  "Missed edits and false alarms carry different costs. I reported both so reviewers could judge when to check an image manually.",
-  "A control group would show whether the proposed campaign increased purchases. More impressions alone would not answer that question.",
+  "Service owners can weigh migration costs against the risk of disrupting public services.",
+  "Researchers can see whether using synthetic data changes their conclusions.",
+  "Reviewers can trace missing fields back to the scan or the search step.",
+  "Weekend demand points to a good time to offer a membership trial.",
+  "Separating the two errors helps reviewers decide which images to check by hand.",
+  "A control group would show whether the campaign increased purchases.",
 ];
 
 const demos = [
@@ -103,11 +103,12 @@ export function Study({ id, open }: { id: number; open: Open }) {
       </h2>
 
       <p className="outcome">{entry.result}</p>
+      <h3 className="decisionHeading">My contribution</h3>
       <p>{entry.built}</p>
-      <h3 className="decisionHeading">Business decision</h3>
+      <h3 className="decisionHeading">Why it matters</h3>
       <p>{decisions[id]}</p>
       <details className="caseNotes">
-        <summary>Context and tools</summary>
+        <summary>Technical details</summary>
         <p>{entry.problem}</p>
         {id === 0 && (
           <p>

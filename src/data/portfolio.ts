@@ -123,9 +123,9 @@ export const work: Entry[] = [
     problem:
       "Which applications could teams combine or retire without disrupting public services?",
     built:
-      "I linked application records in a graph and fine-tuned a model to identify records that referred to the same application.",
+      "I linked records in a graph and fine-tuned a model to spot duplicates.",
     result:
-      "I helped BC service teams assess which of 2,112 applications to modernize, combine or retire.",
+      "I helped BC teams review 2,112 applications for modernization, consolidation or retirement.",
     tools: "Python · PostgreSQL · Neo4j · Docker · LoRA",
     access: "restricted",
     links: [],
@@ -139,7 +139,7 @@ export const work: Entry[] = [
     problem:
       "Different surveys ask the same question in different ways. Researchers had to match them by hand.",
     built:
-      "I ranked questions by meaning and built a Shiny app to check whether synthetic data preserved the original findings.",
+      "I matched questions by meaning and built a Shiny app to compare survey results.",
     result:
       "I cut manual survey review time by 80% and analyzed 1.3 million household records.",
     tools:
@@ -156,7 +156,7 @@ export const work: Entry[] = [
     problem:
       "Scans and inconsistent layouts made it hard to find the right value on a page.",
     built:
-      "I compared three text recognition tools. PaddleOCR captured the most complete text, which I used to find and extract the relevant fields.",
+      "I tested three OCR tools and chose PaddleOCR because it captured the most text.",
     result:
       "My tool extracted key fields from mortgage applications over 200 pages long.",
     tools:
@@ -243,7 +243,7 @@ export const projects: Entry[] = [
       "I proposed a weekend pass after comparing more than 800,000 bike trips.",
     problem: "When would a membership appeal to occasional riders?",
     built:
-      "I cleaned the trip records in R and compared ride length and timing in Tableau.",
+      "I cleaned over 800,000 trips in R and compared ride patterns in Tableau.",
     result:
       "I proposed a flexible weekend pass for casual riders, who took longer rides than members.",
     tools: "R · Tableau",
@@ -258,7 +258,7 @@ export const projects: Entry[] = [
       "I found 8 missed edits (false negatives) and 6 false alarms (false positives).",
     problem: "A single accuracy score hides two kinds of mistakes.",
     built:
-      "I trained a convolutional network and checked each prediction against the original label.",
+      "I trained a convolutional network and checked its predictions against the image labels.",
     result:
       "My model classified 63 of 77 test images correctly. It missed 8 altered images (false negatives) and flagged 6 real photos as altered (false positives).",
     tools: "Python · TensorFlow · Keras · OpenCV",
@@ -273,7 +273,7 @@ export const projects: Entry[] = [
       "I compared profit across 15 categories and proposed a campaign for shoppers aged 20–35.",
     problem: "Which audience should the retailer reach first?",
     built:
-      "I compared sales and profit across 15 categories and over 16,000 records, then proposed a control group to measure purchases.",
+      "I compared sales and profit across 15 product categories using over 16,000 records.",
     result:
       "My campaign proposal for shoppers aged 20–35 reached the BOLT finals.",
     tools: "Python",

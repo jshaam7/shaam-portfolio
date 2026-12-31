@@ -1,3 +1,4 @@
+import { CopyEmail } from "./copy-email";
 import City from "./city";
 import { profile as p } from "../data/portfolio";
 
@@ -7,7 +8,7 @@ function Footer() {
       <div className="wrap">
         <h2>Get in touch</h2>
         <p>
-          I’m based in Vancouver and available for co-ops starting May 2027.
+          Vancouver, BC · Available May 2027
         </p>
         <p className="contactEmail">
           <a href={"mailto:" + p.email} title="Send email to Shaam">
@@ -15,7 +16,7 @@ function Footer() {
           </a>
         </p>
         <div className="storyButtons">
-          <a href={"mailto:" + p.email}>Email me</a>
+          <CopyEmail />
           <a
             href={p.linkedin}
             target="_blank"
@@ -33,7 +34,7 @@ function Footer() {
             GitHub
           </a>
           <a download href="/resume.pdf">
-            Download résumé
+            Résumé
           </a>
         </div>
       </div>
@@ -51,15 +52,15 @@ export default function Page() {
           <div className="two">
             <div>
               <h3>Education</h3>
-              <p className="degree">BSc Statistics + Master of Management (B+MM), UBC</p>
+              <p className="degree">UBC · Statistics and Management</p>
               <p>Expected December 2028 · Dean’s List 2024–25</p>
             </div>
             <div>
               <h3>How I work</h3>
               <p>
-                Leading student communities as UBC Data Science Club President
-                and Senior Residence Advisor shaped how I communicate under
-                pressure: stay calm, listen first, and make the next step clear.
+                Leading student communities taught me to listen carefully,
+                communicate clearly and take responsibility for decisions that
+                affect others.
               </p>
               <p>
                 Cricket taught me to stay disciplined under pressure, back my
