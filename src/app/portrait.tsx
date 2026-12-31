@@ -33,8 +33,16 @@ export default function Portrait({ onClose }: { onClose: () => void }) {
       slow = 0,
       stopped = false;
     const backdrop = dialog.querySelector("header")!;
-    const revealButton =
-      dialog.querySelector<HTMLButtonElement>("footer button")!;
+    function keyboard(event: KeyboardEvent) {
+      if (event.target === dialog && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        reveal();
+      }
+    }
+    function activate(event: MouseEvent) {
+      if (event.target instanceof Element && event.target.closest("a, .theme-toggle")) return;
+      reveal();
+    }
     const appearance = new MutationObserver(resize);
     appearance.observe(document.documentElement, {
       attributes: true,
@@ -163,7 +171,8 @@ export default function Portrait({ onClose }: { onClose: () => void }) {
       dialog.removeEventListener("pointerdown", swipe);
       dialog.removeEventListener("pointerup", swipe);
       dialog.removeEventListener("wheel", scrollIn);
-      revealButton.removeEventListener("click", reveal);
+      dialog.removeEventListener("click", activate);
+      dialog.removeEventListener("keydown", keyboard);
       dialog.removeEventListener("close", stop);
     }
     function local() {
@@ -194,7 +203,8 @@ export default function Portrait({ onClose }: { onClose: () => void }) {
     dialog.addEventListener("pointerdown", swipe);
     dialog.addEventListener("pointerup", swipe);
     dialog.addEventListener("wheel", scrollIn, { passive: true });
-    revealButton.addEventListener("click", reveal);
+    dialog.addEventListener("click", activate);
+    dialog.addEventListener("keydown", keyboard);
     if (layer.transferControlToOffscreen && typeof Worker !== "undefined") {
       try {
         worker = new Worker(new URL("./portrait.worker.ts", import.meta.url));
@@ -233,16 +243,14 @@ export default function Portrait({ onClose }: { onClose: () => void }) {
       <footer>
         <small>AI Analyst Co-op · BC Public Service</small>
         <div>
-          <button>
-            Back to portfolio <span aria-hidden="true">↓</span>
-          </button>
+          <span>Click to reveal portfolio</span>
           <a
             href="/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             title="Opens in a new tab"
           >
-            Resumé ↗
+            Résumé ↗
           </a>
         </div>
       </footer>

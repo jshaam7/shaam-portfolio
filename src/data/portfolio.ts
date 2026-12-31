@@ -41,7 +41,7 @@ export const repos = {
   "totem-networking-night": [
     "Career Connections · Totem Park Networking Night",
     "React · TypeScript · Netlify",
-    "Searchable event directory where attendees can filter and save profiles.",
+    "Students can save profiles. Organizers can edit and publish submissions from a dashboard.",
   ],
   "hotel-guest-management-system": [
     "Hotel guest management",
@@ -119,16 +119,14 @@ export const work: Entry[] = [
     title: "AI Analyst Co-op",
     org: "BC Ministry of Citizens’ Services",
     date: "Sept 2026 – Present",
-    intro:
-      "Built a graph-backed application assessment pipeline, LoRA fine-tuned open-weight LLMs on NVIDIA DGX Spark for entity resolution, and shipped a validated synthetic data workflow.",
+    intro: "I helped teams review 2,112 government applications.",
     problem:
-      "Service teams needed reliable evidence to decide which of 2,112 government applications to modernize, consolidate, or retire, alongside high-accuracy entity resolution across noisy records.",
+      "Which applications could teams combine or retire without disrupting public services?",
     built:
-      "Built a Python, PostgreSQL, Neo4j, and Docker assessment pipeline; LoRA fine-tuned Qwen3.5-2B and a 27B model on NVIDIA DGX Spark; built a validated synthetic data generation pipeline and contributed to the BC Government AI repository.",
+      "I linked application records in a graph and fine-tuned a model to identify records that referred to the same application.",
     result:
-      "Guided modernization, consolidation, and retirement decisions across 2,112 applications; raised entity-resolution accuracy on 192 held-out synthetic pairs (Qwen3.5-2B: 71.9% → 100%; 27B model: 99.48%); generated 1,000 synthetic records from 170 sources passing all 5 validation checks.",
-    tools:
-      "Python · LoRA fine-tuning · Qwen3.5-2B / 27B · NVIDIA DGX Spark · PostgreSQL · Neo4j · Docker",
+      "I helped BC service teams assess which of 2,112 applications to modernize, combine or retire.",
+    tools: "Python · PostgreSQL · Neo4j · Docker · LoRA",
     access: "restricted",
     links: [],
   },
@@ -137,15 +135,15 @@ export const work: Entry[] = [
     title: "Data Science Co-op Intern",
     org: "UBC Data Science Institute (DSSG)",
     date: "May 2026 – Aug 2026",
-    intro:
-      "Modeled household spending and life satisfaction in R, built semantic cross-survey variable matching, and shipped an R Shiny app to validate synthetic survey data.",
+    intro: "My survey matching tool cut manual review time by 80%.",
     problem:
-      "Researchers analyzing household spending and life satisfaction needed fast cross-dictionary survey variable matching and statistical checks verifying whether synthetic survey data preserved original findings.",
+      "Different surveys ask the same question in different ways. Researchers had to match them by hand.",
     built:
-      "Built LightGBM and statistical models in R, a sentence-transformer plus reranking variable-matching workflow, and an interactive R Shiny app evaluating synthetic vs original survey data.",
+      "I ranked questions by meaning and built a Shiny app to check whether synthetic data preserved the original findings.",
     result:
-      "Modeled 1.3M household records in R, cut manual cross-survey variable review time by 80%, and delivered reproducible statistical validation comparing synthetic vs original survey estimates.",
-    tools: "R · LightGBM · R Shiny · Python · Sentence Transformers · Reranking",
+      "I cut manual survey review time by 80% and analyzed 1.3 million household records.",
+    tools:
+      "R · LightGBM · R Shiny · Python · Sentence Transformers · Reranking",
     links: ["nlp-variable-matching"],
   },
   {
@@ -154,14 +152,15 @@ export const work: Entry[] = [
     org: "Extern / Outamation",
     date: "Dec 2025 – Present",
     intro:
-      "Built a layout-aware RAG pipeline for complex multi-page mortgage files and benchmarked OCR engines to isolate where scanned-document extraction breaks.",
+      "I automated data extraction from mortgage files over 200 pages long.",
     problem:
-      "Long mortgage applications mix scans with complex multi-page layouts, making manual field extraction slow and error-prone.",
+      "Scans and inconsistent layouts made it hard to find the right value on a page.",
     built:
-      "Built a retrieval-augmented generation (RAG) extraction pipeline using LlamaIndex and PyMuPDF, and benchmarked PaddleOCR, EasyOCR, and Tesseract on scanned pages.",
+      "I compared three text recognition tools. PaddleOCR captured the most complete text, which I used to find and extract the relevant fields.",
     result:
-      "Automated structured field extraction across 200+ page mortgage applications and identified PaddleOCR as producing the most complete OCR text across tested engines.",
-    tools: "Python · LlamaIndex · RAG · PyMuPDF · PaddleOCR · EasyOCR · Tesseract",
+      "My tool extracted key fields from mortgage applications over 200 pages long.",
+    tools:
+      "Python · LlamaIndex · RAG · PyMuPDF · PaddleOCR · EasyOCR · Tesseract",
     links: [
       "mortgage-pdf-field-extraction",
       "ocr-engine-comparison",
@@ -203,21 +202,20 @@ function makeFeatured(
 export const featuredProjects: FeaturedProject[] = [
   makeFeatured(0, {
     id: "bc-assessment",
-    title: "Application assessment & entity resolution",
+    title: "Reviewing 2,112 government applications",
     summary:
-      "Containerized PostgreSQL and Neo4j portfolio pipeline paired with LoRA fine-tuned Qwen3.5-2B and 27B models on NVIDIA DGX Spark and a validated synthetic record generator.",
-    outcome:
-      "Gave service teams structured evidence for modernization, consolidation, and retirement decisions.",
+      "I linked records that described the same application so teams could spot overlap.",
+    outcome: "Service owners could compare what to keep, combine or retire.",
     visualKind: "graph",
     accessLabel: "Internal codebase",
   }),
   makeFeatured(1, {
     id: "dssg-validation",
-    title: "Well-being modeling & synthetic data validation",
+    title: "80% less time matching survey questions",
     summary:
-      "LightGBM and statistical modeling in R, semantic cross-dictionary variable matching with reranking, and an interactive R Shiny validation app.",
+      "I matched questions by meaning and analyzed 1.3 million household records.",
     outcome:
-      "Reduced manual variable matching effort while letting researchers verify whether synthetic surveys preserve real relationships.",
+      "Researchers could check whether synthetic data changed their findings.",
     visualKind: "photo",
     image: "/midterm.webp",
     imageAlt: "Watch UBC Data Science for Social Good project presentation",
@@ -226,11 +224,11 @@ export const featuredProjects: FeaturedProject[] = [
   }),
   makeFeatured(2, {
     id: "mortgage-rag",
-    title: "Mortgage RAG pipeline & OCR engine comparison",
+    title: "Finding key fields in 200-page files",
     summary:
-      "Layout-aware PDF extraction with LlamaIndex and PyMuPDF alongside a head-to-head OCR benchmark of PaddleOCR, EasyOCR, and Tesseract.",
+      "I compared three text recognition tools on scanned mortgage documents.",
     outcome:
-      "Automated structured field extraction from messy scans and established PaddleOCR as the strongest baseline.",
+      "I automated the search for dates and other fields across long applications.",
     visualKind: "rag",
   }),
 ];
@@ -242,13 +240,12 @@ export const projects: Entry[] = [
     org: "Membership strategy",
     date: "Nov – Dec 2025",
     intro:
-      "Compared casual rider and annual member trip behavior in R and Tableau to propose a flexible weekend membership pass.",
-    problem:
-      "Identify behavioral differences between casual riders and annual members across 800K+ historical trips to guide membership conversion offers.",
+      "I proposed a weekend pass after comparing more than 800,000 bike trips.",
+    problem: "When would a membership appeal to occasional riders?",
     built:
-      "Cleaned and analyzed historical trip records in R and built Tableau dashboards comparing ride duration and weekday patterns.",
+      "I cleaned the trip records in R and compared ride length and timing in Tableau.",
     result:
-      "Showed casual riders took longer weekend trips while members favored short weekday commutes; proposed flexible weekend passes.",
+      "I proposed a flexible weekend pass for casual riders, who took longer rides than members.",
     tools: "R · Tableau",
     links: ["cyclistic-bike-share-analysis"],
   },
@@ -258,13 +255,12 @@ export const projects: Entry[] = [
     org: "Image classification",
     date: "Feb – Mar 2025",
     intro:
-      "Trained a TensorFlow/OpenCV CNN baseline and audited false negatives vs false positives on held-out portraits.",
-    problem:
-      "Evaluate how a convolutional neural network baseline separates real vs altered portraits and where misclassifications cluster.",
+      "I checked which edits the model missed and which real photos it flagged.",
+    problem: "A single accuracy score hides two kinds of mistakes.",
     built:
-      "Preprocessed images in OpenCV and trained a convolutional neural network in TensorFlow/Keras with max pooling and dropout.",
+      "I trained a convolutional network and checked each prediction against the original label.",
     result:
-      "Achieved 63 of 77 correct test predictions and documented how overall accuracy masks false negatives (8 missed edits) vs false positives (6 real portraits flagged).",
+      "My model classified 63 of 77 test images correctly. It missed eight edits and flagged six real photos.",
     tools: "Python · TensorFlow · Keras · OpenCV",
     links: ["deepfake-detection-cnn-model"],
   },
@@ -274,13 +270,12 @@ export const projects: Entry[] = [
     org: "Business analytics",
     date: "Sept 2023",
     intro:
-      "Segmented retail customer records across product categories in Python for a finalist digital outreach proposal.",
-    problem:
-      "Choose a target customer segment and digital channel strategy from 16,000+ historical retail sales records across 15 product categories.",
+      "I used sales and profit data to choose an audience for a retail campaign.",
+    problem: "Which audience should the retailer reach first?",
     built:
-      "Analyzed sales, volume, and profit across customer age groups and product categories in Python.",
+      "I compared sales and profit across 15 categories and over 16,000 records, then proposed a control group to measure purchases.",
     result:
-      "Reached the BOLT finals with a targeted campaign for ages 20–35 and a holdout experiment plan.",
+      "My campaign proposal for shoppers aged 20–35 reached the BOLT finals.",
     tools: "Python",
     links: ["boltbyte"],
   },
@@ -297,14 +292,7 @@ export const skills: Record<string, string[]> = {
     "scikit-learn",
     "OpenCV",
   ],
-  "Data & Statistics": [
-    "R",
-    "SQL",
-    "PostgreSQL",
-    "Neo4j",
-    "Pandas",
-    "Tableau",
-  ],
+  "Data & Statistics": ["R", "SQL", "PostgreSQL", "Neo4j", "Pandas", "Tableau"],
   "Engineering & Delivery": [
     "Docker",
     "GitHub",

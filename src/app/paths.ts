@@ -40,7 +40,7 @@ export function pathFor(id: number, story: boolean) {
     (
       {
         20: tourPath(0, 0),
-        21: "/timeline",
+        21: "/residence-leadership",
         22: "/projects/career-connections",
         23: "/projects/hotel",
         24: "/leadership",
@@ -58,7 +58,7 @@ export function parsePath() {
     room ??
     (group === "recruiter"
       ? 20
-      : path === "/timeline"
+      : path === "/residence-leadership"
         ? 21
         : path === "/projects/career-connections"
           ? 22

@@ -13,10 +13,8 @@ import PortfolioView from "./portfolio-view";
 import {
   Study,
   Recruiter,
-  Timeline,
   features,
   tour,
-  timeline,
 } from "./stories";
 import { ThemeSwitch } from "./identity";
 import {
@@ -417,7 +415,6 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
               <div>
                 {[
                   ["60-second tour", tour],
-                  ["Timeline", timeline],
                   ["About", 9],
                   ["Projects", 8],
 
@@ -439,7 +436,7 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                   href="/resume.pdf"
                   title="Opens in a new tab"
                 >
-                  Resumé ↗
+                  Résumé ↗
                 </a>
               </div>
             </details>
@@ -714,10 +711,8 @@ export default function City({ panels }: { panels: React.ReactNode[] }) {
                   initial={resume}
                   onChapter={chapter}
                 />
-              ) : selected === timeline ? (
-                <Timeline open={open} />
-              ) : selected >= 22 ? (
-                <SoftwareCase id={selected} open={open} />
+              ) : selected >= 21 ? (
+                <SoftwareCase id={selected} />
               ) : selected >= 13 ? (
                 <Gallery
                   key={selected}

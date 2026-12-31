@@ -2,15 +2,30 @@
 
 [Visit the site](https://shaampj.vercel.app) · Next.js App Router, TypeScript and CSS
 
-Browse Shaam’s experience, technical skills and public repositories in the [portfolio](https://shaampj.vercel.app/), or visit the [3D city](https://shaampj.vercel.app/#city) to explore four interactive destinations.
+## Explore the portfolio
+
+Select the portrait to open the particle view. Click or tap the background to scatter the particles and return. The résumé opens separately. Google Data Analytics and ICDL credentials sit beside the introduction.
+
+- **[Experience](https://shaampj.vercel.app/experience)** starts with the decisions each role supported. Open the BC government case study to see how Shaam reviewed 2,112 applications. The model evaluation separately identifies its synthetic test set.
+- **Recruiter mode** offers three six-slide tours covering Data & AI, Product & consulting, and Software. Each starts with the BC government role and ends with contact options.
+- **[Projects](https://shaampj.vercel.app/projects)** shows four selected projects in a two-by-two grid that stacks on phones. Compare Cyclistic trip counts and duration, inspect image classification results, compare BOLT forecasts with a baseline, or preview Career Connections and its organizer dashboard. The dashboard image uses the empty interface from the [event repository](https://github.com/jshaam7/totem-networking-night). Try the sample directory in the project details.
+- **[Tech stack](https://shaampj.vercel.app/tech-stack)** groups tools by skill area. Open UBC coursework at the end of Experience. On phones, the bottom bar keeps email, résumé and GitHub within reach.
+
+## [Explore the 3D city](https://shaampj.vercel.app/city)
+
+Visit Work, the GitHub room, the UBC classroom or the cricket ground. Select a destination on the map or explore at street level.
 
 ![Driving through the portfolio city](public/city-preview.webp)
 
-Choose Street view from the city map. Tap the on-screen arrows to move one step or hold to keep moving. Drive with WASD, arrow keys or touch controls. Use F to get out and walk. Select a building sign or enter on foot. In Work, select a numbered station on the map to inspect each role. Escape closes a room.
+Drive with WASD, arrow keys or touch controls. Press F or choose Get out to walk. Select a building sign or walk through a doorway. Inside, drag to look around and select an exhibit or press E nearby. Choose Exit to leave. Tap the mini-map to return to the overhead view.
 
 Photos are optimized copies of [Vancouver UBC clock by PerryPlanet](https://commons.wikimedia.org/wiki/File:Vancouver_ubc_clock.jpg) (public domain) and [Cricket ball on grass by Matthew Bowden, www.digitallyrefreshing.com](https://commons.wikimedia.org/wiki/File:Cricket_ball_on_grass.jpg) (attribution). Club profiles are outbound links only.
 
 ## Development
+
+Keep this README in sync with feature changes in the same pull request. Verify links and controls against [routes](src/app/paths.ts) and the rendered site.
+
+Run `node --test tests/*.mjs` and `node scripts/contrast.mjs` for repository filtering and contrast checks.
 
 Use Node 22 or 24. Run `npm ci` and `npm run dev`, then visit http://localhost:3000. Run `npm run build` and `npm start` to test production.
 
@@ -22,19 +37,18 @@ To deploy, use `npx vercel login`, link the existing project with `npx vercel li
 
 - Run `npm audit` and review the lockfile before publishing dependency updates.
 - Review `git diff --cached` and all staged filenames. Keep credentials, environment files, build output and Vercel settings out of Git.
-- Treat every committed file as public. Check resumé text, metadata, embedded files and links for private details. Use only the public PDF. Keep employer descriptions general and exclude internal data, documents and results.
-- The site publishes a contact email and profile links. It uses mailto, locally hosted Manrope (SIL OFL) and public GitHub data and preview images. No application analytics, tracking scripts, contact database or API keys are required. Hosting providers and external sites may log requests.
+- Treat every committed file as public. Check résumé text, metadata, embedded files and links for private details. Use only the public PDF. Keep employer descriptions general and exclude internal data, documents and results.
+- The site publishes a contact email and profile links. It uses mailto, locally hosted Manrope (SIL OFL) and public GitHub data and preview images. Vercel Analytics records page views and selected interactions, including opening portfolio content and clicking contact links. Hosting providers and external sites may log requests.
 - Check live response headers with `curl -I https://shaampj.vercel.app`. Framing, referrer disclosure and device permissions are restricted in `next.config.ts`.
 - Test mobile layout, keyboard navigation, reduced motion, city destinations and the deployed PDF after changes.
-Tap the mini-map to view the city from above. The city fills the viewport and longer panels scroll internally. Add verified LinkedIn links and licensed local photos to posts in src/data/portfolio.ts.
+
+## Media and city implementation
 
 The gallery uses the public Cyclistic Tableau and R exports, deepfake notebook evaluation plots, and a cropped application frame and UML diagram from the hotel management repository. Edit exhibits in src/data/portfolio.ts to update captions and source links. Keep guest information, desktop content and raw training images out of the gallery.
 
-Street view starts on Sunset Drive. Drive forward or reverse with Up and Down. Press F or Get out to park and walk. Drag to look, walk through a doorway or select its sign, and press F again outdoors to return to your parked car. City map restores overhead navigation. Choose any exhibit or use the case study button.
-
 The DSSG case study links to the research reflection and midterm presentation. The recruiter tour uses a presentation photo from the UBC Data Science Institute reshare. The UBC Library portrait and club logo were supplied by Shaam. Keep signed media URLs and browser exports out of version control.
 
-Inside each room, use WASD to move, arrow keys to turn and move, or the touch controls. Drag to look around. Click objects or press E near one to inspect it. The room map marks the exit in orange. Walk through it or choose Exit. Room geometry, collision boundaries and object picking live in src/app/walk.ts.
+Room geometry, collision boundaries and object picking live in src/app/walk.ts.
 
 Street façades and road surfaces are in src/app/avenue.ts. The cricket oval and tiered lecture theatre in src/app/venues.ts are original interpretations, not surveyed replicas. The gallery is accessible through Projects and the GitHub room.
 
@@ -42,7 +56,7 @@ The local WebP materials are optimized from Poly Haven CC0 assets. Sources inclu
 
 ## Public project feed
 
-The Projects tab and the GitHub room share `/api/repos`. The endpoint omits the profile, portfolio and consumption analysis repositories and includes the DSSG lab collaboration. It lists the remaining public repositories without a token and caches responses on Vercel for five minutes. Visible tabs check every five minutes and on return. Allow time for GitHub caching. No redeploy is needed for new repositories.
+The Projects section and the GitHub room share `/api/repos`. The endpoint omits the profile, portfolio and consumption analysis repositories and includes the DSSG lab collaboration. It lists the remaining public repositories without a token and caches responses on Vercel for five minutes. Visible tabs check every five minutes and on return. Allow time for GitHub caching. No redeploy is needed for new repositories.
 
 Add a short introductory paragraph and a screenshot such as `![Preview](docs/preview.png)` to the default branch’s root README.md. The feed uses plain text and GitHub-hosted images. Forks, the profile and government repositories are excluded from automatic excerpts. Review screenshots and text before making a repository public. The filters cannot detect every sensitive detail.
 
@@ -53,12 +67,12 @@ Add a short introductory paragraph and a screenshot such as `![Preview](docs/pre
 Work includes four corner stations and a central club presidency lectern. [Totem Park Residence by Daderot](https://commons.wikimedia.org/wiki/File:Totem_Park_Residence_-_University_of_British_Columbia_Vancouver_-_DSC07672.jpg) is a CC0 photograph converted to WebP. The desk includes a stylized [NVIDIA DGX Spark](https://docs.nvidia.com/dgx/dgx-spark/hardware.html). UBC Coursework links to the university calendar. Only selected completed academic courses are published.
 
 
-The Tech stack uses locally hosted [Devicon artwork](https://github.com/devicons/devicon) under its [MIT license](public/tech/LICENSE.txt) and the official [Hugging Face brand mark](https://huggingface.co/brand). Brand marks belong to their owners. SQL and Tableau are represented with inline illustrations. The public resumé is the owner-approved original. Review its contact information before replacing it.
+The Tech stack uses locally hosted [Devicon artwork](https://github.com/devicons/devicon) under its [MIT license](public/tech/LICENSE.txt) and the official [Hugging Face brand mark](https://huggingface.co/brand). Brand marks belong to their owners. SQL and Tableau are represented with inline illustrations. The public résumé is the owner-approved original. Review its contact information before replacing it.
 
 
 ## Keyboard access
 
-Press 1–4 in the city to enter Work, GitHub, Coursework or Cricket. M switches between the map and street, and F switches between driving and walking. Use WASD or the arrow keys to move. In a room, use its exhibit numbers or press E near an object. Escape closes the current exhibit or room. The portfolio follows the OS color scheme until the visitor overrides it, and respects reduced motion. The city renderer loads only on entry.
+Press 1–4 in the city to enter Work, GitHub, Coursework or Cricket. M switches between the map and street, and F switches between driving and walking. Use WASD or the arrow keys to move. In a room, use its exhibit numbers or press E near an object. Escape closes the current exhibit or room. The portfolio defaults to black with bright red accents and off-white body text. The theme switch remembers your preference. Motion respects the device’s reduced-motion setting. The city renderer loads only on entry.
 
 ### Portfolio media and statistics
 
@@ -75,6 +89,7 @@ Organization visuals live in `public/org`. The [BC Ministry page](https://www2.g
 ## Contributors and agent workflow
 
 - **[Shaam Purushothaman Jayakumaran](https://github.com/jshaam7)** (`@jshaam7`): Owner, portfolio content, design direction, and final review.
+- **Codex (OpenAI)** contributed to the recruiter tours, interactive project previews and responsive layouts.
 - **Antigravity (Google DeepMind)**: Co-contributor for the May 2027 co-op portfolio redesign, responsive polish, token/contrast tuning, and PR verification.
 
 ### Skills and tools used to build and refine this site

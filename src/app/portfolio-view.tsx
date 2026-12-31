@@ -3,26 +3,24 @@ import dynamic from "next/dynamic";
 import { track } from "@vercel/analytics";
 import { useState, useEffect } from "react";
 import AmbientField from "./ambient-field";
-import { EvidenceGraphic } from "./evidence";
-import { GoogleCertificate } from "./coursework";
+import { ProjectPreview } from "./evidence";
+import { GoogleCertificate, IcdlCertificate } from "./coursework";
 import {
-  bcMinistryUrl,
   dssg,
   featuredProjects,
   projects,
-  repos,
   beyond,
   profile,
   projectUrl,
 } from "../data/portfolio";
 import { ThemeSwitch, Organization } from "./identity";
-import { tour, timeline } from "./stories";
+import { tour } from "./stories";
 import Stack from "./stack";
 import Repositories from "./repositories";
 
 const Portrait = dynamic(() => import("./portrait"), { ssr: false });
 
-const sections = ["Home", "Work", "Projects", "Stack", "About"];
+const sections = ["Home", "Experience", "Projects", "Stack", "About"];
 
 function ProjectSchematic({ kind }: { kind: "graph" | "rag" }) {
   if (kind === "graph") {
@@ -49,29 +47,64 @@ function ProjectSchematic({ kind }: { kind: "graph" | "rag" }) {
             Qwen3.5 LoRA
           </text>
           <text x="254" y="138" textAnchor="middle" className="schematicLabel">
-            Verified decisions
+            Owner review
           </text>
         </svg>
-        <span className="schematicTag">Entity resolution &amp; graph pipeline</span>
+        <span className="schematicTag">Matching application records</span>
       </div>
     );
   }
   return (
     <div className="caseSchematic" aria-hidden="true">
       <svg viewBox="0 0 320 156">
-        <rect x="36" y="34" width="58" height="74" rx="6" className="nodeMuted" />
+        <rect
+          x="36"
+          y="34"
+          width="58"
+          height="74"
+          rx="6"
+          className="nodeMuted"
+        />
         <line x1="46" y1="54" x2="84" y2="54" className="schematicRule" />
         <line x1="46" y1="68" x2="78" y2="68" className="schematicRule" />
         <line x1="46" y1="82" x2="82" y2="82" className="schematicRule" />
         <line x1="46" y1="96" x2="70" y2="96" className="schematicRule" />
 
         <line x1="100" y1="71" x2="126" y2="71" className="schematicArrow" />
-        <rect x="132" y="44" width="56" height="54" rx="6" className="nodeAccent" />
+        <rect
+          x="132"
+          y="44"
+          width="56"
+          height="54"
+          rx="6"
+          className="nodeAccent"
+        />
         <line x1="194" y1="71" x2="220" y2="71" className="schematicArrow" />
 
-        <rect x="226" y="34" width="58" height="20" rx="4" className="nodeCool" />
-        <rect x="226" y="61" width="58" height="20" rx="4" className="nodeCool" />
-        <rect x="226" y="88" width="58" height="20" rx="4" className="nodeCool" />
+        <rect
+          x="226"
+          y="34"
+          width="58"
+          height="20"
+          rx="4"
+          className="nodeCool"
+        />
+        <rect
+          x="226"
+          y="61"
+          width="58"
+          height="20"
+          rx="4"
+          className="nodeCool"
+        />
+        <rect
+          x="226"
+          y="88"
+          width="58"
+          height="20"
+          rx="4"
+          className="nodeCool"
+        />
 
         <text x="65" y="130" textAnchor="middle" className="schematicLabel">
           Multi-page PDF
@@ -83,7 +116,9 @@ function ProjectSchematic({ kind }: { kind: "graph" | "rag" }) {
           Structured JSON
         </text>
       </svg>
-      <span className="schematicTag">Document extraction &amp; OCR benchmark</span>
+      <span className="schematicTag">
+        Document extraction &amp; OCR benchmark
+      </span>
     </div>
   );
 }
@@ -177,30 +212,41 @@ export default function PortfolioView({
           <div className="intro greeting">
             <div className="hello">
               <div className="heroEyebrow">
-                {profile.name} · UBC BSc Statistics &amp; Master of Management
+                UBC · BSc Statistics &amp; Master of Management
               </div>
               <h1>
                 Hi, I’m Shaam<span>.</span>
               </h1>
               <p>
-                AI Analyst Co&#8209;op at the BC Ministry of Citizens’ Services.
-                Seeking co&#8209;ops starting May 2027 in Data Science, Applied
-                AI, ML Engineering, and Product/Tech Consulting.
+                I’m an AI Analyst Co&#8209;op at BC’s Ministry of Citizens’
+                Services. I help teams decide which software to keep, combine or
+                retire.
+              </p>
+              <p>
+                I’m looking for co-ops in data science, AI, machine learning,
+                product or consulting.
               </p>
             </div>
-            <button
-              className="orbitAvatar"
-              aria-label="Open interactive particle portrait of Shaam"
-              title="Click for interactive particle portrait"
-              onClick={() => showPortrait(true)}
-            >
-              <img
-                src="/speaking.webp"
-                width="240"
-                height="240"
-                alt={profile.name}
-              />
-            </button>
+            <div className="heroProfile">
+              <button
+                className="orbitAvatar"
+                aria-label="Open interactive particle portrait of Shaam"
+                title="Click for interactive particle portrait"
+                onClick={() => showPortrait(true)}
+              >
+                <img
+                  src="/speaking.webp"
+                  width="240"
+                  height="240"
+                  alt={profile.name}
+                />
+              </button>
+              <div className="heroCredentials">
+                <strong>Certifications</strong>
+                <GoogleCertificate compact />
+                <IcdlCertificate compact />
+              </div>
+            </div>
             <div className="orbitActions">
               <CopyEmail />
               <a
@@ -208,7 +254,7 @@ export default function PortfolioView({
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Opens resumé PDF in a new tab"
+                title="Opens résumé PDF in a new tab"
                 onClick={() => {
                   try {
                     track("cta_click", { action: "resume" });
@@ -218,7 +264,7 @@ export default function PortfolioView({
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M14 2H5v20h14V7zM14 2v6h5M8 12h8M8 16h6" />
                 </svg>
-                Resumé
+                Résumé
               </a>
               <a
                 className="iconAction"
@@ -239,55 +285,20 @@ export default function PortfolioView({
                 </svg>
                 <span className="actionText">LinkedIn</span>
               </a>
-              <a
-                className="iconAction"
-                href={profile.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                title="GitHub (opens in a new tab)"
-                aria-label="GitHub"
-                onClick={() => {
-                  try {
-                    track("cta_click", { action: "github" });
-                  } catch {}
-                }}
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22" />
-                </svg>
-                <span className="actionText">GitHub</span>
-              </a>
             </div>
-
-            <div className="heroDirect">
-              <span>Email:</span>
-              <a href={"mailto:" + profile.email} title="Send email to Shaam">
-                {profile.email}
-              </a>
-            </div>
-
             <div className="heroExplore">
               <button className="link quickTour" onClick={() => open(tour)}>
-                Take the 60-second role brief →
+                60-second recruiter tour →
               </button>
-              <button className="link quickTour" onClick={close}>
-                Drive the 3D city →
+              <button className="link quickTour mobileCity" onClick={close}>
+                Explore city →
               </button>
             </div>
           </div>
         </section>
 
-        <section data-section="1" aria-label="Selected work">
-          <h2>Selected work</h2>
-          <div className="careerLinks">
-            <button className="course-link" onClick={() => open(timeline)}>
-              Career timeline →
-            </button>
-            <button className="course-link" onClick={() => open(6, true)}>
-              UBC coursework →
-            </button>
-          </div>
-
+        <section data-section="1" aria-label="Experience">
+          <h2>Experience</h2>
           <div className="workList">
             {featuredProjects.map((item) => (
               <article key={item.id} className="workCard">
@@ -347,9 +358,10 @@ export default function PortfolioView({
                     <time className="roleDate">{item.date}</time>
                   </div>
                   <h3>{item.title}</h3>
-                  <p className="caseIntro">{item.summary}</p>
-                  <p className="caseOutcome">{item.outcome}</p>
-                  <p className="caseTools">{item.tools}</p>
+                  <p className="caseIntro">
+                    {item.summary} {item.outcome}
+                  </p>
+
                   <div className="caseLinks">
                     <button
                       aria-label={`Read case study for ${item.title}`}
@@ -357,37 +369,6 @@ export default function PortfolioView({
                     >
                       Read case study →
                     </button>
-                    {item.accessLabel && (
-                      <span className="accessBadge">{item.accessLabel}</span>
-                    )}
-                    {item.links.map((slug) => {
-                      const shortLabels: Partial<Record<string, string>> = {
-                        "mortgage-pdf-field-extraction": "Mortgage RAG",
-                        "ocr-engine-comparison": "OCR benchmark",
-                        "pdf-layout-aware-extraction": "PDF layout",
-                      };
-                      return (
-                        <a
-                          key={slug}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          href={projectUrl(slug)}
-                          title={`Opens ${slug} on GitHub in a new tab`}
-                        >
-                          {shortLabels[slug] ?? repos[slug]?.[0] ?? slug} ↗
-                        </a>
-                      );
-                    })}
-                    {item.studyId === 0 && (
-                      <a
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        href={bcMinistryUrl}
-                        title="Opens BC Ministry of Citizens' Services in a new tab"
-                      >
-                        Ministry overview ↗
-                      </a>
-                    )}
                     {item.studyId === 1 && (
                       <a
                         target="_blank"
@@ -439,33 +420,24 @@ export default function PortfolioView({
               </div>
             </article>
           </div>
+          <button className="course-link" onClick={() => open(6, true)}>
+            UBC coursework →
+          </button>
         </section>
 
         <section data-section="2" aria-label="Projects">
-          <h2>Selected projects</h2>
+          <h2>Projects</h2>
           <div className="analysisRow">
             {projects.map((entry, i) => (
               <article key={entry.id} className="analysisCard">
-                <div className="analysisThumb">
-                  {i === 0 ? (
-                    <img
-                      loading="lazy"
-                      src="/cyclistic.webp"
-                      width="480"
-                      height="300"
-                      alt="Cyclistic Bike-Share dashboard preview"
-                    />
-                  ) : (
-                    <EvidenceGraphic id={i + 3} compact />
-                  )}
-                </div>
+                <ProjectPreview id={entry.id} />
                 <div className="caseMeta">
                   <small>{entry.org}</small>
                   <time className="roleDate">{entry.date}</time>
                 </div>
                 <h3>{entry.title}</h3>
                 <p>{entry.intro}</p>
-                <p className="caseTools">{entry.tools}</p>
+
                 <div className="caseLinks">
                   <button
                     aria-label={`View project details for ${entry.title}`}
@@ -486,15 +458,30 @@ export default function PortfolioView({
                 </div>
               </article>
             ))}
+            <article className="analysisCard">
+              <img className="networkPreview" src="/networking-preview.png"
+                alt="Career Connections homepage and the organizer dashboard with profile review filters"
+                width="1200" height="500" loading="lazy" />
+              <div className="caseMeta">
+                <small>UBC · Totem Park Networking Night</small>
+                <time className="roleDate">Nov 2026</time>
+              </div>
+              <h3>Career Connections</h3>
+              <p>
+                I built a networking directory and a dashboard so organizers could
+                edit, approve or hide submitted profiles without touching code.
+              </p>
+              <div className="caseLinks">
+                <button aria-label="View project details for Career Connections" onClick={() => open(22, true)}>View project →</button>
+                <a href="https://ubcnetworking.netlify.app/" target="_blank" rel="noopener noreferrer">Visit site ↗</a>
+              </div>
+            </article>
           </div>
 
           <div className="projectFooterLinks">
             <button className="link" onClick={() => open(13)}>
               Explore the project gallery →
             </button>
-            <p className="certNote">
-              <GoogleCertificate />
-            </p>
           </div>
           <details className="archive">
             <summary>More repositories &amp; other builds</summary>
@@ -528,9 +515,9 @@ export default function PortfolioView({
           href="/resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          title="Opens resumé PDF in a new tab"
+          title="Opens résumé PDF in a new tab"
         >
-          Resumé
+          Résumé
         </a>
         <a
           href={profile.github}
