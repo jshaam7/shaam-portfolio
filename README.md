@@ -105,3 +105,9 @@ Organization visuals live in `public/org`. The [BC Ministry page](https://www2.g
 - **Ponytail (`ponytail`, `ponytail-audit`, `ponytail-review`)**: Kept diffs minimal, audited codebase bloat and technical debt, and ran pre-merge code reviews.
 - **Landing Page Design**: The introduction leads to Experience and Projects. Get in touch includes a visible email address, a copy action, LinkedIn, GitHub and a résumé download.
 - **Verification**: Verified every iteration with WCAG AA contrast checks (`node scripts/contrast.mjs`), repository privacy/filter unit tests (`tests/repo-filter.test.mjs`), Lighthouse audits, and live browser checks.
+
+## Rights and reuse
+
+© Shaam Purushothaman Jayakumaran. All rights reserved in my original work. This repository grants no general reuse license for the site code, writing, résumés, photographs, designs or personal branding. Please ask before reusing my work where permission is required.
+
+Third-party artwork, logos, datasets and other materials retain their existing terms. The credits above, the [Devicon license](public/tech/LICENSE.txt) and the CC0 dedication for the credited Poly Haven materials remain in effect.
